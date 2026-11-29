@@ -1,4 +1,5 @@
 # Tarefas
+- [ ] **TCC — aguardando você (rascunhos prontos no Gmail):** enviar o ofício ao HMMG e a v16b ao Prof. Edson; ligar o PC para a análise do plano B. (estado do agente TCC em 29/11)
 
 Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuário | concierge | agente:<nome>) — nível (A/B/C)`
 
