@@ -30,7 +30,8 @@ Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuári
 - [ ] 🔥 TCC: enviar o rascunho à COREME (data da defesa: CEP diz abr/2027, plano do agente fev/2027) — desde 08/11 — usuário — C
 - [ ] Decidir sobre os 3 PRs em rascunho dos agentes (TCC, Radar, Papelada): mesclar na `main`? — esta semana — usuário — C
 - [ ] Confirmar se a regra "nada por e-mail" vale para o agente TCC também — esta semana — usuário — C
-- [ ] Autorizar a correção do CRM no `CLAUDE.md` da Papelada (238449 → 238339) — esta semana — usuário — C
+- [ ] Autorizar a correção do CRM no `CLAUDE.md` da Papelada (238449 → 238339) — **ele confirmou 03/12 que o correto é 238339** (bate com a Carteira do CFM); falta só o ok para editar o repo da Papelada — esta semana — usuário — C
+- [ ] COREME / simuladores (VLP avançada + robótica): **03/12 enviei** o formulário preenchido + a carteira do CFM à COREME, pedindo que confiram graduação/apólice no cadastro e informem se precisam de assinatura. Aguardando resposta deles / efetivação do registro — monitorar — concierge/terceiros
 
 ## 🟡 Concierge fazendo
 - [ ] Completar `memoria/perfil.md` (rotina, plantões, sono) com perguntas graduais — contínuo — concierge — A
