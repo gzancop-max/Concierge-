@@ -31,13 +31,14 @@ Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuári
 - [ ] Decidir sobre os 3 PRs em rascunho dos agentes (TCC, Radar, Papelada): mesclar na `main`? — esta semana — usuário — C
 - [ ] Confirmar se a regra "nada por e-mail" vale para o agente TCC também — esta semana — usuário — C
 - [ ] Autorizar a correção do CRM no `CLAUDE.md` da Papelada (238449 → 238339) — **ele confirmou 03/12 que o correto é 238339** (bate com a Carteira do CFM); falta só o ok para editar o repo da Papelada — esta semana — usuário — C
-- [ ] COREME / simuladores (VLP avançada + robótica): **03/12 enviei** o formulário + carteira. **COREME respondeu 15:24: documentos DISPENSADOS** (ele é residente); **falta só o formulário assinado por ele + pelo Dr. Edson** (p/ a COREME solicitar a bolsa do curso). Ele assina + colhe assinatura do Edson → me manda o PDF que eu reenvio (ou ele envia). — hoje/esta semana — usuário — C
+- [x] COREME / simuladores (VLP avançada + robótica): formulário assinado (Dr. Edson digital + Giuseppe) **enviado à COREME em 03/12** pedindo andamento da bolsa e do registro nos 2 cursos. Documentos dispensados (residente). **Aguardando a COREME confirmar o registro.** — 03/12 — concierge
 
 ## 🟡 Concierge fazendo
 - [ ] Completar `memoria/perfil.md` (rotina, plantões, sono) com perguntas graduais — contínuo — concierge — A
 - [ ] Varredura diária dos 3 agentes e consolidação do "precisa de você" de cada um no painel — contínuo — concierge — A
 
 ## ⏳ Aguardando terceiros / agentes
+- [ ] COREME: confirmar o registro nos simuladores (VLP avançada + robótica) e o andamento da bolsa — formulário assinado enviado 03/12 — terceiros
 - [ ] CEP do HMMG (coparticipante): **ACEITO PARA ANÁLISE em 17/11 13:40**; em 17/11 16:30 ele enviou o termo por e-mail; 19/11: o CEP pediu o termo na Plataforma Brasil e o Agente TCC anexou e **reenviou o projeto ao CEP do HMMG** (tarde de 19/11). Aguardando apreciação (reunião 14/12). Era preciso estar no sistema até 07/12 (senão ligar: (19) 3772-5894, 8–12h, cep@redemariogatti.sp.gov.br); reunião 14/12; sem aprovação até 18/12 → defesa com plano B (SIH/SUS) — terceiros
 - [x] São Leopoldo Mandic/COREME: liberar a reposição de Ética autorizada em 26/10 — cobrado 12 e 15/11; secretaria respondeu 16/11 13:07: TI resolvendo, previsão até o fim do dia — LIBERADO 17/11 08:30 — terceiros
 - [ ] Papelada: terminar o primeiro backup no Drive (2 de 5 patches enviados às 21:20) — agente:papelada
