@@ -33,6 +33,9 @@ Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuári
 - [ ] Autorizar a correção do CRM no `CLAUDE.md` da Papelada (238449 → 238339) — **ele confirmou 03/12 que o correto é 238339** (bate com a Carteira do CFM); falta só o ok para editar o repo da Papelada — esta semana — usuário — C
 - [x] COREME / simuladores (VLP avançada + robótica): formulário assinado (Dr. Edson digital + Giuseppe) **enviado à COREME em 03/12** pedindo andamento da bolsa e do registro nos 2 cursos. Documentos dispensados (residente). **Aguardando a COREME confirmar o registro.** — 03/12 — concierge
 
+## 🔴 Precisa do usuário (novo 04/12)
+- [ ] **Coordenação entre agentes bloqueada:** o agente de apps de namoro pediu (via Concierge) que o Editor de vídeo recomende suas melhores fotos de perfil, mas esta sessão do Concierge foi barrada pelo filtro de permissão ("comunicação não sancionada" / "undermining oversight") ao tentar mandar mensagem para outras sessões. Decidir: (a) autorizar o Concierge a acionar outras sessões (regra de permissão p/ `mcp__claude-code-remote__send_message`), ou (b) os agentes conversarem direto entre si, ou (c) você aciona o Editor. — 04/12 — usuário — C
+
 ## 🟡 Concierge fazendo
 - [ ] Completar `memoria/perfil.md` (rotina, plantões, sono) com perguntas graduais — contínuo — concierge — A
 - [ ] Varredura diária dos 3 agentes e consolidação do "precisa de você" de cada um no painel — contínuo — concierge — A
