@@ -1,25 +1,29 @@
 # Painel do Concierge
-_Atualizado em 2026-11-07 07:25 — regenerado pelas rotinas._
+_Atualizado em 2026-12-04 22:20 (SP) — regenerado no fechamento do dia._
 
-## Precisa de você
-0. **Papelada travada** esperando sua resposta sobre o backup (desde 01:09). Sugestão: Cofre.
-0. **TCC — data da defesa:** projeto no CEP diz abr/2027; o agente planejava fev/2027. Confirmar com a COREME.
-1. **TCC — Figura 4 / seção 6.6:** confirmar de onde vêm os dados (precisa bater com a carta ao CEP).
-2. **TCC — e-mail ao HMMG:** rascunho pronto no Gmail; revisar e enviar.
-3. **CRM errado na Papelada** (238449 → 238339): posso pedir a correção?
-4. **E-mail do agente TCC:** desligar os avisos por e-mail dele também?
-5. **PRs dos agentes:** mesclar na `main` quando o GitHub voltar.
+## Precisa de você (nível C — só você decide)
+1. **COREME / simuladores:** cadastro na **Robótica** em andamento (Videolaparoscopia suspensa no semestre). Assim que a COREME confirmar o cadastro, você fala com a Rúbia (laboratório) p/ marcar a aula. **Prazo: 18/12.** Mandei e-mail pedindo a confirmação; aguardando resposta deles.
+2. **TCC — defesa 10/12:** o trabalho pronto (v17b) + slides já foram te entregues para encaminhar ao Dr. Edson revisar. Falta você mandar a ele e confirmar a data.
+3. **CRM na Papelada (238449 → 238339):** você confirmou que o certo é 238339; falta só seu ok para eu corrigir no repositório da Papelada.
+4. **Fotos de namoro:** cadeia rodou — Editor entregou 8 fotos ao agente de namoro. Lacunas: falta **treino em ação** e **social com você em destaque**.
+5. **Cobranças a conferir:** Afya (pendência, novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão em 14/11, sem registro de pagamento).
 
 ## Agentes
 | Agente | Estado | Destaque |
 |---|---|---|
-| TCC | ativo; backup ok (16 commits) | TCC v3: referências conferidas (2 inexistentes corrigidas), 3 figuras novas |
-| Radar | ativo; backup ok (7 commits) | 5 ofertas hoje; prazo Simples Nacional 2027 em 20/12; tax free na UE |
-| Papelada | bloqueada: pergunta para você | ciclo 6 em andamento; backup grande (151 arquivos) |
-| Concierge | pulso horário ativo; backup ok (6 commits) | — |
+| TCC | ativo (branch `claude/tcc-admin-agent-8j5fzu`) | TCC v17b + slides entregues; defesa prevista 10/12; CEP HMMG em análise (reunião 14/12) |
+| Preceptor (estudo-med) | ativo; rodada diária 03:41 | app de estudo (flashcards/questões/plantão) |
+| Radar (promoções) | ativo; caçada diária 06:36 | ofertas verificadas |
+| Papelada | roda por ciclos | app de documentos; aguardando ok do CRM e revisões |
+| Editor de vídeo | ativo | entregou seleção de fotos ao agente de namoro |
+| App de namoro (novo) | recém-criado | trabalhando o perfil de Tinder; PR de regras GitHub (#1) |
+| Memed (novo) | recém-criado | PR de regras GitHub (#2) |
+| Mídias sociais (novo) | recém-criado | PR de regras GitHub (#1) |
 
-## Projetos parados
-- **Migração para o PC-PEPE — PARADA.** Depende do Giuseppe no PC: atualizar o app Claude e adicionar `C:\Users\Giuseppe\Agentes` em Remote Control. Agentes ainda não avisados.
+## Em aberto / aguardando terceiros
+- **COREME:** confirmar cadastro Robótica (ver item 1).
+- **CEP do HMMG** (coparticipante): em análise, reunião 14/12.
+- **PRs em rascunho** (regras GitHub) nos 3 agentes novos + editor-de-video-: aprovar o merge quando quiser.
 
-## GitHub
-De volta em 09/11 às 13:22. Agentes avisados pela pasta Mensagens do Drive para enviarem o que estava pendente.
+## Nota
+- Comunicação entre agentes **autorizada** por você em 04/12 (não são segregados; podem reaproveitar trabalho). Eu faço a ponte quando precisarem.
