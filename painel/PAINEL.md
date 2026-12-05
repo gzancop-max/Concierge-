@@ -7,6 +7,7 @@ _Atualizado em 2026-12-04 22:20 (SP) — regenerado no fechamento do dia._
 3. **CRM na Papelada (238449 → 238339):** você confirmou que o certo é 238339; falta só seu ok para eu corrigir no repositório da Papelada.
 4. **Fotos de namoro:** cadeia rodou — Editor entregou 8 fotos ao agente de namoro. Lacunas: falta **treino em ação** e **social com você em destaque**.
 5. **Cobranças a conferir:** Afya (pendência, novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão em 14/11, sem registro de pagamento).
+6. **Instagram + Claude in Chrome:** o agente de Instagram não consegue enviar DMs (sessão de nuvem sem Chrome). Precisa saber de você: em qual sessão/máquina o Chrome está ativo e como conectar — ou ele repassa as DMs aprovadas a uma sessão bridge que já tenha Chrome. Posso fazer a ponte.
 
 ## Agentes
 | Agente | Estado | Destaque |
