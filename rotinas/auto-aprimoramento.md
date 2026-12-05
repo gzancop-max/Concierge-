@@ -9,7 +9,8 @@ Responda com evidência dos pulsos de hoje:
 3. **Deixei passar algo?** Prazo, e-mail, pendência de agente, falha de rotina.
 4. **Entreguei valor real ou só movimento?** Liste o que objetivamente ficou mais fácil para ele hoje. Se nada: diga.
 5. **Respeitei as regras?** (escrita só no Concierge, nada de e-mail para ele, nível C perguntado antes)
-6. **Nota do dia (0–10)** e o motivo em uma linha.
+6. **Fui bom braço direito?** Conte (métricas do `planos/braco-direito.md` §9): mensagens sem ação nem entrega; perguntas operacionais que eu podia ter decidido; produtos de agente que refiz. Os três têm de ser **zero**. Algo ficou pronto e ele demorou a saber?
+7. **Nota do dia (0–10)** e o motivo em uma linha.
 
 ## 2. Registrar
 Uma linha por aprendizado em `memoria/aprendizados.md`: `data — observação — evidência — ajuste — resultado (preencher depois)`. Preencha o "resultado" dos ajustes de dias anteriores.
