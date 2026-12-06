@@ -1,5 +1,5 @@
 # Painel do Concierge
-_Atualizado em 2026-12-05 21:20 (SP)._
+_Atualizado em 2026-12-06 09:55 (SP)._
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" (continuação da aulinha):** encaminhado com o Editor (capa ilustração, ~45s, CTA por DM, rótulo de IA obrigatório — o avatar entra como **exceção pontual com rótulo de IA**). Confirma no GO do post. Reel de remédio: só educação genérica, sem marca/dose/link.
@@ -9,12 +9,12 @@ _Atualizado em 2026-12-05 21:20 (SP)._
 5. **CRM na Papelada (238449 → 238339):** falta seu ok p/ eu corrigir no repositório da Papelada.
 6. **Cobranças a conferir:** Afya (novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão 14/11 sem registro de pagamento).
 7. **Bio do Instagram — pronta, só falta seu OK:** a bio atual ("Médico | Cirurgia geral", sem CRM) provavelmente está irregular (norma exige "MÉDICO" + CRM; especialidade só com RQE). O gestor achou seu CRM na peça (CRM-SP 238339). Bio sugerida: **"Médico · CRM-SP 238339 / Residente de Cirurgia Geral (R3) · São Leopoldo Mandic / Vídeo, robótica e aulinhas de cirurgia 👇"**. **Confirma o número e o texto que eu libero a troca.** (Briefing da manhã.)
-8. **Opcionais, sem pressa:** baixar o export da Meta (já pronto no e-mail) p/ a lista de não-seguidores; decidir visual da série (atual/nova); login único do IG no PC (travou por alerta de segurança de navegador novo); transcrever a fala do reel do Martin Wang (precisa da sua sessão do Chrome); testar Trial Reels na estreia.
+8. **Opcionais, sem pressa:** **lista "não segue de volta" pronta** (639 contas categorizadas no PC; o gestor está finalizando — deixar de seguir só com seu ok); **PR #3 do m-dias-sociais-** (nuvem v2.1 já no ar na mesma URL; falta seu ok p/ mesclar na main); reconectar o conector "Instagram Pepe" nas configurações (libera as métricas novas e deve resolver a varredura automática); decidir visual da série (atual/nova); transcrever a fala do reel do Martin Wang (precisa da sua sessão do Chrome); testar Trial Reels na estreia.
 
 ## Mídias sociais (pipeline ligado)
 - **Papel/pipeline:** gestor planeja → donos produzem → eu confiro (com parecer do gestor) → **seu GO** → publica. Nada no ar sem seu GO.
 - **Calendário v5 (~3/semana, pra confirmar no briefing):** Sem 1: SEG 07/12 aulinha vesícula (estreia) · QUA 09/12 reel "canetas de emagrecer" (parte 2) · SEX 11/12 carrossel 5 mitos. Sem 2: TER 15/12 apendicite · QUI 17/12 mochila · DOM 20/12 Diário de R3 (saiu de 13/12; gravação segue na segunda).
-- **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho.
+- **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho (dado 06/12: reels de maior alcance têm 64–69% de skip nos 3 primeiros segundos — gancho é prioridade nº 1).
 - **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião" (travado). **Campo operatório/incisões/tela de laparoscopia: LIBERADOS** — decisão dele de 03/12, reafirmada 06/12 ("mantenha minha regra"), desde que sem paciente identificável. (Resolvido — não é mais pergunta.) Reel de remédio: só educação genérica, sem marca/dose/link.
 
 ## Agentes
