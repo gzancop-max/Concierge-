@@ -23,6 +23,17 @@ Agentes de menor valor por repetição: **Radar** (aprofundar, sem rodar mais ve
 2. Vigiar o teto de uso: se os runs começarem a falhar (cap), **assim que voltar a passar, re-cutucar todos na hora** — não esperar o próximo ciclo.
 3. Recolher o que os agentes entregam (rascunhos, lista, prep da defesa) pra levar ao Giuseppe **em bloco**, não fragmentado.
 
+## Madrugada — auto-aprimoramento (ordem do Giuseppe 06/12 ~17h)
+"Depois das atividades gerais, Editor e Mídias gastam tudo até ~06:00 em pesquisa e testes pra se auto-aprimorar, fazer conteúdo melhor e me servir mais." Gatilhos criados (hora em hora, 23–05 SP):
+- Editor → `trig_019DUXFir5Az6goESYfMVMj9` (min 15)
+- Mídias → `trig_01CjMp4cAvTwJrVCV6vBM3iA` (min 45)
+Rodam a parte GRÁTIS (pesquisa, treino com Fable, testes de gancho/formato, afinar skills/rubrica, rascunhos melhores). **Renders PAGOS (Higgsfield) seguem DESLIGADOS** até ele confirmar.
+
+**2 perguntas pendentes (levar no briefing — a dialog foi interrompida):**
+1. Créditos PAGOS do Higgsfield na madrugada: só grátis (rec.) / com teto / à vontade? (dinheiro = nível C)
+2. Escopo: rotina fixa toda noite, ou só até o reset de terça 08/12? (toda noite pode comer a cota de dia pós-reset) — rec.: decidir com ele; por ora os gatilhos são permanentes.
+→ Conforme a resposta: se "só até terça", adicionar estes 2 gatilhos à lista de reverter; se "com teto/à vontade", ajustar os prompts (via sessão de cada agente) p/ liberar render pago.
+
 ## REVERTER na quinta 10/12 à noite, após a defesa (lembrete send_later agendado: trig_01C3Zka5rpYqkgUGEsJ8K4m2, fogo 10/12 23:30 SP)
 - Apagar os 4 gatilhos EMPURRÃO acima (`delete_trigger`).
 - Voltar a cadência/postura normal (uso prudente do GitHub, pulso sem novidade não commita).
