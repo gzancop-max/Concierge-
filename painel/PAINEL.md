@@ -1,5 +1,7 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 09:55 (SP)._
+_Atualizado em 2026-12-06 15:25 (SP)._
+
+> ⚡ **MODO EMPURRÃO até terça 10/12** (ordem do Giuseppe 06/12): orçamento de tokens zera no reset → máximo trabalho de valor até terça, todos os agentes a plena velocidade. Cadência extra via 4 gatilhos temporários (apagar terça à noite). Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade. Detalhe em `planos/token-push-ate-terca.md`.
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" (continuação da aulinha):** encaminhado com o Editor (capa ilustração, ~45s, CTA por DM, rótulo de IA obrigatório — o avatar entra como **exceção pontual com rótulo de IA**). Confirma no GO do post. Reel de remédio: só educação genérica, sem marca/dose/link.
