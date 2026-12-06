@@ -1,5 +1,5 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 16:56 (SP)._
+_Atualizado em 2026-12-06 16:58 (SP)._
 
 > ⚡ **MODO EMPURRÃO** (ordem do Giuseppe 06/12): orçamento de tokens ZERA na **terça 08/12** → máximo trabalho de valor até lá, todos os agentes a plena velocidade; ritmo forte segue até a **defesa do TCC (quinta 10/12)**. Cadência extra via 4 gatilhos temporários (apagar quinta à noite). Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade. Detalhe em `planos/token-push-ate-terca.md`.
 
@@ -29,7 +29,16 @@ _Atualizado em 2026-12-06 16:56 (SP)._
 - **Calendário v7 (decidido com ele 06/12 — realista):** produção leva ~2 dias por Reel depois da gravação; ritmo **2–3 posts/semana, SEM dia fixo**. **Esta semana:** reel das CANETAS (como teste A/B, ver item 1) + carrossel "5 mitos". **Aulinhas** (vesícula, apendicite) entram **quando ficarem prontas, uma por vez**. Mochila e Diário de R3 na fila. (O plano antigo de P2 na segunda caiu.)
 - **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho (dado 06/12: reels de maior alcance têm 64–69% de skip nos 3 primeiros segundos — gancho é prioridade nº 1).
 - **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião" (travado). **Campo operatório/incisões/tela de laparoscopia: LIBERADOS** — decisão dele de 03/12, reafirmada 06/12 ("mantenha minha regra"), desde que sem paciente identificável. (Resolvido — não é mais pergunta.) Reel de remédio: só educação genérica, sem marca/dose/link.
-- **Pronto pra sua revisão (bloco do gestor, 06/12 — levo no briefing depois do TCC):** (a) lista final "não segue de volta" (resumo em registro/seguidores.md; CSV no PC); (b) pauta de 2 semanas com 8 peças por prontidão (planos/2026-12-08_pauta-2-semanas.md) — pendências suas no fim; (c) relatório de base (registro/relatorios/2026-12-06_linha-de-base.md). **Esperando o gestor me passar as "pendências dele" pra eu deixar prontas.**
+- **Pronto pra sua revisão (bloco do gestor, 06/12 — levo no briefing depois do TCC):** (a) lista final "não segue de volta" (resumo em registro/seguidores.md; CSV no PC); (b) pauta de 2 semanas com 8 peças por prontidão (planos/2026-12-08_pauta-2-semanas.md); (c) relatório de base (registro/relatorios/2026-12-06_linha-de-base.md).
+- **Pendências de conteúdo (recomendações do gestor prontas — pro briefing):**
+  1. **Gravar aulinhas P2 (vesícula) + P7 (apendicite)** — roteiros prontos, ~15 min cada; rec.: gravar as 2 juntas (troca a camiseta); edição ~2 dias.
+  2. **Frases de experiência pessoal** (P2/P7 "no plantão, o que mais vejo…"; robô "treina horas em simulador") — manter só o que for verdade; rec.: incluir na P2.
+  3. **P7 "lombada no carro"** no lugar de "levantar da cama" — rec.: usar (mais concreto; você confere a fonte, BMJ 2012); citar sem soar recomendação de conduta.
+  4. **Reel das canetas**: aprovar lançamento em teste (2 Trial Reels → repost da vencedora ~48 h, rótulo de IA) — rec.: aprovar quando o Editor entregar as 2 versões.
+  5. **Carrossel 5 mitos**: GO + quem posta — rec.: você posta pelo app (legenda pronta); passa pelo /publicar c/ checagem CFM antes.
+  6. **Gravar um dia de hospital** p/ Diário de R3 (10–12 clipes 3–5 s, sem paciente) — no próximo dia útil de hospital, sem pressa.
+  7. **Mochila de plantão**: escolher o "último item" surpresa (pessoal de verdade) — baixa prioridade.
+  8. **Bio**: = item 7 acima ("Médico · CRM-SP 238339 / Residente de Cirurgia Geral (R3) · São Leopoldo Mandic / Vídeo, robótica e aulinhas 👇"). Só com seu ok.
 - **Métrica (base 06/12):** dos ~15 mil de alcance em 28 dias, ~9 mil vieram de ANÚNCIO → alcance orgânico real é bem menor. Padrão daqui pra frente: sempre separar orgânico de pago. (Não mexemos em anúncios.)
 - **Nota:** "seguindo" caiu ~94 desde 05/12 — provável limpeza manual dele (bate com ~50/dia). Unfollow segue manual/dele; nenhum agente executa.
 
