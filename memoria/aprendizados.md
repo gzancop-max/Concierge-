@@ -44,3 +44,8 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - **Erro (evidência):** pedi ao gestor de IG pra perguntar ao Giuseppe sobre o avatar, mas o Editor JÁ tinha perguntado direto (com 3 opções). Risco de cobrança dupla — justamente a fragmentação que ele detesta. Corrigi mandando o gestor não repetir.
 - **Regra:** como os agentes podem falar direto com ele (camada a mais, não muro), antes de encaminhar uma decisão a ele eu checo se outro agente já a levantou. Uma pergunta, um canal. Se dois agentes tocam o mesmo ponto, eu consolido numa pergunta só (minha ou de um deles), não em duas.
 - **Medir:** nos próximos dias, zero perguntas duplicadas chegando a ele por agentes diferentes.
+
+## 2026-12-06 (madrugada) — Pesquisa de agente NÃO sobrepõe decisão explícita do Giuseppe
+- **Erro (evidência):** mandei o Editor "baixar como regra fixa" a restrição de não mostrar campo operatório (achado de conformidade do gestor), mas isso contrariava uma decisão explícita do Giuseppe de 03/12 (liberou campo operatório sem identificar paciente). O Editor, com razão, não obedeceu cegamente e escalou a divergência.
+- **Regra:** quando o achado de um agente (mesmo de conformidade/legal) conflita com uma decisão explícita do Giuseppe, eu NÃO imponho a mudança — eu SURFACEIO o conflito pra ele decidir (é a vida/risco profissional dele). Posso recomendar cautela e a opção conservadora enquanto não decide, mas não transformo em "regra fixa". Coordenar ≠ sobrepor. (Liga com a autonomia: não uso pesquisa pra mudar o que ele definiu.)
+- Bom sinal: o Editor escalou em vez de obedecer — é o comportamento certo da frota.
