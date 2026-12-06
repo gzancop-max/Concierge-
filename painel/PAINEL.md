@@ -25,7 +25,7 @@ _Atualizado em 2026-12-06 09:55 (SP)._
 | Radar (promoções) | ativo; caçada diária | Bosch 2×4.0Ah R$799,90 (abaixo do alvo) |
 | Papelada | por ciclos; pausado | aguardando ok do CRM |
 | Editor de vídeo | ativo | aulinha vesícula em produção; reel tirzepatida segurado (avatar) |
-| Mídias sociais | ativo | calendário enxuto v4; roteiros com diretriz Kallaway |
+| Mídias sociais | ativo | conector v2.1; auto curtir/responder comentário simples (ordem do Giuseppe 06/12, c/ guard-rails CFM); lista não-seguidores pronta |
 | App de namoro | ativo | Tinder; Chrome na porta 9223 |
 | Memed (novo) | recém-criado | PR de regras GitHub |
 
