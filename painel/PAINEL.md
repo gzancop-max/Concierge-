@@ -1,8 +1,8 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 17:20 (SP)._
+_Atualizado em 2026-12-06 17:32 (SP)._
 
-> ⚡ **MODO EMPURRÃO** (ordem do Giuseppe 06/12): orçamento de tokens ZERA na **terça 08/12** → máximo trabalho de valor até lá, todos os agentes a plena velocidade; ritmo forte segue até a **defesa do TCC (quinta 10/12)**. Cadência extra via 4 gatilhos temporários (apagar quinta à noite). Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade. Detalhe em `planos/token-push-ate-terca.md`.
-> 🌙 **Madrugada (23h–6h):** Editor e Mídias em auto-aprimoramento (pesquisa/testes/treino) — parte grátis já ligada; **renders pagos do Higgsfield OFF até você confirmar**. **2 perguntas no briefing:** (a) liberar créditos pagos na madrugada? (só grátis / com teto / à vontade); (b) isso é fixo toda noite ou só até o reset de terça?
+> ⚡ **MODO EMPURRÃO — só até o reset de terça 08/12** (ordem dele 06/12): até lá, todos os agentes a plena velocidade gastando o orçamento que zera. Reverte terça à noite (apagar os 6 gatilhos temporários). O TCC segue a prep da defesa (quinta 10/12) pela agenda normal. Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade.
+> 🌙 **Madrugada (23h–6h, até terça):** Editor e Mídias em auto-aprimoramento (pesquisa/testes/treino). **Higgsfield está no plano FREE** (4 créditos, sem assinatura paga) → não há render pago a gastar; gerar vídeo em escala exigiria comprar créditos (nível C, só com seu ok). Detalhe em `planos/token-push-ate-terca.md`.
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" — vai como TESTE A/B (decisão 06/12):** 2 versões Trial Reels (ele posta pelo app) no dia 1 → +48h o gestor compara → dia 3 a **vencedora é repostada como Reel normal (upload novo**, não o botão compartilhar). **Sem a palavra "Mounjaro"/tirzepatida na legenda e hashtags; rótulo de IA obrigatório** (avatar = exceção pontual com rótulo). Só educação genérica: sem marca, dose, nome comercial ou link. Confirma no GO do post.

@@ -1,6 +1,6 @@
 # MODO EMPURRÃO — reset dos tokens terça 08/12; defesa do TCC quinta 10/12/2026
 
-**Datas (corrigidas 06/12):** hoje é domingo 06/12 → a "próxima terça" (quando o orçamento de tokens ZERA) é **08/12**; a **defesa do TCC é quinta 10/12** (não terça — era erro meu). Empurrão forte até o reset de 08/12 e seguimos em ritmo forte até a defesa de 10/12.
+**Datas (corrigidas 06/12):** hoje é domingo 06/12 → a "próxima terça" (quando o orçamento de tokens ZERA) é **08/12**; a **defesa do TCC é quinta 10/12** (não terça — era erro meu). **Escopo decidido por ele 06/12 (~17h): empurrão + madrugada SÓ ATÉ O RESET DE TERÇA 08/12** ("por enquanto só até o reset de terça"). Depois de terça, volta ao normal. O TCC segue a prep da defesa (quinta 10/12) pela agenda normal dele (3×/dia).
 
 **Ordem do Giuseppe (06/12, ~12:20 SP):** até a próxima terça (08/12) há muito orçamento de tokens pra gastar, que **zera no reset**. Objetivo: **máximo trabalho de valor feito até terça**, todos os agentes com trabalho rodando a plena velocidade, usando quantos tokens precisarem, sem economizar, **nada desperdiçado por ociosidade**. Quando o teto de uso bater (ex.: 100%) e tudo parar, assim que liberar eu **retomo todos a plena velocidade na hora**.
 
@@ -29,12 +29,11 @@ Agentes de menor valor por repetição: **Radar** (aprofundar, sem rodar mais ve
 - Mídias → `trig_01CjMp4cAvTwJrVCV6vBM3iA` (min 45)
 Rodam a parte GRÁTIS (pesquisa, treino com Fable, testes de gancho/formato, afinar skills/rubrica, rascunhos melhores). **Renders PAGOS (Higgsfield) seguem DESLIGADOS** até ele confirmar.
 
-**2 perguntas pendentes (levar no briefing — a dialog foi interrompida):**
-1. Créditos PAGOS do Higgsfield na madrugada: só grátis (rec.) / com teto / à vontade? (dinheiro = nível C)
-2. Escopo: rotina fixa toda noite, ou só até o reset de terça 08/12? (toda noite pode comer a cota de dia pós-reset) — rec.: decidir com ele; por ora os gatilhos são permanentes.
-→ Conforme a resposta: se "só até terça", adicionar estes 2 gatilhos à lista de reverter; se "com teto/à vontade", ajustar os prompts (via sessão de cada agente) p/ liberar render pago.
+**Respostas do Giuseppe (06/12 ~17:30):**
+1. Escopo: **só até o reset de terça 08/12.** → os 2 gatilhos de madrugada entraram na lista de reverter (junto com os 4 do empurrão).
+2. Créditos pagos: ele perguntou "o que são / a gente cancelou?". **Checado ao vivo (Higgsfield balance):** conta no plano **FREE**, só **4 créditos** + 2 cameos grátis, **sem assinatura paga ativa** (nada recorrente sendo cobrado). Ou seja, não há créditos pagos a gastar; a trava "renders pagos OFF" é inócua. Gerar vídeo de verdade em escala exigiria comprar créditos/plano (dinheiro, nível C) — não faço sem ok explícito dele.
 
-## REVERTER na quinta 10/12 à noite, após a defesa (lembrete send_later agendado: trig_01C3Zka5rpYqkgUGEsJ8K4m2, fogo 10/12 23:30 SP)
+## REVERTER na terça 08/12 à noite, no reset (lembrete agendado: trig_01C3Zka5rpYqkgUGEsJ8K4m2, fogo 08/12 23:30 SP). Apagar os 6 gatilhos: 4 do empurrão + 2 da madrugada (Editor trig_019DUXFir5Az6goESYfMVMj9, Mídias trig_01CjMp4cAvTwJrVCV6vBM3iA).
 - Apagar os 4 gatilhos EMPURRÃO acima (`delete_trigger`).
 - Voltar a cadência/postura normal (uso prudente do GitHub, pulso sem novidade não commita).
 - Registrar no diário o que rendeu o empurrão.
