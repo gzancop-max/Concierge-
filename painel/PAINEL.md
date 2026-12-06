@@ -15,7 +15,7 @@ _Atualizado em 2026-12-05 21:20 (SP)._
 - **Papel/pipeline:** gestor planeja → donos produzem → eu confiro (com parecer do gestor) → **seu GO** → publica. Nada no ar sem seu GO.
 - **Calendário enxuto (~3/semana):** Sem 1: SEG aulinha vesícula (estreia) · SEX carrossel 5 mitos · DOM Diário de R3. Sem 2: apendicite · mochila · simulador (quando houver acesso).
 - **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho.
-- **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião" (travado). **Imagem de campo operatório: EM ABERTO** — o gestor acha que mostrar cirurgia a leigo fere a Res. 2.336/2023 (sensacionalismo), mas isso conflita com sua decisão de 03/12 (liberou sem identificar o paciente). É decisão sua — levar no briefing da manhã; até lá o Editor não usa imagem real de cirurgia por precaução. Vesícula por ilustração; reel de remédio só educação genérica (sem marca/dose/link).
+- **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião" (travado). **Campo operatório/incisões/tela de laparoscopia: LIBERADOS** — decisão dele de 03/12, reafirmada 06/12 ("mantenha minha regra"), desde que sem paciente identificável. (Resolvido — não é mais pergunta.) Reel de remédio: só educação genérica, sem marca/dose/link.
 
 ## Agentes
 | Agente | Estado | Destaque |
