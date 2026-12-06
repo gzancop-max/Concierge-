@@ -31,7 +31,7 @@ Rodam a parte GRÁTIS (pesquisa, treino com Fable, testes de gancho/formato, afi
 
 **Respostas do Giuseppe (06/12 ~17:30):**
 1. Escopo: **só até o reset de terça 08/12.** → os 2 gatilhos de madrugada entraram na lista de reverter (junto com os 4 do empurrão).
-2. Créditos pagos: ele perguntou "o que são / a gente cancelou?". **Checado ao vivo (Higgsfield balance):** conta no plano **FREE**, só **4 créditos** + 2 cameos grátis, **sem assinatura paga ativa** (nada recorrente sendo cobrado). Ou seja, não há créditos pagos a gastar; a trava "renders pagos OFF" é inócua. Gerar vídeo de verdade em escala exigiria comprar créditos/plano (dinheiro, nível C) — não faço sem ok explícito dele.
+2. Créditos: ele perguntou "o que são / a gente cancelou?". **Checado ao vivo (Higgsfield balance):** conta no plano **FREE**, **4 créditos** + 2 cameos grátis, sem assinatura paga ativa. **Decisão dele (06/12):** "os créditos que já estão na conta podem ser utilizados; só não gastar mais dinheiro além do que já está lá." → Editor PODE usar os 4 créditos + 2 cameos em testes que valham; **PROIBIDO** comprar/top-up/upgrade/auto-refill/qualquer checkout. Se faltar crédito, para e avisa — nunca autoriza compra. (Regra permanente até nova ordem, não só até terça.)
 
 ## REVERTER na terça 08/12 à noite, no reset (lembrete agendado: trig_01C3Zka5rpYqkgUGEsJ8K4m2, fogo 08/12 23:30 SP). Apagar os 6 gatilhos: 4 do empurrão + 2 da madrugada (Editor trig_019DUXFir5Az6goESYfMVMj9, Mídias trig_01CjMp4cAvTwJrVCV6vBM3iA).
 - Apagar os 4 gatilhos EMPURRÃO acima (`delete_trigger`).

@@ -1,8 +1,8 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 17:32 (SP)._
+_Atualizado em 2026-12-06 17:40 (SP)._
 
 > ⚡ **MODO EMPURRÃO — só até o reset de terça 08/12** (ordem dele 06/12): até lá, todos os agentes a plena velocidade gastando o orçamento que zera. Reverte terça à noite (apagar os 6 gatilhos temporários). O TCC segue a prep da defesa (quinta 10/12) pela agenda normal. Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade.
-> 🌙 **Madrugada (23h–6h, até terça):** Editor e Mídias em auto-aprimoramento (pesquisa/testes/treino). **Higgsfield está no plano FREE** (4 créditos, sem assinatura paga) → não há render pago a gastar; gerar vídeo em escala exigiria comprar créditos (nível C, só com seu ok). Detalhe em `planos/token-push-ate-terca.md`.
+> 🌙 **Madrugada (23h–6h, até terça):** Editor e Mídias em auto-aprimoramento (pesquisa/testes/treino). **Higgsfield:** pode usar os créditos JÁ existentes (4 + 2 cameos grátis) em testes que valham; **proibido comprar/top-up/upgrade/auto-refill** (ordem dele 06/12: "só não gastar mais dinheiro além do que já está lá"). Detalhe em `planos/token-push-ate-terca.md`.
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" — vai como TESTE A/B (decisão 06/12):** 2 versões Trial Reels (ele posta pelo app) no dia 1 → +48h o gestor compara → dia 3 a **vencedora é repostada como Reel normal (upload novo**, não o botão compartilhar). **Sem a palavra "Mounjaro"/tirzepatida na legenda e hashtags; rótulo de IA obrigatório** (avatar = exceção pontual com rótulo). Só educação genérica: sem marca, dose, nome comercial ou link. Confirma no GO do post.
