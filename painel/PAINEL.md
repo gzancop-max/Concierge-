@@ -1,10 +1,10 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 15:30 (SP)._
+_Atualizado em 2026-12-06 16:45 (SP)._
 
 > ⚡ **MODO EMPURRÃO** (ordem do Giuseppe 06/12): orçamento de tokens ZERA na **terça 08/12** → máximo trabalho de valor até lá, todos os agentes a plena velocidade; ritmo forte segue até a **defesa do TCC (quinta 10/12)**. Cadência extra via 4 gatilhos temporários (apagar quinta à noite). Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade. Detalhe em `planos/token-push-ate-terca.md`.
 
 ## Precisa de você (nível C — só você decide)
-1. **Reel das "canetas de emagrecer" (continuação da aulinha):** encaminhado com o Editor (capa ilustração, ~45s, CTA por DM, rótulo de IA obrigatório — o avatar entra como **exceção pontual com rótulo de IA**). Confirma no GO do post. Reel de remédio: só educação genérica, sem marca/dose/link.
+1. **Reel das "canetas de emagrecer" (continuação da aulinha):** **reagendado p/ depois da P2** (decisão 06/12). Em produção com o Editor (capa ilustração, ~45s, CTA por DM, rótulo de IA obrigatório — o avatar entra como **exceção pontual com rótulo de IA**). Confirma no GO do post. Reel de remédio: só educação genérica, sem marca/dose/link.
 2. **Gravar a aulinha neste fim de semana (~18 min, em casa):** 2 aulinhas (vesícula + apendicite) + mochila, em lote. Joga na pasta **"ENTRADA Estudio"** do PC (ou me avisa). Prazo: domingo à noite p/ estreia segunda 19h.
 3. **TCC — defesa QUINTA 10/12 (BLOCO Nº 1 DO BRIEFING DE AMANHÃ):**
    - **a) Enviar o TCC ao Prof. Edson** (rascunho pronto no Gmail) — ele precisa de tempo pra revisar antes de quinta.
@@ -26,7 +26,7 @@ _Atualizado em 2026-12-06 15:30 (SP)._
 
 ## Mídias sociais (pipeline ligado)
 - **Papel/pipeline:** gestor planeja → donos produzem → eu confiro (com parecer do gestor) → **seu GO** → publica. Nada no ar sem seu GO.
-- **Calendário v5 (~3/semana, pra confirmar no briefing):** Sem 1: SEG 07/12 aulinha vesícula (estreia) · QUA 09/12 reel "canetas de emagrecer" (parte 2) · SEX 11/12 carrossel 5 mitos. Sem 2: TER 15/12 apendicite · QUI 17/12 mochila · DOM 20/12 Diário de R3 (saiu de 13/12; gravação segue na segunda).
+- **Calendário v6 (decidido com ele 06/12):** Sem 1: **SEG 07/12 19h — estreia vesícula como TESTE A/B** (2 versões Trial Reels, ele posta pelo app) → **QUA 09/12 tarde** gestor compara números → **QUA 09/12 19h** a vencedora vai ao feed (compartilhar c/ seguidores), perdedora fica como teste · **SEX 11/12 carrossel 5 mitos (P3)**. Reel "canetas de emagrecer": movido p/ depois da P2 (se aprovado). Sem 2: TER 15/12 apendicite · QUI 17/12 mochila · DOM 20/12 Diário de R3.
 - **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho (dado 06/12: reels de maior alcance têm 64–69% de skip nos 3 primeiros segundos — gancho é prioridade nº 1).
 - **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião" (travado). **Campo operatório/incisões/tela de laparoscopia: LIBERADOS** — decisão dele de 03/12, reafirmada 06/12 ("mantenha minha regra"), desde que sem paciente identificável. (Resolvido — não é mais pergunta.) Reel de remédio: só educação genérica, sem marca/dose/link.
 
