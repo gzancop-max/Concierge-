@@ -8,13 +8,14 @@ _Atualizado em 2026-12-05 21:20 (SP)._
 4. **COREME / Robótica:** cadastro em andamento; assim que confirmarem, falar com a Rúbia p/ marcar. **Prazo: 18/12.**
 5. **CRM na Papelada (238449 → 238339):** falta seu ok p/ eu corrigir no repositório da Papelada.
 6. **Cobranças a conferir:** Afya (novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão 14/11 sem registro de pagamento).
-7. **Opcionais, sem pressa:** baixar o export da Meta (já pronto no e-mail) p/ a lista de não-seguidores; decidir visual da série (atual/nova); login único do IG no PC (travou por alerta de segurança de navegador novo).
+7. **Bio do Instagram — conformidade (gestor achou 05→06/12):** a bio atual ("Médico | Cirurgia geral", sem CRM) provavelmente está irregular (norma exige "MÉDICO" + CRM; especialidade só com RQE). Você tinha dito "deixa como está", mas por isso vale rever. Sugestão do gestor: "Médico · CRM-SP nº ___ · Residente de Cirurgia Geral (R3) · São Leopoldo Mandic". **Preciso do seu número de CRM + seu ok.** (Levar no briefing da manhã.)
+8. **Opcionais, sem pressa:** baixar o export da Meta (já pronto no e-mail) p/ a lista de não-seguidores; decidir visual da série (atual/nova); login único do IG no PC (travou por alerta de segurança de navegador novo); transcrever a fala do reel do Martin Wang (precisa da sua sessão do Chrome); testar Trial Reels na estreia.
 
 ## Mídias sociais (pipeline ligado)
 - **Papel/pipeline:** gestor planeja → donos produzem → eu confiro (com parecer do gestor) → **seu GO** → publica. Nada no ar sem seu GO.
 - **Calendário enxuto (~3/semana):** Sem 1: SEG aulinha vesícula (estreia) · SEX carrossel 5 mitos · DOM Diário de R3. Sem 2: apendicite · mochila · simulador (quando houver acesso).
 - **Diretriz permanente (Kallaway, 05/12):** assinatura visual própria; frases curtas com ênfase; **sem avatar/IA genérica (você sempre aparece)**; ideia = tema + ângulo pessoal + substância; gravação em lote; 4 S do gancho.
-- **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião". Travado.
+- **Conformidade CFM:** você é "médico residente", nunca "especialista/cirurgião". Travado. **Sem imagem real de cirurgia** em nenhum corte (torre desligada/tela neutra nas gravações de segunda; vesícula por ilustração) — Res. 2.336/2023. Reel de remédio: só educação genérica, sem marca/dose/link.
 
 ## Agentes
 | Agente | Estado | Destaque |
