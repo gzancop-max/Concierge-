@@ -1,12 +1,23 @@
 # Painel do Concierge
-_Atualizado em 2026-12-06 15:25 (SP)._
+_Atualizado em 2026-12-06 15:30 (SP)._
 
 > ⚡ **MODO EMPURRÃO** (ordem do Giuseppe 06/12): orçamento de tokens ZERA na **terça 08/12** → máximo trabalho de valor até lá, todos os agentes a plena velocidade; ritmo forte segue até a **defesa do TCC (quinta 10/12)**. Cadência extra via 4 gatilhos temporários (apagar quinta à noite). Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade. Detalhe em `planos/token-push-ate-terca.md`.
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" (continuação da aulinha):** encaminhado com o Editor (capa ilustração, ~45s, CTA por DM, rótulo de IA obrigatório — o avatar entra como **exceção pontual com rótulo de IA**). Confirma no GO do post. Reel de remédio: só educação genérica, sem marca/dose/link.
 2. **Gravar a aulinha neste fim de semana (~18 min, em casa):** 2 aulinhas (vesícula + apendicite) + mochila, em lote. Joga na pasta **"ENTRADA Estudio"** do PC (ou me avisa). Prazo: domingo à noite p/ estreia segunda 19h.
-3. **TCC — defesa QUINTA 10/12:** rascunho ao Dr. Edson pronto no seu Gmail; falta **você enviar** e confirmar a data (ele precisa de tempo pra revisar antes de quinta). Prep da defesa pronta (simulado de 32 perguntas, slides ~13 min, cola de 1 página). Falta você escolher as "opções" da versão final (o TCC gera com as recomendadas se você não escolher até 08/12). CEP HMMG em análise (reunião 14/12).
+3. **TCC — defesa QUINTA 10/12 (BLOCO Nº 1 DO BRIEFING DE AMANHÃ):**
+   - **a) Enviar o TCC ao Prof. Edson** (rascunho pronto no Gmail) — ele precisa de tempo pra revisar antes de quinta.
+   - **b) 2 escolhas rápidas** (o TCC gera a versão final; se você não escolher até 08/12, ele usa as recomendadas A/A):
+     - Q1 cronologia dos dados: **A** = texto com as datas (recomendada) · B = sem datas.
+     - Q2 que IA foi avaliada: **A** = mantém título/objetivos aprovados e declara (Resumo/limitações/Conclusão) que foi a 1ª fase (informatização), sem IA ativa (recomendada) · B = só ajusta termos no Resumo/Conclusão.
+   - **c) 5 perguntas que só você responde** (o TCC precisa pra fechar o texto com verdade):
+     1. ⚠️ **Em que data e de quem recebeu a base?** A mais crítica: se foi **antes de 14/11**, fale com o Edson ANTES da defesa — a carta ao CEP e o TCUD dizem que não houve acesso antes da aprovação.
+     2. Tem vínculo financeiro com a Miatec? (sem resposta, a frase sai.)
+     3. Onde a base está guardada? A criptografia prometida no texto vai mesmo acontecer?
+     4. Quando avisar os dois CEPs de que a análise começou antes do parecer do HMMG?
+     5. A frase "aprovação articulada com a direção do HMMG" (5.8) é verdadeira?
+   - Prep já pronta: simulado 32 perguntas, slides ~13 min, cola de 1 página. CEP HMMG em análise (reunião 14/12).
 4. **COREME / Robótica:** cadastro em andamento; assim que confirmarem, falar com a Rúbia p/ marcar. **Prazo: 18/12.**
 5. **CRM na Papelada (238449 → 238339) — A CONFIRMAR:** o agente da Papelada diz que não existe essa dependência no projeto, e a Papelada está pausada por ordem sua (12/11). Provavelmente sem efeito — me confirma se ainda quer essa correção que eu removo o item.
 6. **Cobranças a conferir:** Afya (novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão 14/11 sem registro de pagamento).
