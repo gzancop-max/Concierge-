@@ -8,7 +8,7 @@ _Atualizado em 2026-12-06 15:25 (SP)._
 2. **Gravar a aulinha neste fim de semana (~18 min, em casa):** 2 aulinhas (vesícula + apendicite) + mochila, em lote. Joga na pasta **"ENTRADA Estudio"** do PC (ou me avisa). Prazo: domingo à noite p/ estreia segunda 19h.
 3. **TCC — defesa 10/12:** rascunho ao Dr. Edson pronto no seu Gmail; falta você enviar e confirmar a data. CEP HMMG em análise (reunião 14/12).
 4. **COREME / Robótica:** cadastro em andamento; assim que confirmarem, falar com a Rúbia p/ marcar. **Prazo: 18/12.**
-5. **CRM na Papelada (238449 → 238339):** falta seu ok p/ eu corrigir no repositório da Papelada.
+5. **CRM na Papelada (238449 → 238339) — A CONFIRMAR:** o agente da Papelada diz que não existe essa dependência no projeto, e a Papelada está pausada por ordem sua (12/11). Provavelmente sem efeito — me confirma se ainda quer essa correção que eu removo o item.
 6. **Cobranças a conferir:** Afya (novo aviso 03/12); Santa Casa de Santa Bárbara (1½ plantão 14/11 sem registro de pagamento).
 7. **Bio do Instagram — pronta, só falta seu OK:** a bio atual ("Médico | Cirurgia geral", sem CRM) provavelmente está irregular (norma exige "MÉDICO" + CRM; especialidade só com RQE). O gestor achou seu CRM na peça (CRM-SP 238339). Bio sugerida: **"Médico · CRM-SP 238339 / Residente de Cirurgia Geral (R3) · São Leopoldo Mandic / Vídeo, robótica e aulinhas de cirurgia 👇"**. **Confirma o número e o texto que eu libero a troca.** (Briefing da manhã.)
 8. **Opcionais, sem pressa:** **lista "não segue de volta" pronta** (639 contas categorizadas no PC, family protegida — nunca remover parentes; deixar de seguir **não aumenta alcance**, é só arrumar proporção/feed, e é manual no app ~50/dia; só com seu ok); **PR #3 do m-dias-sociais-** (nuvem v2.1 já no ar na mesma URL; falta seu ok p/ mesclar na main); reconectar o conector "Instagram Pepe" nas configurações (libera as métricas novas e deve resolver a varredura automática); decidir visual da série (atual/nova); transcrever a fala do reel do Martin Wang (precisa da sua sessão do Chrome); testar Trial Reels na estreia.
@@ -25,7 +25,7 @@ _Atualizado em 2026-12-06 15:25 (SP)._
 | TCC | ativo | v17b + slides entregues; defesa 10/12; CEP HMMG reunião 14/12 |
 | Preceptor (estudo-med) | ativo; rodada diária | app de estudo; 3+ dias sem estudo dele |
 | Radar (promoções) | ativo; caçada diária | Bosch 2×4.0Ah R$799,90 (abaixo do alvo) |
-| Papelada | por ciclos; pausado | aguardando ok do CRM |
+| Papelada | PAUSADA por ordem direta dele (12/11, "vou seguir por outro caminho") — indeterminado | estado salvo em claude/hopeful-heisenberg-klqrlv (ciclo 28, 969 testes); não cutucar |
 | Editor de vídeo | ativo | aulinha vesícula em produção; reel tirzepatida segurado (avatar) |
 | Mídias sociais | ativo | conector v2.1; auto curtir/responder comentário simples (ordem do Giuseppe 06/12, c/ guard-rails CFM); lista não-seguidores pronta |
 | App de namoro | ativo | Tinder; Chrome na porta 9223 |
