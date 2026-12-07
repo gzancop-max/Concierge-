@@ -1,6 +1,7 @@
 # Painel do Concierge
 _Atualizado em 2026-12-06 17:40 (SP)._
 
+> ⏸️ **AGENTES PAUSADOS (ordem dele 07/12 ~14:20):** todos os outros agentes estão parados até o **secretário do Conecte terminar os papéis do dia** — depois retomo tudo. Ligados só: meu pulso, o lembrete de reversão e o próprio secretário. Lista e procedimento de retomada em `planos/pausa-agentes.md`. (O empurrão/madrugada abaixo seguem valendo, mas estão **suspensos** durante a pausa.)
 > ⚡ **MODO EMPURRÃO — só até o reset de terça 08/12** (ordem dele 06/12): até lá, todos os agentes a plena velocidade gastando o orçamento que zera. Reverte terça à noite (apagar os 6 gatilhos temporários). O TCC segue a prep da defesa (quinta 10/12) pela agenda normal. Guard-rails intactos: nada externo/dinheiro/publicação sem GO; ética/CFM; qualidade.
 > 🌙 **Madrugada (23h–6h, até terça):** Editor e Mídias em auto-aprimoramento (pesquisa/testes/treino). **Higgsfield:** pode usar os créditos JÁ existentes (4 + 2 cameos grátis) em testes que valham; **proibido comprar/top-up/upgrade/auto-refill** (ordem dele 06/12: "só não gastar mais dinheiro além do que já está lá"). Detalhe em `planos/token-push-ate-terca.md`.
 
