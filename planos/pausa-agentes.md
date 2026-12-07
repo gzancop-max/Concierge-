@@ -1,5 +1,7 @@
 # PAUSA DOS AGENTES — ordem dele 07/12 ~14:20 SP
 
+> ✅ **RESOLVIDO/RETOMADO 07/12 ~17:28 SP.** O secretário avisou que o Giuseppe encerrou os papéis do dia (Rosangela: ficaram valendo os papéis do Dr. Luis Felipe (R2), nada salvo pelo secretário, divergências já informadas ao Giuseppe). Reativei os 14 gatilhos recorrentes. Os 2 one-shots ficaram desligados (vencidos). Arquivo mantido como histórico/procedimento pra uma próxima pausa.
+
 **Ordem do Giuseppe (07/12, ~14:20 SP):** "pare as outras atividades dos outros agentes até que o secretário do Connect faça os papéis dele. Depois pode retomar normal."
 
 **Motivo (meu entendimento):** liberar capacidade/tokens pro **secretário do Conecte (slmandic)** terminar os papéis do dia (documentação clínica — CG/Urologia). É uma pausa temporária; retomo tudo quando ele terminar.
