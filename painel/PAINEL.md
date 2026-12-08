@@ -1,7 +1,7 @@
 # Painel do Concierge
-_Atualizado em 2026-12-08 08:48 (SP)._
+_Atualizado em 2026-12-08 09:00 (SP)._
 
-> ⚡ **Empurrão/madrugada RETOMADOS (ordem dele 08/12 ~08:48 SP)**, depois de eu ter encerrado de manhã no reset. Religuei os 6 gatilhos (empurrão TCC/Preceptor/Editor/Mídias + madrugada Editor/Mídias). **Sem data de término definida** — rodam até ele mandar parar. Nota: a conta tocou o teto semanal hoje de manhã (resetou às 7h SP); o orçamento agora é o da semana nova. Guard-rails intactos: nada externo/dinheiro/publicação sem GO; CFM; qualidade. Higgsfield só créditos já existentes.
+> ✅ **Agentes de volta ao normal (08/12).** O que tinha parado todo mundo foi o **teto semanal** da conta, que bateu de manhã e **resetou às 7h SP** — por isso as rodadas de madrugada/início do dia falhavam. Com a semana virada, o **modo empurrão não é mais necessário** (ordem dele): os 6 gatilhos de empurrão/madrugada ficam DESLIGADOS. As rotinas normais seguem ligadas e já voltaram a rodar com sucesso. Dei um kickstart no Preceptor e no Radar (horário de hoje foi antes do reset). Guard-rails intactos.
 
 ## Precisa de você (nível C — só você decide)
 1. **Reel das "canetas de emagrecer" — vai como TESTE A/B (decisão 06/12):** 2 versões Trial Reels (ele posta pelo app) no dia 1 → +48h o gestor compara → dia 3 a **vencedora é repostada como Reel normal (upload novo**, não o botão compartilhar). **Sem a palavra "Mounjaro"/tirzepatida na legenda e hashtags; rótulo de IA obrigatório** (avatar = exceção pontual com rótulo). Só educação genérica: sem marca, dose, nome comercial ou link. Confirma no GO do post.
