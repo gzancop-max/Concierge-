@@ -7,6 +7,7 @@ _Atualizado em 2026-12-08 09:00 (SP)._
 1. **Reel das "canetas de emagrecer" — vai como TESTE A/B (decisão 06/12):** 2 versões Trial Reels (ele posta pelo app) no dia 1 → +48h o gestor compara → dia 3 a **vencedora é repostada como Reel normal (upload novo**, não o botão compartilhar). **Sem a palavra "Mounjaro"/tirzepatida na legenda e hashtags; rótulo de IA obrigatório** (avatar = exceção pontual com rótulo). Só educação genérica: sem marca, dose, nome comercial ou link. Confirma no GO do post.
 2. **Gravar a aulinha neste fim de semana (~18 min, em casa):** 2 aulinhas (vesícula + apendicite) + mochila, em lote. Joga na pasta **"ENTRADA Estudio"** do PC (ou me avisa). Prazo: domingo à noite p/ estreia segunda 19h.
 3. **TCC — defesa QUINTA 10/12 (BLOCO Nº 1 DO BRIEFING DE AMANHÃ):**
+   - **⚠️ AGORA (08/12): o TCC final (100 págs) está PRONTO — falta só os NOMES + instituições dos 2 membros da banca pra folha de aprovação. (pedi a ele 15:20; sem resposta ainda)**
    - **a) Enviar o TCC ao Prof. Edson** (rascunho pronto no Gmail) — ele precisa de tempo pra revisar antes de quinta.
    - **b) 2 escolhas rápidas** (o TCC gera a versão final; se você não escolher até 08/12, ele usa as recomendadas A/A):
      - Q1 cronologia dos dados: **A** = texto com as datas (recomendada) · B = sem datas.
