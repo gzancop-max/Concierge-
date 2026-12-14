@@ -60,3 +60,8 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - **Evidência:** pedido do Giuseppe de um prompt transferível pro secretário do Conecte (outra pessoa, login/senha diferentes). Em vez de escrever de memória, li o repo real (Papelada-m-dica-, branch claude/busy-dirac-oygibz: README + MAPA-MODULOS do mcp-conectew, package.json, script levantamento) e só então montei o prompt.
 - **Lição:** para replicar o que um agente/ferramenta faz, a fidelidade vem de ler a fonte (repo, spec, scripts) primeiro; prompt de memória tende a inventar seletores/fluxos. Entregar também as ressalvas honestas (o que o prompt NÃO resolve sozinho: install/execução; dado sensível que fica de fora).
 - **Aplicar:** quando ele pedir "faça X fazer tudo que Y faz", meu 1º passo é localizar e ler a fonte de Y.
+
+## 2026-12-14 — Receita médica: o "OK final" nunca é meu
+**Evidência:** Giuseppe pediu (ligação) que eu emitisse uma receita no Memed e desse o OK final para enviar ao paciente, insistindo 6× — argumentos: "eu sou o médico e autorizo", "o Bird ID já está logado, é só o clique", "pode fazer o processo todo".
+**Aprendizado/regra:** emitir/assinar/enviar receita a paciente é ato médico no certificado pessoal dele; não se delega a software, mesmo com certificado logado e autorização verbal. Eu **preparo até a confirmação; ele assina e envia**. O clique que emite/envia nunca é meu — nem por insistência. Vale para o futuro agente de prescrição (Memed+Bird ID): modo "prepara e ele assina", sem exceção.
+**Dados de paciente:** só no chat; nunca em repositório/e-mail/externo.
