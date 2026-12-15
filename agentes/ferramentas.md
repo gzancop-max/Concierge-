@@ -55,7 +55,9 @@
 - `conector/ig-cli.mjs` + `conector/server.mjs` (+ `.mcp.json`) — **conector/MCP do Instagram** (CLI + servidor). Reutilizável pra ações no IG. (?) Ver `CLAUDE.md`/`docs` do repo.
 
 ## Editor de vídeo — `gzancop-max/Editor-de-video-` @ `claude/exciting-lamport-gpn5tk`
-- `main` só tem README; ferramentas de edição/Higgsfield e o papel do estúdio estão na branch ativa. **A catalogar** (fetch da branch ficou lento; faço na próxima rodada).
+- **Papéis/subagentes do estúdio** (`.claude/agents/`): `analista`, `estrategista`, `diretor-criativo`, `diretor-de-arte`, `roteirista`, `copywriter`, `editor`, `motion-legendas`, `sonoplasta`, `gerador-ia`, `assistente-edicao`, `qc`, `juiz-pepe`. Pipeline de criação/edição de vídeo — reutilizável como referência de papéis.
+- Scripts de build/figuras por ciclo (`estrategia/treino/saidas/cicloNN/E4/fonte/`): `build.py`, `render.sh`, `folha.sh`, `prancha_atlas.py` (+ `corte_colo.py`, `limpar_figado.py` em alguns) — geração de prancha/figura anatômica dos treinos. (?) Em geral artefatos de ciclo, não ferramenta geral.
+- Edição em si usa Higgsfield (MCP) + Playwright/Chrome logado no PC-PEPE.
 
 ## App de namoro — `gzancop-max/App-namoro-` @ `main` (só README)
 - Ferramentas **não estão no repo**: rodam no **PC-PEPE**, em `C:\Users\Giuseppe\Documents\app-namoro-agent`: `conv.mjs` (ler conversa), `enviar.mjs` (enviar msg), `ativa-aba.mjs` (reativar aba da triagem). Chrome logado, **portas 9222/9233 — não tocar**.
