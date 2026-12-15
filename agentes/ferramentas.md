@@ -51,10 +51,17 @@
 - Coordenação, memória, catálogo (este arquivo). Acesso: Gmail (leitura), Drive, PC-PEPE (Desktop Commander/Tailscale), gatilhos (list/update_trigger), cross-session com os agentes.
 - **Em planejamento:** MCP/serviço de **WhatsApp** (ler+enviar, sob demanda) — ver `planos/whatsapp-acesso.md` (aguardando GO).
 
-## Ainda a catalogar (repos fora do disco desta sessão)
-- **Editor de vídeo** (`Editor-de-video-`) e **Instagram-Gestor**: ferramentas de edição/Higgsfield e scripts de navegador logado no PC-PEPE.
-- **App de namoro** (`app-namoro-agent` no PC-PEPE): `conv.mjs`, `enviar.mjs`, `ativa-aba.mjs` (automação do Chrome logado, portas 9222/9233 — **não tocar**).
-- Catalogo esses conversando com as sessões donas.
+## Mídias sociais / Instagram — `gzancop-max/M-dias-sociais-` @ `main`
+- `conector/ig-cli.mjs` + `conector/server.mjs` (+ `.mcp.json`) — **conector/MCP do Instagram** (CLI + servidor). Reutilizável pra ações no IG. (?) Ver `CLAUDE.md`/`docs` do repo.
+
+## Editor de vídeo — `gzancop-max/Editor-de-video-` @ `claude/exciting-lamport-gpn5tk`
+- `main` só tem README; ferramentas de edição/Higgsfield e o papel do estúdio estão na branch ativa. **A catalogar** (fetch da branch ficou lento; faço na próxima rodada).
+
+## App de namoro — `gzancop-max/App-namoro-` @ `main` (só README)
+- Ferramentas **não estão no repo**: rodam no **PC-PEPE**, em `C:\Users\Giuseppe\Documents\app-namoro-agent`: `conv.mjs` (ler conversa), `enviar.mjs` (enviar msg), `ativa-aba.mjs` (reativar aba da triagem). Chrome logado, **portas 9222/9233 — não tocar**.
+
+## Memed / prescrição — `gzancop-max/Memed-` @ `main` (só README)
+- Nada construído ainda. Quando existir, catalogar. Lembrar: receita = o OK/assinatura é sempre do Giuseppe (ver `memoria/aprendizados.md` 14/12).
 
 ---
 ### Como rodar, em geral
