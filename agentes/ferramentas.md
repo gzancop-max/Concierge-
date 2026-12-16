@@ -24,6 +24,7 @@ Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, r
 - **Enviar:** `wa-nome.mjs "<Nome Exato>" send <arquivo.txt>` (**só envia se o título bater exatamente — preferir este**) · `wa-send.mjs "<trecho>" <arquivo.txt>`.
 - **Apoio:** `wa-abrir.mjs` (abre a aba se fechada), `wa-shot.mjs` (print), `wa-link.mjs`.
 - Depende da aba 9223 do Chrome do namoro aberta e logada; porta compartilhada (regra do `COMO-USAR-O-PC.md`: não mexer em porta de outro script).
+- **REGRA CRÍTICA:** nunca deixe uma conversa aberta no WhatsApp Web — conversa aberta marca as msgs como lidas (azul antes do Giuseppe) e abafa a notificação do celular dele. Depois de QUALQUER `wa-*`, rode `node wa-fechar.mjs` e confira "aberta depois: (nenhuma)".
 
 **2) Fallback — MCP Baileys (PC offline e urgente).** `Concierge-/mcp-whatsapp/` (aparelho vinculado, sob demanda). Só nesse caso (datacenter = risco de ban). Parear uma vez (número via env `WPP_NUMERO`, QR/código pelo celular); envio desligado por padrão (`WPP_ALLOW_SEND`). Ver `planos/whatsapp-acesso.md`.
 
