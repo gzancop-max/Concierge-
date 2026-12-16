@@ -25,6 +25,8 @@ Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, r
 - **Apoio:** `wa-abrir.mjs` (abre a aba se fechada), `wa-shot.mjs` (print), `wa-link.mjs`.
 - Depende da aba 9223 do Chrome do namoro aberta e logada; porta compartilhada (regra do `COMO-USAR-O-PC.md`: não mexer em porta de outro script).
 - **REGRA CRÍTICA:** nunca deixe uma conversa aberta no WhatsApp Web — conversa aberta marca as msgs como lidas (azul antes do Giuseppe) e abafa a notificação do celular dele. Depois de QUALQUER `wa-*`, rode `node wa-fechar.mjs` e confira "aberta depois: (nenhuma)".
+- **Só a conversa liberada:** o WhatsApp é o aparelho real dele e tem **grupos com dados de paciente**. Abra só a conversa que ele liberou explicitamente; não leia/copie outras; nada disso vai pro git. Áudios/transcrições: apagar do PC depois de ler.
+- **Porta 9223 é o mesmo Chrome do Tinder logado:** se precisar reabrir, abrir só `https://web.whatsapp.com/` — **nunca** `tinder.com`. Listar abas: `Invoke-RestMethod http://127.0.0.1:9223/json/list`.
 
 **2) Fallback — MCP Baileys (PC offline e urgente).** `Concierge-/mcp-whatsapp/` (aparelho vinculado, sob demanda). Só nesse caso (datacenter = risco de ban). Parear uma vez (número via env `WPP_NUMERO`, QR/código pelo celular); envio desligado por padrão (`WPP_ALLOW_SEND`). Ver `planos/whatsapp-acesso.md`.
 
@@ -72,7 +74,8 @@ Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, r
 - Scripts de build/figuras por ciclo (`estrategia/treino/saidas/cicloNN/E4/fonte/`): `build.py`, `render.sh`, `folha.sh`, `prancha_atlas.py` (+ `corte_colo.py`, `limpar_figado.py` em alguns) — geração de prancha/figura anatômica dos treinos. (?) Em geral artefatos de ciclo, não ferramenta geral.
 - Edição em si usa Higgsfield (MCP) + Playwright/Chrome logado no PC-PEPE.
 
-## App de namoro — `gzancop-max/App-namoro-` @ `main` (só README)
+## App de namoro / Conversas — `gzancop-max/App-namoro-` @ `claude/dazzling-cerf-m8yx8y`
+> Tem **CLAUDE.md** desde 16/12 (commit b717ca3), feito em conjunto. Constituição: missão (flertar pelo Giuseppe no Direct/WhatsApp com quem ele libera), regras (não parecer IA, nada sem ok dele), privacidade (paciente/números fora do git) e ferramentas.
 - Ferramentas **não estão no repo**: rodam no **PC-PEPE**, em `C:\Users\Giuseppe\Documents\app-namoro-agent` (Chrome logado por CDP). Duas famílias:
   - **Tinder:** `conv.mjs`/`conv3.mjs` (ler conversa), `enviar.mjs` (enviar), `ativa-aba.mjs`, `candidatas.mjs`, `matches.mjs`, `card.mjs`, `tri*.ps1` (triagem), `transcrever.py`, etc.
   - **WhatsApp Web (`wa-*.mjs`, porta 9223):** vira o **recurso de WhatsApp da frota** — ver a seção "WhatsApp" no topo deste catálogo. Dono/manutenção aqui.
