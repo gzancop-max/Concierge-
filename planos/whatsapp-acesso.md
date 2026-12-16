@@ -1,6 +1,6 @@
 # Plano (1 página) — Acesso ao WhatsApp independente do PC
 
-> Status: **rascunho para GO/NO-GO do Giuseppe** (15/12/2026). Nada construído, nenhum gasto, nenhum login feito sem o "sim" dele.
+> Status: **GO dado (15/12). Scaffold construído (16/12)** em `../mcp-whatsapp/` (Baileys, instala e roda; `--status` ok; web.whatsapp.com alcançável do container). Falta: (1) parear com o celular do Giuseppe — QR ou código de 8 dígitos; (2) decidir onde roda (datacenter vs PC-PEPE, risco de ban); (3) cifra das credenciais em repouso. Nenhum login feito, nenhum gasto.
 
 ## Objetivo
 Dar ao Concierge/agentes acesso ao **WhatsApp pessoal** do Giuseppe que **não dependa do PC-PEPE** (sobrevive a queda de energia / ele longe de casa). **Ler e enviar** mensagens. Rodar **sob demanda** (como o Secretário do Conecte), **sem custo fixo**.
