@@ -16,7 +16,9 @@
 ---
 
 ## WhatsApp — recurso compartilhado da frota (decisão do Giuseppe, 16/12/2026)
-Dois caminhos pro WhatsApp pessoal do Giuseppe. **Ler, enviar e mandar arquivos: todos os agentes podem** — mas **nunca automaticamente sem a permissão dele** (cada envio/ação precisa do GO dele). Ler o WhatsApp dele pode trazer conteúdo sensível/de paciente → puxe só o necessário, **nunca grave em repo/Drive/e-mail**. O número dele fica **só em variável de ambiente na hora**, nunca em arquivo do repo.
+Dois caminhos pro WhatsApp pessoal do Giuseppe. **Ler, enviar e mandar arquivos: todos os agentes podem.** Regra de permissão (Giuseppe, 16/12/2026):
+- **Mandar coisas PRA ELE MESMO (conversa dele consigo / direto pra ele): SEMPRE liberado, sem pedir.** O comando de montar a frota já veio dele; não precisa de GO por ação.
+- **Falar com TERCEIROS: precisa do 1º ok dele** para aquela pessoa/assunto. **Depois desse 1º ok, pode conversar continuamente** com aquela pessoa sem perguntar de novo (ex.: o agente de flirt, liberado pra uma menina, segue a conversa no WhatsApp sem novo GO). Contato novo/outra pessoa = novo ok. Ler o WhatsApp dele pode trazer conteúdo sensível/de paciente → puxe só o necessário, **nunca grave em repo/Drive/e-mail**. O número dele fica **só em variável de ambiente na hora**, nunca em arquivo do repo.
 
 **1) Primário — WhatsApp Web no PC-PEPE (quando o PC estiver ligado).**
 Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, rodada pelo conector `mcp__PC-PEPE_PROPRIO__*` (`node <path>\wa-*.mjs`). Conecta por CDP ao Chrome logado na **porta 9223** (WhatsApp Web já autenticado). Sem Baileys, sem risco de ban. Dono/manutenção: agente de namoro.
