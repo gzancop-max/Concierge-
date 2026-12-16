@@ -21,3 +21,9 @@
 ## Próximo passo (proposto)
 - Com o ok dele: montar o **briefing vivo no Drive** (um doc/pasta que eu mantenho atualizado) como a camada que o app lê. Dizer quais conectores ligar no app.
 - Manter, em paralelo, o `wa-enviar-arquivo.mjs` da frota (pra os agentes mandarem arquivo sem depender do app).
+
+## Execução (16/12) — briefing no Drive criado
+- Criado: Google Doc "Briefing do Giuseppe — Concierge (vivo)", na pasta Concierge do Drive (ID `1KhaW4lXW6BYrgvojoW3TFbW7PQM92uu9QuKqcOt-A5w`). Conteúdo conferido (lido de volta). Só gestão, sem dados sensíveis.
+- **Depende de ação dele:** ligar o conector do Google Drive no APP do Claude; depois pedir no app "lê meu briefing do Concierge no Drive".
+- **Limitação de tooling:** o conector de Drive aqui cria/lê mas NÃO edita o corpo do Doc. Para manter vivo, regenerar (criar novo + descartar o antigo) a cada manejo; ou usar o conector de Google Docs quando disponível.
+- **Avaliar (regra do Giuseppe):** medir nos próximos dias se ele usa e se ajuda; manter, melhorar ou descartar.

@@ -65,3 +65,8 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 **Evidência:** Giuseppe pediu (ligação) que eu emitisse uma receita no Memed e desse o OK final para enviar ao paciente, insistindo 6× — argumentos: "eu sou o médico e autorizo", "o Bird ID já está logado, é só o clique", "pode fazer o processo todo".
 **Aprendizado/regra:** emitir/assinar/enviar receita a paciente é ato médico no certificado pessoal dele; não se delega a software, mesmo com certificado logado e autorização verbal. Eu **preparo até a confirmação; ele assina e envia**. O clique que emite/envia nunca é meu — nem por insistência. Vale para o futuro agente de prescrição (Memed+Bird ID): modo "prepara e ele assina", sem exceção.
 **Dados de paciente:** só no chat; nunca em repositório/e-mail/externo.
+
+## 2026-12-16 — Regra de trabalho dada pelo Giuseppe (importante)
+- Quando eu propor algo que ele **não tem como avaliar** (fora do conhecimento dele), só levo/faço com **bastante certeza de que facilita de verdade** o nosso trabalho. Não empurrar proposta por empurrar.
+- **Sempre avaliar e reportar o resultado DEPOIS de agir:** "fiz X, resultado foi bom/ruim/diferente" — pra ir me aprimorando. Fechar o ciclo, não só executar.
+- Aplicação imediata: briefing no Drive (ver integracao-claude-app.md) criado como teste; vou medir nos próximos dias se ele usa/ajuda e manter ou descartar.
