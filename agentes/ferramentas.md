@@ -15,6 +15,18 @@
 
 ---
 
+## WhatsApp — recurso compartilhado da frota (decisão do Giuseppe, 16/12/2026)
+Dois caminhos pro WhatsApp pessoal do Giuseppe. **Ler, enviar e mandar arquivos: todos os agentes podem** — mas **nunca automaticamente sem a permissão dele** (cada envio/ação precisa do GO dele). Ler o WhatsApp dele pode trazer conteúdo sensível/de paciente → puxe só o necessário, **nunca grave em repo/Drive/e-mail**. O número dele fica **só em variável de ambiente na hora**, nunca em arquivo do repo.
+
+**1) Primário — WhatsApp Web no PC-PEPE (quando o PC estiver ligado).**
+Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, rodada pelo conector `mcp__PC-PEPE_PROPRIO__*` (`node <path>\wa-*.mjs`). Conecta por CDP ao Chrome logado na **porta 9223** (WhatsApp Web já autenticado). Sem Baileys, sem risco de ban. Dono/manutenção: agente de namoro.
+- **Ler:** `wa-chat.mjs` (lista conversas; `wa-chat.mjs "<nome>"` abre e mostra as últimas) · `wa-hist.mjs "<nome>" <rolagens> <saida.txt>` (histórico profundo pra arquivo) · `wa-baixar.mjs` / `wa-audio.mjs` (mídia/áudio).
+- **Enviar:** `wa-nome.mjs "<Nome Exato>" send <arquivo.txt>` (**só envia se o título bater exatamente — preferir este**) · `wa-send.mjs "<trecho>" <arquivo.txt>`.
+- **Apoio:** `wa-abrir.mjs` (abre a aba se fechada), `wa-shot.mjs` (print), `wa-link.mjs`.
+- Depende da aba 9223 do Chrome do namoro aberta e logada; porta compartilhada (regra do `COMO-USAR-O-PC.md`: não mexer em porta de outro script).
+
+**2) Fallback — MCP Baileys (PC offline e urgente).** `Concierge-/mcp-whatsapp/` (aparelho vinculado, sob demanda). Só nesse caso (datacenter = risco de ban). Parear uma vez (número via env `WPP_NUMERO`, QR/código pelo celular); envio desligado por padrão (`WPP_ALLOW_SEND`). Ver `planos/whatsapp-acesso.md`.
+
 ## Agente TCC — `gzancop-max/Claude-TCC` @ `claude/tcc-admin-agent-8j5fzu`
 **Plataforma Brasil / CEP (automação, roda no PC-PEPE via Playwright):**
 - `scripts/plataforma_brasil.js`, `scripts/pb_editar_pc.js`, `scripts/pb_explorar_coparticipante.js`, `scripts/pb_ler_pendencia_pc.js` — navegar/ler/editar a Plataforma Brasil. (?)
@@ -49,7 +61,7 @@
 
 ## Concierge — `gzancop-max/Concierge-` (este repo)
 - Coordenação, memória, catálogo (este arquivo). Acesso: Gmail (leitura), Drive, PC-PEPE (Desktop Commander/Tailscale), gatilhos (list/update_trigger), cross-session com os agentes.
-- **Em planejamento:** MCP/serviço de **WhatsApp** (ler+enviar, sob demanda) — ver `planos/whatsapp-acesso.md` (aguardando GO).
+- **MCP de WhatsApp (Baileys, fallback):** `mcp-whatsapp/` — scaffold pronto, sob demanda, p/ quando o PC-PEPE estiver offline. Ver seção "WhatsApp" no topo e `planos/whatsapp-acesso.md`.
 
 ## Mídias sociais / Instagram — `gzancop-max/M-dias-sociais-` @ `main`
 - `conector/ig-cli.mjs` + `conector/server.mjs` (+ `.mcp.json`) — **conector/MCP do Instagram** (CLI + servidor). Reutilizável pra ações no IG. (?) Ver `CLAUDE.md`/`docs` do repo.
@@ -60,7 +72,10 @@
 - Edição em si usa Higgsfield (MCP) + Playwright/Chrome logado no PC-PEPE.
 
 ## App de namoro — `gzancop-max/App-namoro-` @ `main` (só README)
-- Ferramentas **não estão no repo**: rodam no **PC-PEPE**, em `C:\Users\Giuseppe\Documents\app-namoro-agent`: `conv.mjs` (ler conversa), `enviar.mjs` (enviar msg), `ativa-aba.mjs` (reativar aba da triagem). Chrome logado, **portas 9222/9233 — não tocar**.
+- Ferramentas **não estão no repo**: rodam no **PC-PEPE**, em `C:\Users\Giuseppe\Documents\app-namoro-agent` (Chrome logado por CDP). Duas famílias:
+  - **Tinder:** `conv.mjs`/`conv3.mjs` (ler conversa), `enviar.mjs` (enviar), `ativa-aba.mjs`, `candidatas.mjs`, `matches.mjs`, `card.mjs`, `tri*.ps1` (triagem), `transcrever.py`, etc.
+  - **WhatsApp Web (`wa-*.mjs`, porta 9223):** vira o **recurso de WhatsApp da frota** — ver a seção "WhatsApp" no topo deste catálogo. Dono/manutenção aqui.
+- Regra de portas do Chrome (9222/9223/9233): não mexa em porta de script de outro agente.
 
 ## Memed / prescrição — `gzancop-max/Memed-` @ `main` (só README)
 - Nada construído ainda. Quando existir, catalogar. Lembrar: receita = o OK/assinatura é sempre do Giuseppe (ver `memoria/aprendizados.md` 14/12).

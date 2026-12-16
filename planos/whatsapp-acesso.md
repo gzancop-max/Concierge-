@@ -2,6 +2,8 @@
 
 > Status: **GO dado (15/12). Scaffold construído (16/12)** em `../mcp-whatsapp/` (Baileys, instala e roda; `--status` ok; web.whatsapp.com alcançável do container). Falta: (1) parear com o celular do Giuseppe — QR ou código de 8 dígitos; (2) decidir onde roda (datacenter vs PC-PEPE, risco de ban); (3) cifra das credenciais em repouso. Nenhum login feito, nenhum gasto.
 
+> **Governança (Giuseppe, 16/12/2026):** o caminho **primário** é o **WhatsApp Web no PC-PEPE** (suíte `wa-*.mjs` do agente de namoro, porta 9223 — ver `agentes/ferramentas.md`), usado **quando o PC estiver ligado**. Este Baileys é o **fallback**, ativado só quando o PC-PEPE estiver offline e houver algo urgente. **Todos os agentes** podem ler/enviar/mandar arquivo, **nunca automaticamente sem a permissão dele** (cada ação precisa do GO). Número só em env (`WPP_NUMERO`), nunca no repo.
+
 ## Objetivo
 Dar ao Concierge/agentes acesso ao **WhatsApp pessoal** do Giuseppe que **não dependa do PC-PEPE** (sobrevive a queda de energia / ele longe de casa). **Ler e enviar** mensagens. Rodar **sob demanda** (como o Secretário do Conecte), **sem custo fixo**.
 
