@@ -8,6 +8,8 @@ O Concierge coordena estes agentes. **Leitura livre; escrita só com aviso prév
 
 > Atenção (06/11/2026): o trabalho dos três agentes está em **branches com PR #1 em rascunho, ainda não mesclado**. A `main` deles só tem o README. Até o merge, leia sempre a branch ativa abaixo.
 
+> **Orientação da frota (16/12/2026):** bloco `<!-- concierge:coordenacao v1 -->` adicionado ao `CLAUDE.md` de cada agente, na branch ativa que a sessão dele lê (catálogo de ferramentas compartilhadas + passagem de bastão). **Feito (7):** TCC `tcc-admin-agent-8j5fzu`, Radar `sweet-clarke-c0047y`, Papelada `hopeful-heisenberg-klqrlv`, Preceptor `wonderful-ptolemy-n229ku`, Editor `exciting-lamport-gpn5tk`, Mídias `adoring-einstein-ktt5us`, Memed `vigilant-planck-pzzco7`. **Pendente:** App-namoro — **não tem `CLAUDE.md` em nenhuma branch** (agente a definir/inativo); orientar quando ganhar constituição. Cada sessão pega o bloco na próxima rodada (agentes não lembram entre sessões).
+
 | Agente | Repositório | Branch ativa | Propósito | Rotinas agendadas (SP) | Painel |
 |---|---|---|---|---|---|
 | **Agente TCC** | `gzancop-max/Claude-TCC` | `claude/tcc-admin-agent-8j5fzu` (PR #1) | Administra e faz andar o TCC: Plataforma Brasil/CEP, Gmail, literatura, análise em R, revisões do texto | 06:47 rotina completa · 15:17 bloco · 20:37 bloco + autoavaliação | https://claude.ai/artifact/MUs7hWKEnEVW8sBVbjX2MU |
