@@ -29,6 +29,12 @@ Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, r
 - **Só a conversa liberada:** o WhatsApp é o aparelho real dele e tem **grupos com dados de paciente**. Abra só a conversa que ele liberou explicitamente; não leia/copie outras; nada disso vai pro git. Áudios/transcrições: apagar do PC depois de ler.
 - **Porta 9223 é o mesmo Chrome do Tinder logado:** se precisar reabrir, abrir só `https://web.whatsapp.com/` — **nunca** `tinder.com`. Listar abas: `Invoke-RestMethod http://127.0.0.1:9223/json/list`.
 
+**Como levar um arquivo até o PC-PEPE pra enviar (o buraco que travou o TCC em 16/12):** o `wa-enviar-arquivo.mjs` precisa do arquivo **no disco do PC** (caminho Windows). Um agente de nuvem tem o arquivo só no container dele. As vias:
+- **NÃO funciona:** empurrar por base64 via Desktop Commander `write_file` — o modelo teria que *reproduzir* megabytes de texto exato entre chamadas (não é confiável); e link público do Drive é **bloqueado pelo auto-mode** (supervisão do Giuseppe).
+- **Via limpa e permanente (recomendada):** o Chrome automatizável do PC (porta 9223) logado na conta Google do Giuseppe. Com isso, `node baixar-do-drive.mjs <fileId> "<destino>"` (criado 16/12, em `app-namoro-agent/`, usa `playwright-core` + CDP 9223) baixa qualquer arquivo do Drive dele com o login dele — sem link público, sem byte passando pelo modelo. **Pendência (16/12): aquele Chrome NÃO está logado no Google** (cai na tela de sign-in); enquanto não logar, o helper não baixa. Logar uma vez resolve pra sempre, pra toda a frota.
+- **Via pontual (precisa do GO do Giuseppe no prompt do auto-mode):** compartilhar o arquivo do Drive como "qualquer um com link" só pelos segundos do download, o PC baixa com `Invoke-WebRequest`, e **remover a permissão logo em seguida**. Só pra conteúdo não sensível do próprio Giuseppe.
+- Fluxo completo: arquivo no Drive dele → baixa no PC (uma das vias acima) → `wa-enviar-arquivo.mjs "Giuseppe" "<caminho>" "<legenda>"` → `wa-fechar.mjs`.
+
 **2) Fallback — MCP Baileys (PC offline e urgente).** `Concierge-/mcp-whatsapp/` (aparelho vinculado, sob demanda). Só nesse caso (datacenter = risco de ban). Parear uma vez (número via env `WPP_NUMERO`, QR/código pelo celular); envio desligado por padrão (`WPP_ALLOW_SEND`). Ver `planos/whatsapp-acesso.md`.
 
 ## Agente TCC — `gzancop-max/Claude-TCC` @ `claude/tcc-admin-agent-8j5fzu`
