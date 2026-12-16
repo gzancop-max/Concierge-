@@ -70,3 +70,10 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - Quando eu propor algo que ele **não tem como avaliar** (fora do conhecimento dele), só levo/faço com **bastante certeza de que facilita de verdade** o nosso trabalho. Não empurrar proposta por empurrar.
 - **Sempre avaliar e reportar o resultado DEPOIS de agir:** "fiz X, resultado foi bom/ruim/diferente" — pra ir me aprimorando. Fechar o ciclo, não só executar.
 - Aplicação imediata: briefing no Drive (ver integracao-claude-app.md) criado como teste; vou medir nos próximos dias se ele usa/ajuda e manter ou descartar.
+
+## 2026-12-16 — Entrega de arquivo (vídeo) no WhatsApp do Giuseppe: o que funcionou
+- Pedido: agente TCC mandar o vídeo do ensaio da defesa no WhatsApp dele. O TCC travou: o envio roda no PC-PEPE e precisa do arquivo no disco do PC; o vídeo estava só no container de nuvem do TCC.
+- Becos sem saída: base64 via Desktop Commander (modelo não recopia MB exatos de forma confiável); Chrome 9223 não logado no Google (não baixa do Drive sozinho); link público → bloqueado pelo auto-mode (supervisão — correto).
+- O que funcionou (com GO do Giuseppe no auto-mode): baixei o mp4 do Drive pro meu container (conector salva como arquivo, sem estourar contexto) → compartilhamento temporário "anyone with link" → PC baixou com Invoke-WebRequest → `wa-enviar-arquivo.mjs "Giuseppe"` → `wa-fechar.mjs`. STATUS: enviado, conversa fechada.
+- Limitação honesta: o conector de Drive NÃO tem "remover compartilhamento"; só dá pra lixeira (link pode resolver até o expurgo em 30 dias). Mandei pra lixeira e avisei o Giuseppe do passo manual (esvaziar lixeira / remover "qualquer um com link") pra fechar 100%.
+- FIX permanente: criei `baixar-do-drive.mjs` no `app-namoro-agent` do PC (playwright-core + CDP 9223). Só falta o Giuseppe logar aquele Chrome na conta Google dele uma vez; aí qualquer agente baixa do Drive e manda arquivo sem link público. Catalogado em agentes/ferramentas.md.
