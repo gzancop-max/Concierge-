@@ -159,7 +159,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
 | 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | Guidelines **adotada** (3 defeitos corrigidos); Hallmark **não** |
 | 23/12 | Editor de vídeo | storyboard de imagens paradas antes de renderizar; cena por cena em clipe separado | storyboard **já fazia**; clipe por cena **não**: a peça inteira renderiza em ~2,5 min |
-| 23/12 | TCC | enxugar o CLAUDE.md (40 KB) depois da defesa | aguardando |
+| 23/12 | TCC | enxugar o CLAUDE.md (40 KB) depois da defesa | **feito** (42 → 35 KB); o que venceu foi para `agente/historico_instrucoes.md` |
 | 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | **vai testar** de 24 a 26/12 (digital e cursos); compara em 27/12 |
 | 23/12 | Preceptor | Anatomy (ilustração interativa) | **não por ora**: app sem uso há 36 dias; retoma se ele pedir material visual (1º caso: dreno de tórax, SVG próprio) |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
