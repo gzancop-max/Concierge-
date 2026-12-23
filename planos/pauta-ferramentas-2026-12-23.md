@@ -15,6 +15,7 @@ Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**
 - "Me faça perguntas até não sobrar dúvida, e só depois comece."
 - **OpenWhispr** (`lpl52cVMqQo`): ditado por voz no PC, em português, sem mandar áudio para fora se usar o modo local. Pergunta: quer que eu instale para ele experimentar? (melhor depois de liberar disco)
 - **Oportunidades de renda** (`planos/oportunidades.md`): começar por testar a Papelada Cirúrgica com 3 a 5 colegas? Ele aceita?
+- **Estilo de vídeo** (`DQ39YCPJ7-k`): tem algum Reel cuja edição ele ache ideal? Com o link, o Editor usa como modelo de ritmo e animação.
 
 ## Já em uso pelos agentes
 - Arquiteto: Web Interface Guidelines (3 defeitos corrigidos), método do Ponytail. Secretário: métodos do Superpowers.

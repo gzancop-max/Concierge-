@@ -13,6 +13,14 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### HyperFrames + Reanimate ("ensina qualquer estilo de edição", Heitmann Highlights, `DQ39YCPJ7-k`, 23/12/2026) — ⏸ o Editor já conhece
+- **HyperFrames**: testado e descartado pelo Editor (mais lento, sem imagem melhor). **Reanimate** (`NiazMorshed2007/reanimate`, MIT, ~4 mil): copia uma animação de referência e mede a diferença quadro a quadro. O Editor leu e guardou para quando o Giuseppe aprovar uma **animação-modelo**.
+- Aprender estilo, sim; copiar a peça de outro criador, não.
+
+### Founder Skill, segundo vídeo ("Testei minha ideia de negócio em 100 clientes de IA", `e7iluBQxnwQ`, 23/12/2026) — ⏸ usar o método, sem instalar
+- Mesma ferramenta já avaliada hoje. Agora tem uso: filtrar as ideias de `planos/oportunidades.md`, levantando objeções e reclamações sobre concorrentes.
+- **Cliente simulado não prova que alguém compra.** Serve para achar furos; quem valida é gente de verdade.
+
 ### "Stop paying for these 9 apps" (Chinese AI Master, `lpl52cVMqQo`, 23/12/2026)
 Nada testado; li repositório e, no OpenWhispr, o site.
 - **OpenWhispr** (`OpenWhispr/openwhispr`, MIT, ~14 mil) 👍 **para o Giuseppe**: ditado por voz em qualquer programa do Windows, em português, podendo rodar todo no PC, sem conta. Cuidados: escolher o modo local; áudio fica 30 dias guardado no PC; não achei confirmação de instalador assinado; o app de iPhone é pago.
