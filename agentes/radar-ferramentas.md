@@ -12,6 +12,10 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### "Claude Code ACABOU de MATAR as agências de sites" (Gabriel Adamuchi, `eG3Rc6fj7gs`, 23/12/2026) — 🧪 nomes pendentes
+- "4 ferramentas grátis" para sites. Nem a descrição nem as imagens dizem quais. Os sites mostrados são de produto, com animação.
+- Relacionadas, achadas por busca (**não** confirmadas como as do vídeo), não testadas: **Hallmark** (`Nutlope/hallmark`, MIT, ~72 mil estrelas), contra "cara de site de IA"; **Web Interface Guidelines** (`vercel-labs/web-interface-guidelines`, MIT), regras de interface. Para quem: Arquiteto, só para revisão.
+
 ### Paperclip (empresa de agentes) — ⏸ séria, mas não para nós agora (23/12/2026)
 - **Vídeo:** "Paperclip Empresa de Agentes" (João Guirunas, `YErNlKR2IXc`; nome confirmado no quadro). `paperclipai/paperclip`, MIT, ~124 mil estrelas. Não testado.
 - **O que é:** painel instalado em máquina própria para um time de agentes: metas, tarefas, gasto por agente.
@@ -71,6 +75,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
+| 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | aguardando |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
