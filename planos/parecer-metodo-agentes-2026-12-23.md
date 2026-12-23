@@ -10,7 +10,7 @@ Pedido dele: dizer o que é bom, o que é ruim e o que há de melhor. **Conclus�
 ## O que é ruim (corrigir)
 1. **Conversas que nunca terminam.** As rotinas acordam sempre a mesma sessão, com semanas de histórico, e a sessão não relê as instruções sozinha. A documentação recomenda limpar a conversa entre tarefas; a Anthropic usa arquivo de progresso + sessão nova.
 2. **Rodada por relógio, não por necessidade** (lido nas rotinas em 23/12):
-   - Preceptor cria material todo dia; o app está há 36 dias sem uso.
+   - Preceptor acorda todo dia só para registrar que não há nada a fazer (a regra dele já impede material novo após 3 dias sem estudo); o app está há 36 dias sem uso.
    - TCC segue diário depois da defesa de 16/12.
    - Dois coordenadores: além do Concierge, outra conversa faz resumo da manhã, checagem 6 vezes ao dia e resumo de segunda.
    - Instagram: vigia de hora em hora (16 por dia) + 2 rodadas + estudo. Já houve 3 avisos da plataforma.
@@ -19,6 +19,18 @@ Pedido dele: dizer o que é bom, o que é ruim e o que há de melhor. **Conclus�
 
 ## Quando criar agente novo
 Só com pelo menos um destes: dados ou logins próprios; trabalho contínuo; regras muito diferentes. Senão, é **tarefa ou roteiro** de um agente que já existe. Vários agentes na mesma tarefa: bom para pesquisa em paralelo, ruim para trabalho em sequência (mesmo estudo: +81% numa tarefa divisível, −70% em planejamento passo a passo). Custo: cerca de 15 vezes uma conversa comum (Anthropic, 06/2025).
+
+## Quanto pesa (medido em 23/12; valor de tabela equivalente, não é cobrança: ele usa assinatura)
+| Agente | Por rodada | Observação |
+|---|---|---|
+| Preceptor | 7,1 · 7,2 · 7,9 dólares (21, 22 e 23/12) | conversa com ~890 mil tokens, recarregada para uma rodada de ~1 min sem produto |
+| TCC | 2,4 · 3,0 dólares (22 e 23/12) | já faz rodada curta |
+| Instagram, vigia | 0,45 dólar (uma rodada medida, 12h20) | até 16 por dia; ~7 por dia se todas forem iguais (estimativa) |
+
+- Uma mensagem do Concierge também acorda a conversa inteira: hoje custou ~7,2 no Preceptor e ~3,6 no TCC. **Juntar os avisos e só mandar a quem vai usar.**
+- O Concierge é o maior gasto comparado: ~1.150 dólares em 47 dias, média de ~24 por dia (inclui dias de muita conversa). Parar o Preceptor poupa ~7,5 por dia; TCC semanal, ~2,3 por dia.
+- Não medido: a parte de cada um no limite semanal da assinatura e o total diário do Radar.
+- O ganho maior está em trocar conversa gigante por conversa limpa, não só em reduzir a frequência.
 
 ## Proposta, em ordem
 | Passo | O quê | Quem decide |
