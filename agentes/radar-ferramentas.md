@@ -259,8 +259,12 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
 | 23/12 | Instagram e Editor | descobrir tendências do nicho: YouTube to Agent, last30days, TRIBE + Apify; método com o que já temos (API oficial, yt-transcricao, yt-comentarios) | aguardando |
+| 23/12 | Editor de vídeo | YouTube to Agent (estudar referências); Lemo Opuscar (vitrine de estilos) | aguardando |
+| 23/12 | Arquiteto do Projeto Online | 3 itens do Impeccable no checklist; Claude-BugHunter; Chatwoot; Search Console | aguardando |
+| 23/12 | Secretário T&E | modelo de IA local (Magnitude ou Ollama) para tirar identificação de laudo, só avaliação | aguardando |
 
-Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
+**Triagem por agente (combinado de 23/12):** toda ferramenta que ele mandar é avaliada para cada agente, não só para o Concierge: qual agente, qual tarefa. Vai só a quem serve, com pedido de resposta (adotou, não adotou ou depois, e o motivo). Ele recebe só o resultado.
+**Releitura de 23/12, sem indicação nova:** TCC e Radar (nada que melhore o que já fazem). Preceptor: Anatomy fica guardada enquanto ele está pausado.
 
 **Pacotes inteiros de skills/plugins: não recomendar.** O Arquiteto registrou um teste da RELAI (17/12/2026, 45 tarefas): custo +14% a +48%, sem ganho claro. Preferir métodos avulsos. Fonte: `projeto-online/docs/FERRAMENTAS.md`, PR #1.
 
