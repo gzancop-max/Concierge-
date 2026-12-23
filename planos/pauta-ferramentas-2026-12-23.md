@@ -3,7 +3,9 @@
 Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**. Até lá: só acrescentar aqui, sem cobrar. Apresentar em ordem, um ponto por vez.
 
 ## Precisa da decisão dele
-1. **Disco do PC-PEPE quase cheio** (19 GB livres): qual jogo grande pode sair? Fallout 4 (103 GB), Kingdom Come 2 (96 GB). Estúdio (189 GB): lista pedida ao Editor.
+1. **Disco do PC-PEPE quase cheio** (19 GB livres): qual jogo grande pode sair? Fallout 4 (103 GB), Kingdom Come 2 (96 GB). 
+   - **Ok para apagar do estúdio ~75 GB** (lista do Editor, tudo se baixa de novo ou é de peça já entregue): `wan\models` + `wan\venv_wan` (36,7), `lab\wan2gp` (30,8), `cache\v13_broll`, `prof_ia`, `recap`, `recap3`, `recorte`, `stories_hoje` (~7,8). **Manter:** `wan\r2\out`, scripts de `wan\r2`, prévias em `cache\lab_wan2gp`, `cache\juiz`, demais venvs.
+   - Talvez mais ~9 GB (`lab\venv*`, `venv_e14`): conferir antes se algo usa.
 2. **Android velho parado?** Se não tiver, tirar o Homedroid da lista.
 3. **IA no próprio PC (Magnitude)** para texto sensível: interessa?
 4. **Plano B se o Claude cair (OpenCode):** quer? Exige conta em outro serviço.

@@ -29,10 +29,10 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 - Baixar o canal inteiro de alguém e virar "agente" dele: cuidado com direito autoral e com conselho ruim virando regra. Preferir vídeos escolhidos.
 - **last30days**: já avaliada ⏸ (lê cookies do navegador), ver abaixo.
 
-### Wan 2.2 ("Stop paying $129/month for AI video?", `eikY-n6zneQ`, 23/12/2026) — ⏸ já testado por nós: uso pontual
+### Wan 2.2 ("Stop paying $129/month for AI video?", `eikY-n6zneQ`, 23/12/2026) — ❌ já testado por nós: descartado para publicar (15/12)
 - Gerador de vídeo da Alibaba, grátis, no próprio PC. **O Editor testou em 07/12** no PC-PEPE (RTX 5060 Ti, 16 GB): 7 min para gerar 2 s de vídeo; 47 min para 4 s. Bom em fundo abstrato, fraco em seguir o pedido e a cor da marca. Fonte: `laboratorio.md` E44 e logs no PC.
 - Só o modelo menor (5B) roda aqui; a qualidade das demonstrações costuma ser do 14B (segundo o README citado pelo Editor, 80 GB de vídeo).
-- Ocupa 39,5 GB em `C:\Estudio_Pepe\wan`. Perguntei ao Editor se vale manter.
+- Ocupa 39,5 GB em `C:\Estudio_Pepe\wan`. Editor (23/12): falhou no filtro de realidade; a segunda rodada acertou a cor, mas quase sem movimento. Pode sair do PC.
 
 ### "10 free GitHub repos ... AAA-style games" (Soltane, `rIWmppww07s`, 23/12/2026) — 🔽 sem projeto de jogo
 - Jolt Physics, Terrain3D, Effekseer, Voxel Tools, Recast Navigation (as outras 5 só por comentário). Peças para criar jogo em Godot/Unity/Unreal. Não conferi os repositórios. Só interessa se ele quiser fazer um jogo.
@@ -136,7 +136,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
 | 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | Guidelines **adotada** (3 defeitos corrigidos); Hallmark **não** |
-| 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | aguardando |
+| 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | **vai testar** de 24 a 26/12 (digital e cursos); compara em 27/12 |
 | 23/12 | Preceptor | Anatomy (ilustração interativa) | **não por ora**: app sem uso há 36 dias; retoma se ele pedir material visual (1º caso: dreno de tórax, SVG próprio) |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
