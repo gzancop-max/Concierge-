@@ -13,6 +13,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "Truque do ChatGPT para quadruplicar o tráfego do site" (`TomgYdw0S-c`, 23/12/2026) — ✅ método, guardar para depois do lançamento
+- No **Google Search Console** (grátis): achar buscas em que o site aparece entre 11º e 20º, com muitas exibições e poucos cliques; comparar a página com as três primeiras e completar o que falta. Dá para fazer com o Claude.
+- "Quadruplicar em 5 minutos" é exagero: exige site no ar, com histórico de buscas, e o Google leva tempo. Não testado.
+- **Uso:** Projeto Online, alguns meses depois de no ar. Completar com conteúdo próprio e correto, sem copiar concorrente e dentro das regras de publicidade do CFM. Gatilho: site publicado com dados no Search Console.
+
 ### "Claude users get five web-building tools" (`ip-XGJNWt20`, 23/12/2026) — nada a adotar
 Avaliado pela fala e descrição; repositórios não conferidos, nada testado.
 - **Manus** 🔽: outro agente que cria site a partir de um pedido; serviço externo, repete o Claude Code. Nada de paciente lá.
