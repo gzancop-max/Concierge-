@@ -194,7 +194,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Editor de vídeo | storyboard de imagens paradas antes de renderizar; cena por cena em clipe separado | storyboard **já fazia**; clipe por cena **não**: a peça inteira renderiza em ~2,5 min |
 | 23/12 | TCC | enxugar o CLAUDE.md (40 KB) depois da defesa | **feito** (42 → 35 KB); o que venceu foi para `agente/historico_instrucoes.md` |
 | 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | **vai testar** de 24 a 26/12 (digital e cursos); compara em 27/12 |
-| 23/12 | Secretário T&E | MarkItDown (ler tabela de PDF, Word e Excel) | aguardando |
+| 23/12 | Secretário T&E | MarkItDown (ler tabela de PDF, Word e Excel) | **não por ora**: a leitura atual já acerta os laudos; fica como plano B |
 | 23/12 | Preceptor | Anatomy (ilustração interativa) | **não por ora**: app sem uso há 36 dias; retoma se ele pedir material visual (1º caso: dreno de tórax, SVG próprio) |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
