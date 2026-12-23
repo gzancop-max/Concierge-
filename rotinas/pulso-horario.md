@@ -58,3 +58,6 @@ Atualize tarefas/painel se mudaram. **Pulso sem novidade não mexe em arquivo ne
 
 ## Custo
 Pulso normal deve ser leve (poucos minutos). Trabalho pesado vai para os pulsos de manejo/fechamento ou para os próprios agentes.
+
+## Radar, até 06/01/2027
+Às 7:40, abrir a rodada do Radar em conversa nova; às 16:20, conferir o resultado e arquivar. Como fazer: fim de `planos/conversa-limpa-por-rodada.md`.

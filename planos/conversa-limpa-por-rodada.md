@@ -40,3 +40,8 @@ Ele não quer só lista de compras: a ideia é o Radar **descobrir sozinho** ofe
 - Commit 290248b em `claude/sweet-clarke-c0047y`. Rotina nova `trig_01APn9aG9vCUWspopyb7h3p4` (6:36, conversa nova). Antiga `trig_01WajtiBT23JYiPkDq7wpSTZ` desligada, sem apagar.
 - **Atenção:** a rotina nova nasce sem o repositório; o texto manda anexar. Rodada de verificação disparada em 23/12. Se travar, o Giuseppe precisa incluir o repositório na página da rotina, ou eu volto à antiga.
 - Aviso ao Giuseppe: ler `memoria/teste-canais.md` às 7:40 e procurar `AVISAR:`. Resultado final em 06/01/2027.
+
+## 23/12, 13h20: a rotina nova falhou no teste; contorno em uso
+- A conversa aberta pela rotina nasce **sem o repositório e sem a ferramenta de anexar**. `trig_01APn9aG9vCUWspopyb7h3p4` foi desligada.
+- **Contorno, sem depender do Giuseppe:** na rodada das 7:40, o Concierge abre a rodada do Radar com `create_session` (ambiente `env_013RqkvV2qzFnz7nmkabh2eC`, `source_url` do repositório, `source_revision` e `outcome_branch` = `claude/sweet-clarke-c0047y`, etiqueta `radar-diario`), com o mesmo texto da rotina. Às 16:20 lê `memoria/teste-canais.md` e arquiva a conversa concluída.
+- Alternativa definitiva: o Giuseppe adiciona o repositório na página da rotina, e ela volta a ser ligada. Vale para os próximos agentes: criar rotina de conversa nova só funciona com o repositório incluído nela.

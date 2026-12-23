@@ -34,7 +34,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Miudezas** | Conta PJ do Inter pede atualização cadastral (conferir no aplicativo); robô "renovaqui" do Botmaker ainda serve?; tem um Android parado?; quer uma IA reserva se o Claude cair? | Baixa
 
 ## Minhas: o que eu estou devendo
-- **Radar: conferir a primeira rodada** | Ver se a conversa nova abriu no lugar certo e se a leitura funcionou | Rodada das 16:20 e 24/12, 7:40
+- **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
