@@ -13,6 +13,19 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "5 ferramentas grátis pro seu Claude Code" (Mateus Curta IA, `5r6jh5Amqoc`, 23/12/2026)
+- **MarkItDown** (`microsoft/markitdown`, MIT) ✅ **testada**: converte PDF, Word e Excel em texto com tabela. Versão 0.1.10, arquivos fictícios: 3 de 3 certos; o `pdftotext -layout` também acertou o PDF. Não testei escaneado nem laudo real. Mais útil em Word, Excel e PowerPoint.
+- **Superpowers** ✅ (métodos em uso) e **Graphify** ⏸: já avaliados. **OmniRoute** (`cheaper-inference/OmniRoute`, MIT) ❌: mesmo caso do FreeLLMAPI. **Chrome DevTools MCP** (`ChromeDevTools/chrome-devtools-mcp`, do Google) ⏸: bom para investigar defeito em página; já temos Playwright. Nunca ligado ao Chrome com os logins dele.
+
+### "Anthropic's Engineers Quit Building AI Agents" (Thomas Smith, `Zrpo131UXjo`, 23/12/2026) — ✅ método, já é o nosso
+- Um agente com um roteiro por tarefa: entrevista, roteiro, caixa de modelos aprovados, lista do que é "pronto". **Errou, corrige o roteiro, não só a conversa.** É o papel de `rotinas/` e do catálogo. A frase sobre a Anthropic não tem fonte no vídeo; o curso é pago.
+
+### Ponytail, segundo vídeo (Owen Meridian, `vEYNZ1TAjw8`, 23/12/2026) — ✅ já em uso
+- O Arquiteto adotou o método, sem plugin. Os números (45% menos texto, 26% menos custo) são do próprio projeto.
+
+### 77 habilidades para criar jogos (`t13A2XFGoOc`, 23/12/2026) — ⏸ sem projeto de jogo
+- Segundo vídeo dele sobre jogos (o outro: `rIWmppww07s`). Repositório não citado. "Jogo completo e publicado" é exagero. Perguntar se ele tem vontade de fazer um.
+
 ### FreeLLMAPI ("7 BILHÕES de tokens GRÁTIS por mês no Claude Code", Gabriel Adamuchi, `ieUtKHtwC5w`, 23/12/2026) — ❌ para a frota
 - `tashfeenahmed/freellmapi` (MIT, ~68 mil; nome deduzido da fala, confere com a descrição). Junta as cotas grátis de dezenas de serviços e troca de modelo quando uma acaba. Não testado. Não é mais Claude: são **outros modelos**, com qualidade que varia no meio da tarefa.
 - O próprio projeto diz "só para experimento pessoal". Exige conta e chave em cada serviço; alguns proíbem o uso (relato dos próprios repositórios).
@@ -181,6 +194,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Editor de vídeo | storyboard de imagens paradas antes de renderizar; cena por cena em clipe separado | storyboard **já fazia**; clipe por cena **não**: a peça inteira renderiza em ~2,5 min |
 | 23/12 | TCC | enxugar o CLAUDE.md (40 KB) depois da defesa | **feito** (42 → 35 KB); o que venceu foi para `agente/historico_instrucoes.md` |
 | 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | **vai testar** de 24 a 26/12 (digital e cursos); compara em 27/12 |
+| 23/12 | Secretário T&E | MarkItDown (ler tabela de PDF, Word e Excel) | aguardando |
 | 23/12 | Preceptor | Anatomy (ilustração interativa) | **não por ora**: app sem uso há 36 dias; retoma se ele pedir material visual (1º caso: dreno de tórax, SVG próprio) |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |

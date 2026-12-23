@@ -26,6 +26,10 @@
 ## Medir pastas do PC — Concierge, 23/12/2026
 - `node medir-pastas.mjs <segundos> <raiz> [raiz...]`, na mesma pasta `app-namoro-agent`. Só leitura: lista as 25 maiores subpastas. Se passar do tempo, marca "(parcial)".
 
+## Converter PDF, Word e Excel em texto com tabela — MarkItDown (Microsoft), 23/12/2026
+- `python3 -m venv v && v/bin/pip install 'markitdown[pdf,docx,xlsx,pptx]'` e `v/bin/markitdown arquivo.docx`. ~300 MB, ~10 s para instalar no container. Roda local; não ligar os extras de nuvem ou IA com documento sensível.
+- PDF simples: `pdftotext -layout` já resolve. Conferir número clínico sempre no original.
+
 ## WhatsApp — recurso compartilhado da frota (decisão do Giuseppe, 16/12/2026)
 Dois caminhos pro WhatsApp pessoal do Giuseppe. **Ler, enviar e mandar arquivos: todos os agentes podem.** Regra de permissão (Giuseppe, 16/12/2026):
 - **Mandar coisas PRA ELE MESMO (conversa dele consigo / direto pra ele): SEMPRE liberado, sem pedir.** O comando de montar a frota já veio dele; não precisa de GO por ação.
