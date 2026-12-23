@@ -23,7 +23,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
-- **Jogo "Última Parada" (nome provisório)** | Você só vê quando parecer pronto para lançar. Em pesquisa: ferramentas, arte e design. Repositório próprio ainda depende do seu clique no formulário | Sem pressa
+- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Você só vê quando parecer pronto para lançar. Pesquisa feita; próximo: noites 1 a 3 jogáveis e o teste dos personagens. Repositório próprio ainda depende do seu clique no formulário | Sem pressa
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
@@ -43,6 +43,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
 - **Triagem dos seus e-mails** | Nas rodadas das 7:40 e 16:20: só te levo o que precisa de resposta, com o texto pronto; você aprova aqui e eu envio | Todo dia (ordem de 23/12)
+- **Mensagens de Natal e Ano Novo no WhatsApp** | Levantar as pessoas, escrever uma curta para cada e te mostrar a lista antes de programar; depois, preparar as respostas | Lista até 24/12; envio 25/12 e 01/01
 - **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
 - **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20

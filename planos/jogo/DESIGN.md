@@ -1,4 +1,12 @@
-# Última Parada (nome provisório) — design do jogo
+# O Dono Vem Amanhã — design do jogo
+
+> **Decidido em 23/12/2026, depois das pesquisas** (`PESQUISA-DESIGN.md` e `PESQUISA-FERRAMENTAS.md`). Onde este arquivo divergir, vale isto:
+> - Nome: "Última Parada" sai (já existem jogos "Last Stop"). Fica **O Dono Vem Amanhã**.
+> - O centro é o **prazo**: cada objeto tem etiqueta com data, e o que você vende volta. Vence quem é julgado digno de manter o balcão, na audiência da 15ª noite.
+> - Estação do interior do Brasil. Um ofício completo primeiro (Negociante).
+> - Phaser 4.3 + TypeScript; objetos e cenário em Blender por script; animação por camadas e código.
+> - Prova da arte: `arte/mala.py` gerou `arte/mala-teste`. Aprovada para objetos. Falta provar os **personagens**, que são o maior risco.
+> - Ordem: noites 1 a 3 jogáveis e divertidas, depois arte completa, depois as 15 noites.
 
 *Pedido do Giuseppe (23/12/2026): na linha do Probably Stolen, sem ser cópia; dá para perder; design livre do começo ao fim. Ele só quer ver quando parecer **pronto para lançar**: arte, animação, interface e som de primeira linha. Nada de formas simples nem interface de protótipo.*
 
