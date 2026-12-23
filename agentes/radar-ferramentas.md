@@ -13,6 +13,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "5 free courses that turn you into an AI engineer" (`F0qTkznRKLE`, 23/12/2026) — cursos bons, fora do momento dele
+- Google (Machine Learning Crash Course), Harvard (CS50 AI com Python), MIT (Introduction to Deep Learning), Hugging Face (LLM e AI Agents). Instituições sérias; conteúdo não revisado por mim. "Virar engenheiro de IA" com cinco cursos é exagero.
+- **Para o Giuseppe:** 🔽 agora. São cursos de programação, longos, e ele já usa IA sem precisar disso. Se tiver curiosidade, começar só pelo do Google.
+- **Para mim:** o de agentes da Hugging Face entra na fila do estudo diário.
+
 ### VC Fundraising Toolkit ("mina de ouro para fundadores", `BFeWtKx9MsI`, 23/12/2026) — ⏸ sem uso agora
 - Cinco agentes para **buscar investidor**: nota da ideia em 11 critérios, apresentação de 10 slides e ensaio de perguntas difíceis. Avaliado só pela fala e descrição; não testado.
 - "Captar US$ 2 milhões" é chamariz: a ferramenta prepara a conversa, não traz o dinheiro. O canal também divulga curso próprio.

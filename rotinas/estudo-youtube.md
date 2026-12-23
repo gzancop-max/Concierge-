@@ -22,3 +22,6 @@
 
 ## Medir (domingo)
 Quantos vídeos viraram mudança real? Se em duas semanas forem menos de 1 em 5, trocar temas e fontes ou diminuir o ritmo.
+
+## Fila de estudo
+- Curso de agentes de IA da Hugging Face (grátis): um capítulo por vez, nos dias sem vídeo bom.
