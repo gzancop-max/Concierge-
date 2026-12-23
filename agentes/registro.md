@@ -1,5 +1,7 @@
 # Registro de sub-agentes
 
+> **23/12/2026: Preceptor PAUSADO** (ok do Giuseppe: "Pode pausar, então"). Rotina `trig_01GHesUkJoi46xYH7TXVmkGj` desligada, nada apagado; app e progresso intactos. Religar quando ele voltar a estudar, e aí começar em sessão nova (a atual tem ~890 mil tokens; cada mensagem custa ~7 dólares de tabela, então não mandar aviso à toa). Não cobrar uso do app nem tratar a rotina parada como falha.
+
 O Concierge coordena estes agentes. **Leitura livre; escrita só com aviso prévio ao usuário** (ver `CLAUDE.md`).
 
 > **Manejo 11/11 08:20:** TCC e Radar rodaram e entregaram (TCC: shell de Resultados; Radar: painel v15). Papelada sem rotina. Sessões longas com custo alto acumulado — avaliar no semanal.

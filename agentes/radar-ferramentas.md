@@ -14,6 +14,9 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 **Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
+### Graphify: TESTADO em 23/12, passou de talvez para NÃO
+Cinco perguntas reais sobre a Papelada: busca comum leu 40.263 caracteres (5/5 certas); `query` do Graphify + busca, 83.562 (sozinho, 0/5); modo `callers`, 46.523. Não viu nenhuma chamada entre arquivos, porque o app usa `App.x.y`. A instalação padrão mexe no CLAUDE.md e põe ganchos. Reavaliar só em projeto grande com imports explícitos. Não testado: sessão real do Claude Code.
+
 ### TokenEconomizer, da Microsoft ("Plugin grátis corta o gasto do seu agente", Rômulo Medeiros, `w-5vfj5Lpas`, 23/12/2026) — 👍 candidata séria, testar com cuidado
 - `microsoft/TokenEconomizer` (MIT, ~9,7 mil; Microsoft Research). Lê conversas passadas do projeto, guarda atalhos do que funcionou, bloqueia ferramentas nunca usadas e avisa quando o agente fica preso em repetição.
 - **Economia medida pelos autores:** 18 a 31% em 277 tarefas de **programação** (o vídeo fala em 40%). Fora de programação: não informado. Não testado por nós.
