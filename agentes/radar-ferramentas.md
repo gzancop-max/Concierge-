@@ -12,6 +12,14 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### "5 Claude Code skills every beginner should install" (Chinese AI Master, `GtUjxhVbmro`, 23/12/2026)
+Nomes na descrição do vídeo; repositórios localizados por busca. Nenhuma testada nem com código lido.
+- **Ponytail** (`DietrichGebert/ponytail`, MIT): ✅ a ideia (só o código necessário). Teste da JetBrains, 80 pares: -15% código, -10% custo, -11% tempo (anunciado: -54% código). Para quem: Arquiteto.
+- **Founder Skill** (`Jakeschincariol/founder-skill`, MIT): ⏸ questiona ideia de negócio. Comprador simulado não valida mercado. Para quem: Arquiteto.
+- **Awesome Design MD** (`VoltAgent/awesome-design-md`, MIT): ✅ ideia já usada pelo Arquiteto.
+- **Napkin** (`blader/napkin`, MIT): 🔽 caderno de erros; já temos `memoria/aprendizados.md`. Parado desde 02/2026.
+- **Claude Mem** (`thedotmack/claude-mem`, Apache-2.0): ❌ guarda o que o agente faz nas sessões. Relatos: envio de histórico a servidor externo sem consentimento claro antes da 15.8.3 (MindStudio); API local sem login até a 12.3.2 (Aikido). Não serve com dado de paciente.
+
 ### Ruflo (ex-claude-flow) — ❌ não instalar (23/12/2026)
 - **Vídeo:** "A ferramenta mais poderosa do Claude: mais de 100 agentes trabalhando juntos" (Felipe Tâmbara, `0ECl-RZ8Yh4`). O nome **não** aparece nas miniaturas; identificação por dedução (colmeia, memória compartilhada, "100 agentes").
 - **O que é:** `ruvnet/ruflo` (MIT, ~85 mil estrelas): camada de vários agentes e memória comum sobre o Claude Code.
@@ -27,6 +35,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
+| 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | aguardando |
 
 Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
 
