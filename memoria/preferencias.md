@@ -32,5 +32,7 @@
 - Isso substitui o "cada envio precisa de GO" que eu tinha anotado. Repassar a todos os agentes.
 
 ## 2026-12-23 — Ferramentas para os agentes (Giuseppe)
+- **Vídeos também podem ser para ELE** (outras IAs, programas, coisas que só ele pode adotar). Avaliar, dizer se recomendo e listar em `agentes/ferramentas-para-o-giuseppe.md`. Resumo + minha opinião + a dele = decisão conjunta.
+- **Pode instalar e testar no PC-PEPE** (autorizado por ele): programa útil para as IAs pode ser baixado direto, e dúvida pode virar um pequeno teste, no PC ou no container. Limites que mantenho: grátis, fonte oficial, dá para desinstalar, sem dado de paciente. **Perguntar antes** se custar dinheiro, pedir conta/login, mexer em segurança, abrir o PC à internet ou pesar na máquina. Sempre registrar o que foi instalado e avisar. Não vale para o notebook.
 - Ferramenta útil do radar: **avisar o agente que ela existe e deixar que ele avalie**. Não mandar usar. Faz parte do manejo (`rotinas/manejo-agentes.md`, passo 10).
 - **Ritmo das minhas rodadas: eu decido** (Giuseppe, 23/12/2026). Quantas forem necessárias por dia, variando conforme a demanda; se não houver nada a resolver, não rodar. Vale para as rodadas do Concierge, não para os agendamentos dos outros agentes.

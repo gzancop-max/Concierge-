@@ -11,6 +11,7 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Status:** 🧪 avaliando · ✅ aprovada (pronta se precisar) · ⭐ em uso (onde) · ⏸ talvez depois · ❌ reprovada
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
+**Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
 ### "Minha configuração de IA em 5 passos" (NetworkChuck, `oeDmO6Z-yns`, 23/12/2026) — 🔽 não montar; já temos o equivalente
 - Vídeo **patrocinado** pela Hostinger; promoção de Black Friday, de 27/11. Nada testado; li as páginas oficiais.

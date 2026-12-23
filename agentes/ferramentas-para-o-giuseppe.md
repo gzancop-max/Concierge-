@@ -1,0 +1,16 @@
+# Ferramentas para o Giuseppe usar
+
+Lista pedida por ele em 23/12/2026: programas, outras IAs e hábitos que dependem **dele** para adotar. O que é para os agentes fica em `radar-ferramentas.md`.
+
+**Como funciona:** resumo o que é, digo se recomendo e por quê, testo quando houver dúvida, ele dá a opinião e **decidimos juntos**.
+**Situação:** 👍 recomendo · 🤔 depende da opinião dele · 👎 não recomendo · ⭐ ele adotou · ❌ ele recusou
+
+| Data | O quê | Para que serviria | Minha opinião | Testei? | Opinião dele |
+|---|---|---|---|---|---|
+| 23/12 | Magnitude (IA rodando no próprio PC) | texto sensível sem sair da máquina | 🤔 só se ele tiver esse uso; bem mais fraca que o Claude | não | — |
+| 23/12 | OpenCode (agente aberto, vários modelos) | plano B se o Claude sair do ar | 🤔 exige conta em outro serviço | instala; modelo não respondeu (limite grátis) | — |
+| 23/12 | Homedroid (celular Android velho como servidor) | cópia das fotos em casa | 🤔 só se ele tiver um Android parado | não | — |
+| 23/12 | Perplexity (busca com IA) | pesquisa | 👎 repete o que o Claude já faz | não | — |
+| 23/12 | LifeOS | memória pessoal para a IA | 👎 é o papel do Concierge; não roda no Windows | não | — |
+| 23/12 | herdr | vários agentes de terminal lado a lado | 👎 os agentes dele rodam na nuvem | não | — |
+| 23/12 | VPS Hostinger | computador sempre ligado | 👎 por ora; pago | não | — |
