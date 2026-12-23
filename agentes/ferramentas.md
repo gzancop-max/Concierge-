@@ -13,6 +13,8 @@
 
 > Regra de ouro: **leitura dos repos dos agentes é livre (Concierge)**; se for preciso **escrever** em repo de agente pra instalar/compartilhar uma ferramenta, é nível C — avisar o Giuseppe antes.
 
+> **Radar de ferramentas candidatas (23/12/2026):** ferramentas de terceiros que o Giuseppe me manda pra avaliar/testar ficam em `agentes/radar-ferramentas.md` (avaliadas, aprovadas, talvez-depois, reprovadas). Este catálogo aqui é só o que já está **em uso de verdade** na frota.
+
 ---
 
 ## WhatsApp — recurso compartilhado da frota (decisão do Giuseppe, 16/12/2026)
