@@ -17,3 +17,4 @@ Lista pedida por ele em 23/12/2026: programas, outras IAs e hábitos que depende
 | 23/12 | "Me faça perguntas até não sobrar dúvida" (ideia da skill Grill Me) | planejar algo grande com qualquer IA | 👍 é só uma frase, sem instalar | não | — |
 | 23/12 | Dar objetivo e critério de "pronto" em vez de passo a passo | pedir coisas ao Claude | 👍 confirmado na documentação da Anthropic | — | — |
 | 23/12 | Wan 2.2 (vídeo por IA no PC) | vídeo sem pagar | 👎 para ele; lento e curto (teste do Editor) | sim, 07/12 | — |
+| 23/12 | **OpenWhispr** (ditado por voz no Windows) | falar em vez de digitar: textos, mensagens, evoluções | 👍 grátis no modo local; testar com texto fictício antes | não | — |

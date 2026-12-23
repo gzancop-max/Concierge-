@@ -13,6 +13,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "Stop paying for these 9 apps" (Chinese AI Master, `lpl52cVMqQo`, 23/12/2026)
+Nada testado; li repositório e, no OpenWhispr, o site.
+- **OpenWhispr** (`OpenWhispr/openwhispr`, MIT, ~14 mil) 👍 **para o Giuseppe**: ditado por voz em qualquer programa do Windows, em português, podendo rodar todo no PC, sem conta. Cuidados: escolher o modo local; áudio fica 30 dias guardado no PC; não achei confirmação de instalador assinado; o app de iPhone é pago.
+- **VoiceStudio** (`debpalash/VoiceStudio`, AGPL-3.0, ~135 mil) ⏸: clona voz no próprio PC. Só voz do próprio Giuseppe, com ok dele. O Editor já tem ferramentas de voz.
+- **ComfyUI** ⏸: ver Wan 2.2. **Cap** (gravar tela, link) ⏸. **AppFlowy** (Notion) e **OpenProject** (Asana) 🔽: o painel e as tarefas já ficam aqui. **OpenSEO** 🔽.
+- **Chatwoot** (WhatsApp, Instagram e e-mail numa caixa só) ⏸: talvez no Projeto Online quando houver atendimento; exige servidor próprio e avaliação de LGPD. **Cal.diy** (agenda) 🔽: feito para uso pessoal.
+
 ### "As ferramentas que eu usaria pra começar um negócio com IA" (João Pedro Furtado Costa, `UK2PCUxuq_s`, 23/12/2026) — nada a adotar
 Avaliado só pela descrição (vídeo sem fala transcrita). Tem cara de divulgação da MailerFind. Nada testado.
 - **MailerFind** ❌: monta lista de e-mails a partir de perfis do Instagram e do Google Maps. Contato público não é autorização: risco com a LGPD, com as regras do Instagram e com a publicidade médica. Nunca para paciente.
