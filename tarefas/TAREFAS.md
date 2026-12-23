@@ -9,11 +9,10 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
-- **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
+- **Instagram: vídeo da cicatrização** | O Editor espera a sua palavra no lugar de "força da cicatriz" (pergunta na conversa dele). Depois eu confiro a legenda e te peço o sim para postar | Trava a postagem de sábado, 26/12
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
-- **Vídeo da vesícula, versão 3** | O Editor espera a sua aprovação do vídeo e da trilha | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
-- **Projeto Online: aprovar a triagem** | Os quatro antidepressivos; só adultos com a mesma dose há 3 meses ou mais; as três perguntas novas; respostas valem 48 horas. É conduta médica: só você decide | Trava o próximo passo; levar em 26 ou 27/12
+- **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
 
 ## Suas: decisões que podem esperar
@@ -36,7 +35,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele. Ele já respondeu: no serviço é pouco frequente e some em 2 a 3 dias; pode seguir a literatura | 7h40 de 24/12
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
-- **Regra de reporte dos agentes** | Gravada: Radar e Instagram. Editor e Projeto Online já reportam, mas só gravam com o seu ok na conversa deles. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
+- **Regra de reporte dos agentes** | Gravada: Radar, Instagram e Projeto Online (entra na principal com o PR #1). Editor já reporta; falta gravar. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
@@ -56,6 +55,9 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+
+- 23/12 | Vídeo da vesícula (versão 3) aprovado por ele, segundo o Editor; está com o Instagram para programar. A postagem ainda pede o sim dele
+- 23/12 | Projeto Online: primeira versão de teste pronta, segundo o Arquiteto (38 testes)
 - 23/12 | TCC: ORCID do Prof. Edson e o seu (de 2022) encontrados; banca preenchida; 100 páginas conferidas
 - 23/12 | TCC: mensagens enviadas à COREME (e-mail) e ao Prof. Edson (WhatsApp), com o ok dele
 - 23/12 | TCC: nome do orientador corrigido (Edson Soares Bezerra) e nota do Anexo B atualizada

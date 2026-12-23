@@ -123,3 +123,5 @@ Suíte do agente de namoro em `C:\Users\Giuseppe\Documents\app-namoro-agent\`, r
 ### Como rodar, em geral
 A maioria é script Python/Node que roda **no PC-PEPE** (onde estão os logins/Playwright) ou numa sessão com o repo do dono clonado. O Concierge sabe onde cada uma mora; na dúvida, pergunte a ele antes de recriar.
 - **Radar:** `scripts/telegram_ofertas.py` lê canais públicos do Telegram sem login (config em `config/canais.json`; branch `claude/sweet-clarke-c0047y`).
+
+- **Prévia de sistema em página única (Projeto Online, 23/12):** `npm run previa` em `sistema/previa/` põe Node + Postgres dentro de uma página, sem hospedagem. Relato do Arquiteto; não testei.
