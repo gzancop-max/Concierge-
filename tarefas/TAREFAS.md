@@ -9,7 +9,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
-- **Instagram: vídeo da cicatrização** | O Editor espera a sua palavra no lugar de "força da cicatriz" (pergunta na conversa dele). Depois eu confiro a legenda e te peço o sim para postar | Trava a postagem de sábado, 26/12
+- **Instagram: vídeo da cicatrização** | Você já escolheu "resistência"; a versão 15 está em produção. Quando ficar pronta, eu confiro a legenda e te peço o sim para postar | Sábado, 26/12
+- **Vídeo do ombro, versão 3** | O Editor te mandou a prévia e espera o seu ok de qualidade | Depois do da cicatrização
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
@@ -32,7 +33,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
-- **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele. Ele já respondeu: no serviço é pouco frequente e some em 2 a 3 dias; pode seguir a literatura | 7h40 de 24/12
+- **Editor: acompanhar** | Cicatrização v15 e vesícula v05 em produção (a anatomia foi redesenhada depois da v03: a v05 precisa de novo ok dele). Episódio da anestesia em espera até a seguidora responder. R2 saiu recortado; ele decidiu manter | 7h40 de 24/12
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram e Projeto Online (entra na principal com o PR #1). Editor já reporta; falta gravar. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
@@ -56,7 +57,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
-- 23/12 | Vídeo da vesícula (versão 3) aprovado por ele, segundo o Editor; está com o Instagram para programar. A postagem ainda pede o sim dele
+- 23/12 | Vídeo da vesícula: ele aprovou a versão 3; depois o Editor refez a anatomia, e a versão 5 está em produção
 - 23/12 | Projeto Online: primeira versão de teste pronta, segundo o Arquiteto (38 testes)
 - 23/12 | TCC: ORCID do Prof. Edson e o seu (de 2022) encontrados; banca preenchida; 100 páginas conferidas
 - 23/12 | TCC: mensagens enviadas à COREME (e-mail) e ao Prof. Edson (WhatsApp), com o ok dele
