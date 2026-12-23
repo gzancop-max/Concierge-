@@ -2,6 +2,11 @@
 
 Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do vídeo, salvo quando digo que conferi.
 
+## 2026-12-23 (16h20)
+- **"How I Got 178k Followers From ONE Reel", Nate Gaffney** (`XOypIh1p8Bw`; vende um guia, números são dele)
+  - Antes de gravar, responder "quem vai mandar isto, e para quem?". Motivos de envio: sou eu, é você, alguém me entende, é útil. Ideia que funcionou vira série com nome. Começar no meio da cena.
+  - Bate com o nosso dado: o R2 teve 236 envios para 409 curtidas. **Mudou:** entra como critério quando eu levar a série de residência ao Giuseppe. Nada novo pedido ao gestor.
+
 ## 2026-12-23 (primeira rodada)
 - **"Rethinking Claude Code Best Practices", Lydia Hallie, da Anthropic** (`vlfCjWuv4es`)
   - O arquivo de instruções deve ter só o que o modelo não descobre sozinho. Excesso de "IMPORTANTE" e "NUNCA" pode atrapalhar.

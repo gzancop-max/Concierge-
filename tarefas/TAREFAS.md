@@ -9,8 +9,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
-- **Instagram: vídeo da cicatrização** | Você já escolheu "resistência"; a versão 15 está em produção. Quando ficar pronta, eu confiro a legenda e te peço o sim para postar | Sábado, 26/12
-- **Vídeo do ombro, versão 3** | O Editor te mandou a prévia e espera o seu ok de qualidade | Depois do da cicatrização
+- **Instagram: vídeo da cicatrização, versão 15** | Pronto e na conversa do Editor. Conferi texto, legenda e CRM: está certo. Falta o seu ok de qualidade | Data depende da troca com o R3 (26 ou 29/12)
+- **Vídeos do ombro (versão 3) e da vesícula (versão 5)** | Prontos, na conversa do Editor. Ombro sem reparo. Na vesícula, sugiro trocar "canal da bile" por "canal da vesícula", para não parecer o ducto principal | Depois do da cicatrização
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
@@ -35,11 +35,11 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
 - **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele | Todo dia, a partir de 24/12
 - **Instagram: interação com conhecidos** | Ver se curtidas e comentários em posts de quem ele conhece subiram, sem aviso de bloqueio (base: 18, 13 e 9 curtidas por dia) | 26/12
-- **Editor: acompanhar** | Cicatrização v15 e vesícula v05 em produção (a anatomia foi redesenhada depois da v03: a v05 precisa de novo ok dele). Episódio da anestesia em espera até a seguidora responder. R2 saiu recortado; ele decidiu manter | 7h40 de 24/12
+- **Editor: acompanhar** | Três vídeos prontos esperando ok. Ver se a barra da cicatrização (9 blocos com "80%") é efeito ou erro, e qual branch é a ativa. Episódio da anestesia espera a seguidora | 7h40 de 24/12
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
-- **Regra de reporte dos agentes** | Gravada: Radar, Instagram e Projeto Online (entra na principal com o PR #1). Editor já reporta; falta gravar. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
-- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
+- **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
+- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
