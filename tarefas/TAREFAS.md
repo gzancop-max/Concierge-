@@ -28,12 +28,12 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
 - **Roteiro para o computador religar após queda de luz** | Decidi preparar; a mudança na BIOS é sua | Até 30/12
-- **Três vídeos de referência para o seu estilo** | O Editor e o Instagram escolhem; você só aponta um | Janeiro
+- **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Lembrar do ORCID** | Ele pediu. Mandar o passo a passo (orcid.org/register) como único assunto da mensagem, se o número ainda não tiver chegado | 24/12, 7h40
-- **Editor: próximo vídeo** | Ele liberou em 23/12. O Editor prepara a frase da vesícula, três referências e os temas, e já produz a primeira versão da próxima aulinha. Sem publicar e sem crédito pago. Conferir antes de levar a ele | 7h40 de 24/12
+- **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele e perguntar se "1 a 2 dias" bate com a enfermaria | 7h40 de 24/12
 - **Regra de reporte dos agentes** | Gravada: Radar e Instagram. Editor e Projeto Online já reportam, mas só gravam com o seu ok na conversa deles. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
