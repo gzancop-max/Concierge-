@@ -12,6 +12,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### "Minha configuração de IA em 5 passos" (NetworkChuck, `oeDmO6Z-yns`, 23/12/2026) — 🔽 não montar; já temos o equivalente
+- Vídeo **patrocinado** pela Hostinger; promoção de Black Friday, de 27/11. Nada testado; li as páginas oficiais.
+- **LifeOS** (`danielmiessler/LifeOS`, ex-PAI, MIT, ~21 mil estrelas) ⏸: memória, métodos e perfil da pessoa por cima do Claude Code. É o papel do Concierge. **Não roda no Windows** ("not supported yet"). Mexe na configuração do Claude (hooks em `settings.json`, com cópia de segurança). Vale só como fonte de ideias.
+- **herdr** (`herdrdev/herdr`, Apache-2.0, ~56 mil) ⏸: vários agentes de terminal lado a lado, com aviso quando um trava. Roda no Windows. Nossos agentes são sessões na nuvem, que ele não mostra (dedução). Telemetria anônima ligada por padrão, dá para desligar.
+- **VPS Hostinger KVM 2** 🔽: ~US$ 9/mês na promoção, renovação de US$ 15 a 24 (fontes divergem). Não substitui o PC-PEPE: logins, WhatsApp e placa de vídeo estão lá. Reavaliar se o PC desligado virar gargalo frequente.
+- **Cópias para voltar atrás**: a memória da frota já fica no GitHub, com histórico.
+
 ### TRIBE v2 + Apify + Modal ("como o cérebro reage aos seus vídeos", Heitmann Highlights, `xS7ImMSxQzo`, 23/12/2026) — 🔽 não usar no Instagram
 - **TRIBE v2** (`facebookresearch/tribev2`, Meta): pesquisa séria. Prevê a resposta cerebral (fMRI) de uma pessoa média a vídeo, áudio e texto.
 - **Não mede** retenção, curtida nem alcance; não achei validação para isso. Um estudo independente (arXiv 2607.16292, lido só no resumo da busca) não viu ganho claro nem para prever vídeo memorável. O próprio autor do vídeo avisa que correlação não é causa.
