@@ -23,3 +23,6 @@ Rodada completa, painel e commit na branch certa, ESTADO.md atualizado, nada esq
 
 ## Conferir em 24/12, pulso das 07:40
 Sessão nova abriu? Branch certa? Painel e relatório do dia? ESTADO.md? Gasto? Depois arquivar a sessão da rodada.
+
+## Radar: avaliação em 23/12 (aguardando resposta do Giuseppe)
+47 dias: 27 avaliações, 21 não gostei, 5 gostei, 1 compra (kit Bosch). Último voto em 13/11; lista de desejos vazia; ~590 dólares de tabela no total. Proposta: parar a caçada diária e virar **comprador pessoal sob demanda** (ele fala o que quer e até quanto; pesquisa uma vez; script confere o preço; aviso só no alvo; sem painel nem voto). Se ele aprovar, desligar a rotina do Radar (nova e antiga) e o piloto da conversa limpa passa a ser o TCC.
