@@ -16,6 +16,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
 
 ## Suas: decisões que podem esperar
+- **T&E: apagar as cópias dos laudos** | Os 36 foram conferidos e as cópias continuam na conversa do Secretário. Recomendo apagar: são dados de saúde e dá para baixar de novo no site do laboratório | Sim ou não
 - **Liberar espaço no computador** | Eu levanto as pastas e confiro se os vídeos finais estão salvos; depois peço um sim para apagar cerca de 75 GB. Jogos não precisam sair | Depois do levantamento
 - **Configurações que só você alcança** | Desligar o resumo da manhã e as checagens do Duet (claude.ai/messages, Configurações, Notificações) e os conectores Bright Data, HyperFrames e Higgsfield | 2 minutos no computador
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
