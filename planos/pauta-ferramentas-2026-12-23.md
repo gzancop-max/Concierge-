@@ -17,7 +17,7 @@ Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**
 - **Oportunidades de renda** (`planos/oportunidades.md`): começar por testar a Papelada Cirúrgica com 3 a 5 colegas? Ele aceita?
 - **Estilo de vídeo** (`DQ39YCPJ7-k`): tem algum Reel cuja edição ele ache ideal? Com o link, o Editor usa como modelo de ritmo e animação. Se não tiver, mostrar 3 ou 4 estilos da vitrine Lemo Opuscar (`bvaJrjJJYjU`) para ele escolher.
 - **Jogos:** mandou dois vídeos (`rIWmppww07s`, `t13A2XFGoOc`). Tem vontade de criar um jogo ou foi curiosidade?
-- **Desligar conectores e plugins sem uso** (economia de limite, ideia do `w-5vfj5Lpas`): na minha sessão aparecem HeyGen, HyperFrames, Higgsfield, Bright Data e os de escritório (Asana, Jira, ClickUp, Slack...). Radar (23/12): **não usa Bright Data**, pode desligar. Falta o Editor responder sobre HeyGen, HyperFrames e Higgsfield. Quem desliga é ele, nas configurações.
+- **Desligar conectores e plugins sem uso** (economia de limite, ideia do `w-5vfj5Lpas`): na minha sessão aparecem HeyGen, HyperFrames, Higgsfield, Bright Data e os de escritório (Asana, Jira, ClickUp, Slack...). Radar (23/12): **não usa Bright Data**, pode desligar. Editor (23/12): **HeyGen fica** (voz e avatar); **HyperFrames pode sair**; **Higgsfield pode sair** enquanto o saldo estiver quase zero (~3,6 créditos), volta se ele recarregar. Quem desliga é ele, nas configurações.
 - **TokenEconomizer:** testar num projeto de programação no PC, com medição antes e depois?
 
 ## Já em uso pelos agentes
