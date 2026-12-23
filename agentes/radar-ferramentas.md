@@ -12,6 +12,12 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### "3 projetos incríveis do GitHub" (fabrica de software, `iNwMWRj7tAM`, 23/12/2026)
+O vídeo não mostra nomes (só por DM). Identificação por dedução, a partir da descrição e das imagens. Nenhuma testada.
+- **Auditoria de segurança da Cloudflare** (`cloudflare/security-audit-skill`, MIT, oficial): ✅ para o Projeto Online, antes do lançamento. Auditoria completa: cerca de US$ 15 a 100 em uso de modelo (relato de terceiros) = nível C. Não substitui revisão profissional. Para quem: Arquiteto.
+- **last30days** (`mvanhorn/last30days-skill`, MIT): ⏸ pesquisa o que se fala nas redes nos últimos 30 dias. Auditorias apontam leitura de cookies do navegador e possível envio do token do GitHub a terceiro. Se um dia usar: sem cookies, sem chaves, só fontes abertas. Nunca no PC com logins dele.
+- **World Monitor** (`koala73/worldmonitor`, AGPL-3.0): 🔽 painel de geopolítica; sem uso nos projetos.
+
 ### Obscura (navegador leve para agentes) — ✅ boa, uso específico (23/12/2026)
 - **Vídeo:** "O navegador feito pros agentes de IA" (Maycon, `QOSCCaJX3Io`). `h4ckf0r0day/obscura`, Apache-2.0, ~43 mil estrelas. A Cloudflare confirma que o primeiro protótipo do Kitesurf foi uma adaptação dele.
 - **Testado** (0.2.9, 1 vez por página, sem stealth, usuário sem privilégio):
@@ -50,6 +56,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
+| 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | aguardando |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | aguardando |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
 
