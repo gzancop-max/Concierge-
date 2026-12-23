@@ -13,6 +13,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### Skill Distill ("Claude Code can teach an open source model its exact job", Pelevin Media, `fBzeWUB0Lzc`, 23/12/2026) — ⏸ ideia boa, sem uso agora
+- O Claude escreve a receita de uma tarefa, um modelo barato executa, o Claude corrige a receita até o resultado ficar igual. Não testado; o vídeo não dá o repositório.
+- **Aproveitável sem instalar:** receita bem escrita + modelo leve do próprio Claude, com nota comparada ao original. É o teste já sugerido ao Radar.
+- "De graça" só se rodar no PC (o Ollama já está instalado lá, mas o disco está quase cheio e o modelo que cabe é bem mais fraco). Pelo serviço do DeepSeek, há custo e os dados vão para terceiro: nunca paciente, voluntário ou credencial.
+
 ### Dividir modelos: Sonnet trabalha, Opus aconselha, Haiku ajuda (Mateus Curta IA, `C176xgfCB-g`, 23/12/2026) — ✅ só a parte dos ajudantes
 - **`/advisor`** ❌: existe, mas a documentação oficial diz que está descontinuado e **desliga em 05/01/2027**; recomenda um modelo forte único (`/model`).
 - **Ajudantes em modelo leve** ✅: a documentação sugere Haiku para subagente de tarefa simples. Sugerido ao Radar como teste.
