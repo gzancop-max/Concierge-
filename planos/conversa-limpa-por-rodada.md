@@ -26,3 +26,10 @@ Sessão nova abriu? Branch certa? Painel e relatório do dia? ESTADO.md? Gasto? 
 
 ## Radar: avaliação em 23/12 (aguardando resposta do Giuseppe)
 47 dias: 27 avaliações, 21 não gostei, 5 gostei, 1 compra (kit Bosch). Último voto em 13/11; lista de desejos vazia; ~590 dólares de tabela no total. Proposta: parar a caçada diária e virar **comprador pessoal sob demanda** (ele fala o que quer e até quanto; pesquisa uma vez; script confere o preço; aviso só no alvo; sem painel nem voto). Se ele aprovar, desligar a rotina do Radar (nova e antiga) e o piloto da conversa limpa passa a ser o TCC.
+
+### Radar, resposta do Giuseppe (23/12) e proposta revista
+Ele não quer só lista de compras: a ideia é o Radar **descobrir sozinho** ofertas excelentes, imperdíveis, de coisas úteis para uma pessoa e para um médico como ele. Queixas: achados pouco úteis, desconto fraco, sites bloqueados.
+
+**Teste em 23/12:** a prévia pública do Telegram abre sem login nem bloqueio (`https://t.me/s/pelandobr`: 110 ofertas em 24 h; `t.me/s/ofertaskabum`: 7). O Radar não usava Telegram (nenhuma menção na memória e nos scripts) e no mesmo dia teve 0 candidatas novas. Ofertas não conferidas; muita coisa irrelevante; não verifiquei se o canal é oficial do Pelando.
+
+**Proposta (aguardando ok):** script simples lê os canais; filtro barato corta o ruído; só o que sobra tem preço histórico, loja e link conferidos; busca mais ampla (casa, tecnologia, dia a dia), com medicina à parte; sem voto nem painel obrigatório; aviso só do que for excelente, silêncio nos outros dias; lista do que ele quer fica opcional. Continua proibido driblar bloqueio. Teste de 2 semanas; se não trouxer nada que ele ache bom, encerrar.
