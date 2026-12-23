@@ -11,7 +11,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **TCC, recomendações do CEP do Mário Gatti** | Decidir com o Prof. Edson se e como responder | Marcado para 23/12
 - **Instagram: vídeo da cicatrização** | A versão 14 está pronta. Falta o seu ok para postar | Previsto para sábado, 26/12
 - **Projeto Online: aprovar a triagem** | Quais remédios entram, para quem, as perguntas novas e a validade de 48 horas das respostas. É a pergunta principal das quatro do Arquiteto | O próximo passo dele depende disso
-- **Unimed: insistir na dúvida que sobrou** | A Tekyou respondeu só uma das quatro perguntas. Falta saber se você pode se inscrever antes de ter o título. Eu escrevo; você aprova | Inscrição até 02/02/2027, 18h
 - **Robótica: marcar a aula** | O laboratório respondeu na segunda, 21/12: procurar por eles em 05/01 para agendar. Eu te lembro nesse dia e deixo a mensagem pronta | 05/01/2027
 - **Afya: cobrança em aberto** | Continua chegando aviso (o último em 21/12). Conferir se é real e se já foi paga: 0800 800 2392 | Desde novembro
 - **Alertas de acesso às suas contas** | Conferir nos próprios aplicativos se foi você: Google em Linux (19 e 23/12), Amazon e Netflix (20/12), EA (18/12) | Vale olhar logo
@@ -44,6 +43,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
+- **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
