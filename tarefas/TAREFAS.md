@@ -43,7 +43,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
 - **Triagem dos seus e-mails** | Nas rodadas das 7:40 e 16:20: só te levo o que precisa de resposta, com o texto pronto; você aprova aqui e eu envio | Todo dia (ordem de 23/12)
-- **Mensagens de Natal e Ano Novo no WhatsApp** | 121 mensagens de cada escritas e prontas no PC-PEPE; ele pode corrigir a lista antes. O PC precisa ficar ligado. Depois, cuidar das respostas | Envio 25/12 a partir das 9h e 01/01 a partir das 9h30
+- **Mensagens de Natal e Ano Novo no WhatsApp** | 120 mensagens de cada escritas e prontas no PC-PEPE; ele pode corrigir a lista antes. O PC precisa ficar ligado. Depois, cuidar das respostas | Envio 25/12 a partir das 9h e 01/01 a partir das 9h30
 - **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
 - **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
