@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: criar o seu ORCID** | Só você pode criar: orcid.org/register, uns 3 minutos. Depois me mande o número de 16 dígitos, e eu completo o arquivo. A entrega à Biblioteca é pelo Portal do Aluno | Biblioteca: 15 dias úteis; residência termina em 28/02/2027
+- **TCC: entregar à Biblioteca** | Arquivo completo: ORCIDs e banca preenchidos. O envio é pelo Portal do Aluno, com o seu login. Antes, falta a COREME confirmar a titulação dos professores, o prazo e o caminho | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **Vídeo da vesícula, versão 3** | O Editor espera a sua aprovação do vídeo e da trilha | Depois do da cicatrização
@@ -32,7 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
-- **Lembrar do ORCID** | Ele pediu. Mandar o passo a passo (orcid.org/register) como único assunto da mensagem, se o número ainda não tiver chegado | 24/12, 7h40
+- **Artigo do TCC** | O Prof. Edson quer publicar. Pedido ao agente do TCC: três revistas comparadas, lista dos dados a pedir e o que o CEP já cobre | Conferir em 26/12
 - **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele e perguntar se "1 a 2 dias" bate com a enfermaria | 7h40 de 24/12
 - **Regra de reporte dos agentes** | Gravada: Radar e Instagram. Editor e Projeto Online já reportam, mas só gravam com o seu ok na conversa deles. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
@@ -46,12 +46,14 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
-- **COREME (e-mail) e Prof. Edson (WhatsApp)** | Pedidos em 23/12: nomes e titulação da banca; à COREME, também prazo e caminho da entrega; ao Prof. Edson, também o ORCID dele | Conferir às 7h40 e 16h20; cobrar em 04/01
+- **COREME** | E-mail de 23/12: titulação da banca, quem presidiu, prazo e caminho da entrega | Conferir às 7h40 e 16h20; cobrar em 04/01
+- **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | TCC: ORCID do Prof. Edson e o seu (de 2022) encontrados; banca preenchida; 100 páginas conferidas
 - 23/12 | TCC: mensagens enviadas à COREME (e-mail) e ao Prof. Edson (WhatsApp), com o ok dele
 - 23/12 | TCC: nome do orientador corrigido (Edson Soares Bezerra) e nota do Anexo B atualizada
 - 23/12 | Netflix e Amazon em 20/12: foi ele. Afya: ele diz que a cobrança é indevida; ignorar e não avisar mais

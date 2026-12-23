@@ -81,3 +81,5 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - 23/12 — Disse que não faltava nada para conversar com mais de 20 assuntos abertos, e deixei passar 3 dias a resposta do Dr. Edson sobre o plantão (20/12), que eu tinha prometido avisar. Causa: as pendências estavam espalhadas e a prévia do WhatsApp não era olhada. **Regra:** ler `tarefas/TAREFAS.md` antes de dizer "nada"; nas rodadas, com o PC ligado, rodar `wa-previa.mjs` só para contatos liberados de quem espero resposta (mostra a prévia sem abrir a conversa).
 
 - 23/12: busca de número no WhatsApp Web só acha com o formato completo ("+55 19 9xxxx-xxxx") ou só dígitos com DDI. Antes de dizer "não consegui ver", tentar os dois.
+
+- 23/12/2026: mandei o Giuseppe criar um ORCID que ele já tinha desde 2022. Antes de pedir que ele crie conta ou cadastro, procurar no Gmail o e-mail de boas-vindas do serviço.
