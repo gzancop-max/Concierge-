@@ -45,3 +45,5 @@
 - Pediu para ser lembrado do TCC. Sem horário definido: lembrar no resumo das 7:40 e quando a gente conversar.
 
 - 23/12/2026: quer que o Concierge assuma as decisões que não precisam dele, bem informado, com o modelo mais capaz nas que pesam (mesmo o Fable). Quer opinião sincera, sem poupar: se a ideia dele for ruim, dizer que é ruim.
+- 23/12/2026: **um assunto por vez**; ele responde e só depois vem o próximo. Vários de uma vez fazem ele se perder.
+- 23/12/2026: Afya: cobrança indevida, segundo ele. Ignorar os e-mails e não avisar.

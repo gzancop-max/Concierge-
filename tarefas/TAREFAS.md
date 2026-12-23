@@ -7,12 +7,11 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - Formato: `- **Título** | detalhe | prazo ou situação`. O que valia até 23/12 está em `tarefas/arquivo-ate-2026-12-23.md`.
 
 ## Suas: têm prazo ou travam algo
-- **Contas: foi você?** | A EA bloqueou a sua conta por tentativas suspeitas (18/12) e pede para proteger o e-mail ligado a ela, o Hotmail. Em 20/12, às 22h10, Netflix e Amazon tiveram entrada nova em 5 minutos (Amazon: Chrome no Windows, São Paulo). Google: entradas em Linux em 19/12, 11h29, e 23/12, 8h43; não achei agente que explique. Se alguma não foi você: trocar as senhas, começando pelo Hotmail | Hoje, se puder
-- **TCC, versão final** | Faltam o seu ORCID (cadastro grátis em orcid.org), o do Prof. Edson e nome, título e instituição dos 2 membros da banca. Procurei no cadastro público do ORCID e não achei nenhum dos dois. O resto está pronto | A Biblioteca leva 15 dias úteis; a Mandic volta em 28/12
+- **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
+- **TCC, versão final** | O termo assinado chegou em 23/12. Faltam: ok para as mensagens à COREME e ao Prof. Edson (nomes da banca, ORCID dele, prazo); criar o seu ORCID (orcid.org/register); enviar à Biblioteca pelo Portal do Aluno | Biblioteca: 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: aprovar a triagem** | Os quatro antidepressivos; só adultos com a mesma dose há 3 meses ou mais; as três perguntas novas; respostas valem 48 horas. É conduta médica: só você decide | Trava o próximo passo; levar em 26 ou 27/12
-- **Afya: ligar para saber do débito** | O aviso parece verdadeiro (domínio e empresa da Afya), mas não diz o valor. Em 10/12 falaram em medidas de cobrança. 0800 800 2392, segunda a sexta, 8h às 20h | Até o fim do ano
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
 
 ## Suas: decisões que podem esperar
@@ -46,6 +45,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | TCC: nome do orientador corrigido (Edson Soares Bezerra) e nota do Anexo B atualizada
+- 23/12 | Netflix e Amazon em 20/12: foi ele. Afya: ele diz que a cobrança é indevida; ignorar e não avisar mais
 - 23/12 | T&E: ele deu como resolvido por enquanto. Não reabrir sem fato novo
 - 23/12 | Saíram da lista por decisão minha: Papelada (volta depois do TCC), Memed, WhatsApp na nuvem, Android parado e o robô "renovaqui" (só avisos de acesso vencido, o último em 11/12)
 - 23/12 | Constituições do Concierge e do TCC corrigidas, com o ok dele
