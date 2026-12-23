@@ -25,7 +25,7 @@
 - Leia `CLAUDE.md`, depois `HANDOFF.md`, depois `STATUS.md`/estado e tarefas. Continue de onde parou.
 
 ## Específico do Concierge
-- Memória = este repo. O **pulso diário** é `trig_018CqPvGWRc2tmWxeWTyN5L9`, amarrado à sessão do Concierge. Antes de arquivar uma sessão do Concierge, **repontar esse gatilho** para a sucessora (passo 4). Só arquivar depois de confirmada.
+- Memória = este repo. O **pulso diário** é `trig_018CqPvGWRc2tmWxeWTyN5L9`, amarrado à sessão do Concierge. Antes de arquivar uma sessão do Concierge, **repontar esse gatilho** para a sucessora (passo 4). Só arquivar depois de confirmada. **Trocar também o número da sessão** no bloco de reporte de cada agente (`agentes/bloco-reporte.md`): sem isso, os avisos vão para a sessão antiga.
 
 ## Papel do Concierge (coordenador)
 - Garante que cada agente tenha este protocolo e o seu `HANDOFF.md`.

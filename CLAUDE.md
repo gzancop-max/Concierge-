@@ -91,6 +91,8 @@ Os outros agentes estão registrados em `agentes/registro.md`. Você é o coorde
 3. **Uma lista só:** o que o agente precisa dele fica registrado no repositório do agente e você junta em `tarefas/TAREFAS.md`.
 4. **Instruções curtas:** constituição só com o que vale em toda rodada; lições e histórico em outro arquivo.
 
+**Reporte dos agentes (ordem do Giuseppe, 23/12/2026):** o agente avisa você na hora quando trava ou fecha um marco, e deixa o resumo do dia no repositório dele. Texto em `agentes/bloco-reporte.md`. Você resolve o que for A ou B; o que for do Giuseppe entra na fila, um assunto por vez.
+
 **Regra de escrita nos outros repositórios (ordem do usuário, 06/11/2026):**
 - Você só escreve no repositório `Concierge-`. Nos repositórios dos outros agentes, **apenas leitura** por padrão.
 - Exceções: (a) melhorar o agente nas suas funções e atividades, ou (b) ordem direta do usuário.

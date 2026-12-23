@@ -11,6 +11,7 @@ Para cada agente em `agentes/registro.md` (na branch ativa — só leitura):
    - bom → segue;
    - quase → devolva ao agente com a correção objetiva (máx. 2 voltas);
    - não resolve em 2 voltas, ou é questão de gosto → leve ao Giuseppe, em 1 linha.
+   - **Reportou?** Leia o resumo do dia de cada agente ativo. Travou ou fechou marco e não avisou: cobre e registre. Olhe também `needs_action` em `list_sessions`: pergunta parada na conversa dele vai para `tarefas/TAREFAS.md`.
 4. **Está no rumo?** Compare com os objetivos do Giuseppe (perfil) e com as prioridades do próprio agente. Ex.: a Papelada está simplificando ou acrescentando telas? O TCC está atacando o maior risco para a defesa? O gestor de IG tem plano de posts para os próximos dias?
 5. **Cobrar.** Agente parado, atrasado ou sem plano: mensagem na sessão dele com o resultado esperado, formato, prazo e por onde entregar. Por iniciativa própria, sem esperar o Giuseppe pedir.
 6. **Conectar agentes:** algo que um sabe ou produz e outro precisa (ex.: pauta do gestor de IG → Editor; peça do Editor → gestor de IG; dado correto do CRM; data da defesa; plantões que mudam horários).
