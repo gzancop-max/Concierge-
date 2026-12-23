@@ -33,6 +33,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
+- **Instagram: interação com conhecidos** | Ver se curtidas e comentários em posts de quem ele conhece subiram, sem aviso de bloqueio (base: 18, 13 e 9 curtidas por dia) | 26/12
 - **Editor: acompanhar** | Cicatrização v15 e vesícula v05 em produção (a anatomia foi redesenhada depois da v03: a v05 precisa de novo ok dele). Episódio da anestesia em espera até a seguidora responder. R2 saiu recortado; ele decidiu manter | 7h40 de 24/12
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
