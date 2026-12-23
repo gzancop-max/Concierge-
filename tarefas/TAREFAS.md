@@ -4,6 +4,17 @@
 Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuário | concierge | agente:<nome>) — nível (A/B/C)`
 
 ## 🔴 Precisa do usuário
+### Trazidas do Claude Duet em 23/12/2026 (Duet pausado)
+- [ ] 🔥 TCC, versão final (aprovado em 16/12, sem correções no texto): passar ORCID dele e do Prof. Edson; nomes, titulação e instituição dos 2 da banca; enviar o rascunho à COREME sobre prazo e forma (Gmail). A Biblioteca leva 15 dias úteis (dado do Duet) — usuário — C
+- [ ] TCC: decidir com o Prof. Edson se e como responder às recomendações do CEP do HMMG (tarefa T31 do agente, prazo marcado 23/12) — usuário — C
+- [ ] Robótica: COREME liberou em 17/12, mas a janela ia até 18/12; pedir novas datas ao laboratório pelo WhatsApp do e-mail. Confirmar antes se ele já marcou — usuário — C
+- [ ] Unimed/Tekyou: 3 das 4 perguntas sem resposta (declaração de residência, outra forma de prova, convocação depois com título e RQE). Oferecer réplica pronta — usuário — C
+- [ ] Alertas de acesso a conferir direto nos apps: Amazon e Netflix (20/12), Google em Linux (19/12), EA (18/12) — usuário — C
+- [ ] Curso de laparoscopia: módulo online aberto até o fim de janeiro, exigido para o certificado — fim de jan/2027 — usuário — C
+- [ ] Instagram: ok do Reel da cicatrização, previsto para sábado 26/12 — usuário — C
+- [ ] Secretário T&E: o Duet dizia que o acesso ao site estava parado desde 22/12; conferir na rodada das 16:20 — concierge — A
+
+### Anteriores
 - [ ] 🔥 (desde seg 16/11) enviar o ofício ao HMMG (pronto no Gmail; escolher 2 opções no texto: login AGHU/Miatec? intervalos ou horários?) (o telefonema não é mais necessário: a Plataforma Brasil confirmou em 17/11 13:40 que o projeto foi aceito para análise) — 16/11 — usuário — C
 - [ ] TCC: defesa prevista abr/2027 no projeto, mas a residência termina 28/02/2027 — alinhar com COREME (agente prepara a melhor forma) — usuário — C
 - [ ] TCC: até 17/11 — dizer ao agente de onde vieram os números da Figura 4 / seção 6.6 (a carta ao CEP depende disso) — 17/11 — usuário — C
