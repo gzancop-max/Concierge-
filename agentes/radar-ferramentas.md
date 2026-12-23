@@ -13,6 +13,12 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### YouTube to Agent + last30days ("Esta habilidade gratuita permite que o Claude Code assista ao YouTube", `EXEz6H_4-kM`, 23/12/2026) — ⏸ já temos a parte útil
+- **YouTube to Agent** (`JensHeitmann/youtube-to...`, nome cortado na descrição): vê e ouve vídeos e transforma um canal inteiro numa skill com citações. Não testado.
+- Nosso `yt-transcricao.mjs` já lê a fala. Faltaria **ver a imagem**, útil para referências do Editor e do Instagram; reavaliar se eles precisarem.
+- Baixar o canal inteiro de alguém e virar "agente" dele: cuidado com direito autoral e com conselho ruim virando regra. Preferir vídeos escolhidos.
+- **last30days**: já avaliada ⏸ (lê cookies do navegador), ver abaixo.
+
 ### Wan 2.2 ("Stop paying $129/month for AI video?", `eikY-n6zneQ`, 23/12/2026) — ⏸ já testado por nós: uso pontual
 - Gerador de vídeo da Alibaba, grátis, no próprio PC. **O Editor testou em 07/12** no PC-PEPE (RTX 5060 Ti, 16 GB): 7 min para gerar 2 s de vídeo; 47 min para 4 s. Bom em fundo abstrato, fraco em seguir o pedido e a cor da marca. Fonte: `laboratorio.md` E44 e logs no PC.
 - Só o modelo menor (5B) roda aqui; a qualidade das demonstrações costuma ser do 14B (segundo o README citado pelo Editor, 80 GB de vídeo).
