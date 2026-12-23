@@ -12,3 +12,5 @@ Pedido do Giuseppe em 23/12/2026. Ideias para discutir; **nada validado**. Gasta
 1. Objeções: listar os motivos para um comprador dizer não.
 2. Concorrentes: o que os clientes deles reclamam (avaliações públicas).
 3. Ajustar a oferta e só então mostrar a 3 a 5 pessoas de verdade. Cliente simulado por IA acha furos, não prova venda.
+
+- **Papelada Cirúrgica com 3 a 5 colegas** (renda possível): estacionada em 23/12/2026. Reapresentar depois da entrega do TCC.

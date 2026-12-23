@@ -17,7 +17,7 @@
 - Médico, **R3 de Cirurgia Geral** — Faculdade São Leopoldo Mandic (Campinas). Terminando a residência; vira especialista em breve. Gosta muito do que faz como cirurgião e de medicina em geral.
 - Atua no Hospital Municipal Dr. Waldemar Tebaldi (Americana) e na Santa Casa de Santa Bárbara.
 - **Empresa (PJ):** Zangrandi e Coppola Serviços Médicos e Tecnologia — contabilidade na Contabilizei (mensalidade com vencimento por volta do dia 15). Em 12/11 emitiu certificado digital (Certisign, finaliza na Contabilizei).
-- **TCC** — IA na triagem do PS adulto do Hospital Municipal Dr. Mário Gatti. Orientador: Prof. Dr. Edson Bezerra Soares. **Defesa: fevereiro/2027** (data exata a confirmar com a COREME). **CEP da faculdade APROVADO em 14/11/2026 (Parecer 8.875.876)**; falta o CEP do HMMG (coparticipante, reunião 14/12). Residência termina em 28/02/2027 (?) — segundo o agente TCC. Detalhes vivem no agente do TCC.
+- **TCC** — IA na triagem do PS adulto do Hospital Municipal Dr. Mário Gatti. Orientador: Prof. Dr. Edson Bezerra Soares. **Defendido e aprovado em 16/12/2026.** **CEP da faculdade APROVADO em 14/11/2026 (Parecer 8.875.876)**; CEP do HMMG aprovado em 14/12 (Parecer 8.951.997); falta entregar a versão final. Residência termina em 28/02/2027 (?) — segundo o agente TCC. Detalhes vivem no agente do TCC.
 - Tem muito pouco tempo: cada pergunta custa caro. Prefere coisas simples.
 
 ## Gostos
@@ -38,7 +38,7 @@
 - _a confirmar_ (sono, exercício, metas). Só o necessário para lembrar compromissos.
 
 ## Objetivos
-- Curto prazo: TCC aprovado no CEP e pronto para a defesa (fev/2027); terminar a residência.
+- Curto prazo: entregar a versão final do TCC; terminar a residência.
 - Médio prazo: título de especialista e transição para recém-especialista (finanças, congressos, equipamentos) (?)
 - Longo prazo: _a confirmar_
 

@@ -43,3 +43,5 @@
 - **Manter uma lista com as pendências dele, as minhas e o que foi feito** (`tarefas/TAREFAS.md`), para revisar quando a gente conversa.
 - Quando ele perguntar "o que mais temos para falar?", **ler a lista antes de responder**. Ele percebeu que eu disse "nada" com assuntos abertos.
 - Pediu para ser lembrado do TCC. Sem horário definido: lembrar no resumo das 7:40 e quando a gente conversar.
+
+- 23/12/2026: quer que o Concierge assuma as decisões que não precisam dele, bem informado, com o modelo mais capaz nas que pesam (mesmo o Fable). Quer opinião sincera, sem poupar: se a ideia dele for ruim, dizer que é ruim.

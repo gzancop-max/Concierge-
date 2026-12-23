@@ -7,37 +7,34 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - Formato: `- **Título** | detalhe | prazo ou situação`. O que valia até 23/12 está em `tarefas/arquivo-ate-2026-12-23.md`.
 
 ## Suas: têm prazo ou travam algo
-- **TCC, versão final** | Faltam o seu ORCID, o do Prof. Edson e nome, título e instituição dos 2 membros da banca. A COREME mandou o termo assinado em 23/12, que vai junto com o trabalho para a Biblioteca. Pediu para eu lembrar | A Biblioteca leva 15 dias úteis; a Mandic volta em 28/12
-- **TCC, recomendações do CEP do Mário Gatti** | Decidir com o Prof. Edson se e como responder | Marcado para 23/12
-- **Instagram: vídeo da cicatrização** | A versão 14 está pronta. Falta o seu ok para postar | Previsto para sábado, 26/12
-- **Projeto Online: aprovar a triagem** | Quais remédios entram, para quem, as perguntas novas e a validade de 48 horas das respostas. É a pergunta principal das quatro do Arquiteto | O próximo passo dele depende disso
-- **Robótica: marcar a aula** | O laboratório respondeu na segunda, 21/12: procurar por eles em 05/01 para agendar. Eu te lembro nesse dia e deixo a mensagem pronta | 05/01/2027
-- **Afya: cobrança em aberto** | Continua chegando aviso (o último em 21/12). Conferir se é real e se já foi paga: 0800 800 2392 | Desde novembro
-- **Alertas de acesso às suas contas** | Conferir nos próprios aplicativos se foi você: Google em Linux (19 e 23/12), Amazon e Netflix (20/12), EA (18/12) | Vale olhar logo
-- **Curso de laparoscopia: módulo online** | Exigido para o certificado | Até o fim de janeiro
+- **Contas: foi você?** | A EA bloqueou a sua conta por tentativas suspeitas (18/12) e pede para proteger o e-mail ligado a ela, o Hotmail. Em 20/12, às 22h10, Netflix e Amazon tiveram entrada nova em 5 minutos (Amazon: Chrome no Windows, São Paulo). Google: entradas em Linux em 19/12, 11h29, e 23/12, 8h43; não achei agente que explique. Se alguma não foi você: trocar as senhas, começando pelo Hotmail | Hoje, se puder
+- **TCC, versão final** | Faltam o seu ORCID (cadastro grátis em orcid.org), o do Prof. Edson e nome, título e instituição dos 2 membros da banca. Procurei no cadastro público do ORCID e não achei nenhum dos dois. O resto está pronto | A Biblioteca leva 15 dias úteis; a Mandic volta em 28/12
+- **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
+- **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
+- **Projeto Online: aprovar a triagem** | Os quatro antidepressivos; só adultos com a mesma dose há 3 meses ou mais; as três perguntas novas; respostas valem 48 horas. É conduta médica: só você decide | Trava o próximo passo; levar em 26 ou 27/12
+- **Afya: ligar para saber do débito** | O aviso parece verdadeiro (domínio e empresa da Afya), mas não diz o valor. Em 10/12 falaram em medidas de cobrança. 0800 800 2392, segunda a sexta, 8h às 20h | Até o fim do ano
+- **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
 
 ## Suas: decisões que podem esperar
-- **Liberar espaço no computador** | Posso apagar cerca de 75 GB de testes do estúdio de vídeo? E algum jogo grande pode sair (Fallout 4, Kingdom Come 2)? | O disco está quase cheio
-- **Desligar o resumo da manhã e as checagens do Duet** | Só você consegue: claude.ai/messages no computador, Configurações, Notificações | Gasta do seu limite até lá
-- **Resumo dos vídeos de ferramentas** | Você ia pedir para discutirmos ponto por ponto. A tabela está pronta | Quando quiser
-- **Papelada Cirúrgica** | Testar com 3 a 5 colegas, como possível fonte de renda? Está pausada desde 12/11 | Sua opinião
-- **Frequência do agente do TCC** | Continua rodando todo dia depois da defesa. Sugestão: reduzir quando a versão final for entregue | Depois do TCC
-- **Conectores sem uso** | Desligar Bright Data, HyperFrames e Higgsfield. Só você consegue, nas configurações | Economia pequena
-- **Quedas de luz no computador** | Quer que eu prepare o passo a passo para ele religar sozinho? | Oferecido em 19/12
-- **Estilo dos seus vídeos** | Tem um Reel cuja edição você ache ideal? O Editor usa como modelo | Sem pressa
-- **Jogo** | Repositório próprio pedido em 23/12: falta você confirmar no formulário. Depois me conta a ideia. O teste "Lumi e o Farol Apagado" está pronto para você ver | Quando quiser
-- **Trabalho dos agentes fora da versão principal no GitHub** | Posso juntar o meu e o dos outros? Hoje fica em cópias separadas | Conversar com calma
-- **Agente de receitas (Memed)** | Quer continuar? Eu preparo e você assina | Quando quiser
-- **WhatsApp na nuvem** | Combinado: só se o computador ficar inacessível e for urgente | Parado de propósito
-- **Miudezas** | Conta PJ do Inter pede atualização cadastral (conferir no aplicativo); robô "renovaqui" do Botmaker ainda serve?; tem um Android parado?; quer uma IA reserva se o Claude cair? | Baixa
+- **Liberar espaço no computador** | Eu levanto as pastas e confiro se os vídeos finais estão salvos; depois peço um sim para apagar cerca de 75 GB. Jogos não precisam sair | Depois do levantamento
+- **Configurações que só você alcança** | Desligar o resumo da manhã e as checagens do Duet (claude.ai/messages, Configurações, Notificações) e os conectores Bright Data, HyperFrames e Higgsfield | 2 minutos no computador
+- **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
+- **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
+- **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
+- **Jogo** | Falta confirmar o formulário do repositório. Recomendo só depois do TCC | Sem cobrança
 
 ## Minhas: o que eu estou devendo
+- **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
+- **Roteiro para o computador religar após queda de luz** | Decidi preparar; a mudança na BIOS é sua | Até 30/12
+- **Três vídeos de referência para o seu estilo** | O Editor e o Instagram escolhem; você só aponta um | Janeiro
+- **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
+- **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
+- **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
-- **Secretário T&E** | Conferir o acesso ao site, deixar o login permanente e mover a conversa para a pasta certa. Não conferi os 36 resultados contra os laudos | Rodada das 16:20
 - **Assumir seus e-mails e prazos no lugar do Duet** | Rodadas das 7:40 e 16:20; resumo da semana às segundas | A partir de 24/12
 - **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
 - **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
@@ -49,6 +46,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | T&E: ele deu como resolvido por enquanto. Não reabrir sem fato novo
+- 23/12 | Saíram da lista por decisão minha: Papelada (volta depois do TCC), Memed, WhatsApp na nuvem, Android parado e o robô "renovaqui" (só avisos de acesso vencido, o último em 11/12)
 - 23/12 | Constituições do Concierge e do TCC corrigidas, com o ok dele
 - 23/12 | T&E: ele deu como ok os três laudos indicados (entendimento meu da resposta; não sei se abriu os laudos)
 - 23/12 | Radar reformado: canais abertos, conferência de preço, conversa nova por dia; rotina antiga desligada
