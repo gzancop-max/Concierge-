@@ -13,6 +13,12 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### FreeLLMAPI ("7 BILHÕES de tokens GRÁTIS por mês no Claude Code", Gabriel Adamuchi, `ieUtKHtwC5w`, 23/12/2026) — ❌ para a frota
+- `tashfeenahmed/freellmapi` (MIT, ~68 mil; nome deduzido da fala, confere com a descrição). Junta as cotas grátis de dezenas de serviços e troca de modelo quando uma acaba. Não testado. Não é mais Claude: são **outros modelos**, com qualidade que varia no meio da tarefa.
+- O próprio projeto diz "só para experimento pessoal". Exige conta e chave em cada serviço; alguns proíbem o uso (relato dos próprios repositórios).
+- Vários serviços grátis podem guardar ou treinar com o que é enviado (fontes secundárias). **Nunca** com paciente, voluntário, TCC, senhas ou WhatsApp.
+- Plano B se o Claude cair: ver OpenCode, com um serviço só e termos conferidos.
+
 ### Harness² ("O Harness do Google ... se autoaprimora", `lTeXpOArIAI`, 23/12/2026) — ✅ a ideia, ⏸ a ferramenta
 - `google-research/harness2` (Apache-2.0, ~33 mil). Código de pesquisa do Google (arXiv 2610.14224), não produto. Não testado.
 - **Como funciona:** roda a tarefa, propõe mudança nas instruções, roda de novo com ela, compara e só fica com o que melhorou. Ganho relatado pelos autores: até 11,8 pontos em testes próprios.
