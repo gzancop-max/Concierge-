@@ -13,6 +13,27 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### Wan 2.2 ("Stop paying $129/month for AI video?", `eikY-n6zneQ`, 23/12/2026) — ⏸ já testado por nós: uso pontual
+- Gerador de vídeo da Alibaba, grátis, no próprio PC. **O Editor testou em 07/12** no PC-PEPE (RTX 5060 Ti, 16 GB): 7 min para gerar 2 s de vídeo; 47 min para 4 s. Bom em fundo abstrato, fraco em seguir o pedido e a cor da marca. Fonte: `laboratorio.md` E44 e logs no PC.
+- Só o modelo menor (5B) roda aqui; a qualidade das demonstrações costuma ser do 14B (segundo o README citado pelo Editor, 80 GB de vídeo).
+- Ocupa 39,5 GB em `C:\Estudio_Pepe\wan`. Perguntei ao Editor se vale manter.
+
+### "10 free GitHub repos ... AAA-style games" (Soltane, `rIWmppww07s`, 23/12/2026) — 🔽 sem projeto de jogo
+- Jolt Physics, Terrain3D, Effekseer, Voxel Tools, Recast Navigation (as outras 5 só por comentário). Peças para criar jogo em Godot/Unity/Unreal. Não conferi os repositórios. Só interessa se ele quiser fazer um jogo.
+
+### "As novas regras do Claude sobre prompts" (Nate Herk, `epWzsTTrEBQ`, 23/12/2026) — ✅ a ideia; números não confirmados
+- **Confirmado na documentação da Anthropic:** tirar pedidos genéricos de "confira de novo" (guia do Opus 5); dar o objetivo em vez de roteirizar cada passo, com passos só quando a ordem importa.
+- **Não confirmado:** "23% mais caro" e "89% mais caro" não estão nas páginas lidas; nem a skill grátis.
+- **Para a frota:** uma conferência no fim, com critério claro, em vez de uma por etapa. **Não vale** para verificação independente de conteúdo médico, dado de paciente, segurança e ato oficial (CEP): ali fica como está.
+
+### "The 5 Most Installed Claude Skills of 2026" (`2JdooG9MHB8`, 23/12/2026) — nada novo a instalar
+- **Frontend Design** (Anthropic): o Projeto Online já tem guia visual. **HyperFrames**: o Editor testou e descartou (2 a 4 vezes mais lento, sem imagem melhor). **Agent Browser** (Vercel): já temos Playwright.
+- **Grill Me** (Matt Pocock) ✅ como ideia: a IA faz perguntas até o plano não ter furos. Dá para pedir em uma frase, sem instalar.
+- **Find Skills** (Vercel) ❌: acha e instala skill de terceiros sozinha; contraria a nossa triagem.
+
+### "5 Conectores OBRIGATÓRIOS do Claude" (Matheus Fonseca, `PfXdNg5iRQU`, 23/12/2026) — repetido
+- Mesmos cinco do vídeo `MfQ1p83A000`: Perplexity, Firecrawl, PostHog, Playwright, Composio. Vereditos iguais, abaixo.
+
 ### "Minha configuração de IA em 5 passos" (NetworkChuck, `oeDmO6Z-yns`, 23/12/2026) — 🔽 não montar; já temos o equivalente
 - Vídeo **patrocinado** pela Hostinger; promoção de Black Friday, de 27/11. Nada testado; li as páginas oficiais.
 - **LifeOS** (`danielmiessler/LifeOS`, ex-PAI, MIT, ~21 mil estrelas) ⏸: memória, métodos e perfil da pessoa por cima do Claude Code. É o papel do Concierge. **Não roda no Windows** ("not supported yet"). Mexe na configuração do Claude (hooks em `settings.json`, com cópia de segurança). Vale só como fonte de ideias.
