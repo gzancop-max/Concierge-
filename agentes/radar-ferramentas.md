@@ -12,6 +12,7 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
+**Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
 ### TokenEconomizer, da Microsoft ("Plugin grátis corta o gasto do seu agente", Rômulo Medeiros, `w-5vfj5Lpas`, 23/12/2026) — 👍 candidata séria, testar com cuidado
 - `microsoft/TokenEconomizer` (MIT, ~9,7 mil; Microsoft Research). Lê conversas passadas do projeto, guarda atalhos do que funcionou, bloqueia ferramentas nunca usadas e avisa quando o agente fica preso em repetição.

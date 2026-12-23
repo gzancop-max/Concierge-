@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferramentas avaliadas</title>
+<meta name="claude:search" content="Lista das ferramentas de IA avaliadas a partir de vídeos: skills, aplicativos, agentes, repositórios e cursos. Tabela com busca e filtros por interesse e por uso, dizendo o que cada uma propõe, o que faz de fato e se está em uso. Também: radar de ferramentas, catálogo.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--mut:light-dark(#4d5459,#a9b4b6);--teal:light-dark(#0b5d63,#6cc5cb);--rule:light-dark(#d5d9da,#2b3638);--head:#0b5d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(4vw,16px)}
+header{background:var(--head);color:#fff;padding-block:28px}
+h1{font:400 clamp(30px,5vw,46px)/1.08 "Libre Caslon Text",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:68ch}
+main{max-width:1360px;margin:auto;padding-block:20px 48px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;flex:1 1 240px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);border-radius:4px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--teal);background:none;color:var(--teal);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#0b5d63;color:#fff;border-color:#0b5d63}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#n{color:var(--mut);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+th{text-align:start;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{vertical-align:top;border-bottom:1px solid var(--rule);padding:12px 14px 12px 0;overflow-wrap:break-word}
+th:nth-child(1){width:18%}th:nth-child(2){width:24%}th:nth-child(3){width:32%}th:nth-child(4){width:11%}th:nth-child(5){width:15%}
+td b{display:block}td small{color:var(--mut);font-size:13px}
+.Sim{color:var(--teal);font-weight:600}.Talvez{font-weight:500}.Nao{color:var(--mut)}
+tr.g td{font:400 22px "Libre Caslon Text",Georgia,serif;padding-top:30px;border-bottom:1px solid var(--ink)}
+@media(max-width:700px){table,tbody{display:block}thead{display:none}tr{display:block;border-bottom:1px solid var(--rule);padding-block:14px}tr.g{border:0;padding-block:18px 0}td{display:block;border:0;padding:3px 0}tr.g td{padding:0}td b{font-size:17px}td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-weight:400}}
+</style></head><body>
+<header><h1 id="t">Ferramentas avaliadas</h1><p>Vale para tudo: skills, aplicativos, programas, agentes, repositórios, cursos e métodos. Atualizado em 23/12/2026. Quase tudo foi avaliado por leitura e pesquisa; o que eu ou um agente testamos de verdade está marcado como “testado”.</p></header>
+<main>
+<div class="bar"><input id="q" type="search" placeholder="Buscar ferramenta ou assunto" aria-label="Buscar"><span class="bar" id="f" style="margin:0"></span></div>
+<p id="n" aria-live="polite"></p>
+<table><thead><tr><th>Ferramenta</th><th>O que propõe</th><th>O que faz e minha opinião</th><th>Interessante?</th><th>Em uso?</th></tr></thead><tbody id="b"></tbody></table>
+</main>
+<script>{
+// [nome, tipo, propõe, faz/opinião, interesse, uso]  uso: "Sim..." | "Ideia..." | outro
+const G={
+"Melhorar os agentes e gastar menos":[
+["Superpowers","Skill","Fazer a IA trabalhar como engenheiro: planejar, testar, revisar","Métodos bons e sérios. Aproveitamos por escrito, sem instalar o pacote","Sim","Ideia em uso (Secretário)"],
+["Ponytail","Skill","Escrever só o código necessário e gastar menos","Funciona, mas menos que o anunciado: teste externo achou 10% a menos de custo","Sim","Ideia em uso (Arquiteto)"],
+["Harness²","Repositório do Google","A IA melhora sozinha a cada uso","Compara a tarefa com e sem a mudança. A ideia é ótima; a ferramenta repete muito e gasta mais","Sim","Ideia em uso (Concierge)"],
+["TokenEconomizer","Plugin da Microsoft","Cortar até 40% do gasto","Os autores mediram 18% a 31%, só em programação. Ainda não aceita a versão do Claude que uso","Sim","Não. Testar quando houver versão compatível"],
+["Um agente com um roteiro por tarefa","Método","Parar de criar agentes soltos","Quando erra, corrige-se o roteiro, não só a conversa. Já é o nosso jeito","Sim","Sim (todos)"],
+["Novas regras de prompt","Método","Pedidos mais curtos rendem mais","A documentação da Anthropic confirma: dar o objetivo, sem ditar cada passo. Os percentuais do vídeo eu não achei","Sim","Ideia em uso (TCC enxugou as instruções)"],
+["Ajudantes em modelo mais leve","Método","Usar modelo barato nas tarefas simples","Faz sentido e a documentação apoia","Sim","Em teste (Radar, resultado em 27/12)"],
+["/advisor","Recurso do Claude","Um modelo forte aconselha um mais barato","Está descontinuado: desliga em 05/01/2027","Não","Não"],
+["Skill Distill","Repositório","Ensinar a tarefa a um modelo grátis","Boa ideia, mas os modelos que cabem no seu PC são bem mais fracos","Talvez","Não"],
+["Graphify","Skill","Gastar 50 vezes menos tokens","Faz um mapa do código. Em testes com sessões inteiras, a economia foi pequena","Talvez","Não. Rever se o Projeto Online crescer"],
+["Context Mode","Plugin","Gastar menos contexto","Sem necessidade agora","Talvez","Não"],
+["Fabric","Repositório","Tirar o melhor de vídeos e podcasts","Coleção de pedidos prontos; dá para usar sem instalar","Sim","Ideia em uso (meu estudo diário)"],
+["Grill Me","Skill","A IA pergunta até o plano não ter furos","Dá para pedir numa frase, sem instalar","Sim","Não. Disponível para você"],
+["Everything Claude Code (ECC)","Pacote de skills","Mais de 70 agentes e 300 skills de uma vez","Coisa demais: difícil de revisar e tende a gastar mais","Não","Não"],
+["Skills do Matt Pocock","Skills","Métodos de engenharia","Boas, mas repetem o Superpowers","Talvez","Não"],
+["Napkin","Skill","Caderno de erros da IA","Já temos o nosso; projeto parado","Não","Não"],
+["Claude Mem","Plugin","Memória entre conversas","Há relatos de histórico enviado para fora sem aviso claro","Não","Não"],
+["Find Skills","Skill","Achar e instalar skills sozinha","Instala código de terceiros sem passar pela nossa análise","Não","Não"]],
+"Times de agentes":[
+["Paperclip","Aplicativo","Uma empresa inteira de agentes, com um agente CEO","É sério, mas repete o papel do Concierge e exige servidor próprio","Talvez","Não. A ideia do painel vou aproveitar"],
+["Ruflo","Repositório","Mais de 100 agentes trabalhando juntos","Teve falha grave de segurança e parte dos agentes só grava registro","Não","Não"],
+["LifeOS","Repositório","Memória pessoal e métodos para a IA","É o papel do Concierge e não roda no Windows","Não","Não"],
+["herdr","Programa","Ver vários agentes lado a lado","Só mostra agentes de terminal; os seus rodam na nuvem","Não","Não"],
+["OpenWorker","Agente","Agente de trabalho aberto","Sem uso claro agora","Talvez","Não"],
+["CLI-Anything","Repositório","A IA comanda programas como o Blender","Sem uso hoje","Não","Não"]],
+"Modelos de IA e limites":[
+["FreeLLMAPI","Repositório","7 bilhões de tokens grátis por mês","Não é o Claude: troca para outros modelos e espalha seus dados por várias empresas","Não","Não"],
+["OmniRoute","Repositório","Mais de 500 provedores num lugar só","Mesmo caso do FreeLLMAPI","Não","Não"],
+["OpenCode + Nemotron","Agente aberto","Substituir o Claude Code","Instalei; o modelo grátis não respondeu. Serve como plano B se o Claude cair","Talvez","Não"],
+["Magnitude","Programa","Rodar uma IA enorme no computador de casa","Roda bem só modelos menores. Útil para texto que não pode sair do PC","Talvez","Não"],
+["Unsloth e Strata","Repositórios","Treinar e rodar IA no próprio PC","Sem uso para nós","Não","Não"]],
+"Vídeo, voz e imagem":[
+["HyperFrames","Programa","Criar vídeos por código","O Editor testou: mais lento e sem imagem melhor","Não","Não. O conector pode ser desligado"],
+["Reanimate","Repositório","Copiar o estilo de uma animação","Útil quando você escolher uma animação-modelo","Talvez","Não"],
+["Lemo Opuscar","Repositório","99 estilos de vídeo em código","Boa vitrine para você apontar um estilo; licença não identificada","Talvez","Não"],
+["ffmpeg-skill","Skill","Editor de vídeo no próprio PC","O Editor já tem o dele","Não","Não"],
+["Wan 2.2","Modelo de vídeo","Vídeo por IA sem pagar","O Editor testou no seu PC: 47 minutos para 4 segundos","Não","Não. Pode sair do PC"],
+["ComfyUI","Programa","Gerar imagem e vídeo no PC","Mesmo limite da sua placa de vídeo","Talvez","Não"],
+["VoiceStudio","Programa","Clonar voz no PC","Só faria com a sua voz e o seu ok; o Editor já tem ferramenta de voz","Talvez","Não"],
+["FAL","Serviço pago","Avatar melhor que o HeyGen","Pago por uso; o HeyGen já atende","Não","Não"],
+["Ravana / Revana","Serviço","Imagens e vídeos num lugar só","Não confirmei nem a grafia do nome","Não","Não"],
+["Higgsfield","Serviço pago","Imagem e vídeo por IA","Bom, mas o saldo está quase zerado","Talvez","Parado. Pode ser desligado por ora"],
+["YouTube to Agent","Skill","A IA assiste ao YouTube","Já leio fala, descrição e comentários com leitor próprio","Talvez","Não"],
+["TRIBE v2","Modelo da Meta","Prever como o cérebro reage ao vídeo","Pesquisa séria, mas não prevê curtida nem alcance","Não","Não"]],
+"Sites e telas":[
+["Web Interface Guidelines + axe-core","Lista e verificador","Conferir qualidade e acessibilidade das telas","Achou 3 defeitos reais no Projeto Online, segundo o Arquiteto. Achado meu, não de vídeo","Sim","Sim (Arquiteto)"],
+["Awesome Design MD","Repositório","Guias de visual prontos","A ideia do guia visual já é usada","Sim","Ideia em uso (Arquiteto)"],
+["Playwright","Programa","A IA abre e testa páginas","Ferramenta central nossa","Sim","Sim (vários)"],
+["Impeccable","Skill","Revisar o visual de telas prontas","Boa candidata; hoje o Arquiteto já se cobre com outra","Talvez","Não"],
+["Hallmark","Skill","Páginas sem cara de IA","O Arquiteto leu e recusou","Não","Não"],
+["Frontend Design","Skill da Anthropic","Tirar a cara de site feito por IA","Boa; o Projeto Online já tem visual próprio","Talvez","Não"],
+["UI UX Pro Max","Skill","Dezenas de estilos, cores e fontes","Serve mais para página de divulgação","Talvez","Não"],
+["Motion e Anime.js","Bibliotecas","Animações em sites","Animação atrapalha no Projeto Online","Não","Não"],
+["21st.dev, Coconut UI e OpenUI","Peças prontas","Telas montadas rápido","O Projeto Online já tem guia próprio","Não","Não"],
+["Backlit UI","Peças prontas","Gráficos prontos para painel","Lembrar se precisarmos de um painel com gráficos","Talvez","Não"],
+["Stitch Skills e Astryx","Google e Meta","Criar telas e usar peças prontas","Só para um projeto novo","Talvez","Não"],
+["Manus","Agente","Site completo a partir de um pedido","O Claude Code já faz isso","Não","Não"],
+["Agent Browser","Programa","A IA confere a página sozinha","Já temos o Playwright","Não","Não"],
+["Chrome DevTools MCP","Conector do Google","A IA usa o navegador","Bom para achar defeito em página; nunca no Chrome com seus logins","Talvez","Não"],
+["Obscura","Navegador","Navegador leve para agentes","Testei: rápido, mas incompleto. O Radar não precisou","Talvez","Não"],
+["Google Search Console","Serviço grátis","Quadruplicar o tráfego do site","Método bom, resultado lento. Exige site no ar há alguns meses","Sim","Não. Depois do lançamento"]],
+"Segurança e infraestrutura":[
+["Auditoria de segurança da Cloudflare","Skill","Achar falhas antes do lançamento","Séria. Tem custo de uso, então só roda com o seu ok","Sim","No plano do Projeto Online"],
+["Claude-BugHunter","Skill","Procurar falhas como um hacker","Só em sistema próprio ou autorizado. Rever antes do lançamento","Talvez","Não"],
+["Infisical","Programa","Cofre de senhas para agentes","O mais interessante se o Secretário ou o Projeto Online precisarem guardar senha","Talvez","Não"],
+["Cloudflare","Serviço","Hospedar site e cuidar do domínio","Boa para domínio e proteção","Sim","Não. Opção para o Projeto Online"],
+["Supabase e Vercel","Serviços","Banco de dados e hospedagem","O Arquiteto recusou por causa da LGPD","Não","Não"],
+["VPS Hostinger","Serviço pago","Computador sempre ligado","Não substitui o seu PC","Não","Não"],
+["Homedroid","Aplicativo","Celular velho vira servidor","Só se você tiver um Android parado","Talvez","Não"]],
+"Pesquisa e conectores":[
+["last30days","Skill","O que se falou nas redes no último mês","Útil, mas pode ler sessões do navegador e reaproveitar chaves","Talvez","Não"],
+["Perplexity","Serviço","Pesquisa com IA","O Claude já pesquisa","Não","Não"],
+["Firecrawl","Serviço","Ler sites para a IA","Já lemos páginas sem pagar","Não","Não"],
+["Composio","Serviço","Um acesso para todos os aplicativos","Teve vazamento grande de chaves em maio de 2026","Não","Não"],
+["PostHog","Serviço","Ver onde as pessoas desistem no site","O Arquiteto vai contar isso por conta própria, sem identificar ninguém","Não","Não"],
+["World Monitor","Painel","Acompanhar geopolítica","Sem uso para nós","Não","Não"]],
+"Negócio, vendas e atendimento":[
+["Founder Skill","Skill","Testar a ideia em 100 clientes de IA","Ajuda a achar furos; não prova que alguém compra","Talvez","Não. Vou usar o método nas nossas ideias"],
+["VC Fundraising Toolkit","Skill","Captar US$ 2 milhões","Prepara a conversa com investidor. Parado desde março; não é a nossa fase","Não","Não"],
+["Sellbird","Agente","Achar clientes 24 horas por dia","Acha empresas e escreve e-mail. Nunca para paciente","Talvez","Não"],
+["MailerFind","Serviço","Lista de e-mails a partir do Instagram","Risco com LGPD, Instagram e CFM","Não","Não"],
+["Chatwoot","Aplicativo","WhatsApp, Instagram e e-mail numa caixa só","Pode servir quando o Projeto Online tiver atendimento","Talvez","Não"],
+["LangBot","Repositório","Robô no WhatsApp e Telegram","Já temos caminho próprio","Não","Não"],
+["Xerneo / Xerno","Serviço","Postagens, anúncios e WhatsApp automáticos","Mensagem automática a terceiros foge das nossas regras","Não","Não"],
+["n8n, Stripe, Calendly, GoHighLevel e Meta Ads","Serviços","Automação, pagamento, agenda, vendas e anúncio","Sem necessidade agora. Dado de paciente fora de agenda e vendas","Talvez","Não"],
+["OpenSEO e Cal.diy","Aplicativos","Aparecer no Google e agenda própria","Sem uso agora","Não","Não"]],
+"Para você e para o dia a dia":[
+["OpenWhispr","Programa","Falar em vez de digitar no Windows","Grátis e pode rodar só no PC. Vale pouco se você já dita para mim","Talvez","Não"],
+["MarkItDown","Programa da Microsoft","Transformar PDF, Word e Excel em texto","Testei com arquivos fictícios: acertou os três, com tabelas","Sim","Disponível para os agentes"],
+["Skills de documentos da Anthropic","Skills","Criar Word, Excel e PowerPoint","Já vêm no Claude","Sim","Disponível"],
+["Obsidian, AppFlowy e OpenProject","Aplicativos","Notas e tarefas","As tarefas já ficam com o Concierge","Não","Não"],
+["Cap","Aplicativo","Gravar a tela e mandar o link","Sem uso agora","Talvez","Não"]],
+"Jogos e estudo":[
+["Awesome Gamedev Agent Skills","Skills","Criar jogos completos com 77 habilidades","Hoje são 82. É a que eu usaria, começando por um jogo pequeno de navegador","Sim","Não. Quando você quiser fazer um jogo"],
+["Peças para jogos (Jolt, Terrain3D, Effekseer e outras)","Repositórios","Jogos com cara de estúdio grande","São peças avançadas, para bem mais tarde","Talvez","Não"],
+["Curso de agentes da Hugging Face","Curso grátis","Construir agentes","Tem a ver com o meu trabalho","Sim","Na minha fila de estudo"],
+["Cursos do Google, Harvard, MIT e de LLM da Hugging Face","Cursos grátis","Virar engenheiro de IA","Bons e longos. Se tiver curiosidade, só o do Google","Talvez","Não"],
+["Anatomy","Skill","Ilustração interativa","O Preceptor deixou para quando você pedir material visual. Exige conferir a anatomia","Talvez","Não"]]};
+const $=i=>document.getElementById(i),e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const all=Object.values(G).flat(),used=r=>/^(Sim|Ideia)/.test(r[5]);
+const F=[["Todas",()=>1],["Interessantes",r=>r[4]=="Sim"],["Em uso",used],["Talvez",r=>r[4]=="Talvez"],["Não servem",r=>r[4]=="Não"]];
+let k=0;
+const draw=()=>{const q=nm($('q').value.trim());let n=0,h='';
+for(const g in G){const l=G[g].filter(r=>F[k][1](r)&&nm(g+' '+r.join(' ')).includes(q));if(!l.length)continue;n+=l.length;
+h+=`<tr class="g"><td colspan="5">${e(g)}</td></tr>`+l.map(r=>`<tr><td><b>${e(r[0])}</b><small>${e(r[1])}</small></td><td data-l="Propõe">${e(r[2])}</td><td data-l="Na prática">${e(r[3])}</td><td data-l="Interessante" class="${r[4].replace('ã','a')}">${r[4]}</td><td data-l="Em uso">${e(r[5])}</td></tr>`).join('')}
+$('b').innerHTML=h||'<tr><td colspan="5">Nada encontrado. Tente outra palavra ou o filtro Todas.</td></tr>';$('n').textContent=n+(n==1?' item':' itens');
+$('f').innerHTML=F.map((f,i)=>`<button id="f${i}" aria-pressed="${i==k}">${f[0]} (${all.filter(f[1]).length})</button>`).join('')};
+$('t').textContent=`${all.length} itens avaliados, ${all.filter(r=>r[4]=="Sim").length} interessantes, ${all.filter(used).length} em uso`;
+$('q').oninput=draw;$('f').onclick=x=>{const b=x.target.closest('button');if(b){k=+b.id.slice(1);draw();$('f'+k).focus()}};draw();
+}</script></body></html>
