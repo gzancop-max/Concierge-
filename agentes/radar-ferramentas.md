@@ -12,6 +12,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### Ruflo (ex-claude-flow) — ❌ não instalar (23/12/2026)
+- **Vídeo:** "A ferramenta mais poderosa do Claude: mais de 100 agentes trabalhando juntos" (Felipe Tâmbara, `0ECl-RZ8Yh4`). O nome **não** aparece nas miniaturas; identificação por dedução (colmeia, memória compartilhada, "100 agentes").
+- **O que é:** `ruvnet/ruflo` (MIT, ~85 mil estrelas): camada de vários agentes e memória comum sobre o Claude Code.
+- **Contra:** falha grave CVE-2026-59726 (execução remota sem login na instalação padrão por docker, antes da 3.16.3; The Hacker News, 07/2026). Auditorias de terceiros dizem que boa parte dos "agentes" só grava registros. Não testado aqui.
+- **Alternativa já disponível:** subagentes e workflows nativos do Claude Code, só para tarefa grande e com ok do Giuseppe (gasta bem mais do limite).
+- **Para quem:** nenhum agente avisado; sem ganho sobre o que já usam.
+
 ## Recomendações aos agentes
 O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Giuseppe, 23/12/2026).
 
