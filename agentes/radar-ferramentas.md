@@ -136,7 +136,7 @@ Avaliado só pela descrição (vídeo sem fala transcrita). Tem cara de divulga�
 - **Anatomy** (`wheresryan22/anatomy`, MIT, ~33 mil): ilustração interativa de máquinas e sistemas. 🧪 Para quem: Preceptor. Risco: desenho anatômico errado; só com verificação.
 - **Hallmark** (`Nutlope/hallmark`, MIT): 🔽 o Arquiteto leu o método e recusou (é para criar páginas com temas próprios).
 - **Skills do Matt Pocock** (`mattpocock/skills`, MIT, ~356 mil): métodos de engenharia. ⏸ Mesmo papel do Superpowers, já aproveitado.
-- **Everything Claude Code**: pacotão de skills, agentes e comandos. 🔽 Instala muita coisa de uma vez; preferimos escolher uma a uma. Repositório não conferido.
+- **Everything Claude Code (ECC)**: pacotão com mais de 70 agentes e 300 skills. 🔽 Instala muita coisa de uma vez, gasta mais e fica difícil revisar; o teste da RELAI, registrado pelo Arquiteto, mostrou custo maior sem ganho claro com pacotes. Preferimos escolher uma a uma. Segundo vídeo: `D5_TJo3OByc` (Alysson AI, 23/12).
 
 ### "Claude Code ACABOU de MATAR as agências de sites" (Gabriel Adamuchi, `eG3Rc6fj7gs`, 23/12/2026) — nomes tirados da fala
 - São 3 além do próprio Claude Code: **Framer Motion**, hoje Motion (`motiondivision/motion`, MIT), animação; **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, ~168 mil), manual de visual; **21st.dev**, galeria de componentes prontos (não conferi licença).
