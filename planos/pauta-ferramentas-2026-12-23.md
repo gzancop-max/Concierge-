@@ -1,0 +1,23 @@
+# Pauta: resumo dos vídeos para discutir com o Giuseppe
+
+Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**. Até lá: só acrescentar aqui, sem cobrar. Apresentar em ordem, um ponto por vez.
+
+## Precisa da decisão dele
+1. **Disco do PC-PEPE quase cheio** (19 GB livres): qual jogo grande pode sair? Fallout 4 (103 GB), Kingdom Come 2 (96 GB). Estúdio (189 GB): lista pedida ao Editor.
+2. **Android velho parado?** Se não tiver, tirar o Homedroid da lista.
+3. **IA no próprio PC (Magnitude)** para texto sensível: interessa?
+4. **Plano B se o Claude cair (OpenCode):** quer? Exige conta em outro serviço.
+
+## Para ele usar, sem instalar
+- Dar objetivo e critério de "pronto", em vez de passo a passo.
+- "Me faça perguntas até não sobrar dúvida, e só depois comece."
+
+## Já em uso pelos agentes
+- Arquiteto: Web Interface Guidelines (3 defeitos corrigidos), método do Ponytail. Secretário: métodos do Superpowers.
+- Concierge: leitura da fala dos vídeos do YouTube.
+
+## Descartadas ou para depois
+- Ver `agentes/radar-ferramentas.md` e `agentes/ferramentas-para-o-giuseppe.md`.
+
+## Pendências fora dos vídeos
+- Vídeo de cicatrização (v14): pode postar? · Quatro perguntas do Arquiteto (principal: aprovar a triagem) · Preceptor: 36 dias sem uso, formato mais leve? · T&E: abrir os três laudos já indicados na conversa.
