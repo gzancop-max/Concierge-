@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | Arquivo completo: ORCIDs e banca preenchidos. O envio é pelo Portal do Aluno, com o seu login. Antes, falta a COREME confirmar a titulação dos professores, o prazo e o caminho | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
+- **TCC: entregar à Biblioteca** | Arquivo completo. Falta uma confirmação: o Prof. Edson é mestre (site da Mandic) ou já terminou o doutorado na Unicamp? O trabalho diz "Prof. Dr.". O envio é pelo Portal do Aluno, com o seu login | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **Vídeo da vesícula, versão 3** | O Editor espera a sua aprovação do vídeo e da trilha | Depois do da cicatrização
@@ -34,6 +34,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | O Prof. Edson quer publicar. Pedido ao agente do TCC: três revistas comparadas, lista dos dados a pedir e o que o CEP já cobre | Conferir em 26/12
 - **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele. Ele já respondeu: no serviço é pouco frequente e some em 2 a 3 dias; pode seguir a literatura | 7h40 de 24/12
+- **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Regra de reporte dos agentes** | Gravada: Radar e Instagram. Editor e Projeto Online já reportam, mas só gravam com o seu ok na conversa deles. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01

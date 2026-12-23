@@ -258,6 +258,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
+| 23/12 | Instagram e Editor | descobrir tendências do nicho: YouTube to Agent, last30days, TRIBE + Apify; método com o que já temos (API oficial, yt-transcricao, yt-comentarios) | aguardando |
 
 Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
 
