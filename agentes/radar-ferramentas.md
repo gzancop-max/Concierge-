@@ -13,6 +13,14 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "7 Free AI Skills Blowing Up on GitHub" (GroBaz, `bvaJrjJJYjU`, 23/12/2026) — nada a instalar; nada testado
+- **Superpowers** ✅ (métodos em uso) e **skills de documentos da Anthropic** ✅: já temos.
+- **Claude-BugHunter** (`elementalsouls/Claude-BugHunter`, MIT, ~40 mil) ⏸: procura falhas de segurança; feito para atacar sites no ar (só próprios ou autorizados), mas também revisa código próprio. **Gatilho:** antes de lançar o Projeto Online; começar pela revisão de segurança que o Claude Code já traz (`security-review`).
+- **last30days** ⏸: segue não recomendado. Reddit e Hacker News funcionam sem login; reaproveita chaves já existentes no computador e envia trechos a um serviço de ordenação.
+- **CLI-Anything** (`HKUDS/CLI-Anything`, Apache-2.0) 🔽: faz a IA comandar programas como o Blender. Sem uso hoje.
+- **Lemo Opuscar** (`lemomo-ai/lemo-opuscar`, licença não identificada) ⏸: 99 estilos de vídeo feitos em código, com demonstração. Serve de **vitrine** para o Giuseppe apontar um estilo; não copiar o código sem ver a licença.
+- **ffmpeg-skill** (`kajisho5/ffmpeg-skill`, MIT) 🔽: cortes, legendas e formatos no próprio computador. O Editor já tem motor próprio.
+
 ### "5 free courses that turn you into an AI engineer" (`F0qTkznRKLE`, 23/12/2026) — cursos bons, fora do momento dele
 - Google (Machine Learning Crash Course), Harvard (CS50 AI com Python), MIT (Introduction to Deep Learning), Hugging Face (LLM e AI Agents). Instituições sérias; conteúdo não revisado por mim. "Virar engenheiro de IA" com cinco cursos é exagero.
 - **Para o Giuseppe:** 🔽 agora. São cursos de programação, longos, e ele já usa IA sem precisar disso. Se tiver curiosidade, começar só pelo do Google.
