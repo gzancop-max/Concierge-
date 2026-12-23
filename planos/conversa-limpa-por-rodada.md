@@ -35,3 +35,8 @@ Ele não quer só lista de compras: a ideia é o Radar **descobrir sozinho** ofe
 **Proposta (aguardando ok):** script simples lê os canais; filtro barato corta o ruído; só o que sobra tem preço histórico, loja e link conferidos; busca mais ampla (casa, tecnologia, dia a dia), com medicina à parte; sem voto nem painel obrigatório; aviso só do que for excelente, silêncio nos outros dias; lista do que ele quer fica opcional. Continua proibido driblar bloqueio. Teste de 2 semanas; se não trouxer nada que ele ache bom, encerrar.
 
 **Retorno do Radar (23/12, 16:06 UTC):** ESTADO.md criado e memória limpa (188 → 117 linhas, commit 4475454). Não mexeu no CLAUDE.md nem nas rotinas: exige ok do Giuseppe na conversa dele, não repassado por mim. Respeitar. Rotina antiga segue ligada; a caçada de 24/12 roda na conversa antiga, então **não há teste em 24/12**. Aguardar a decisão sobre a reforma e fazer tudo de uma vez.
+
+## 23/12, 13h20: Radar aplicado (ok direto do Giuseppe)
+- Commit 290248b em `claude/sweet-clarke-c0047y`. Rotina nova `trig_01APn9aG9vCUWspopyb7h3p4` (6:36, conversa nova). Antiga `trig_01WajtiBT23JYiPkDq7wpSTZ` desligada, sem apagar.
+- **Atenção:** a rotina nova nasce sem o repositório; o texto manda anexar. Rodada de verificação disparada em 23/12. Se travar, o Giuseppe precisa incluir o repositório na página da rotina, ou eu volto à antiga.
+- Aviso ao Giuseppe: ler `memoria/teste-canais.md` às 7:40 e procurar `AVISAR:`. Resultado final em 06/01/2027.

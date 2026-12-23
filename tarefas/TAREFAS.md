@@ -27,14 +27,14 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Conectores sem uso** | Desligar Bright Data, HyperFrames e Higgsfield. Só você consegue, nas configurações | Economia pequena
 - **Quedas de luz no computador** | Quer que eu prepare o passo a passo para ele religar sozinho? | Oferecido em 19/12
 - **Estilo dos seus vídeos** | Tem um Reel cuja edição você ache ideal? O Editor usa como modelo | Sem pressa
-- **Jogo** | O teste "Lumi e o Farol Apagado" está pronto. Ficou a sua ideia de jogo para você me contar | Sem pressa
+- **Jogo** | Repositório próprio pedido em 23/12: falta você confirmar no formulário. Depois me conta a ideia. O teste "Lumi e o Farol Apagado" está pronto para você ver | Quando quiser
 - **Trabalho dos agentes fora da versão principal no GitHub** | Posso juntar o meu e o dos outros? Hoje fica em cópias separadas | Conversar com calma
 - **Agente de receitas (Memed)** | Quer continuar? Eu preparo e você assina | Quando quiser
 - **WhatsApp na nuvem** | Combinado: só se o computador ficar inacessível e for urgente | Parado de propósito
 - **Miudezas** | Conta PJ do Inter pede atualização cadastral (conferir no aplicativo); robô "renovaqui" do Botmaker ainda serve?; tem um Android parado?; quer uma IA reserva se o Claude cair? | Baixa
 
 ## Minhas: o que eu estou devendo
-- **Reforma do Radar** | Ler canais abertos, conferir preço e loja, avisar só o excelente | Em andamento, 23/12
+- **Radar: conferir a primeira rodada** | Ver se a conversa nova abriu no lugar certo e se a leitura funcionou | Rodada das 16:20 e 24/12, 7:40
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
@@ -49,6 +49,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | Radar reformado: canais abertos, conferência de preço, conversa nova por dia; rotina antiga desligada
 - 23/12 | Bio do Instagram: conferi e já está com o seu CRM
 - 23/12 | Mensagem ao professor Marcelo enviada
 - 23/12 | Pendências do Duet trazidas para cá; resumo de segunda dele desligado
