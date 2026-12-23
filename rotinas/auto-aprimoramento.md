@@ -19,6 +19,7 @@ Uma linha por aprendizado em `memoria/aprendizados.md`: `data — observação �
 - Memória, tarefas, painel, tom, critérios de contato dentro dos limites do pulso: ajuste direto.
 - Rotinas, constituição, horários: commit numa branch + PR, explicado no próximo contato. (Enquanto o PR inicial não for mesclado, trabalhe na branch dele.)
 - No máximo **1 mudança estrutural por dia**, para dar para medir o efeito.
+- **Testar antes e depois** (23/12): antes de adotar uma mudança de método, dizer o que deve melhorar e como vou medir; quando der, repetir a mesma tarefa com e sem a mudança. Sem melhora, reverter. Só para o que vale o custo.
 
 ## 4. Proibido
 - Aumentar a própria autonomia ou rebaixar algo do nível C.

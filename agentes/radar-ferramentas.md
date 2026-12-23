@@ -13,6 +13,20 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### Harness² ("O Harness do Google ... se autoaprimora", `lTeXpOArIAI`, 23/12/2026) — ✅ a ideia, ⏸ a ferramenta
+- `google-research/harness2` (Apache-2.0, ~33 mil). Código de pesquisa do Google (arXiv 2610.14224), não produto. Não testado.
+- **Como funciona:** roda a tarefa, propõe mudança nas instruções, roda de novo com ela, compara e só fica com o que melhorou. Ganho relatado pelos autores: até 11,8 pontos em testes próprios.
+- **Contra:** várias execuções por tarefa, portanto mais gasto; compara sem gabarito, e os autores dizem que isso não garante acerto. Testado com OpenCode e Codex; não confirmei o Claude Code.
+- **Aproveitado:** regra "testar antes e depois" em `rotinas/auto-aprimoramento.md`.
+
+### Graphify ("The CEO of Anthropic is furious", `c2_61Epl48A`, 23/12/2026) — ⏸ promessa exagerada
+- `Graphify-Labs/graphify` (Apache-2.0, ~164 mil). Faz um mapa do código para o Claude não reler tudo. Não testado.
+- **"50 vezes menos" é por pergunta, contra ler tudo.** Em sessões reais, testes independentes acharam 113 mil contra 120 mil tokens (Medium) e nenhuma economia grande (Kubeblogs). A história do CEO e dos cancelamentos não tem fonte no vídeo.
+- Nossos projetos são pequenos ou estão pausados. Reavaliar se o Projeto Online crescer muito.
+
+### "5 repositórios pra criar sites com cara de design" (Rei do Prompt, `VaFRESOlCiY`, 23/12/2026) — nada novo a instalar
+- **Frontend Design**, **UI UX Pro Max** e **Agent Browser**: já avaliados. **Stitch Skills** (`google-labs-code/stitch-skills`, Apache-2.0): gera telas pelo Stitch, do Google (outro serviço). **Astryx** (`meta/astryx`, MIT, ~37 mil): peças prontas de tela, da Meta. ⏸ O Projeto Online já tem guia visual próprio; útil só num projeto novo.
+
 ### HyperFrames + Reanimate ("ensina qualquer estilo de edição", Heitmann Highlights, `DQ39YCPJ7-k`, 23/12/2026) — ⏸ o Editor já conhece
 - **HyperFrames**: testado e descartado pelo Editor (mais lento, sem imagem melhor). **Reanimate** (`NiazMorshed2007/reanimate`, MIT, ~4 mil): copia uma animação de referência e mede a diferença quadro a quadro. O Editor leu e guardou para quando o Giuseppe aprovar uma **animação-modelo**.
 - Aprender estilo, sim; copiar a peça de outro criador, não.

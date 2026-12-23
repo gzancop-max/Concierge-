@@ -14,3 +14,5 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
   - Aprovar primeiro o corte e um storyboard de **imagens paradas**, cena por cena; só depois renderizar. Cada cena vira um clipe separado: mudou uma, refaz só ela.
 
 **O que mudou:** no radar e na pauta, passei a corrigir a entrada antiga em vez de somar outra. Recomendei: enxugar instruções (TCC), storyboard e cenas separadas (Editor).
+- **Harness², do Google** (`lTeXpOArIAI` e resumo do artigo): melhorar por comparação, a mesma tarefa com e sem a mudança. **Mudou:** nova regra no autoaprimoramento.
+- **Economia de tokens anunciada** costuma ser "por pergunta contra ler tudo". Perguntar sempre pela sessão inteira (Graphify, `c2_61Epl48A`).
