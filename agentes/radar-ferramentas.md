@@ -13,6 +13,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "Claude users get five web-building tools" (`ip-XGJNWt20`, 23/12/2026) — nada a adotar
+Avaliado pela fala e descrição; repositórios não conferidos, nada testado.
+- **Manus** 🔽: outro agente que cria site a partir de um pedido; serviço externo, repete o Claude Code. Nada de paciente lá.
+- **Motion** (já no radar) e **Anime.js** 🔽: animação de site. O Editor já decidiu não trocar de motor.
+- **Coconut UI** (nome como dito no vídeo; não conferi) 🔽: componentes prontos. O Projeto Online tem guia próprio.
+- **"Backlit UI"** (grafia do vídeo; não conferi) ⏸: gráficos prontos para painel. Lembrar se o Projeto Online precisar de painel com gráfico.
+
 ### "5 ferramentas grátis pro seu Claude Code" (Mateus Curta IA, `5r6jh5Amqoc`, 23/12/2026)
 - **MarkItDown** (`microsoft/markitdown`, MIT) ✅ **testada**: converte PDF, Word e Excel em texto com tabela. Versão 0.1.10, arquivos fictícios: 3 de 3 certos; o `pdftotext -layout` também acertou o PDF. Não testei escaneado nem laudo real. Mais útil em Word, Excel e PowerPoint.
 - **Superpowers** ✅ (métodos em uso) e **Graphify** ⏸: já avaliados. **OmniRoute** (`cheaper-inference/OmniRoute`, MIT) ❌: mesmo caso do FreeLLMAPI. **Chrome DevTools MCP** (`ChromeDevTools/chrome-devtools-mcp`, do Google) ⏸: bom para investigar defeito em página; já temos Playwright. Nunca ligado ao Chrome com os logins dele.
