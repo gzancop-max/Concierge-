@@ -23,6 +23,13 @@
 ## Medir (domingo)
 Quantos vídeos viraram mudança real? Se em duas semanas forem menos de 1 em 5, trocar temas e fontes ou diminuir o ritmo.
 
+## Escopo (Giuseppe, 23/12/2026) — prevalece sobre a lista de temas
+Os temas que ele citou são exemplos, não limite. Eu escolho canais, professores e assuntos pelo que for útil para:
+1. **Meu trabalho**: gerir e melhorar os outros agentes.
+2. **Ensinar os agentes**: assuntos da área de cada um. Levo como recomendação; o agente decide. Conteúdo médico continua só por diretriz ou artigo.
+3. **Ajudar o Giuseppe**: o que for bom eu saber para facilitar a vida dele.
+Manter uma lista curta de canais confiáveis, com o motivo, e tirar os que só trazem propaganda.
+
 ## O que anotar de cada vídeo
 Ideias, recomendações práticas e livros, sites ou ferramentas citados. Só o que servir para nós.
 

@@ -32,3 +32,9 @@ Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**
 
 ## Pendências fora dos vídeos
 - Vídeo de cicatrização (v14): pode postar? · Quatro perguntas do Arquiteto (principal: aprovar a triagem) · Preceptor: 36 dias sem uso, formato mais leve? · T&E: abrir os três laudos já indicados na conversa.
+
+## Conversa por voz, 23/12 (transcrição não conferida; confirmar antes de agir)
+- OpenWhispr: parece não precisar, porque já dita para mim (?).
+- Jogos: tem vontade de fazer um em algum momento (?).
+- Limite do Claude: geralmente sobra, e ele quer usar mais para produzir mais (?).
+- Canal ou professor do YouTube: **respondido por escrito**, eu escolho (ver `rotinas/estudo-youtube.md`).
