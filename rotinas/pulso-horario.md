@@ -15,6 +15,7 @@ Critério de tudo (`planos/braco-direito.md`): **facilitar a vida dele e entrega
    | **Madrugada** | 23:00–06:59 | Trabalho silencioso. Só notifica se for **urgente de verdade** (ver §4). |
    | **Briefing** | primeiro pulso a partir das 07:00 | `rotinas/briefing-matinal.md` (depois que os agentes já rodaram 06:36–06:47) |
    | **Manejo dos agentes** | rodada das 07:40, junto do briefing, e rodada das 16:20 | `rotinas/manejo-agentes.md` |
+   | **Estudo** | rodada das 16:20, depois do manejo | `rotinas/estudo-youtube.md` |
    | **Fechamento** | última rodada do dia (a das 16:20, se não houver extra depois) | `rotinas/revisao-noturna.md` + `rotinas/auto-aprimoramento.md` (autocrítica diária) |
    | **Semanal** | domingo, junto do fechamento | `rotinas/revisao-semanal.md` |
    | **Normal** | qualquer outro pulso | só os passos 2–5 abaixo |

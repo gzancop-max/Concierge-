@@ -32,6 +32,7 @@
 - Isso substitui o "cada envio precisa de GO" que eu tinha anotado. Repassar a todos os agentes.
 
 ## 2026-12-23 — Ferramentas para os agentes (Giuseppe)
+- **Estudar YouTube sozinho todo dia** e melhorar a frota com isso (`rotinas/estudo-youtube.md`). Em dúvida, pedir a opinião dele. Trazer **oportunidades de monetizar** (`planos/oportunidades.md`).
 - **Quando ele manda vídeos em sequência, nem sempre consegue ler na hora.** Responder em poucas linhas, juntar tudo em `planos/pauta-ferramentas-2026-12-23.md` e apresentar quando ele pedir. O que eu achar que ajuda, **implementar direto**, dentro dos limites abaixo.
 - **Vídeos também podem ser para ELE** (outras IAs, programas, coisas que só ele pode adotar). Avaliar, dizer se recomendo e listar em `agentes/ferramentas-para-o-giuseppe.md`. Resumo + minha opinião + a dele = decisão conjunta.
 - **Pode instalar e testar no PC-PEPE** (autorizado por ele): programa útil para as IAs pode ser baixado direto, e dúvida pode virar um pequeno teste, no PC ou no container. Limites que mantenho: grátis, fonte oficial, dá para desinstalar, sem dado de paciente. **Perguntar antes** se custar dinheiro, pedir conta/login, mexer em segurança, abrir o PC à internet ou pesar na máquina. Sempre registrar o que foi instalado e avisar. Não vale para o notebook.
