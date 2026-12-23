@@ -13,6 +13,20 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### TokenEconomizer, da Microsoft ("Plugin grátis corta o gasto do seu agente", Rômulo Medeiros, `w-5vfj5Lpas`, 23/12/2026) — 👍 candidata séria, testar com cuidado
+- `microsoft/TokenEconomizer` (MIT, ~9,7 mil; Microsoft Research). Lê conversas passadas do projeto, guarda atalhos do que funcionou, bloqueia ferramentas nunca usadas e avisa quando o agente fica preso em repetição.
+- **Economia medida pelos autores:** 18 a 31% em 277 tarefas de **programação** (o vídeo fala em 40%). Fora de programação: não informado. Não testado por nós.
+- **Cuidados:** só funciona em versões específicas do Claude Code (README: 2.1.300 a 2.1.329); guarda tudo em `~/.tokeneconomizer`, que some quando o container da nuvem é reciclado; pode bloquear ferramenta rara, mas necessária. Diz não enviar dados, salvo se a pessoa escolher compartilhar. Lê conversas: **não usar onde há dado de paciente**.
+- **Uso:** projeto de programação no PC, com teste antes e depois. Hoje nenhum agente trabalha assim.
+- **Já aproveitável sem instalar:** cortar conectores e plugins sem uso (ver pauta).
+
+### Fabric / Extract Wisdom (Andrew Peters, `gScrQCogiDM`, 23/12/2026) — ✅ a ideia
+- `danielmiessler/Fabric`: coleção de pedidos prontos. O "Extract Wisdom" tira de um vídeo ou podcast ideias, citações, recomendações e livros ou ferramentas citados. Funciona sem instalar.
+- **Aproveitado:** o estudo diário passa a anotar também o que foi citado no vídeo. Para o Giuseppe: ele pode mandar um podcast longo e receber só o que importa.
+
+### "5 melhores APIs para criar apps" (Jonathan Acuña, `Gl6YI_ygpS4`, 23/12/2026) — nada a adotar
+- **Cloudflare** ✅ já no radar (hospedagem e domínio). **FAL** 🔽 (avatar e vídeo, pago por uso). **"Ravana"/"Revana"** e **"Xerneo"/"Xerno"** (grafias do vídeo; não conferi) 🔽: imagem e vídeo; postagens, anúncios e WhatsApp automáticos. Mensagem automática a terceiros não combina com nossas regras.
+
 ### "7 Free AI Skills Blowing Up on GitHub" (GroBaz, `bvaJrjJJYjU`, 23/12/2026) — nada a instalar; nada testado
 - **Superpowers** ✅ (métodos em uso) e **skills de documentos da Anthropic** ✅: já temos.
 - **Claude-BugHunter** (`elementalsouls/Claude-BugHunter`, MIT, ~40 mil) ⏸: procura falhas de segurança; feito para atacar sites no ar (só próprios ou autorizados), mas também revisa código próprio. **Gatilho:** antes de lançar o Projeto Online; começar pela revisão de segurança que o Claude Code já traz (`security-review`).

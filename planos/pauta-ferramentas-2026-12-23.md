@@ -17,6 +17,8 @@ Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**
 - **Oportunidades de renda** (`planos/oportunidades.md`): começar por testar a Papelada Cirúrgica com 3 a 5 colegas? Ele aceita?
 - **Estilo de vídeo** (`DQ39YCPJ7-k`): tem algum Reel cuja edição ele ache ideal? Com o link, o Editor usa como modelo de ritmo e animação. Se não tiver, mostrar 3 ou 4 estilos da vitrine Lemo Opuscar (`bvaJrjJJYjU`) para ele escolher.
 - **Jogos:** mandou dois vídeos (`rIWmppww07s`, `t13A2XFGoOc`). Tem vontade de criar um jogo ou foi curiosidade?
+- **Desligar conectores e plugins sem uso** (economia de limite, ideia do `w-5vfj5Lpas`): na minha sessão aparecem HeyGen, HyperFrames, Higgsfield, Bright Data e os de escritório (Asana, Jira, ClickUp, Slack...). Antes: perguntar ao Editor e ao Radar o que ainda usam. Quem desliga é ele, nas configurações.
+- **TokenEconomizer:** testar num projeto de programação no PC, com medição antes e depois?
 
 ## Já em uso pelos agentes
 - Arquiteto: Web Interface Guidelines (3 defeitos corrigidos), método do Ponytail. Secretário: métodos do Superpowers.
