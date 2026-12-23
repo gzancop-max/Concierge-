@@ -32,6 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
+- **Editor: trabalho enquanto espera** | Pedido em 23/12: frase nova para a abertura da vesícula, três vídeos de referência e temas do próximo vídeo, com um roteiro. Conferir antes de levar a ele | 7h40 de 24/12
 - **Regra de reporte dos agentes** | Gravada: Radar e Instagram. Editor e Projeto Online já reportam, mas só gravam com o seu ok na conversa deles. Falta confirmar TCC e T&E. Preceptor, Papelada e Memed: quando voltarem | 16:20 de hoje
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
