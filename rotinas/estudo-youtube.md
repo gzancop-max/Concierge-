@@ -30,6 +30,10 @@ Os temas que ele citou são exemplos, não limite. Eu escolho canais, professore
 3. **Ajudar o Giuseppe**: o que for bom eu saber para facilitar a vida dele.
 Manter uma lista curta de canais confiáveis, com o motivo, e tirar os que só trazem propaganda.
 
+## Sempre ler os comentários (Giuseppe, 23/12/2026)
+Em todo vídeo, dele ou achado por mim: descrição inteira, comentário fixado e relatos de quem usou (`yt-comentarios.mjs`). Se o vídeo não der o nome, procurar no GitHub pela descrição antes de dizer que não achei.
+**Pendente (rodada das 16h20 de 23/12):** passar os comentários dos vídeos de hoje que ficaram sem projeto confirmado.
+
 ## O que anotar de cada vídeo
 Ideias, recomendações práticas e livros, sites ou ferramentas citados. Só o que servir para nós.
 

@@ -41,7 +41,7 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 - **Para mim:** o de agentes da Hugging Face entra na fila do estudo diário.
 
 ### VC Fundraising Toolkit ("mina de ouro para fundadores", `BFeWtKx9MsI`, 23/12/2026) — ⏸ sem uso agora
-- Cinco agentes para **buscar investidor**: nota da ideia em 11 critérios, apresentação de 10 slides e ensaio de perguntas difíceis. Avaliado só pela fala e descrição; não testado.
+- **Projeto encontrado (nome, 5 agentes, 11 critérios e nota até 55 conferem):** `tjboudreaux/cc-skills-vc-fundraising` (MIT, 153 estrelas, parado desde 03/2026). Cinco agentes para **buscar investidor**: nota da ideia em 11 critérios, apresentação de 10 slides e ensaio de perguntas difíceis. Avaliado só pela fala e descrição; não testado.
 - "Captar US$ 2 milhões" é chamariz: a ferramenta prepara a conversa, não traz o dinheiro. O canal também divulga curso próprio.
 - **Uso:** nossas ideias pedem primeiros clientes, não investidor. O ensaio de perguntas difíceis dá para fazer com um pedido simples ao Claude.
 
@@ -67,11 +67,13 @@ Avaliado pela fala e descrição; repositórios não conferidos, nada testado.
 ### Ponytail, segundo vídeo (Owen Meridian, `vEYNZ1TAjw8`, 23/12/2026) — ✅ já em uso
 - O Arquiteto adotou o método, sem plugin. Os números (45% menos texto, 26% menos custo) são do próprio projeto.
 
-### 77 habilidades para criar jogos (`t13A2XFGoOc`, 23/12/2026) — ⏸ sem projeto de jogo
-- Segundo vídeo dele sobre jogos (o outro: `rIWmppww07s`). Repositório não citado. "Jogo completo e publicado" é exagero. Perguntar se ele tem vontade de fazer um.
+### Awesome Gamedev Agent Skills ("77 habilidades para criar jogos", Nick Automates, `t13A2XFGoOc`, 23/12/2026) — 👍 a escolhida para quando ele quiser fazer um jogo
+- **Confirmado pelo comentário fixado:** `gamedev-skills/awesome-gamedev-agent-skills` (Apache-2.0, ~17,6 mil; hoje 82 habilidades). Não testado.
+- Escolhe sozinha as instruções conforme o motor do jogo (Godot, Unity, Unreal, Phaser, three.js, Roblox e outros). Tem movimento de personagem, plataforma, arte e publicação em itch.io e Steam. São arquivos de texto.
+- "Jogo completo com um plugin" é exagero. **Primeiro passo sugerido:** um jogo pequeno de navegador, sem instalar motor pesado (o C: do PC-PEPE tem pouco espaço).
 
 ### FreeLLMAPI ("7 BILHÕES de tokens GRÁTIS por mês no Claude Code", Gabriel Adamuchi, `ieUtKHtwC5w`, 23/12/2026) — ❌ para a frota
-- `tashfeenahmed/freellmapi` (MIT, ~68 mil; nome deduzido da fala, confere com a descrição). Junta as cotas grátis de dezenas de serviços e troca de modelo quando uma acaba. Não testado. Não é mais Claude: são **outros modelos**, com qualidade que varia no meio da tarefa.
+- `tashfeenahmed/freellmapi` (MIT, ~68 mil; nome deduzido da fala, confere com a descrição). Junta as cotas grátis de dezenas de serviços e troca de modelo quando uma acaba. Um usuário comentou no vídeo que, para ele, a troca **não** é automática. Não testado. Não é mais Claude: são **outros modelos**, com qualidade que varia no meio da tarefa.
 - O próprio projeto diz "só para experimento pessoal". Exige conta e chave em cada serviço; alguns proíbem o uso (relato dos próprios repositórios).
 - Vários serviços grátis podem guardar ou treinar com o que é enviado (fontes secundárias). **Nunca** com paciente, voluntário, TCC, senhas ou WhatsApp.
 - Plano B se o Claude cair: ver OpenCode, com um serviço só e termos conferidos.
