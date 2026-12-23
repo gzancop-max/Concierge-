@@ -14,6 +14,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 **Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
+### "5 repos gratuitos para jogos estilo AAA na Godot" (Rakhul Karthick, `IGR4td9NGho`, 23/12/2026) — ⏸ fora do nosso jogo; Effekseer de reserva
+- Jolt Physics (MIT, 13,5 mil), Terrain3D (MIT, 5,5 mil), Voxel Tools (MIT, 4,5 mil), Effekseer (MIT, 2,8 mil), Recast Navigation (Zlib, 8,9 mil). Existem e são livres; não testados. Segundo a descrição, o Jolt já é o padrão da Godot desde a 4.6.
+- "AAA" é chamariz: são peças de motor (física, terreno, multidão). Arte, animação e design continuam por fazer.
+- **Triagem:** o jogo é 2D numa bancada, em Phaser; terreno, escavação e multidão não têm uso. Trocar de motor agora seria perda. **Effekseer** tem versão web (`EffekseerForWebGL`, MIT, 146 estrelas): **gatilho** = as partículas do Phaser não bastarem para poeira, faísca e luz. Compatibilidade com o Phaser não verificada.
+
 ### Reverse API Engineer ("transforma qualquer site em uma API", Andi AI, `IhODV7OhvCw`, 23/12/2026) — ⏸ só para site público que permita
 - `kalil0321/reverse-api-engineer` (MIT, ~8,4 mil estrelas, ativo). Navega no site, grava o tráfego e a IA escreve um programa que conversa direto com o servidor dele. Avaliado pelo README; **não testado**.
 - **Cuidados:** o modo padrão usa o Chrome real, com as sessões logadas; a gravação do tráfego pode conter dados de login. "De graça" não inclui o uso do modelo de IA. "Não quebra quando o site muda" não está no trecho do README que li: vale para mudança de aparência, não para mudança no servidor (inferência minha).
