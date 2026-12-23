@@ -258,7 +258,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
-| 23/12 | Instagram e Editor | descobrir tendências do nicho: YouTube to Agent, last30days, TRIBE + Apify; método com o que já temos (API oficial, yt-transcricao, yt-comentarios) | aguardando |
+| 23/12 | Instagram e Editor | descobrir tendências do nicho: YouTube to Agent, last30days, TRIBE + Apify; método com o que já temos (API oficial, yt-transcricao, yt-comentarios) | Instagram (23/12): **vai fazer** com o que já temos, no relatório de segunda, a partir de 28/12; não instala nada. Editor: aguardando |
 | 23/12 | Editor de vídeo | YouTube to Agent (estudar referências); Lemo Opuscar (vitrine de estilos) | aguardando |
 | 23/12 | Arquiteto do Projeto Online | 3 itens do Impeccable no checklist; Claude-BugHunter; Chatwoot; Search Console | aguardando |
 | 23/12 | Secretário T&E | modelo de IA local (Magnitude ou Ollama) para tirar identificação de laudo, só avaliação | aguardando |
