@@ -14,6 +14,14 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 **Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
+### Kaggle ("O Google tá dando computador de graça", Alysson AI, `kNkVtv-g62M`, 23/12/2026) — ⏸ reserva para o jogo
+- Real: notebooks no navegador com P100 ou 2x T4. Cota **relatada** de ~30 h por semana, variável; limite por sessão divergente nas fontes (9 ou 12 h). Exige conta e celular confirmado. Documentação oficial não aberta.
+- **Triagem:** Jogo: útil, porque o PC-PEPE só tem 18 GB livres e o gerador de imagem local pede uns 20 GB. A placa do PC é boa; o que falta é disco. **Gatilho:** etapa dos personagens. Conta nova é dele (nível C). Editor: reserva, sem rosto de terceiros. TCC, T&E e Papelada: não, por causa de dado de paciente.
+
+### Build Partner ("Turn Your Old Claude Chats Into New Skills", Sebastian Hardy, `JyxSoQjV78o`, 23/12/2026) — ❌ o plugin; ✅ a ideia
+- Lê conversas antigas, aponta erros repetidos e cria skills. **Não achei o plugin** no GitHub nem na busca; o link só vem por comentário ("mining"), típico de captação de contato. Um comentário aponta o `/insights`, que já vem no Claude Code.
+- **Triagem:** nada a instalar. As conversas têm dado pessoal: não entregar a plugin desconhecido. A autocrítica diária já faz isso; na revisão de domingo, contar também **pedido repetido 2 vezes vira script**.
+
 ### Awesome Gamedev Agent Skills: TESTADO em 23/12, continua SIM (quando ele quiser um jogo)
 Jogo "Lumi e o Farol Apagado" (`painel/jogo/lumi.html`): robô venceu e perdeu por teclado e toque, sem erros. Bastam `router`, o gênero (ex.: `platformer`), `level-design` e `web-game-playtest`; exemplos quase todos em Godot/Unity, código escrito pelo Claude. Sem comparação com versão sem skills. Diversão e dificuldade: só ele pode dizer.
 
