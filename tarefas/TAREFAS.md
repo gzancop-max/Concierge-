@@ -1,69 +1,63 @@
-# Tarefas
-- [ ] **TCC — aguardando você (rascunhos prontos no Gmail):** enviar o ofício ao HMMG e a v16b ao Prof. Edson; ligar o PC para a análise do plano B. (estado do agente TCC em 29/11)
+# Pendências (Giuseppe e Concierge)
 
-Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuário | concierge | agente:<nome>) — nível (A/B/C)`
+Fonte única da verdade. **Antes de responder "o que mais temos para falar?", ler este arquivo inteiro.** Nunca dizer "nada" com item aberto na primeira ou na segunda seção.
+- Assunto que surge na conversa e não se resolve entra aqui na hora, mesmo se ele só disse "depois a gente vê".
+- Pergunta minha sem resposta continua aberta até ele responder ou o fato mudar.
+- Feito sai da seção e vai para "Feito", com a data. A página que ele vê sai deste arquivo: `python3 painel/gerar_pendencias.py`.
+- Formato: `- **Título** | detalhe | prazo ou situação`. O que valia até 23/12 está em `tarefas/arquivo-ate-2026-12-23.md`.
 
-## 🔴 Precisa do usuário
-### Trazidas do Claude Duet em 23/12/2026 (só o resumo de segunda foi pausado)
-- [ ] Desligar o resumo da manhã e as checagens do Duet: claude.ai/messages no navegador do computador, Configurações > Notificações, Morning brief e Check-ins — usuário
-- [ ] 🔥 TCC, versão final (aprovado em 16/12, sem correções no texto): passar ORCID dele e do Prof. Edson; nomes, titulação e instituição dos 2 da banca; enviar o rascunho à COREME sobre prazo e forma (Gmail). A Biblioteca leva 15 dias úteis (dado do Duet). 23/12: a COREME enviou o Termo de Concordância; anexar à versão final e entregar à Biblioteca (sem data no e-mail). Na rodada das 16:20, conferir se o agente do TCC já viu — usuário — C
-- [ ] TCC: decidir com o Prof. Edson se e como responder às recomendações do CEP do HMMG (tarefa T31 do agente, prazo marcado 23/12) — usuário — C
-- [ ] Robótica: COREME liberou em 17/12, mas a janela ia até 18/12; pedir novas datas ao laboratório pelo WhatsApp do e-mail. Confirmar antes se ele já marcou — usuário — C
-- [ ] Unimed/Tekyou: 3 das 4 perguntas sem resposta (declaração de residência, outra forma de prova, convocação depois com título e RQE). Oferecer réplica pronta — usuário — C
-- [ ] Alertas de acesso a conferir direto nos apps: Amazon e Netflix (20/12), Google em Linux (19/12), EA (18/12) — usuário — C
-- [ ] Curso de laparoscopia: módulo online aberto até o fim de janeiro, exigido para o certificado — fim de jan/2027 — usuário — C
-- [ ] Instagram: ok do Reel da cicatrização, previsto para sábado 26/12 — usuário — C
-- [ ] Secretário T&E: o Duet dizia que o acesso ao site estava parado desde 22/12; conferir na rodada das 16:20 — concierge — A
+## Suas: têm prazo ou travam algo
+- **TCC, versão final** | Faltam o seu ORCID, o do Prof. Edson e nome, título e instituição dos 2 membros da banca. A COREME mandou o termo assinado em 23/12, que vai junto com o trabalho para a Biblioteca. Pediu para eu lembrar | A Biblioteca leva 15 dias úteis; a Mandic volta em 28/12
+- **TCC, recomendações do CEP do Mário Gatti** | Decidir com o Prof. Edson se e como responder | Marcado para 23/12
+- **Instagram: vídeo da cicatrização** | A versão 14 está pronta. Falta o seu ok para postar | Previsto para sábado, 26/12
+- **Projeto Online: aprovar a triagem** | Quais remédios entram, para quem, as perguntas novas e a validade de 48 horas das respostas. É a pergunta principal das quatro do Arquiteto | O próximo passo dele depende disso
+- **T&E: abrir os três laudos indicados** | O Secretário terminou os 36 e apontou três para você abrir. A conclusão clínica é sua | Desde 23/12
+- **Unimed: insistir na dúvida que sobrou** | A Tekyou respondeu só uma das quatro perguntas. Falta saber se você pode se inscrever antes de ter o título. Eu escrevo; você aprova | Inscrição até 02/02/2027, 18h
+- **Robótica: marcar a aula** | Mandei mensagem ao laboratório em 19/12 e não consegui ver se responderam. A janela original ia até 18/12 | Ver no seu WhatsApp
+- **Afya: cobrança em aberto** | Continua chegando aviso (o último em 21/12). Conferir se é real e se já foi paga: 0800 800 2392 | Desde novembro
+- **Alertas de acesso às suas contas** | Conferir nos próprios aplicativos se foi você: Google em Linux (19 e 23/12), Amazon e Netflix (20/12), EA (18/12) | Vale olhar logo
+- **Curso de laparoscopia: módulo online** | Exigido para o certificado | Até o fim de janeiro
 
-### Anteriores
-- [ ] 🔥 (desde seg 16/11) enviar o ofício ao HMMG (pronto no Gmail; escolher 2 opções no texto: login AGHU/Miatec? intervalos ou horários?) (o telefonema não é mais necessário: a Plataforma Brasil confirmou em 17/11 13:40 que o projeto foi aceito para análise) — 16/11 — usuário — C
-- [ ] TCC: defesa prevista abr/2027 no projeto, mas a residência termina 28/02/2027 — alinhar com COREME (agente prepara a melhor forma) — usuário — C
-- [ ] TCC: até 17/11 — dizer ao agente de onde vieram os números da Figura 4 / seção 6.6 (a carta ao CEP depende disso) — 17/11 — usuário — C
-- [ ] TCC: confirmar o nome do orientador — Edson Soares Bezerra (Plataforma Brasil) ou Edson Bezerra Soares (projeto)? — usuário — C
-- [ ] TCC: HMMG é coparticipante com CEP próprio — no e-mail ao HMMG, perguntar o prazo do CEP do hospital; falar com o Prof. Edson (responsável pela coparticipante) — usuário — C
-- [x] Ética: disciplina apareceu no Blackboard e ele **concluiu** (21/11). Confirmação enviada à secretaria/COREME em 21/11, a pedido dele.
-- [ ] TCC: Tabela 2 da v7 — os números são por enfermeiro ou da equipe toda? (agente achou conta que não fecha) — esta semana — usuário — C
-- [ ] Migração PC-PEPE: ainda quer, agora que o GitHub liberou a conta oficialmente (11/11)? — usuário — C
-- [ ] Afya Educação Médica: cobrança de pendência (avisos 12/11, 13/11; parcelamento 18/11; **novo aviso 03/12 — segue em aberto**) (multa/juros/restrições acadêmicas) — conferir se é real e se já foi paga; 0800 800 2392 (seg–sex 8–20h) — candidato ao resumo-ponte de domingo — usuário — C
-- [ ] TCC: responder ao agente sobre 'os dados do hospital' (conteúdo, período, origem) — cuidado ético: nada de dados de pacientes antes do CEP — amanhã — usuário — C
-- [ ] Radar e Papelada: dar o ok, na sessão de cada um, para gravarem as regras do GitHub no CLAUDE.md — usuário — C
-- [ ] TCC: aprovar o comando pendente (desde 07:43) e, de preferência, pôr a sessão do TCC em modo Auto para parar de travar — hoje — usuário — C
-- [ ] Papelada: revisar/aprovar a parte de ambulatório do ciclo 22 — esta semana — usuário — C
-- [ ] Autorizar o Concierge a sugerir à Papelada que junte as dúvidas e siga trabalhando enquanto espera (travou 4× em 2 dias, uma pergunta por vez) — usuário — C
-- [ ] Radar: decidir 2 sugestões (digital/viagens 1×/semana; lista de peças de hardware-alvo) — esta semana — usuário — C
-- [ ] Inter Empresas (PJ): pedido de atualização cadastral da empresa, para não ter o acesso impactado (e-mail de 19/11; conferir no app do Inter se o pedido é real) — baixa — usuário — C
-- [ ] Agente de prescrição (Memed + Bird ID): ele cria o repositório (ex.: `prescricao-memed`) e abre uma sessão na pasta; depois o Concierge monta o agente (modo "prepara e ele assina" ou janela de sessão do Bird ID) — quando ele quiser — usuário — C
-- [ ] Cobrar pagamento: em 14/11/2026 ele fez **1 plantão e meio na Santa Casa de Santa Bárbara**. Lembrete disparou 01/12 08:00; **sem registro de pagamento no Gmail** (procurei desde 20/10). Ele precisa conferir/cobrar — 01/12 — usuário — C
-- [ ] Botmaker: o bot 'renovaqui' (Messenger) ainda é usado? Token expirando (4º aviso em 11/11) — baixa — usuário
-- [ ] TCC: responder a folha com 10 decisões numa linha (e-mail do agente TCC de 07/11 21h) — esta semana — usuário — C
-- [ ] Confirmar se pediu aos agentes "menos pedidos de permissão" (o TCC criou uma lista de permissões fixas no próprio repositório em 07/11 e sugeriu a todos). O Concierge não ampliou a própria — só com seu ok — esta semana — usuário — C
-- [ ] TCC: conferir se o diário de campo (Pendência 5) foi anexado à Plataforma Brasil — esta semana — usuário — C
-- [ ] (Prof. Edson: o rascunho está com anexos de 09/11 — atualizar antes de enviar; o agente TCC pode atualizar) — usuário — C
-- [ ] 🔥 TCC: enviar o rascunho à COREME (data da defesa: CEP diz abr/2027, plano do agente fev/2027) — desde 08/11 — usuário — C
-- [ ] Decidir sobre os 3 PRs em rascunho dos agentes (TCC, Radar, Papelada): mesclar na `main`? — esta semana — usuário — C
-- [ ] Confirmar se a regra "nada por e-mail" vale para o agente TCC também — esta semana — usuário — C
-- [ ] Autorizar a correção do CRM no `CLAUDE.md` da Papelada (238449 → 238339) — **ele confirmou 03/12 que o correto é 238339** (bate com a Carteira do CFM); falta só o ok para editar o repo da Papelada — esta semana — usuário — C
-- [x] COREME / simuladores (VLP avançada + robótica): formulário assinado (Dr. Edson digital + Giuseppe) **enviado à COREME em 03/12** pedindo andamento da bolsa e do registro nos 2 cursos. Documentos dispensados (residente). **Aguardando a COREME confirmar o registro.** — 03/12 — concierge
+## Suas: decisões que podem esperar
+- **Liberar espaço no computador** | Posso apagar cerca de 75 GB de testes do estúdio de vídeo? E algum jogo grande pode sair (Fallout 4, Kingdom Come 2)? | O disco está quase cheio
+- **Desligar o resumo da manhã e as checagens do Duet** | Só você consegue: claude.ai/messages no computador, Configurações, Notificações | Gasta do seu limite até lá
+- **Resumo dos vídeos de ferramentas** | Você ia pedir para discutirmos ponto por ponto. A tabela está pronta | Quando quiser
+- **Papelada Cirúrgica** | Testar com 3 a 5 colegas, como possível fonte de renda? Está pausada desde 12/11 | Sua opinião
+- **Frequência do agente do TCC** | Continua rodando todo dia depois da defesa. Sugestão: reduzir quando a versão final for entregue | Depois do TCC
+- **Conectores sem uso** | Desligar Bright Data, HyperFrames e Higgsfield. Só você consegue, nas configurações | Economia pequena
+- **Quedas de luz no computador** | Quer que eu prepare o passo a passo para ele religar sozinho? | Oferecido em 19/12
+- **Estilo dos seus vídeos** | Tem um Reel cuja edição você ache ideal? O Editor usa como modelo | Sem pressa
+- **Jogo** | O teste "Lumi e o Farol Apagado" está pronto. Ficou a sua ideia de jogo para você me contar | Sem pressa
+- **Trabalho dos agentes fora da versão principal no GitHub** | Posso juntar o meu e o dos outros? Hoje fica em cópias separadas | Conversar com calma
+- **Agente de receitas (Memed)** | Quer continuar? Eu preparo e você assina | Quando quiser
+- **WhatsApp na nuvem** | Combinado: só se o computador ficar inacessível e for urgente | Parado de propósito
+- **Miudezas** | Conta PJ do Inter pede atualização cadastral (conferir no aplicativo); robô "renovaqui" do Botmaker ainda serve?; tem um Android parado?; quer uma IA reserva se o Claude cair? | Baixa
 
-## 🟡 Concierge fazendo
-- [ ] Completar `memoria/perfil.md` (rotina, plantões, sono) com perguntas graduais — contínuo — concierge — A
-- [ ] Varredura diária dos 3 agentes e consolidação do "precisa de você" de cada um no painel — contínuo — concierge — A
+## Minhas: o que eu estou devendo
+- **Reforma do Radar** | Ler canais abertos, conferir preço e loja, avisar só o excelente | Em andamento, 23/12
+- **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
+- **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
+- **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
+- **Secretário T&E** | Conferir o acesso ao site, deixar o login permanente e mover a conversa para a pasta certa. Não conferi os 36 resultados contra os laudos | Rodada das 16:20
+- **Assumir seus e-mails e prazos no lugar do Duet** | Rodadas das 7:40 e 16:20; resumo da semana às segundas | A partir de 24/12
+- **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
+- **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
+- **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
-## ⏳ Aguardando terceiros / agentes
-- [ ] COREME: **04/12 enviei e-mail pedindo que confirmem quando o cadastro na ROBÓTICA estiver efetivado** (com urgência, prazo até 18/12). Assim que confirmarem, **avisar o Giuseppe** → ele fala com a responsável do laboratório (Rúbia) p/ marcar a aula. Videolaparoscopia suspensa no semestre (manutenção). — terceiros
-- [ ] CEP do HMMG (coparticipante): **ACEITO PARA ANÁLISE em 17/11 13:40**; em 17/11 16:30 ele enviou o termo por e-mail; 19/11: o CEP pediu o termo na Plataforma Brasil e o Agente TCC anexou e **reenviou o projeto ao CEP do HMMG** (tarde de 19/11). Aguardando apreciação (reunião 14/12). Era preciso estar no sistema até 07/12 (senão ligar: (19) 3772-5894, 8–12h, cep@redemariogatti.sp.gov.br); reunião 14/12; sem aprovação até 18/12 → defesa com plano B (SIH/SUS) — terceiros
-- [x] São Leopoldo Mandic/COREME: liberar a reposição de Ética autorizada em 26/10 — cobrado 12 e 15/11; secretaria respondeu 16/11 13:07: TI resolvendo, previsão até o fim do dia — LIBERADO 17/11 08:30 — terceiros
-- [ ] Papelada: terminar o primeiro backup no Drive (2 de 5 patches enviados às 21:20) — agente:papelada
+## Esperando outras pessoas
+- **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
+- **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
-## 📥 Caixa de entrada
-_(vazio)_
-
-## ✅ Concluído (últimos 7 dias)
-- [x] Mensalidade Contabilizei paga — 2026-11-15 — usuário
-- [x] 🎉 TCC APROVADO no CEP da faculdade — Parecer 8.875.876, liberado 14/11 19h17, sem condições, sem CONEP — 2026-11-14 — agente:tcc
-- [x] Certificado digital da empresa (eCNPJ A1, 1 ano) emitido e disponível na Contabilizei — 2026-11-12 — usuário
-- [x] GitHub de volta: push do Concierge funcionou (72 commits) — 2026-11-09 — concierge
-- [x] Protocolo de backup/comunicação no Drive adotado pelos 4 agentes — 2026-11-06 — todos
-- [x] Ritmo definido: pulso horário, manejo e autocrítica diários — 2026-11-06 — usuário
-- [x] Estrutura inicial do Concierge — 2026-11-06 — concierge
-- [x] Mapeamento real dos agentes (branches, rotinas, painéis, pendências) — 2026-11-06 — concierge
+## Feito
+- 23/12 | Bio do Instagram: conferi e já está com o seu CRM
+- 23/12 | Mensagem ao professor Marcelo enviada
+- 23/12 | Pendências do Duet trazidas para cá; resumo de segunda dele desligado
+- 23/12 | Rodada diária do Preceptor pausada
+- 23/12 | Tabela de ferramentas e jogo de teste prontos
+- 23/12 | Agente do Projeto Online configurado
+- 23/12 | Secretário T&E terminou os 36 participantes
+- 20/12 | Instagram: ação de seguir contas retomada com limite menor
+- 19/12 | Plantão cobrado do Dr. Edson; dúvidas da Unimed cobradas da Tekyou
+- 16/12 | TCC aprovado na defesa
+- 14/12 | Projeto aprovado no CEP do Mário Gatti
+- 12/12 | Contrato do curso de robótica assinado

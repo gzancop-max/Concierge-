@@ -38,3 +38,8 @@
 - **Pode instalar e testar no PC-PEPE** (autorizado por ele): programa útil para as IAs pode ser baixado direto, e dúvida pode virar um pequeno teste, no PC ou no container. Limites que mantenho: grátis, fonte oficial, dá para desinstalar, sem dado de paciente. **Perguntar antes** se custar dinheiro, pedir conta/login, mexer em segurança, abrir o PC à internet ou pesar na máquina. Sempre registrar o que foi instalado e avisar. Não vale para o notebook.
 - Ferramenta útil do radar: **avisar o agente que ela existe e deixar que ele avalie**. Não mandar usar. Faz parte do manejo (`rotinas/manejo-agentes.md`, passo 10).
 - **Ritmo das minhas rodadas: eu decido** (Giuseppe, 23/12/2026). Quantas forem necessárias por dia, variando conforme a demanda; se não houver nada a resolver, não rodar. Vale para as rodadas do Concierge, não para os agendamentos dos outros agentes.
+
+## 2026-12-23 — Lista de pendências dos dois (Giuseppe)
+- **Manter uma lista com as pendências dele, as minhas e o que foi feito** (`tarefas/TAREFAS.md`), para revisar quando a gente conversa.
+- Quando ele perguntar "o que mais temos para falar?", **ler a lista antes de responder**. Ele percebeu que eu disse "nada" com assuntos abertos.
+- Pediu para ser lembrado do TCC. Sem horário definido: lembrar no resumo das 7:40 e quando a gente conversar.

@@ -26,7 +26,7 @@ Pule em silêncio o que estiver indisponível; registre no diário se uma fonte 
 - **Google Drive**: arquivos novos/alterados relevantes (TCC, documentos).
 - **Agenda**: compromissos das próximas 24 h (se o conector estiver disponível).
 - **Agentes**: `last_run` das tarefas agendadas deles (ferramenta `list_triggers`) — falhou? atrasou? Mensagens que os agentes mandaram ao Concierge; **entregas que ficaram prontas**; agente travado esperando algo.
-- **Tarefas**: prazos de `tarefas/TAREFAS.md` vencendo.
+- **Tarefas**: ler `tarefas/TAREFAS.md` inteiro; prazos vencendo; "Esperando outras pessoas" com `wa-previa.mjs` (só contatos liberados). Mudou algo: `python3 painel/gerar_pendencias.py DD/MM/AAAA` e atualizar a página.
 - **Internet**: só quando algo concreto pedir (clima em dia de deslocamento, notícia que afeta um compromisso).
 
 ## 3. Agir (nível A/B sem perguntar)
