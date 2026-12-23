@@ -29,15 +29,30 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 - **Veredito:** ✅ boa ferramenta, **fica no radar**. Uso real pra nós = **nicho de privacidade**: rodar um modelo **local** quando um dado sensível (paciente/voluntário) **não pode sair da máquina** e uma tarefa simples basta (ex.: anonimizar, parse local). **Não substitui** os agentes de nuvem (Claude), que são bem mais capazes. Hardware dele é PC Windows (PC-PEPE/NOTEBOOK-PEPE), não Mac — Magnitude roda em Windows também.
 - **Onde usaria:** se surgir caso de "processar dado sensível sem mandar pra nuvem". Teste de verdade = **instalar no PC-PEPE** e rodar um modelo pequeno — **nível C** (instala software na máquina dele) + pesado; só se ele quiser seguir esse caminho.
 
-## 2026-12-23 — Celular Android velho como "home server" grátis — 🔽 baixa prioridade pra nós
-- **Fonte:** vídeo "Turn your old Android phone into a free home server" (canal Chinese AI Master, YouTube Shorts). Metadata genérica — **não nomeia o app/método** (provavelmente Termux + Linux no Android).
+## 2026-12-23 — **[Homedroid]** Celular Android velho como "home server" grátis — 🔽 baixa prioridade pra nós
+- **Fonte:** vídeo "Turn your old Android phone into a free home server" (canal Chinese AI Master, YouTube Shorts). **Correção (mesmo dia):** a descrição completa nomeia o app: **Homedroid** (`sudiptacmd/homedroid`, GPL-3.0, ~4,7 mil ⭐, criado em 09/2026). Um APK, sem root; roda Jellyfin, Immich (fotos), Home Assistant, NAS. Pede Android 8+ (6 GB de RAM para Immich/IA local). Não testado (exige um Android).
 - **O que é:** reaproveitar um Android antigo como servidor sempre-ligado, de baixo consumo, pra rodar serviços leves.
 - **Avaliação (não assisti ao passo a passo; método exato não está na descrição):** conceito real e barato, mas **marginal pra nós** — a frota já roda na nuvem (Claude) + PC-PEPE. Um celular-servidor seria nicho: um serviço leve sempre-ligado sem manter o PC aceso (ex.: nó Tailscale, receptor de webhook, um monitor simples). Expor um celular à internet pede cuidado de segurança.
 - **Veredito:** 🔽 ideia interessante, **sem uso claro agora**. Se um dia precisarmos de uma "caixinha" barata sempre-ligada, reconsidero — e aí peço o método exato do vídeo (qual app). Não é "ferramenta" no sentido de algo que eu teste e plugue.
 
-## 2026-12-23 — "Claude Skill que acha clientes 24/7" (lead-gen/prospecção) — ⚠️❌ não recomendado p/ captar paciente
-- **Fonte:** vídeo "This Free Claude Skill Finds Clients for You 24/7" (Nick Automates, YouTube Shorts). Descrição genérica; não achei a skill exata do Nick. Existe uma **família** de skills de lead-gen pra Claude (ex.: `evaboot-labs/prospecting-skills`, "GTM Skills for Claude Code", registries tipo ClaudSkills) que pesquisam/qualificam leads e rascunham abordagem.
+## 2026-12-23 — "Claude Skill que acha clientes 24/7" (lead-gen/prospecção) — ⏸ Sellbird: talvez depois, só para empresas; ❌ para captar paciente
+- **Fonte:** vídeo "This Free Claude Skill Finds Clients for You 24/7" (Nick Automates, YouTube Shorts). **Correção (mesmo dia):** é o **Sellbird** (`ethanplusai/sellbird`, AGPL-3.0, ~12 mil ⭐). Acha **empresas** (OpenStreetMap + sites), descobre o dono e escreve **e-mail** frio, enviado da caixa do usuário **só após aprovação**. Não é DM em massa nem captação de paciente: o risco de ban do Instagram citado abaixo não se aplica a ele. Uso possível: propor parceria/serviço a clínicas e empresas (Projeto Online), com LGPD e regras do CFM conferidas antes. A citação do CFM abaixo foi escrita de memória: **verificar** no texto da Res. CFM 2.336/2023. Não instalado (pede acesso ao e-mail = nível C). Existe uma **família** de skills de lead-gen pra Claude (ex.: `evaboot-labs/prospecting-skills`, "GTM Skills for Claude Code", registries tipo ClaudSkills) que pesquisam/qualificam leads e rascunham abordagem.
 - **O que é:** skill que acha prospects, qualifica e rascunha *outreach* automaticamente, 24/7 — em geral orientada a **vendas B2B**.
 - **Avaliação (não instalei; identifiquei a categoria):** a mecânica "pesquisar + redigir abordagem personalizada" é real e útil; mas "acha clientes 24/7" é marketing de automação (qualidade varia), e são feitas pra B2B, não pra captação de paciente.
 - **⚠️ RISCO (o ponto principal, porque o Giuseppe é médico):** usar isso pra **captar pacientes** esbarra em três coisas: (1) **publicidade médica do CFM** — o Código de Ética Médica e as resoluções de publicidade vedam "angariar clientela", sensacionalismo e promessa de resultado; (2) **LGPD** — contato não solicitado / scraping de dados pessoais; (3) **ToS das plataformas** — DM/outreach em massa é spam e arrisca **ban do @pepe_coppola**. Prospecção automática de paciente é campo minado.
 - **Veredito:** ❌ **não recomendado pra captar paciente.** A mecânica (pesquisar + rascunhar mensagem **profissional** personalizada) pode servir, sim, pra **networking legítimo** — contatar SMCC, parceiros, instituições (como a mensagem ao Prof. Marcelo) — nunca pra solicitar pacientes. Se o Projeto Online precisar de marketing, o caminho certo é **conteúdo/educação dentro das regras do CFM**, não cold outreach automatizado. (Decisão de marketing é do Giuseppe = nível C.)
+
+## 2026-12-23 — OpenCode + "Nemotron 4" (Nvidia) — ⏸ talvez depois (teste inconclusivo)
+- **Fonte:** vídeo "Nvidia just killed Claude Code and Codex" (PedramAI). Título é exagero.
+- **O que é:** OpenCode (`anomalyco/opencode`, MIT, ~235 mil ⭐) é um agente de código aberto no estilo do Claude Code, que aceita vários modelos. O Nemotron é a família de modelos abertos da Nvidia.
+- **Conferido em 23/12:** **não achei nenhum "Nemotron 4"** no Hugging Face da Nvidia, na lista da API da Nvidia nem no OpenRouter. O mais novo é o **3.5** (Super VL, 1M de contexto; Lightning).
+- **Teste:** OpenCode 1.19.6 instalou no container sem erro. A tarefa (validador de CPF) com o Nemotron 3.5 Super grátis **não rodou**: "Free usage limit reached" já no 1º pedido. Qualidade do modelo **não avaliada**.
+- **Cuidado:** segundo fontes secundárias, a API grátis da Nvidia é só para avaliação e pode usar o que é enviado (**verificar** nos termos). Nunca mandar dado de paciente.
+- **Onde usaria:** plano B se o Claude ficar indisponível. Teste completo exige criar conta/chave (nível C).
+
+## 2026-12-23 — Dois vídeos de lista, nomes pendentes — 🧪
+- "Seven of the fastest growing AI tools on GitHub" (Richard Eve, `YvTZwQ05geE`): nomes só no vídeo/comentário; YouTube bloqueou a leitura.
+- "4 plugins para turbinar o Claude Code" (fabrica de software, `6leRWuaXBLY`): descrição sem os nomes.
+- Falta: print ou nomes, do Giuseppe.
+
+> **Como ler a descrição de um Short:** a tag `<meta description>` vem genérica. O texto completo está em `attributedDescription`, na página `watch?v=<id>`.
