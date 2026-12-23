@@ -14,7 +14,7 @@ def luzes_ui(k=1, r=1): luz('AREA', (-4 * r, -7 * r, 6 * r), 900 * k * r * r, (1
 
 # ---------- a sala: três camadas da mesma câmera ----------
 ARCO_X0, ARCO_X1, ARCO_Z = -3.35, .75, 2.55   # vão do guichê
-def sala(P, camada):
+def sala(P, camada, retrato=False):
     azl = mat('azl', (.008, .085, .08), (.02, .17, .15), 2, .16, 0, .04, edge=(.12, .35, .3)); azc = mat('azc', (.30, .24, .15), (.48, .40, .27), 3, .2, 0, .04, edge=(.6, .5, .35)); vinho = mat('vz', (.10, .012, .016), (.19, .03, .03), 2, .2, 0, .05, edge=(.4, .15, .1)); rej = mat('rej', (.01, .02, .03), (.02, .04, .05), 9, .9)
     y0 = 1.25; cx = (ARCO_X0 + ARCO_X1) / 2; R = (ARCO_X1 - ARCO_X0) / 2
     objs_parede = []
@@ -39,8 +39,8 @@ def sala(P, camada):
             me = bpy.data.meshes.new('mold'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('mold', me); bpy.context.scene.collection.objects.link(o); me.materials.append(P.madeira_v); m = o.modifiers.new('b', 'BEVEL'); m.width = .03; m.segments = 3; m.limit_method = 'ANGLE'
         tubo([(p[0], y0 - .30, p[1]) for p in inn[1:-1]], .022, P.latao)
         # placa sobre o arco
-        es = mat('esm', (.01, .05, .11), (.02, .09, .17), 3, .15, 0, .04, coat=1); 
-        cubo((cx, y0 - .32, ARCO_Z + 1.02), (2.7, .06, .40), es, .04); cubo((cx, y0 - .305, ARCO_Z + 1.02), (2.78, .05, .47), P.latao, .05); txt('ACHADOS E PERDIDOS', (cx, y0 - .36, ARCO_Z + 1.02), .215, mat('esc', (.8, .72, .55), (.95, .88, .7), 6, .3), 'placa')
+        es = mat('esm', (.008, .04, .09), (.014, .065, .13), 3, .62, 0, .04)   # fosco: com verniz, o reflexo do lampião apagava as letras
+        cubo((cx, y0 - .32, ARCO_Z + 1.02), (2.7, .06, .40), es, .04); cubo((cx, y0 - .305, ARCO_Z + 1.02), (2.78, .05, .47), P.latao, .05); txt('ACHADOS E PERDIDOS', (cx, y0 - .36, ARCO_Z + 1.02), .25, mat('esc', (.8, .72, .55), (.95, .88, .7), 6, .6, brilho=.30), 'placa')
         # prateleira e lampião na parede, à direita do vão
         cubo((1.32, y0 - .20, 3.02), (.05, .34, .30), P.latao, .01); tubo([(1.32, y0 - .1, 3.10), (1.32, y0 - .5, 3.32), (1.32, y0 - .72, 3.10)], .025, P.latao)
         torno([(.05, .10), (.26, -.08), (.30, -.14), (.28, -.14), (.05, .06)], mat('cup', (.02, .09, .08), (.04, .16, .14), 4, .25, 0, .05, coat=1), (1.32, y0 - .72, 3.02), 48); esf((1.32, y0 - .72, 2.86), .10, luzm((1, .52, .18), 30), (1, 1, 1.2))
@@ -68,9 +68,10 @@ def sala(P, camada):
         for k in range(-40, 40): cubo((k * .3 - 1, 7.02, 3.55), (.20, .04, .42), fer, .02)
         for x in (-5.3, -.75, 3.75):
             cil((x, 5.0, 3.35), .012, .7, P.preto); torno([(.05, .16), (.34, -.04), (.38, -.10), (.35, -.10), (.05, .10)], fer, (x, 5.0, 2.98), 40); esf((x, 5.0, 2.86), .11, luzm((1, .60, .26), 45)); luz('POINT', (x, 5.0, 2.68), 330, (1, .58, .26), .12)
-        # relógio pendurado e placa da estação
-        cil((-2.35, 4.6, 3.35), .015, .6, P.preto); cil((-2.35, 4.6, 2.62), .43, .16, P.preto, (PI / 2, 0, 0), .03); cil((-2.35, 4.51, 2.62), .37, .02, luzm((1, .86, .6), 1.7), (PI / 2, 0, 0))
-        for k in range(12): a = k * PI / 6; cubo((-2.35 + .30 * math.cos(a), 4.49, 2.62 + .30 * math.sin(a)), (.07, .01, .02), P.tinta, 0, (0, -a, 0))
+        # relógio pendurado; no retrato ele desce e vai para a direita, para a fala não o cobrir
+        rx, rz = (.15, 1.70) if retrato else (-2.35, 2.62)
+        cil((rx, 4.6, (3.65 + rz + .4) / 2), .015, 3.65 - rz - .4, P.preto); cil((rx, 4.6, rz), .43, .16, P.preto, (PI / 2, 0, 0), .03); cil((rx, 4.51, rz), .37, .02, luzm((1, .86, .6), 1.7), (PI / 2, 0, 0))
+        for k in range(12): a = k * PI / 6; cubo((rx + .30 * math.cos(a), 4.49, rz + .30 * math.sin(a)), (.07, .01, .02), P.tinta, 0, (0, -a, 0))
         # os ponteiros são desenhados pelo jogo
         # banco
         for z in (-.52, -.18, .02): cubo((.0, 5.35 + (0 if z < -.4 else .12), z), (1.9, .42 if z < -.4 else .05, .06 if z < -.4 else .14), P.madeira, .02)
@@ -97,7 +98,7 @@ def sala(P, camada):
     for o in A + B + C:
         if o not in vs and o.type != 'LIGHT': o.visible_camera = False
 def _sala(camada, retrato):
-    limpar(); P = M(); sala(P, camada)
+    limpar(); P = M(); sala(P, camada, retrato)
     if retrato: camera((.55, -6.7, 2.35), (-1.22, .6, 1.30), 37); w, h = 1000, 1240
     else: camera((2.05, -7.6, 2.55), (.42, .4, 1.22), 35); w, h = 1920, 1200
     q(w, h, 72 if camada != 'fundo' else 96, alfa=camada != 'fundo', exp=.4); render(('salav_' if retrato else 'salah_') + camada)

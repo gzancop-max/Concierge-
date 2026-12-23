@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
-import { agir, novaCampanha, objeto, vistas, marcasDe, naGrade, rotulosDe, podeSim, vencido, textoPrazo, falta, encaixar, ZULMIRA, type Estado, type Acao, type Evento, type Objeto } from '../regras/jogo.ts';
+import { agir, novaCampanha, objeto, vistas, marcasDe, naGrade, rotulosDe, podeSim, vencido, alvoCerto, textoPrazo, falta, encaixar, ZULMIRA, type Estado, type Acao, type Evento, type Objeto } from '../regras/jogo.ts';
 import { OBJETOS } from '../dados/objetos.ts';
-import { PESSOAS } from '../dados/pessoas.ts';
+import { PESSOAS, type Expr } from '../dados/pessoas.ts';
+import { Gente } from './gente.ts';
 import { ECO } from '../dados/economia.ts';
-import { ROTEIROS } from '../dados/falas.ts';
+import { ROTEIROS, FISCAL } from '../dados/falas.ts';
 import { cabe, casas, girar, BLOQUEADAS, COLS, LINS, type Lugar } from '../regras/estante.ts';
 import { dispor, type Disp } from './disposicao.ts';
 import { Papel, PONTOS, vencidoTxt, espera } from './papel.ts';
@@ -19,7 +20,7 @@ export class Balcao extends Phaser.Scene {
   private g: Record<string, any> = {}; private pecas = new Map<string, Peca>(); private vista = 0; private preco = 0; private ultimaPista = '';
   private arr: { p: Peca; dx: number; dy: number; x0: number; y0: number; moveu: boolean; vx: number; toque: boolean; orig: { l: Lugar | null } } | null = null;
   private lente = { on: false, x: 0, y: 0, t: 0, alvo: '' }; private segura: { i: number; t: number; ini: number } | null = null; private parado = 0; private semDicas = false; private pessoa: string | null = null; private feitas = new Set<string>(); private proxTrem = 9; private luz = 0; private pausado = false;
-  private ek = 1; private sol: ReturnType<Balcao['solucao']> | undefined;
+  private gente!: Gente; private sol: ReturnType<Balcao['solucao']> | undefined;
   constructor() { super('balcao'); }
 
   // ================================================================ carga
@@ -29,10 +30,10 @@ export class Balcao extends Phaser.Scene {
     const I = (n: string) => this.load.image(n, `./arte/${n}.webp`); const pre = dispor(innerWidth, innerHeight).sala.pre;
     for (const n of ['fundo', 'plat', 'parede', 'balcao']) I(`sala${pre}_${n}`);
     ['trem', 'estante', 'carrinho', 'carimbo', 'lupa', 'etiqueta', 'moeda', 'interruptor'].forEach(I); Object.keys(OBJETOS).forEach(t => I('est_' + t));
-    for (const n of ['dalva', 'otacilio', 'teodoro', 'iris']) { I(`pes_${n}_corpo`); I(`pes_${n}_cabeca`); }
+    for (const n of ['dalva', 'otacilio', 'teodoro', 'iris']) I('pes_' + n);
   }
   private carrega(nomes: string[]): Promise<void> { const n = [...new Set(nomes)].filter(x => !this.textures.exists(x)); if (!n.length) return Promise.resolve(); return new Promise(r => { n.forEach(x => this.load.image(x, `./arte/${x}.webp`)); this.load.once('complete', () => r()); this.load.start(); }); }
-  private texturasDaNoite() { const e = this.e; const o = [...e.estante, ...e.carrinho].flatMap(x => vistas(x).map(v => v.vista.img)); const p = e.fila.flatMap(v => [`pes_${v.pessoa}_corpo`, `pes_${v.pessoa}_cabeca`]); return this.carrega([...o, ...p, 'pes_zulmira_cabeca', ...(e.noite === 3 ? ['pes_anselmo_corpo', 'pes_anselmo_cabeca'] : [])]); }
+  private texturasDaNoite() { const e = this.e; const o = [...e.estante, ...e.carrinho].flatMap(x => vistas(x).map(v => v.vista.img)); const p = e.fila.map(v => 'pes_' + v.pessoa); return this.carrega([...o, ...p, 'pes_anselmo']); }
 
   // ================================================================ montagem
   create() {
@@ -42,7 +43,7 @@ export class Balcao extends Phaser.Scene {
     g.chuva = a.particles(0, 0, 'gota', { x: { min: 0, max: 100 }, y: -20, lifespan: 700, speedY: { min: 620, max: 800 }, speedX: -90, alpha: { min: .10, max: .30 }, scaleY: { min: .7, max: 1.4 }, quantity: 2, frequency: 22, rotate: 6 }).setDepth(2);
     g.plat = im(`sala${pre}_plat`, 3).setOrigin(0); g.poca = a.image(0, 0, 'brilho').setDepth(3.1).setBlendMode('ADD').setTint(0xffa54a).setAlpha(.10); g.pont = a.graphics().setDepth(3.2);
     g.vapor = a.particles(0, 0, 'fumaca', { lifespan: 5200, speedY: { min: -22, max: -8 }, speedX: { min: 5, max: 20 }, scale: { start: .4, end: 2 }, alpha: { onEmit: () => 0, onUpdate: (_p: any, _k: string, t: number) => .10 * Math.sin(t * Math.PI) }, frequency: 420, tint: 0xbfe0dc }).setDepth(3.4);
-    g.gente = a.container(0, 0).setDepth(4).setVisible(false); g.corpo = a.image(0, 0, 'pes_dalva_corpo').setOrigin(.5, 1); g.cab = a.image(0, 0, 'pes_dalva_cabeca').setOrigin(.5, .53); g.gente.add([g.corpo, g.cab]);
+    this.gente = new Gente(this); g.gente = this.gente.c; g.cab = this.gente.cab; this.p.aoVoz = q => { if (q === this.pessoa) this.gente.silaba(); };
     g.parede = im(`sala${pre}_parede`, 5).setOrigin(0); g.lamp = a.image(0, 0, 'brilho').setDepth(6).setBlendMode('ADD').setTint(0xffa448).setAlpha(.5);
     g.madeira = a.rectangle(0, 0, 10, 10, 0x140805).setOrigin(0).setDepth(6.5); g.balcao = im(`sala${pre}_balcao`, 7).setOrigin(0); g.varre = a.image(0, 0, 'brilho').setDepth(7.5).setBlendMode('ADD').setTint(0xffc27a).setAlpha(0);
     g.estante = im('estante', 8).setOrigin(0); g.casas = a.graphics().setDepth(8.5); g.carrinho = im('carrinho', 9.5).setVisible(false);
@@ -76,7 +77,7 @@ export class Balcao extends Phaser.Scene {
     g.trem.setPosition(d.w, d.trem.y).setScale(d.trem.alt / 366).setAngle(d.trem.ang); g.chuva.setPosition(0, d.barra); g.chuva.ops.x.loadConfig({ x: { min: 0, max: d.w * 1.1 } }); g.vapor.setPosition(d.cliente.x + 60, d.trem.y); g.poca.setPosition(d.relogio.x, d.relogio.y).setDisplaySize(400 * e * 1.6, 400 * e * 1.6); g.lamp.setPosition(d.lampada.x, d.lampada.y).setDisplaySize(760 * e, 760 * e);
     const m = d.estante.moldura; g.madeira.setPosition(0, m.y - 200).setSize(d.w, d.h).setVisible(d.modo === 'retrato').setY(d.sala.y + 1100 * e); g.estante.setPosition(m.x, m.y).setDisplaySize(m.w, m.h);
     g.carrinho.setDisplaySize(d.carrinho.w, d.carrinho.w * 380 / 1024); g.vinheta.setDisplaySize(d.w, d.h); g.breu.setSize(d.w, d.h); g.inter.setPosition(d.w / 2, d.h * .5).setDisplaySize(Math.min(150, d.h * .28), Math.min(150, d.h * .28)); g.claro.setPosition(d.w / 2, d.h * .5).setDisplaySize(500, 500);
-    g.car.forEach((c: any, i: number) => { const q = d.carimbo[i], t = d.tamCarimbo; c.c.setPosition(q.x, q.y + t * .40).setDisplaySize(t, t); c.s.setPosition(q.x, q.y + t * .36).setDisplaySize(t * 1.2, t * .34); c.t.setPosition(q.x, q.y + t * .43).setFontSize(d.modo === 'mesa' ? 17 * d.u : 13.5); c.t.setOrigin(.5, d.modo === 'mesa' ? 0 : 1); if (d.modo !== 'mesa') c.t.setPosition(q.x, q.y + (d.modo === 'retrato' ? 59 : 40)); });
+    g.car.forEach((c: any, i: number) => { const q = d.carimbo[i], t = d.tamCarimbo; c.c.setPosition(q.x, q.y + t * .40).setDisplaySize(t, t); c.s.setPosition(q.x, q.y + t * .36).setDisplaySize(t * 1.2, t * .34); c.t.setPosition(q.x, q.y + t * .43).setFontSize(d.modo === 'mesa' ? 17 * d.u : d.modo === 'retrato' ? 12.5 : 13.5); c.t.setOrigin(.5, d.modo === 'mesa' ? 0 : 1); if (d.modo !== 'mesa') c.t.setPosition(q.x, q.y + (d.modo === 'retrato' ? 59 : 40)); });
     this.repousaLupa(); this.poeRelogio(); for (const p of this.pecas.values()) this.assentar(p, true); if (this.pessoa) this.vestir(this.pessoa); if (this.jogando && !ja) { this.mostraObjeto(true); if (!this.ocupado) this.sincronizar(); }
   }
   private poeRelogio() { const { x, y, r } = this.d.relogio, m = this.e ? this.e.minutos : 0, g = this.g.pont; g.clear(); const h = ((22 + m / 60) % 12) / 12 * Math.PI * 2, mi = (m % 60) / 60 * Math.PI * 2; const L = (a: number, c: number, w: number) => { g.lineStyle(w, 0x1a120c, 1); g.lineBetween(x, y, x + Math.sin(a) * c, y - Math.cos(a) * c); }; L(h, r * .5, Math.max(1.6, r * .11)); L(mi, r * .76, Math.max(1.2, r * .07)); g.fillStyle(0x7a1717).fillCircle(x, y, Math.max(1.5, r * .09)); }
@@ -148,7 +149,7 @@ export class Balcao extends Phaser.Scene {
     if (e.fase === 'balcao' && e.mesa) {
       const i = this.carimboEm(x, y); if (i >= 0 && !e.mesa.carimbo) { if (i === 0 && !podeSim(e)) { this.negaCarimbo(); return; } if (i === 0 && rotulosDe(e)[0] === '') return; this.segura = { i, t: 0, ini: performance.now() }; return; }
       const et = this.g.eti; if (et.visible && Math.abs(x - et.x) < this.d.etiqueta.w * .55 && y > et.y - 6 && y < et.y + this.d.etiqueta.w * 1.7) { this.pergunta('etiqueta'); return; }
-      const L = this.d.lupa; if (this.noObjeto(x, y) || (e.mesa.item && Math.hypot(x - L.x, y - L.y) < L.r)) { this.lente.on = true; this.lente.alvo = ''; som.lupa(); this.moveLente(x, y, ptr.wasTouch); return; }
+      const L = this.d.lupa; if (this.noObjeto(x, y) || (e.mesa.item && Math.hypot(x - L.x, y - L.y) < L.r)) { this.lente.on = true; this.lente.alvo = ''; som.lupa(); this.gente.expr('desconfiado', 2200); this.moveLente(x, y, ptr.wasTouch); return; }
     }
     if (e.fase === 'carrinho' || e.fase === 'balcao') { const p = this.pecaEm(x, y); if (p) this.arr = { p, dx: p.c.x - x, dy: p.c.y - y, x0: x, y0: y, moveu: false, vx: 0, toque: ptr.wasTouch, orig: { l: this.obj(p.uid).lugar } }; }
   }
@@ -189,8 +190,8 @@ export class Balcao extends Phaser.Scene {
     if (!ja) { const p = this.pecas.get(a.o.uid)!, sc = g.obj.scaleX; g.obj.setPosition(p.c.x, p.c.y + O.tam * .2).setScale(sc * .45); this.tweens.add({ targets: g.obj, x: X, y: { value: Y, ease: 'Bounce.out' }, scale: sc, duration: 330, onComplete: () => { som.soltar(OBJETOS[a.o.tipo].material); g.po.emitParticleAt(X, O.base, 7); } }); g.eti.setAlpha(0); this.tweens.add({ targets: g.eti, alpha: 1, delay: 260, duration: 160 }); }
   }
   private poeEtiqueta(o: Objeto) {
-    const g = this.g, E = this.d.etiqueta, w = E.w, k = w / 112; g.eti.setPosition(E.x, E.y).setVisible(true).setAlpha(1); g.etiI.setDisplaySize(w, w * 1.86); const v = textoPrazo(this.e, o), y0 = k < .9 ? .52 : .60; const T = (t: Txt, s: string, y: number, f: number) => t.setText(s).setFontSize(Math.max(f, f * k)).setPosition(0, y * w).setWordWrapWidth(w * .84);
-    T(g.et1, v, y0, k < .9 ? 12.5 : 15.5).setColor(vencido(this.e, o) ? '#1d5a33' : o.prazo === this.e.noite ? '#b3200f' : '#7a1717'); T(g.et2, o.origem, y0 + g.et1.height / w + .05, k < .9 ? 11 : 13); T(g.et3, o.prometido ? 'Prometido a Celina' : o.bilhete ?? '', y0 + (g.et1.height + g.et2.height) / w + .10, k < .9 ? 14 : 19); g.tinta.setPosition(0, w * 1.12).setAlpha(0);
+    const g = this.g, E = this.d.etiqueta, w = E.w, k = w / 112; g.eti.setPosition(E.x, E.y).setVisible(true).setAlpha(1); g.etiI.setDisplaySize(w, w * 1.86); const v = textoPrazo(this.e, o), y0 = k < .9 ? .49 : .60; const T = (t: Txt, s: string, y: number, f: number) => t.setText(s).setFontSize(Math.max(f, f * k)).setPosition(0, y * w).setWordWrapWidth(w * .84);
+    T(g.et1, v, y0, k < .9 ? 12.5 : 15.5).setColor(vencido(this.e, o) ? '#1d5a33' : o.prazo === this.e.noite ? '#b3200f' : '#7a1717'); T(g.et2, o.origem, y0 + g.et1.height / w + .05, k < .9 ? 11 : 13); T(g.et3, o.prometido ? 'Prometido a Celina' : o.bilhete ?? '', y0 + (g.et1.height + g.et2.height) / w + (k < .9 ? .06 : .10), k < .9 ? 14 : 19); g.tinta.setPosition(0, w * 1.12).setAlpha(0);
   }
   private async virar(n: number) { const g = this.g; if (!this.vistaAtual() || this.ocupado) return; som.virar(); this.feitas.add('virou'); const s = g.obj.scaleY; await new Promise<void>(r => this.tweens.add({ targets: g.obj, scaleX: 0, duration: 110, ease: 'Sine.in', onComplete: () => r() })); this.vista = n; this.mostraObjeto(true); g.obj.scaleX = 0; this.tweens.add({ targets: g.obj, scaleX: g.obj.scaleY, duration: 150, ease: 'Back.out' }); void s; this.sincronizar(); }
   private moveLente(x: number, y: number, toque: boolean) {
@@ -205,9 +206,9 @@ export class Balcao extends Phaser.Scene {
     if (!e.mesa?.carimbo) { // Íris segura a sua mão no ar
       await new Promise<void>(r => this.tweens.add({ targets: c.c, y: '+=8', duration: 60, yoyo: true, repeat: 1, onComplete: () => r() })); this.volta(c, q, t); await this.tocar(ev); this.ocupado = false; this.sincronizar(); return;
     }
-    await new Promise<void>(r => this.tweens.add({ targets: c.c, y: ay, angle: 0, duration: 75, ease: 'Quad.in', onComplete: () => r() })); som.carimbo(); this.tremer(3); if (tem) { g.tinta.setText(rot).setColor(i ? '#8f1d12' : '#1f4d63').setFontSize(Math.min(26, this.d.etiqueta.w * .98 / Math.max(5, rot.length) * 1.22)).setAlpha(.9); this.tweens.add({ targets: eti, scale: { from: .93, to: 1 }, duration: 160, ease: 'Back.out' }); } g.po.emitParticleAt(ax, ay, 8); await espera(120); this.volta(c, q, t);
+    await new Promise<void>(r => this.tweens.add({ targets: c.c, y: ay, angle: 0, duration: 75, ease: 'Quad.in', onComplete: () => r() })); som.carimbo(); this.tremer(3); if (tem) { g.tinta.setText(rot).setColor(i ? '#8f1d12' : '#1f4d63').setFontSize(Math.min(26, this.d.etiqueta.w * .98 / Math.max(5, rot.length) * 1.22)).setAlpha(.9); this.tweens.add({ targets: eti, scale: { from: .93, to: 1 }, duration: 160, ease: 'Back.out' }); } g.po.emitParticleAt(ax, ay, 8); const modo = e.mesa.modo; this.gente.expr(i || modo !== 'normal' ? (modo === 'sem' ? 'neutro' : 'contrariado') : 'simpatico'); await espera(120); this.volta(c, q, t);
     this.p.recortes('', [], () => {}); this.p.acoes([]); this.p.dica(null); let desfez = false; const ms = this.p.ops.calmo ? 3200 : 2000; await new Promise<void>(r => { const T = setTimeout(r, ms); this.p.desfazer(ms, () => { desfez = true; clearTimeout(T); r(); }, this.d.modo === 'mesa' ? this.d.objeto.x : this.d.w * (this.d.modo === 'retrato' ? .25 : .3), this.d.acoes.y); }); this.p.semDesfazer();
-    if (desfez) { agir(e, { t: 'desfazer' }); g.tinta.setAlpha(0); this.ocupado = false; this.sincronizar(); return; }
+    if (desfez) { agir(e, { t: 'desfazer' }); g.tinta.setAlpha(0); this.gente.expr(this.gente.base); this.ocupado = false; this.sincronizar(); return; }
     this.ocupado = false; await this.executar({ t: 'confirmar' });
   }
   private volta(c: any, q: any, t: number) { this.tweens.add({ targets: c.c, x: q.x, y: q.y + t * .40, angle: 0, duration: 230, ease: 'Sine.inOut', onComplete: () => c.c.setDepth(14) }); }
@@ -218,9 +219,9 @@ export class Balcao extends Phaser.Scene {
     const v = this.p.visto; for (let i = 0; i < ev.length; i++) {
       const x = ev[i], depois = ev.slice(i + 1).some(k => ['fala', 'sai', 'entra', 'fase'].includes(k.t));
       switch (x.t) {
-        case 'entra': await this.entrar(x.pessoa); break;
-        case 'fala': if (x.quem === 'anselmo' && this.pessoa !== 'anselmo') await this.entrar('anselmo'); await this.p.fala(x.quem, x.texto, depois); break;
-        case 'reacao': this.reagir(x.tipo); break;
+        case 'entra': await this.entrar(x.pessoa, x.modo === 'cobra' ? 'contrariado' : x.modo === 'sem' ? 'desconfiado' : undefined); break;
+        case 'fala': if (x.quem === 'anselmo' && this.pessoa !== 'anselmo') await this.entrar('anselmo'); if (x.quem === this.pessoa) this.gente.expr(this.caraDaFala(ev, i), 5200); await this.p.fala(x.quem, x.texto, depois); break;
+        case 'reacao': this.gente.expr(this.caraDaReacao(x.tipo), 5200); this.reagir(x.tipo); break;
         case 'dinheiro': v.caixa += x.d; this.p.regua(this.e, 'caixa falta'); if (x.d > 0) { som.moeda(Math.min(8, 2 + x.d / 14)); this.g.moedas.emitParticleAt(this.d.objeto.x, this.d.objeto.base - 20, Math.min(12, 3 + x.d / 9)); await espera(420); } else { som.gaveta(); await espera(260); } break;
         case 'confianca': v.conf = Math.max(0, Math.min(100, v.conf + x.d)); this.p.regua(this.e, 'conf'); x.d < -3 ? som.ruim() : x.d > 0 && som.bom(); break;
         case 'suspeita': v.susp = Math.max(0, v.susp + x.d); this.p.regua(this.e, 'susp'); if (x.d > 0) som.ruim(); break;
@@ -236,13 +237,20 @@ export class Balcao extends Phaser.Scene {
   }
   private async moveItem(uid: string, para: string) {
     const g = this.g, p = this.pecas.get(uid);
-    if (para === 'balcao') { this.vista = 0; this.mostraObjeto(); await espera(330); } else if (para === 'pessoa') { if (g.obj.visible) { await new Promise<void>(r => this.tweens.add({ targets: [g.obj, g.eti], x: this.d.cliente.x, y: '-=30', scale: '*=0', alpha: 0, duration: 380, ease: 'Cubic.in', onComplete: () => r() })); g.eti.setScale(1); } g.obj.setVisible(false); g.sobj.setAlpha(0); g.eti.setVisible(false); p?.c.destroy(); this.pecas.delete(uid); }
+    if (para === 'balcao') { this.vista = 0; this.mostraObjeto(); await espera(330); const V = this.e.mesa?.visita, o = objeto(this.e, uid); if (V && o && this.e.mesa!.modo === 'normal' && V.tipo !== 'compra' && alvoCerto(V, o)) this.gente.expr('simpatico', 2600); } else if (para === 'pessoa') { if (g.obj.visible) { await new Promise<void>(r => this.tweens.add({ targets: [g.obj, g.eti], x: this.d.cliente.x, y: '-=30', scale: '*=0', alpha: 0, duration: 380, ease: 'Cubic.in', onComplete: () => r() })); g.eti.setScale(1); } g.obj.setVisible(false); g.sobj.setAlpha(0); g.eti.setVisible(false); p?.c.destroy(); this.pecas.delete(uid); }
     else if (para === 'estante') { if (p && g.obj.visible) { p.c.setVisible(true).setPosition(g.obj.x, g.obj.y - this.d.objeto.tam * .4).setDepth(20); g.obj.setVisible(false); g.sobj.setAlpha(0); g.eti.setVisible(false); const o = this.obj(uid), c = this.centro(o.tipo, o.lugar!); this.poeEti(p, o); await new Promise<void>(r => this.tweens.add({ targets: p.c, x: c.x, y: c.y, duration: 260, ease: 'Cubic.out', onComplete: () => r() })); som.soltar(OBJETOS[o.tipo].material); p.c.setDepth(9); } }
     else if (p) { this.tweens.add({ targets: p.c, x: -200, duration: 600, ease: 'Cubic.in', onComplete: () => p.c.destroy() }); this.pecas.delete(uid); }
   }
   // ---------- gente
-  private vestir(q: string) { const g = this.g, C = this.d.cliente, k = C.alt / 900 * PESSOAS[q].altura * (this.d.modo === 'deitado' ? 1.02 : 1); g.corpo.setTexture(`pes_${q}_corpo`); this.ek = 720 / g.corpo.width; g.corpo.setScale(this.ek); g.cab.setTexture(`pes_${q}_cabeca`).setPosition(0, -900 * .47).setScale(this.ek); g.gente.setScale(k).setPosition(C.x, C.base + C.alt * .30); }
-  private async entrar(q: string) { const g = this.g; await this.carrega([`pes_${q}_corpo`, `pes_${q}_cabeca`]); this.pessoa = q; this.vestir(q); const X = this.d.cliente.x; g.gente.setVisible(true).setAlpha(0).setX(X - this.d.w * .16); som.sino(); await new Promise<void>(r => { this.tweens.add({ targets: g.gente, x: X, alpha: { value: 1, duration: 260 }, duration: 620, ease: 'Sine.out', onComplete: () => r() }); this.tweens.add({ targets: g.gente, y: '-=5', duration: 155, yoyo: true, repeat: 1 }); }); }
+  private vestir(q: string) { const C = this.d.cliente; this.gente.vestir(q, C.x, C.base, C.alt); }
+  /** O rosto de uma fala vem do que acontece logo depois dela: a reação ou a saída. */
+  private caraDaFala(ev: Evento[], i: number): Expr {
+    const f = ev[i]; if (f.t === 'fala' && f.quem === 'anselmo') { const k = Object.entries(FISCAL).find(([, t]) => t === f.texto)?.[0]; return k === 'paga' ? 'simpatico' : k === 'limpo' ? 'neutro' : k === 'fiado' ? 'desconfiado' : 'contrariado'; }
+    for (const x of ev.slice(i + 1)) { if (x.t === 'entra') break; if (x.t === 'reacao') return this.caraDaReacao(x.tipo); if (x.t === 'sai') return x.feliz ? 'simpatico' : 'contrariado'; } return this.gente.base;
+  }
+  /** Numa pergunta, quem mente e quem não mente fazem a mesma cara; o que muda é a resposta. */
+  private caraDaReacao(t: string): Expr { return t === 'sorri' ? 'simpatico' : t === 'recua' || t === 'nega' ? 'contrariado' : t === 'pensa' && this.e.mesa?.visita.tipo === 'compra' ? 'neutro' : 'desconfiado'; }
+  private async entrar(q: string, humor?: Expr) { const g = this.g; await this.carrega(['pes_' + q]); this.pessoa = q; this.vestir(q); const lim = ECO.limite[this.e.noite]; this.gente.humor(humor ?? (PESSOAS[q].humor === 'neutro' && this.e.minutos > lim * .8 ? 'desconfiado' : PESSOAS[q].humor)); this.gente.expr(this.gente.base); const X = this.d.cliente.x; g.gente.setVisible(true).setAlpha(0).setX(X - this.d.w * .16); som.sino(); await new Promise<void>(r => { this.tweens.add({ targets: g.gente, x: X, alpha: { value: 1, duration: 260 }, duration: 620, ease: 'Sine.out', onComplete: () => r() }); this.tweens.add({ targets: g.gente, y: '-=5', duration: 155, yoyo: true, repeat: 1 }); }); }
   private async sair(feliz: boolean) { const g = this.g; if (!this.pessoa) return; this.pessoa = null; if (feliz) this.tweens.add({ targets: g.cab, angle: 7, duration: 170, yoyo: true }); await espera(feliz ? 300 : 60); await new Promise<void>(r => this.tweens.add({ targets: g.gente, x: '-=' + this.d.w * .2, alpha: 0, duration: 480, ease: 'Sine.in', onComplete: () => r() })); g.gente.setVisible(false); this.p.regua(this.e); }
   private reagir(t: string) { const g = this.g, X = this.d.cliente.x; const T = (o: object) => this.tweens.add(o as any); if (t === 'sorri') { T({ targets: g.cab, angle: 6, y: '-=14', duration: 160, yoyo: true, hold: 260 }); T({ targets: g.gente, x: X + 9, duration: 190, yoyo: true, hold: 300 }); } else if (t === 'pensa') T({ targets: g.cab, angle: -6, duration: 340, yoyo: true, hold: 500, ease: 'Sine.inOut' }); else if (t === 'aperta') { T({ targets: g.cab, angle: 9, y: '+=10', duration: 200, yoyo: true, hold: 520 }); } else if (t === 'recua') T({ targets: g.gente, x: X - 24, duration: 210, yoyo: true, hold: 620, ease: 'Cubic.out' }); else if (t === 'nega') T({ targets: g.cab, angle: { from: -6, to: 6 }, duration: 110, yoyo: true, repeat: 2, onComplete: () => g.cab.setAngle(0) }); }
 
@@ -281,6 +289,8 @@ export class Balcao extends Phaser.Scene {
   solucao(so?: string) { const e = this.e; return encaixar(naGrade(e), e.carrinho.filter(x => !so || x.uid === so).map(x => ({ uid: x.uid, forma: OBJETOS[x.tipo].forma }))); }
   // ---------- leitura para os testes de tela
   testaGuardar(uid: string, lugar: Lugar) { agir(this.e, { t: 'guardar', uid, lugar }); for (const p of this.pecas.values()) this.assentar(p); this.sincronizar(); }
+  imagens(o: Objeto) { return vistas(o).map(v => v.vista.img); }
+  caixaDe(img: string) { return PONTOS[img].caixa; }
   formas() { return Object.fromEntries(Object.entries(OBJETOS).map(([k, o]) => [k, o.forma])); }
   marcasNaTela() {
     const a = this.vistaAtual(); if (!a) return []; const ob = this.g.obj, t = this.d.objeto.tam; const nome: Record<string, string> = { frente: a.v.nome === 'aberto' ? 'Fechar' : 'Frente', verso: 'Virar', aberto: 'Abrir' };
@@ -309,7 +319,7 @@ export class Balcao extends Phaser.Scene {
   private async passaTrem() { const g = this.g, d = this.d, t = g.trem; if (t.visible) return; som.trem(); const larg = 4090 * t.scaleX; t.setVisible(true).setPosition(d.w + 40, d.trem.y + d.w * .02); this.tweens.add({ targets: g.varre, alpha: { from: 0, to: .26 }, duration: 900, yoyo: true, repeat: 2, onUpdate: () => g.varre.setPosition(d.w - (this.time.now / 3 % (d.w * 1.3)), d.objeto.base).setDisplaySize(d.w * .8, 200) }); await new Promise<void>(r => this.tweens.add({ targets: t, x: -larg - 40, y: d.trem.y - larg * .035, duration: 6200, ease: 'Linear', onUpdate: () => { if (!this.p.ops.calmo && Math.random() < .05) t.y += Math.random() - .5; }, onComplete: () => { t.setVisible(false); r(); } })); }
   update(tempo: number, delta: number) {
     const dt = Math.min(.05, delta / 1000), g = this.g, s = tempo / 1000; this.luz += (Math.random() - .5) * .08; this.luz *= .92; g.lamp.setAlpha(.40 + .035 * Math.sin(s * 2.1) + this.luz * .35); g.poca.setAlpha(.13 + this.luz * .1);
-    if (this.pessoa && !this.p.ops.calmo) { g.corpo.setScale(this.ek * (1 + .003 * Math.sin(s * 1.7)), this.ek * (1 + .007 * Math.sin(s * 1.7))); if (!this.tweens.isTweening(g.cab)) g.cab.setPosition(0, -900 * .47 - 5 * Math.sin(s * 1.7)).setAngle(1.3 * Math.sin(s * .73)); }
+    this.gente.update(s, dt, this.p.ops.calmo);
     this.proxTrem -= dt; if (this.proxTrem < 0) { this.proxTrem = 48 + Math.random() * 30; if (!this.jogando || !this.p.falando) this.passaTrem(); }
     const a = this.arr; if (a?.moveu) { const q = this.alvoArrasto(), c = a.p.c, k = 1 - Math.pow(.00002, dt); const ax = c.x; c.x += (q.x - c.x) * k; c.y += (q.y - c.y) * k; a.vx += ((c.x - ax) / Math.max(dt, .001) - a.vx) * .2; const pes = OBJETOS[a.p.tipo].forma.join('').replaceAll('0', '').length; c.setAngle(Phaser.Math.Clamp(a.vx * .010 * (1 + pes * .1), -11, 11)); a.p.sombra.setPosition(this.d.estante.cel * .17, this.d.estante.cel * .26); this.realce(); }
     if (this.segura && !this.ocupado) { const S = this.segura; S.t = (performance.now() - S.ini) / 1000; const q = this.d.carimbo[S.i], f = Math.min(1, S.t / .4), an = g.anel; an.clear(); an.lineStyle(7, 0x000000, .4).strokeCircle(q.x, q.y, this.d.tamCarimbo * .6); an.lineStyle(6, 0xffd97a, 1).beginPath().arc(q.x, q.y, this.d.tamCarimbo * .6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f).strokePath(); g.car[S.i].c.y = q.y + this.d.tamCarimbo * (.40 - .10 * f); if (f >= 1) { this.segura = null; an.clear(); this.carimbou(S.i); } } else if (!this.segura) { g.anel.clear(); if (!this.ocupado) g.car.forEach((c: any, i: number) => { const y = this.d.carimbo[i].y + this.d.tamCarimbo * .40; if (Math.abs(c.c.y - y) > .5 && !this.tweens.isTweening(c.c)) c.c.y += (y - c.c.y) * .3; }); }

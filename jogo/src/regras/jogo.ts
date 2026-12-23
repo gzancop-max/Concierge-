@@ -15,7 +15,7 @@ export interface Mesa { visita: Visita; item: string | null; modo: 'normal' | 'c
 export type Fase = 'carrinho' | 'balcao' | 'fechamento' | 'carta' | 'derrota' | 'fim';
 export interface Destino { tipo: string; uid: string; como: 'devolvido' | 'golpe' | 'cedo' | 'legal' | 'perdido' | 'dado'; noite: number; preco: number; para: string }
 export interface Estado {
-  versao: 1; semente: number; rng: number; noite: number; fase: Fase; caixa: number; confianca: number; suspeita: number; fiado: number; fiou: boolean;
+  versao: 1; semente: number; rng: number; noite: number; fase: Fase; caixa: number; confianca: number; suspeita: number; fiado: number; fiou: number;
   minutos: number; carrinho: Objeto[]; estante: Objeto[]; fila: Visita[]; vez: number; mesa: Mesa | null; destinos: Destino[]; fatos: Record<string, any>;
   cartas: [string, string][]; ditas: Record<string, number>; trem: Record<number, string>; livro: { noite: number; texto: string; valor: number }[]; derrota: { causa: string; x: number } | null; perguntas: number;
 }
@@ -33,7 +33,7 @@ export type Evento =
 // ---------- criação ----------
 const nova = (uid: string, tipo: string, prazo: number | null, origem: string, v: Partial<Variante> = {}, extra: Partial<Objeto> = {}): Objeto => ({ uid, tipo, v: { def: false, letra: '', ...v }, prazo, origem, marcas: [], lugar: null, ...extra });
 export function novaCampanha(semente: number): Estado {
-  const e: Estado = { versao: 1, semente, rng: semente | 0, noite: 1, fase: 'carrinho', caixa: ECO.caixa, confianca: ECO.confianca, suspeita: ECO.suspeita, fiado: 0, fiou: false, minutos: 0, carrinho: [], estante: [], fila: [], vez: 0, mesa: null, destinos: [], fatos: {}, cartas: [], ditas: {}, trem: {}, livro: [], derrota: null, perguntas: 0 };
+  const e: Estado = { versao: 1, semente, rng: semente | 0, noite: 1, fase: 'carrinho', caixa: ECO.caixa, confianca: ECO.confianca, suspeita: ECO.suspeita, fiado: 0, fiou: 0, minutos: 0, carrinho: [], estante: [], fila: [], vez: 0, mesa: null, destinos: [], fatos: {}, cartas: [], ditas: {}, trem: {}, livro: [], derrota: null, perguntas: 0 };
   const s = () => sortear(e); const def = (t: string) => s() < (OBJETOS[t].chance ?? 0);
   const f = e.fatos; f.bentoVem = s() < .6; f.ademarVerdade = s() < .5; f.letra = s() < .5 ? 'ap' : 'jb'; f.teodoroVerdade = s() < .5; f.aliancaNova = !f.teodoroVerdade && s() < .5; f.celinaVem = s() < .85;
   f.def = Object.fromEntries(['radio', 'relogio', 'camera', 'livro', 'filtro', 'bule', 'broche', 'santo', 'acordeao'].map(t => [t, def(t)]));
@@ -200,13 +200,13 @@ export function agir(e: Estado, a: Acao): Evento[] {
           } else { fala(vi.pessoa, verso(R.nao)); feliz = false; if (vi.verdade) { conf(ECO.donoRecusado); if (vi.id === 'dalva1') f.dalva = 'nao'; if (vi.id === 'ademar2') f.relogio = 'injusto'; } else { conf(ECO.golpistaRecusado); if (vi.id === 'ademar2') f.relogio = 'mentiroso'; } }
           break;
         case 'oferta':
-          if (sim && o) { fala(vi.pessoa, R.sim as string); const cedo = !vencido(e, o); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.oferta); din(m.oferta, 'Íris levou ' + oObj(o.tipo)); if (cedo) susp(ECO.vendaCedo.suspeita); } else fala(vi.pessoa, R.nao as string);
+          if (sim && o) { fala(vi.pessoa, R.sim as string); const cedo = !vencido(e, o); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.oferta); din(m.oferta, 'Íris levou ' + oObj(o.tipo)); if (cedo) susp(Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * valor(o))); } else fala(vi.pessoa, R.nao as string);
           if (R.depois && e.estante.some(x => x.tipo === 'broche')) fala(vi.pessoa, R.depois); break;
         case 'guarda': if (sim && o) { o.prometido = vi.pessoa; conf(ECO.guardar.sim); f.prometi = true; fala(vi.pessoa, R.sim as string); ev.push({ t: 'item', uid: o.uid, para: 'estante' }); } else { conf(ECO.guardar.nao); fala(vi.pessoa, R.nao as string); feliz = false; } break;
         case 'pedido': if (sim && o) { some(o, 'dado', vi.pessoa); conf(ECO.daGuardaChuva); f.otacilio = 'deu'; fala(vi.pessoa, R.sim as string); } else { fala(vi.pessoa, R.nao as string); f.otacilio = 'nao'; } break;
         case 'compra':
           if (sim && o && m.pech?.fechou != null) {
-            const cedo = !vencido(e, o), k = marcasDe(o).find(x => x.efeito === 'defeito'); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.pech.fechou); din(m.pech.fechou, PESSOAS[vi.pessoa].nome + ' levou ' + oObj(o.tipo)); if (cedo) susp(ECO.vendaCedo.suspeita);
+            const cedo = !vencido(e, o), k = marcasDe(o).find(x => x.efeito === 'defeito'); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.pech.fechou); din(m.pech.fechou, PESSOAS[vi.pessoa].nome + ' levou ' + oObj(o.tipo)); if (cedo) susp(Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * valor(o)));
             if (f.semPechincha) { conf(1); f.semPechincha = false; } else fala(vi.pessoa, R.sim as string);
             if (k) { if (m.pech.mostradas.includes(k.ponto)) f.honesto = true; else { f.escondeu = true; } }
           } else { fala(vi.pessoa, R.nao as string); feliz = false; } break;
@@ -225,8 +225,8 @@ export function agir(e: Estado, a: Acao): Evento[] {
       }
       const t = taxa(e);
       if (e.caixa >= t) { din(-ECO.taxa(e.noite), 'Taxa da noite'); if (e.fiado) din(-e.fiado, 'Fiado de ontem'); if (e.noite === ECO.noites) { din(-ECO.parcela, 'Dívida do tio'); fala('anselmo', FISCAL.paga); } e.fiado = 0; }
-      else if (e.noite === ECO.noites || e.fiou) { if (e.noite === ECO.noites) fala('anselmo', FISCAL.falta); perde(e.noite === ECO.noites ? 'parcela' : 'taxa', t - e.caixa); break; }
-      else { const x = t - e.caixa; e.fiou = true; din(-e.caixa, 'Parte da taxa'); e.fiado = Math.round(x * ECO.fiado); fala('anselmo', FISCAL.fiado); }
+      else if (e.noite === ECO.noites || +e.fiou >= ECO.fiados) { if (e.noite === ECO.noites) fala('anselmo', FISCAL.falta); perde(e.noite === ECO.noites ? 'parcela' : 'taxa', t - e.caixa); break; }
+      else { const x = t - e.caixa; e.fiou = +e.fiou + 1; din(-e.caixa, 'Parte da taxa'); e.fiado = Math.round(x * ECO.fiado); fala('anselmo', e.fiou > 1 ? FISCAL.fiado2 : FISCAL.fiado); }
       amanhece(); break;
     }
     case 'levantar': if (e.fase === 'carta') { if (e.noite > ECO.noites) { e.fase = 'fim'; } else e.fase = 'carrinho'; ev.push({ t: 'fase', fase: e.fase }); } break;
@@ -242,7 +242,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       if (n === 2) { e.cartas.push(['Tio Vicente', TIO.noite3]); if (f.prometi) carta('celina_espera'); if (f.relogio === 'golpe') { carta('relogio_golpe'); conf(ECO.entregaErrada.conf); din(-Math.min(e.caixa, OBJETOS.relogio.valor * ECO.entregaErrada.pct), 'Conta: relógio entregue errado'); } else if (f.relogio === 'injusto') { carta('relogio_injusto'); susp(6); } else if (f.relogio) carta('relogio_' + f.relogio); if (f.otacilio) carta('otacilio_' + f.otacilio); }
       if (n === 3) { if (f.celina === 'devolvido') carta('celina_devolvido'); else if (vendido('broche')) carta('celina_vendido'); else if (e.estante.some(o => o.tipo === 'broche')) carta(f.celinaTarde ? 'celina_tarde' : f.celinaVem ? 'celina_tarde' : 'celina_naoveio'); if (f.escondeu) { carta('escondeu'); conf(ECO.pechincha.escondeu); } if (f.honesto) carta('honesto'); }
       // o que foi vendido antes do prazo volta em carta
-      for (const d of e.destinos) if (d.como === 'cedo' && d.noite === n && !(d.tipo === 'broche') && !(d.tipo === 'radio' && f.radioCobrado)) { const dono = d.tipo !== 'guardachuva' && d.tipo !== 'radio' || f.bentoVem; if (dono) { carta('dono_' + d.tipo); conf(-6); } }
+      for (const d of e.destinos) if (d.como === 'cedo' && d.noite === n && !(d.tipo === 'broche') && !(d.tipo === 'radio' && f.radioCobrado)) { const dono = d.tipo !== 'guardachuva' && d.tipo !== 'radio' || f.bentoVem; if (dono) { carta('dono_' + d.tipo); conf(-6); const q = n < ECO.noites ? Math.round(Math.min(e.caixa, OBJETOS[d.tipo].valor * ECO.vendaCedo.dono)) : 0; if (q) { din(-q, 'O dono cobrou: ' + OBJETOS[d.tipo].nome); const c = e.cartas.pop(); if (c) e.cartas.push([c[0], `${c[1]} (Saíram ${q} da gaveta, para o dono.)`]); } } }
     }
     if (!e.cartas.length) carta('silencio');
     susp(ECO.suspeitaPorNoite); e.noite++; e.minutos = 0; e.vez = 0;

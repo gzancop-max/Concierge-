@@ -144,7 +144,7 @@ export const ZULMIRA: Record<string, string> = {
 };
 export const FISCAL = {
   paga: 'Está certo. Conferi duas vezes, por educação.', falta: 'Não é nada pessoal. Se fosse, eu teria vindo sem a pasta.',
-  flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Uma vez só, eu anoto.',
+  flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Com juros, que papel também custa.', fiado2: 'De novo. Eu anoto, com letra maior. Amanhã eu não anoto mais.',
 };
 export const TIO = {
   inicio: `A chave é sua. A dívida também: na terceira noite cobram ${ECO.parcela}. Regra da casa: cada coisa fica guardada até a data da etiqueta. Depois, pode vender. Antes, não. Eu vendi antes uma vez só. Foi o bastante.`,
@@ -184,7 +184,7 @@ export const TRENS: Record<number, { id: string; nome: string; linha: string; tr
   3: [{ id: 'litoral', nome: 'Expresso do Litoral', linha: 'Leilão de igreja. Bom para o restaurador.', traz: 'santo' }, { id: 'carga', nome: 'Cargueiro da Serra', linha: 'Tralha de cozinha. Bom para o abrigo.', traz: 'filtro' }],
 };
 export const DERROTAS: Record<string, { titulo: string; texto: string; porque: string }> = {
-  taxa: { titulo: 'A gaveta não fechou a conta', texto: 'Anselmo Prata baixa a porta de aço sem fazer barulho. Ele pede desculpas pelo barulho mesmo assim.', porque: 'Faltaram {x} para a taxa, e o fiado só vale uma vez.' },
+  taxa: { titulo: 'A gaveta não fechou a conta', texto: 'Anselmo Prata baixa a porta de aço sem fazer barulho. Ele pede desculpas pelo barulho mesmo assim.', porque: 'Faltaram {x} para a taxa, e não há mais fiado.' },
   parcela: { titulo: 'A dívida mudou de mãos', texto: 'O balcão amanhece com outro nome na placa. Zulmira guarda a sua chave no bolso do avental.', porque: 'Faltaram {x} para pagar a taxa e a dívida do seu tio.' },
   confianca: { titulo: 'Ninguém mais pergunta por nada', texto: 'As pessoas perdem as coisas e seguem viagem. Ninguém confia no balcão.', porque: 'A confiança chegou a zero: gente demais saiu daqui sem o que era seu.' },
   interdicao: { titulo: 'Interditado', texto: 'Uma fita, um carimbo, uma assinatura bonita. O fiscal enfim terminou a ameaça.', porque: 'A suspeita passou do limite: vendas antes do prazo e respostas que não batiam.' },
