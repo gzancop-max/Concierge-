@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumi e o Farol Apagado</title>
+<meta name="claude:search" content="Jogo de plataforma em português, de uma fase. Um lampião anda, pula buracos e espinhos, junta faíscas e cai em cima de sombras até acender o farol. Joga com teclado ou toque, em cenário de noite roxa com lua e montanhas.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#141433;color:#fff4dc;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 0}
+#hud>span,#som{background:#141433cc;border-radius:10px;padding:0 12px;height:44px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+#som{margin-left:auto;color:inherit;font:inherit;font-size:15px;border:0;cursor:pointer}
+#toque{display:none}
+.tocavel #toque{display:block}
+#toque div{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:50%;
+  background:#141433aa;border:2px solid #fff4dc99;display:grid;place-items:center}
+#toque div.on{background:#ffb443cc}
+#toque svg{width:36px;fill:#fff4dc;pointer-events:none}
+#bE{left:16px}#bD{left:108px}#bP{right:18px;width:92px!important;height:92px!important}
+#tela{position:fixed;inset:0;display:grid;place-items:center;background:#0d0d26b8;padding:20px}
+#tela[hidden]{display:none}
+#cx{max-width:430px;text-align:center}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.05;margin:0 0 12px;color:#ffc861;text-wrap:balance}
+#cx p{font-size:18px;line-height:1.45;margin:0 0 18px;white-space:pre-line}
+#ir{font:inherit;font-weight:700;font-size:20px;background:#ffb443;color:#241a3a;border:0;border-radius:14px;padding:14px 34px;min-height:52px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-height:460px){#cx p{font-size:16px;margin-bottom:12px}h1{font-size:28px;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Área do jogo"></canvas>
+<div id="hud"><span>Pontos <b id="pontos">0</b></span><span>Vidas <b id="vidas">3</b></span><button id="som" type="button" aria-pressed="true">Som: sim</button></div>
+<div id="toque" aria-hidden="true">
+  <div id="bE" data-acao="esq"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></div>
+  <div id="bD" data-acao="dir"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></div>
+  <div id="bP" data-acao="pulo"><svg viewBox="0 0 24 24"><path d="M3 15 12 3l9 12h-5v6H8v-6z"/></svg></div>
+</div>
+<div id="tela"><div id="cx" role="dialog" aria-labelledby="titulo"><h1 id="titulo"></h1><p id="texto"></p><button id="ir" type="button"></button></div></div>
+<script>
+"use strict";
+/* ===== AJUSTES FÁCEIS (mude os números e recarregue a página) ===== */
+const VIDAS = 3;
+const VEL = 6.5;            // velocidade, em blocos por segundo
+const ALTURA_PULO = 3.5;    // em blocos
+const TEMPO_SUBIDA = 0.38;  // segundos até o alto do pulo
+const QUEDA = 1.6;          // quanto a queda é mais forte que a subida
+const PONTOS = {faisca:10, sombra:50, vida:100, segundo:5};
+const TEMPO_BONUS = 120;    // chegar antes disto (em segundos) rende bônus
+
+/* ===== FASE (coluna, linha; a linha 0 é o topo; 1 bloco = 32) ===== */
+const T = 32, COLS = 122, LINS = 15, DT = 1/60;
+const G = {};               // "col,lin" -> '#' sólido, '=' passa por baixo, '^' espinho
+const chao = (a,b,l) => {for(let c=a;c<=b;c++) for(let y=l;y<LINS;y++) G[c+","+y]="#"};
+const plat = (a,b,l) => {for(let c=a;c<=b;c++) G[c+","+l]="="};
+const espinho = (a,b,l) => {for(let c=a;c<=b;c++) G[c+","+l]="^"};
+// 1. aprender sem risco: degrau e valeta rasa com fundo
+chao(0,10,12); chao(11,12,11); chao(13,14,12); chao(15,17,13); chao(18,27,12); plat(21,24,9);
+// 2. primeiro buraco de verdade, primeira sombra
+chao(30,46,12);
+// 3. espinhos e travessia por plataformas
+chao(50,58,11); espinho(54,55,10); plat(61,63,9); plat(66,68,8);
+chao(71,81,11); plat(74,77,8);
+// 4. descanso, depois tudo junto
+chao(85,105,12); espinho(93,94,11); chao(100,101,11); chao(109,121,12);
+const POSTES = [[43,12],[87,12]];
+const FAROL = 115;
+const FAISCAS = [[5,11],[6,11],[7,11],[11,9],[12,9],[16,12],[21,8],[22,8],[23,8],[24,8],[28,9],[29,9],[33,11],[36,9],[39,11],
+  [47,9],[48,8],[49,9],[54,8],[55,8],[61,8],[62,8],[63,8],[66,7],[67,7],[68,7],[74,7],[75,7],[76,7],[77,7],[82,8],[83,8],[84,8],
+  [90,11],[93,9],[94,9],[100,9],[101,9],[106,9],[107,8],[108,9]];
+const SOMBRAS = [[37,34,40,12],[76,73,80,11],[97,95,99,12]]; // início, limite esq., limite dir., linha do chão
+
+/* ===== FÍSICA: passo fixo de 60 por segundo ===== */
+const SOBE = 2*ALTURA_PULO*T/TEMPO_SUBIDA**2, IMPULSO = 2*ALTURA_PULO*T/TEMPO_SUBIDA, CAI = SOBE*QUEDA;
+const VMAX = VEL*T, QUEDA_MAX = 14*T, CORTE = .45, COIOTE = 6, MEMORIA = 7, NUNCA = -1e9;
+const LARG = 20, ALT = 28;
+const $ = id => document.getElementById(id);
+const cv = $("c"), x = cv.getContext("2d");
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+let fase = "inicio", j, faiscas, sombras, parts, pontos, vidas, tick, tempo, volta, postes, congela = 0, trauma = 0, trava = 0, cam = 0, recorde = 0;
+try { recorde = +localStorage.getItem("lumi.recorde") || 0 } catch {}
+
+const bloco = (c,l) => c<0||c>=COLS ? "#" : G[c+","+l];
+const solido = (px,py) => {                       // o corpo na posição px,py encosta em bloco sólido?
+  for(let c=Math.floor(px/T); c<=Math.floor((px+LARG-.01)/T); c++)
+    for(let l=Math.floor(py/T); l<=Math.floor((py+ALT-.01)/T); l++) if(bloco(c,l)==="#") return true;
+  return false;
+};
+function nascer(){
+  j = {x:volta[0]*T+6, y:volta[1]*T-ALT, vx:0, vy:0, chao:false, uChao:NUNCA, uPulo:NUNCA, lado:1, amassa:0, invul:tick+60};
+  soltou = apertou = false;
+}
+function novoJogo(){
+  tick = 0; tempo = 0; pontos = 0; vidas = VIDAS; volta = [2,12]; congela = trauma = 0;
+  faiscas = FAISCAS.map(([c,l]) => ({x:c*T+16, y:l*T+16, ok:true}));
+  sombras = SOMBRAS.map(([c,a,b,l]) => ({x:c*T, y:l*T-22, a:a*T, b:(b+1)*T-26, v:-46, viva:true}));
+  postes = POSTES.map(([c,l]) => ({c,l,on:false})); parts = [];
+  nascer(); cam = 0; fase = "jogando"; $("tela").hidden = true; $("ir").blur(); hud();
+}
+function hud(){ $("pontos").textContent = pontos; $("vidas").textContent = vidas }
+function tela(f,t,p,b){
+  fase = f; trava = performance.now()+500;
+  $("titulo").textContent = t; $("texto").textContent = p; $("ir").textContent = b; $("tela").hidden = false;
+}
+function faz(n,px,py,cor,f=120){
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,v=f*(.3+Math.random()*.7); parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:.5,cor})}
+}
+function perder(){
+  if(tick < j.invul) return;
+  vidas--; hud(); trauma = .8; congela = .1; faz(24,j.x+10,Math.min(j.y,LINS*T-40)+14,"#ffb443",190); nota(196,.3,"sawtooth",70);
+  if(vidas <= 0) tela("derrota","A luz se apagou",`Você fez ${pontos} pontos.\nAs sombras andam sempre no mesmo caminho: espere e pule em cima.`,"Tentar de novo");
+  else nascer();
+}
+function vencer(){
+  const b = Math.max(0,Math.ceil(TEMPO_BONUS-tempo))*PONTOS.segundo, v = vidas*PONTOS.vida, base = pontos;
+  pontos += b+v; hud();
+  const novo = pontos > recorde;
+  if(novo){ recorde = pontos; try { localStorage.setItem("lumi.recorde",recorde) } catch {} }
+  [523,659,784,1047].forEach((f,i) => nota(f,.25,"triangle",f,i*.12)); faz(40,FAROL*T+32,4*T,"#ffe08a",260);
+  tela("vitoria","O farol acendeu!",`Faíscas e sombras: ${base}\nVidas: +${v}\nTempo: +${b}\nTotal: ${pontos} pontos${novo?" (novo recorde!)":`\nRecorde: ${recorde}`}`,"Jogar de novo");
+}
+let apertou = false, soltou = false;
+function passo(){
+  tick++; tempo += DT;
+  const dir = (acao.dir?1:0)-(acao.esq?1:0), segura = acao.pulo;
+  const ac = VMAX/.08*(j.chao?1:.65)*DT, alvo = dir*VMAX;
+  j.vx += Math.max(-ac,Math.min(ac,alvo-j.vx)); if(dir) j.lado = dir;
+  if(j.chao && j.vy>=0) j.uChao = tick;
+  if(apertou) j.uPulo = tick;
+  if(tick-j.uPulo<=MEMORIA && tick-j.uChao<=COIOTE){   // perdoa pulo um pouco cedo ou um pouco tarde
+    j.vy = -IMPULSO; j.uPulo = j.uChao = NUNCA; j.amassa = -1; if(!segura) j.vy *= CORTE;
+    nota(330,.12,"square",620); faz(4,j.x+10,j.y+ALT,"#cdbfe8",50);
+  } else if(soltou && j.vy<0) j.vy *= CORTE;
+  apertou = soltou = false;
+  // horizontal
+  let nx = j.x+j.vx*DT;
+  if(solido(nx,j.y)){ nx = j.vx>0 ? Math.floor((nx+LARG)/T)*T-LARG : Math.ceil(nx/T)*T; j.vx = 0 }
+  j.x = nx;
+  // vertical, gravidade em meio passo para o pulo ter a altura exata
+  const g = j.vy>0 ? CAI : SOBE; j.vy = Math.min(j.vy+g*DT/2,QUEDA_MAX);
+  let ny = j.y+j.vy*DT; const antes = j.y+ALT, estava = j.chao, vq = j.vy; j.chao = false;
+  if(j.vy<0 && solido(j.x,ny)){
+    let livre = 0; for(let o=1;o<=8&&!livre;o++) for(const s of [-1,1]) if(!livre && !solido(j.x+s*o,ny)) livre = s*o;
+    if(livre) j.x += livre; else { ny = Math.ceil(ny/T)*T; j.vy = 0 }
+  } else if(j.vy>=0){
+    const l = Math.floor((ny+ALT)/T);
+    for(let c=Math.floor(j.x/T); c<=Math.floor((j.x+LARG-.01)/T); c++){
+      const b = bloco(c,l);
+      if((b==="#"||b==="=") && antes<=l*T+.01){ ny = l*T-ALT; j.chao = true }
+    }
+    if(j.chao){ j.vy = 0; if(!estava && vq>200){ j.amassa = 1; faz(5,j.x+10,j.y+ALT,"#cdbfe8",60) } }
+  }
+  if(!j.chao) j.vy = Math.min(j.vy+g*DT/2,QUEDA_MAX);
+  j.y = ny; j.amassa *= .84;
+  const cx = j.x+LARG/2, cy = j.y+ALT/2;
+  for(const f of faiscas) if(f.ok && Math.abs(f.x-cx)<22 && Math.abs(f.y-cy)<26){
+    f.ok = false; pontos += PONTOS.faisca; hud(); faz(4,f.x,f.y,"#ffe08a",90); nota(880,.08,"triangle",1320);
+  }
+  for(const p of postes) if(!p.on && cx>p.c*T){ p.on = true; volta = [p.c,p.l]; faz(10,p.c*T+16,p.l*T-66,"#ffe08a"); nota(440,.25,"triangle",660) }
+  for(const s of sombras) if(s.viva){
+    s.x += s.v*DT; if(s.x<s.a){s.x=s.a;s.v=46} if(s.x>s.b){s.x=s.b;s.v=-46}
+    if(j.x<s.x+24 && j.x+LARG>s.x+2 && j.y<s.y+22 && j.y+ALT>s.y+3){
+      if(j.vy>0 && antes<=s.y+12){
+        s.viva = false; pontos += PONTOS.sombra; hud(); j.vy = -IMPULSO*.6; congela = .05; trauma = Math.max(trauma,.3);
+        faz(10,s.x+13,s.y+11,"#b79cf0"); nota(160,.15,"square",90);
+      } else { perder(); return }
+    }
+  }
+  if(tick>=j.invul) for(let c=Math.floor((j.x+7)/T); c<=Math.floor((j.x+LARG-7)/T); c++)
+    if(bloco(c,Math.floor((j.y+ALT-1)/T))==="^" && (j.y+ALT)%T>10) { perder(); return }
+  if(j.y>LINS*T+20){ j.invul = 0; perder(); return }
+  if(cx>FAROL*T+32) vencer();
+}
+
+/* ===== CONTROLES: teclado e toque caem nas mesmas três ações ===== */
+const acao = {esq:false,dir:false,pulo:false};
+const TECLAS = {ArrowLeft:"esq",KeyA:"esq",ArrowRight:"dir",KeyD:"dir",ArrowUp:"pulo",KeyW:"pulo",Space:"pulo"};
+const teclas = new Set(), dedos = new Map();
+function atualiza(){
+  const a = new Set([...[...teclas].map(k=>TECLAS[k]),...dedos.values()]);
+  if(a.has("pulo") && !acao.pulo) apertou = true;
+  if(!a.has("pulo") && acao.pulo) soltou = true;
+  for(const k in acao) acao[k] = a.has(k);
+  for(const b of document.querySelectorAll("[data-acao]")) b.classList.toggle("on",acao[b.dataset.acao]);
+}
+function largaTudo(){ teclas.clear(); dedos.clear(); atualiza(); apertou = soltou = false }
+function seguir(){
+  if(performance.now()<trava) return;
+  ligaSom();
+  if(fase==="pausa"){ fase = "jogando"; $("tela").hidden = true; $("ir").blur() } else if(fase!=="jogando") novoJogo();
+}
+function pausar(){ if(fase==="jogando"){ largaTudo(); tela("pausa","Pausa","O jogo espera por você.","Continuar") } }
+const noSom = () => document.activeElement===$("som");
+addEventListener("keydown",e => {
+  if(e.ctrlKey||e.altKey||e.metaKey) return;
+  if((e.code==="Space"||e.code==="Enter") && !noSom()){
+    e.preventDefault(); if(fase!=="jogando"){ if(!e.repeat) seguir(); return }
+  }
+  if((e.code==="KeyP"||e.code==="Escape") && !e.repeat){ fase==="pausa" ? seguir() : pausar(); return }
+  if(TECLAS[e.code] && !(e.code==="Space"&&noSom())){ e.preventDefault(); if(!e.repeat){ teclas.add(e.code); atualiza() } }
+});
+addEventListener("keyup",e => { if(e.code==="Space"&&!noSom()) e.preventDefault(); if(teclas.delete(e.code)) atualiza() });
+const alvo = e => document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-acao]")?.dataset.acao;
+addEventListener("pointerdown",e => {
+  if(e.pointerType==="touch") document.body.classList.add("tocavel");
+  const a = alvo(e); if(a && fase==="jogando"){ dedos.set(e.pointerId,a); atualiza() }
+});
+addEventListener("pointermove",e => {            // dá para deslizar o dedo de uma seta à outra
+  if(!dedos.has(e.pointerId)) return; const a = alvo(e);
+  if(a && a!==dedos.get(e.pointerId)){ dedos.set(e.pointerId,a); atualiza() }
+});
+for(const n of ["pointerup","pointercancel"]) addEventListener(n,e => { if(dedos.delete(e.pointerId)) atualiza() });
+addEventListener("contextmenu",e => e.preventDefault());
+addEventListener("blur",pausar); document.addEventListener("visibilitychange",()=>{ if(document.hidden) pausar() });
+if(matchMedia("(pointer: coarse)").matches) document.body.classList.add("tocavel");
+$("ir").addEventListener("click",seguir);
+
+/* ===== SOM feito em código ===== */
+let ac = null, somOn = true;
+function ligaSom(){ try { ac ??= new AudioContext(); if(ac.state==="suspended") ac.resume() } catch {} }
+function nota(f,d,tipo,ate=f,espera=0){
+  if(!ac||!somOn) return; const t = ac.currentTime+espera, o = ac.createOscillator(), g = ac.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(ate,t+d);
+  g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d);
+}
+$("som").addEventListener("click",()=>{ somOn = !somOn; $("som").textContent = "Som: "+(somOn?"sim":"não"); $("som").setAttribute("aria-pressed",somOn); $("som").blur() });
+
+/* ===== DESENHO ===== */
+let W, H, Z, topo;
+function medir(){
+  const d = Math.min(devicePixelRatio||1,2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; x.setTransform(d,0,0,d,0,0);
+  Z = Math.min(H/(14.6*T), W/(11.5*T));
+  topo = Math.min(H-LINS*T*Z, H*.66-12*T*Z);      // em pé (celular), o chão fica acima dos botões
+}
+addEventListener("resize",medir); medir();
+const bola = (a,b,r,c) => { x.fillStyle = c; x.beginPath(); x.arc(a,b,r,0,6.283); x.fill() };
+const cx_ = (a,b,w,h,r,c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a,b,w,h,r); x.fill() };
+const halo = (a,b,r,c) => { const g = x.createRadialGradient(a,b,0,a,b,r); g.addColorStop(0,c); g.addColorStop(1,"#ffb44300"); x.fillStyle = g; x.fillRect(a-r,b-r,2*r,2*r) };
+const poli = (c,...p) => { x.fillStyle = c; x.beginPath(); for(let i=0;i<p.length;i+=2) x.lineTo(p[i],p[i+1]); x.fill() };
+function fundo(r){
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1b1b4b"); g.addColorStop(.45,"#6a3d7c"); g.addColorStop(.72,"#e8785a"); x.fillStyle = g; x.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){ x.globalAlpha = .3+.5*Math.abs(Math.sin(i*7+r)); x.fillStyle = "#fff4dc"; const q=Math.sin(i*91.7)*43758.5, u=Math.sin(i*47.3)*24634.6; x.fillRect((q-Math.floor(q))*W,(u-Math.floor(u))*H*.42,2,2) } x.globalAlpha = 1;
+  const base = topo+12*T*Z;
+  bola(W*.76,H*.24,Math.min(W,H)*.07,"#ffe9b8");
+  for(const [k,alt,cor,n] of [[.15,125,"#6d3f78",.008],[.35,62,"#4d3268",.014]]){
+    x.fillStyle = cor; x.beginPath(); x.moveTo(0,H);
+    for(let a=0;a<=W+12;a+=12){ const m = (a/Z+cam*k); x.lineTo(a,base-(alt+Math.sin(m*n)*32+Math.sin(m*n*2.7+1)*16)*Z) }
+    x.lineTo(W,H); x.fill();
+  }
+}
+function lumi(r){
+  if(fase==="derrota") return;
+  if(tick<j.invul && fase==="jogando" && !calmo.matches && Math.floor(tick/8)%2) x.globalAlpha = .55;
+  const cx = j.x+LARG/2, pe = j.y+ALT, s = j.amassa*.2;
+  halo(cx,pe-14,95,"#ffb44366");
+  x.save(); x.translate(cx,pe); x.scale((1+s)*j.lado,1-s);
+  const an = j.chao&&Math.abs(j.vx)>20 ? Math.sin(tick*.45)*4 : 0;
+  x.strokeStyle = "#241a3a"; x.lineWidth = 3; x.lineCap = "round";
+  x.beginPath(); x.moveTo(-4,-7); x.lineTo(-5+an,-1); x.moveTo(4,-7); x.lineTo(5-an,-1); x.stroke();
+  x.beginPath(); x.arc(0,-30,5,Math.PI,0); x.stroke();
+  cx_(-10,-25,20,19,5,"#fff0b8"); const f = Math.sin(r*9)*1.2;
+  x.fillStyle = "#ff9a3c"; x.beginPath(); x.moveTo(0,-24-f); x.quadraticCurveTo(8,-14,0,-8); x.quadraticCurveTo(-8,-14,0,-24-f); x.fill();
+  cx_(-12,-29,24,6,2,"#c2412f"); cx_(-11,-9,22,5,2,"#c2412f");
+  bola(2,-16,2,"#241a3a"); bola(8,-16,2,"#241a3a");
+  x.restore(); x.globalAlpha = 1;
+}
+function desenha(r){
+  const vw = W/Z, meio = fase==="inicio" ? 0 : Math.max(0,Math.min(COLS*T-vw, j.x+LARG/2-vw*.42));
+  cam = fase==="inicio" ? 0 : cam+(meio-cam)*.14;
+  fundo(r); x.save();
+  const tr = calmo.matches ? 0 : trauma*trauma*9;
+  x.translate(Math.sin(r*51)*tr,topo+Math.sin(r*69)*tr); x.scale(Z,Z); x.translate(-cam,0);
+  const c0 = Math.floor(cam/T)-1, c1 = c0+Math.ceil(vw/T)+2, fim = (H-topo)/Z;
+  // farol
+  const fx = FAROL*T+32, aceso = fase==="vitoria";
+  if(aceso){ halo(fx,4*T+8,240,"#ffe08aaa"); const g = x.createLinearGradient(fx,0,fx-420,0); g.addColorStop(0,"#ffe08a99"); g.addColorStop(1,"#ffe08a00"); poli(g,fx,4*T+8,fx-420,1*T,fx-420,7*T) }
+  poli("#fff0d6",fx-22,5*T,fx+22,5*T,fx+36,12*T,fx-36,12*T); poli("#c2412f",fx-26,7*T,fx+26,7*T,fx+29,8.5*T,fx-29,8.5*T); poli("#c2412f",fx-32,10*T,fx+32,10*T,fx+34,11*T,fx-34,11*T);
+  cx_(fx-28,5*T-6,56,8,2,"#241a3a"); cx_(fx-15,4*T-8,30,34,3,aceso?"#ffe08a":"#4a3a66"); poli("#c2412f",fx-22,4*T-8,fx+22,4*T-8,fx,3*T-8); cx_(fx-9,12*T-30,18,30,8,"#241a3a");
+  for(const p of postes){ const a = p.c*T+16, b = p.l*T; cx_(a-3,b-58,6,58,1,"#241a3a"); if(p.on) halo(a,b-66,70,"#ffe08a88"); cx_(a-9,b-78,18,22,4,p.on?"#ffe08a":"#7c6a99"); cx_(a-12,b-82,24,5,2,"#241a3a") }
+  const vao = x.createLinearGradient(0,11.5*T,0,14*T); vao.addColorStop(0,"#0b081c00"); vao.addColorStop(1,"#0b081c");  // buraco escuro = perigo
+  for(let c=Math.max(0,c0);c<=c1&&c<COLS;c++) if(!G[c+",14"]){ x.fillStyle = vao; x.fillRect(c*T,11.5*T,T+.5,fim-11.5*T) }
+  for(let c=c0;c<=c1;c++){
+    for(let l=0;l<LINS;l++){
+      const b = c<0?undefined:G[c+","+l], a = c*T, y = l*T; if(!b) continue;
+      if(b==="="){ cx_(a,y,T+.5,11,3,"#8a5a3c"); x.fillStyle = "#d89a5b"; x.fillRect(a,y,T+.5,4) }
+      else if(b==="^") for(const k of [0,16]) poli("#fff0d6",a+k,y+T,a+k+8,y+6,a+k+16,y+T);
+      else if(bloco(c,l-1)!=="#"){
+        x.fillStyle = "#33234f"; x.fillRect(a,y,T+.5,fim-y); cx_(a,y,T+.5,9,0,"#5fb08a"); x.fillStyle = "#3f8570"; x.fillRect(a,y+9,T+.5,4);
+        x.fillStyle = "#4a3569"; x.fillRect(a+(c*13)%20,y+26+(c*7)%14,9,5); x.fillRect(a+(c*29)%22,y+66+(c*17)%30,7,4);
+      }
+    }
+  }
+  for(const f of faiscas) if(f.ok){ const y = f.y+(calmo.matches?0:Math.sin(r*3+f.x)*3); halo(f.x,y,20,"#ffe08a77"); poli("#ffe08a",f.x,y-10,f.x+6,y,f.x,y+10,f.x-6,y); poli("#fff",f.x,y-4,f.x+2,y,f.x,y+4,f.x-2,y) }
+  for(const s of sombras) if(s.viva){
+    const o = Math.sin(r*6+s.x*.05)*1.5; x.strokeStyle = "#c9b2ff"; x.lineWidth = 2; x.fillStyle = "#1a1233"; x.beginPath();
+    x.moveTo(s.x,s.y+22); x.quadraticCurveTo(s.x-2,s.y-8-o,s.x+13,s.y-2-o); x.quadraticCurveTo(s.x+28,s.y-8+o,s.x+26,s.y+22); x.closePath(); x.fill(); x.stroke();
+    const d = Math.sign(s.v)*3; bola(s.x+8+d,s.y+9,3.5,"#ff6b5a"); bola(s.x+18+d,s.y+9,3.5,"#ff6b5a");
+  }
+  if(j) lumi(r);
+  for(const p of parts){ x.globalAlpha = Math.max(0,p.t*2); x.fillStyle = p.cor; x.fillRect(p.x-2,p.y-2,4,4) } x.globalAlpha = 1;
+  x.restore();
+}
+let ult = 0, sobra = 0;
+function quadro(ms){
+  const r = ms/1000, d = Math.min(.1,r-ult); ult = r;
+  trauma = Math.max(0,trauma-1.4*d);
+  for(const p of parts){ p.t -= d; p.x += p.vx*d; p.y += p.vy*d; p.vy += 300*d } parts = parts.filter(p=>p.t>0);
+  if(congela>0) congela -= d;                    // a pausa do impacto usa tempo real e não perde o pulo apertado
+  else if(fase==="jogando"){ sobra += d; while(sobra>=DT && fase==="jogando" && congela<=0){ sobra -= DT; passo() } } else sobra = 0;
+  desenha(r); requestAnimationFrame(quadro);
+}
+novoJogo(); j.invul = 0;
+tela("inicio","Lumi e o Farol Apagado","Leve a luz até o farol. Junte faíscas, pule os buracos e caia em cima das sombras.\n"+(document.body.classList.contains("tocavel")?"Ande com as setas da tela e pule com o botão da direita.":"Setas para andar, espaço para pular, P para pausar."),"Jogar"); trava = 0;
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

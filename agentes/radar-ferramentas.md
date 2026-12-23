@@ -14,8 +14,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 **Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
+### Awesome Gamedev Agent Skills: TESTADO em 23/12, continua SIM (quando ele quiser um jogo)
+Jogo "Lumi e o Farol Apagado" (`painel/jogo/lumi.html`): robô venceu e perdeu por teclado e toque, sem erros. Bastam `router`, o gênero (ex.: `platformer`), `level-design` e `web-game-playtest`; exemplos quase todos em Godot/Unity, código escrito pelo Claude. Sem comparação com versão sem skills. Diversão e dificuldade: só ele pode dizer.
+
 ### Impeccable: TESTADO em 23/12. Skill NÃO; só o detector avulso, antes de lançar tela
-Em 10 telas da Papelada + a página de ferramentas: WIG + axe acharam 16 defeitos reais (os mais sérios); o Impeccable achou 6 que a dupla não achou, leves. 38 dos 68 alertas do detector eram gosto de estilo. Traz ganchos automáticos. Viés: aplicados em sequência pela mesma sessão.
+Em 10 telas da Papelada + a página de ferramentas: WIG + axe acharam 16 defeitos reais (os mais sérios); o Impeccable achou 6 que a dupla não achou, leves. 38 dos 70 alertas do detector eram gosto de estilo. Traz ganchos automáticos. Viés: aplicados em sequência pela mesma sessão.
 **Para o Arquiteto (juntar no próximo aviso, não mandar só isto):** contraste do texto de exemplo nos dois temas, letra mínima de 11 px, coerência entre telas.
 **Para a Papelada, quando voltar (relato do teste, conferir antes):** no Plantão aparece só "Alergia", sem dizer qual; o rótulo do leitor de tela omite a alergia; "Gerar e copiar" fica atrás do menu na Consulta; Tab escapa da folha Ajustes.
 
