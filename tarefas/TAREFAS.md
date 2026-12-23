@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC, versão final** | O termo assinado chegou em 23/12. Faltam: ok para as mensagens à COREME e ao Prof. Edson (nomes da banca, ORCID dele, prazo); criar o seu ORCID (orcid.org/register); enviar à Biblioteca pelo Portal do Aluno | Biblioteca: 15 dias úteis; residência termina em 28/02/2027
+- **TCC: criar o seu ORCID** | Só você pode criar: orcid.org/register, uns 3 minutos. Depois me mande o número de 16 dígitos, e eu completo o arquivo. A entrega à Biblioteca é pelo Portal do Aluno | Biblioteca: 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
 - **Vídeo da vesícula, versão 3** | O Editor espera a sua aprovação do vídeo e da trilha | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
@@ -43,11 +43,13 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
+- **COREME (e-mail) e Prof. Edson (WhatsApp)** | Pedidos em 23/12: nomes e titulação da banca; à COREME, também prazo e caminho da entrega; ao Prof. Edson, também o ORCID dele | Conferir às 7h40 e 16h20; cobrar em 04/01
 - **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | TCC: mensagens enviadas à COREME (e-mail) e ao Prof. Edson (WhatsApp), com o ok dele
 - 23/12 | TCC: nome do orientador corrigido (Edson Soares Bezerra) e nota do Anexo B atualizada
 - 23/12 | Netflix e Amazon em 20/12: foi ele. Afya: ele diz que a cobrança é indevida; ignorar e não avisar mais
 - 23/12 | T&E: ele deu como resolvido por enquanto. Não reabrir sem fato novo
