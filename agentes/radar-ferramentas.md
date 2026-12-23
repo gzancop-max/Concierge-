@@ -13,6 +13,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### "As ferramentas que eu usaria pra começar um negócio com IA" (João Pedro Furtado Costa, `UK2PCUxuq_s`, 23/12/2026) — nada a adotar
+Avaliado só pela descrição (vídeo sem fala transcrita). Tem cara de divulgação da MailerFind. Nada testado.
+- **MailerFind** ❌: monta lista de e-mails a partir de perfis do Instagram e do Google Maps. Contato público não é autorização: risco com a LGPD, com as regras do Instagram e com a publicidade médica. Nunca para paciente.
+- **Supabase** ❌ no Projeto Online: o Arquiteto já comparou e recusou (contrato sem LGPD; cópia de segurança sem os anexos). **Vercel**: idem, em pane o tráfego pode sair do Brasil.
+- **Cloudflare**: boa para domínio e proteção (Arquiteto). **Claude Code, Gmail, Higgsfield**: já usados.
+- **n8n** (automação), **Stripe** (pagamento), **Calendly** (agenda), **GoHighLevel** (vendas e CRM), **Obsidian** (notas), **Meta Ads** (anúncio) ⏸: sem necessidade agora. Dado de paciente não entra em Calendly nem em GoHighLevel.
+
 ### Skill Distill ("Claude Code can teach an open source model its exact job", Pelevin Media, `fBzeWUB0Lzc`, 23/12/2026) — ⏸ ideia boa, sem uso agora
 - O Claude escreve a receita de uma tarefa, um modelo barato executa, o Claude corrige a receita até o resultado ficar igual. Não testado; o vídeo não dá o repositório.
 - **Aproveitável sem instalar:** receita bem escrita + modelo leve do próprio Claude, com nota comparada ao original. É o teste já sugerido ao Radar.
