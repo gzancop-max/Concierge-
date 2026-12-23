@@ -14,6 +14,12 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 **Tabela resumida para ele (pedido de 23/12):** `painel/ferramentas.html`, no ar em https://claude.ai/artifact/JE8aDsZvpe3nFd5fPdVwNk (privada). **Toda ferramenta nova entra também lá**, na mesma rodada, e a página é atualizada no mesmo link. "Ferramenta", para ele, inclui skill, aplicativo, programa, agente e repositório.
 
+### Reverse API Engineer ("transforma qualquer site em uma API", Andi AI, `IhODV7OhvCw`, 23/12/2026) — ⏸ só para site público que permita
+- `kalil0321/reverse-api-engineer` (MIT, ~8,4 mil estrelas, ativo). Navega no site, grava o tráfego e a IA escreve um programa que conversa direto com o servidor dele. Avaliado pelo README; **não testado**.
+- **Cuidados:** o modo padrão usa o Chrome real, com as sessões logadas; a gravação do tráfego pode conter dados de login. "De graça" não inclui o uso do modelo de IA. "Não quebra quando o site muda" não está no trecho do README que li: vale para mudança de aparência, não para mudança no servidor (inferência minha).
+- **Triagem:** Instagram: não, já temos a API oficial e há risco para a conta. Radar: site que bloqueia robô não se contorna; serve no máximo para loja aberta que permita. TCC: PubMed já tem API oficial. Sistemas de hospital: nunca.
+- **Gatilho:** precisar ler sempre os mesmos dados de um site público, sem login, sem API e cujos termos permitam.
+
 ### Kaggle ("O Google tá dando computador de graça", Alysson AI, `kNkVtv-g62M`, 23/12/2026) — ⏸ reserva para o jogo
 - Real: notebooks no navegador com P100 ou 2x T4. Cota **relatada** de ~30 h por semana, variável; limite por sessão divergente nas fontes (9 ou 12 h). Exige conta e celular confirmado. Documentação oficial não aberta.
 - **Triagem:** Jogo: útil, porque o PC-PEPE só tem 18 GB livres e o gerador de imagem local pede uns 20 GB. A placa do PC é boa; o que falta é disco. **Gatilho:** etapa dos personagens. Conta nova é dele (nível C). Editor: reserva, sem rosto de terceiros. TCC, T&E e Papelada: não, por causa de dado de paciente.
