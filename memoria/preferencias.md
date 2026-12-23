@@ -30,3 +30,6 @@
 - **Mandar coisas pra ELE MESMO (direto pra ele, conversa consigo): sempre liberado, sem pedir GO.** Vale pra todos os agentes. O comando de montar/operar a frota já veio dele.
 - **Terceiros: precisa do 1º ok dele** pra aquela pessoa/assunto; **depois do 1º ok, conversa contínua liberada** com aquela pessoa, sem perguntar de novo. Pessoa nova = novo ok.
 - Isso substitui o "cada envio precisa de GO" que eu tinha anotado. Repassar a todos os agentes.
+
+## 2026-12-23 — Ferramentas para os agentes (Giuseppe)
+- Ferramenta útil do radar: **avisar o agente que ela existe e deixar que ele avalie**. Não mandar usar. Faz parte do manejo (`rotinas/manejo-agentes.md`, passo 10).

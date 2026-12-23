@@ -17,6 +17,7 @@ Para cada agente em `agentes/registro.md` (na branch ativa — só leitura):
 7. **Precisa do Giuseppe?** Passe cada pendência pelo filtro do `planos/braco-direito.md` §3. O que for operacional, resolva. O que sobrar (decisão dele, gosto dele, ação externa, só ele destrava) vai para `tarefas/TAREFAS.md` → "Precisa do usuário", sem duplicar, com a resposta sugerida.
 8. **Ficou pronto algo que ele espera?** Avise no mesmo pulso (critério ✅ do pulso, §4), com o produto do agente ou o link. Ação externa (postar, enviar, gastar): pacote de GO/NO-GO.
 9. **Avaliar o auto-aprimoramento deles:** as mudanças que fizeram em si mesmos ajudaram? Alguma regra perigosa foi afrouxada?
+10. **Recomendar ferramentas (ordem do Giuseppe, 23/12/2026):** compare o que há de novo em `agentes/radar-ferramentas.md` e `agentes/ferramentas.md` com as dificuldades recentes de cada agente. Se algo servir, avise que existe, para que serviria e o que foi ou não testado. **Não mande usar: o agente avalia e decide.** Só avise quem tem uso plausível. Registre a resposta na tabela "Recomendações aos agentes" do radar.
 
 Os agentes podem falar direto com o Giuseppe; não imponha "só falem comigo". O manejo garante que nada pare sem ele saber e que ele não receba o mesmo pedido duas vezes.
 

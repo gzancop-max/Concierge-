@@ -12,6 +12,19 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+## Recomendações aos agentes
+O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Giuseppe, 23/12/2026).
+
+| Data | Agente | Ferramenta | Resposta |
+|---|---|---|---|
+| 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | aguardando |
+| 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | aguardando |
+| 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | aguardando |
+
+Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
+
+**Pacotes inteiros de skills/plugins: não recomendar.** O Arquiteto registrou um teste da RELAI (17/12/2026, 45 tarefas): custo +14% a +48%, sem ganho claro. Preferir métodos avulsos. Fonte: `projeto-online/docs/FERRAMENTAS.md`, PR #1.
+
 ---
 
 ## 2026-12-23 — Padrão "Agente-CEO" (orquestrador de um time de agentes) — ⏸ talvez depois (conceito já em uso)
