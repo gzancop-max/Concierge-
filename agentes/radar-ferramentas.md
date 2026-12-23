@@ -13,6 +13,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### VC Fundraising Toolkit ("mina de ouro para fundadores", `BFeWtKx9MsI`, 23/12/2026) — ⏸ sem uso agora
+- Cinco agentes para **buscar investidor**: nota da ideia em 11 critérios, apresentação de 10 slides e ensaio de perguntas difíceis. Avaliado só pela fala e descrição; não testado.
+- "Captar US$ 2 milhões" é chamariz: a ferramenta prepara a conversa, não traz o dinheiro. O canal também divulga curso próprio.
+- **Uso:** nossas ideias pedem primeiros clientes, não investidor. O ensaio de perguntas difíceis dá para fazer com um pedido simples ao Claude.
+
 ### "Truque do ChatGPT para quadruplicar o tráfego do site" (`TomgYdw0S-c`, 23/12/2026) — ✅ método, guardar para depois do lançamento
 - No **Google Search Console** (grátis): achar buscas em que o site aparece entre 11º e 20º, com muitas exibições e poucos cliques; comparar a página com as três primeiras e completar o que falta. Dá para fazer com o Claude.
 - "Quadruplicar em 5 minutos" é exagero: exige site no ar, com histórico de buscas, e o Google leva tempo. Não testado.
