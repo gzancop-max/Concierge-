@@ -13,6 +13,11 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 **Desde 23/12/2026:** instalação grátis e reversível no PC-PEPE está liberada por ele (limites em `memoria/preferencias.md`). O que é para **ele** usar vai em `ferramentas-para-o-giuseppe.md`.
 
+### Dividir modelos: Sonnet trabalha, Opus aconselha, Haiku ajuda (Mateus Curta IA, `C176xgfCB-g`, 23/12/2026) — ✅ só a parte dos ajudantes
+- **`/advisor`** ❌: existe, mas a documentação oficial diz que está descontinuado e **desliga em 05/01/2027**; recomenda um modelo forte único (`/model`).
+- **Ajudantes em modelo leve** ✅: a documentação sugere Haiku para subagente de tarefa simples. Sugerido ao Radar como teste.
+- **Sonnet para tudo:** a documentação recomenda Opus para trabalho complexo e Sonnet para tarefa leve e bem definida. "Metade do gasto" não aparece nas páginas lidas.
+
 ### YouTube to Agent + last30days ("Esta habilidade gratuita permite que o Claude Code assista ao YouTube", `EXEz6H_4-kM`, 23/12/2026) — ⏸ já temos a parte útil
 - **YouTube to Agent** (`JensHeitmann/youtube-to...`, nome cortado na descrição): vê e ouve vídeos e transforma um canal inteiro numa skill com citações. Não testado.
 - Nosso `yt-transcricao.mjs` já lê a fala. Faltaria **ver a imagem**, útil para referências do Editor e do Instagram; reavaliar se eles precisarem.
@@ -126,6 +131,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
 | 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | Guidelines **adotada** (3 defeitos corrigidos); Hallmark **não** |
+| 23/12 | Radar de Oportunidades | ajudantes simples em modelo mais leve (teste de 2 a 3 dias) | aguardando |
 | 23/12 | Preceptor | Anatomy (ilustração interativa) | **não por ora**: app sem uso há 36 dias; retoma se ele pedir material visual (1º caso: dreno de tórax, SVG próprio) |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |

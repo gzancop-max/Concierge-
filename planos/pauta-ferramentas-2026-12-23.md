@@ -19,6 +19,7 @@ Ele não conseguiu ler as respostas de 23/12 e vai **pedir o resumo mais tarde**
 ## Descartadas ou para depois
 - Ver `agentes/radar-ferramentas.md` e `agentes/ferramentas-para-o-giuseppe.md`.
 - YouTube to Agent (`EXEz6H_4-kM`): transforma canal do YouTube em "conhecimento" para a IA. Pergunta: há algum canal ou professor que ele queira que os agentes estudem?
+- Economia de limite (`C176xgfCB-g`): sugeri ao Radar testar ajudantes em modelo mais leve. O comando `/advisor` do vídeo desliga em 05/01/2027. Pergunta: o limite dele tem acabado antes da hora?
 
 ## Pendências fora dos vídeos
 - Vídeo de cicatrização (v14): pode postar? · Quatro perguntas do Arquiteto (principal: aprovar a triagem) · Preceptor: 36 dias sem uso, formato mais leve? · T&E: abrir os três laudos já indicados na conversa.
