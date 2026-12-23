@@ -45,3 +45,5 @@ Ele não quer só lista de compras: a ideia é o Radar **descobrir sozinho** ofe
 - A conversa aberta pela rotina nasce **sem o repositório e sem a ferramenta de anexar**. `trig_01APn9aG9vCUWspopyb7h3p4` foi desligada.
 - **Contorno, sem depender do Giuseppe:** na rodada das 7:40, o Concierge abre a rodada do Radar com `create_session` (ambiente `env_013RqkvV2qzFnz7nmkabh2eC`, `source_url` do repositório, `source_revision` e `outcome_branch` = `claude/sweet-clarke-c0047y`, etiqueta `radar-diario`), com o mesmo texto da rotina. Às 16:20 lê `memoria/teste-canais.md` e arquiva a conversa concluída.
 - Alternativa definitiva: o Giuseppe adiciona o repositório na página da rotina, e ela volta a ser ligada. Vale para os próximos agentes: criar rotina de conversa nova só funciona com o repositório incluído nela.
+
+- 23/12, 13h20: a conversa aberta por `create_session` com `source_url` funcionou (leu os canais e conferiu preços). É o modelo para todos os agentes: quem abre a conversa é o Concierge, já com o repositório. Migrar um por vez e só desligar a rotina antiga depois de a nova funcionar (no Radar eu desliguei antes de testar: não repetir).

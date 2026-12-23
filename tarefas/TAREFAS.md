@@ -11,9 +11,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **TCC, recomendações do CEP do Mário Gatti** | Decidir com o Prof. Edson se e como responder | Marcado para 23/12
 - **Instagram: vídeo da cicatrização** | A versão 14 está pronta. Falta o seu ok para postar | Previsto para sábado, 26/12
 - **Projeto Online: aprovar a triagem** | Quais remédios entram, para quem, as perguntas novas e a validade de 48 horas das respostas. É a pergunta principal das quatro do Arquiteto | O próximo passo dele depende disso
-- **T&E: abrir os três laudos indicados** | O Secretário terminou os 36 e apontou três para você abrir. A conclusão clínica é sua | Desde 23/12
 - **Unimed: insistir na dúvida que sobrou** | A Tekyou respondeu só uma das quatro perguntas. Falta saber se você pode se inscrever antes de ter o título. Eu escrevo; você aprova | Inscrição até 02/02/2027, 18h
-- **Robótica: marcar a aula** | Mandei mensagem ao laboratório em 19/12 e não consegui ver se responderam. A janela original ia até 18/12 | Ver no seu WhatsApp
+- **Robótica: marcar a aula** | O laboratório respondeu na segunda, 21/12: procurar por eles em 05/01 para agendar. Eu te lembro nesse dia e deixo a mensagem pronta | 05/01/2027
 - **Afya: cobrança em aberto** | Continua chegando aviso (o último em 21/12). Conferir se é real e se já foi paga: 0800 800 2392 | Desde novembro
 - **Alertas de acesso às suas contas** | Conferir nos próprios aplicativos se foi você: Google em Linux (19 e 23/12), Amazon e Netflix (20/12), EA (18/12) | Vale olhar logo
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Até o fim de janeiro
@@ -49,6 +48,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | T&E: ele deu como ok os três laudos indicados (entendimento meu da resposta; não sei se abriu os laudos)
 - 23/12 | Radar reformado: canais abertos, conferência de preço, conversa nova por dia; rotina antiga desligada
 - 23/12 | Bio do Instagram: conferi e já está com o seu CRM
 - 23/12 | Mensagem ao professor Marcelo enviada
