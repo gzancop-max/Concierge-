@@ -12,6 +12,21 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### Obscura (navegador leve para agentes) — ✅ boa, uso específico (23/12/2026)
+- **Vídeo:** "O navegador feito pros agentes de IA" (Maycon, `QOSCCaJX3Io`). `h4ckf0r0day/obscura`, Apache-2.0, ~43 mil estrelas. A Cloudflare confirma que o primeiro protótipo do Kitesurf foi uma adaptação dele.
+- **Testado** (0.2.9, 1 vez por página, sem stealth, usuário sem privilégio):
+
+| Página | Obscura | Chromium |
+|---|---|---|
+| example.com | 0,4 s, ok | 2,7 s, ok |
+| quotes.toscrape.com/js | 0,8 s, ok | 2,9 s, ok |
+| zoom.com.br/celular | 20,7 s, 385 MB, leu a lista | 403 |
+| Wikipedia | recusado | recusado |
+
+- **Limites:** partes de CSS e da web ainda incompletas; não substitui o Chrome para testar tela. Código não auditado.
+- **Regra:** não usar `--stealth` nem troca de identidade para passar por bloqueio. **Nunca no Instagram** (a conta já teve 3 avisos), nem com login do Giuseppe, sistema de hospital ou laboratório.
+- **Para quem:** Radar de Oportunidades.
+
 ### "5 Claude Code skills every beginner should install" (Chinese AI Master, `GtUjxhVbmro`, 23/12/2026)
 Nomes na descrição do vídeo; repositórios localizados por busca. Nenhuma testada nem com código lido.
 - **Ponytail** (`DietrichGebert/ponytail`, MIT): ✅ a ideia (só o código necessário). Teste da JetBrains, 80 pares: -15% código, -10% custo, -11% tempo (anunciado: -54% código). Para quem: Arquiteto.
@@ -35,6 +50,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
+| 23/12 | Radar de Oportunidades | Obscura, sem stealth | aguardando |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
 
 Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
