@@ -32,6 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Miudezas** | Conta PJ do Inter pede atualização cadastral (conferir no aplicativo); robô "renovaqui" do Botmaker ainda serve?; tem um Android parado?; quer uma IA reserva se o Claude cair? | Baixa
 
 ## Minhas: o que eu estou devendo
+- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de hoje
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
@@ -48,6 +49,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Professor Marcelo Amade** | Mensagem enviada em 23/12, ainda sem resposta | Olhar em 26/12
 
 ## Feito
+- 23/12 | Constituições do Concierge e do TCC corrigidas, com o ok dele
 - 23/12 | T&E: ele deu como ok os três laudos indicados (entendimento meu da resposta; não sei se abriu os laudos)
 - 23/12 | Radar reformado: canais abertos, conferência de preço, conversa nova por dia; rotina antiga desligada
 - 23/12 | Bio do Instagram: conferi e já está com o seu CRM
