@@ -19,7 +19,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 |---|---|---|---|
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | aguardando |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
-| 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | aguardando |
+| 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
 
 Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm verificação independente) e Instagram.
 
@@ -64,8 +64,12 @@ Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm ver
 - **Onde usaria:** plano B se o Claude ficar indisponível. Teste completo exige criar conta/chave (nível C).
 
 ## 2026-12-23 — Dois vídeos de lista, nomes pendentes — 🧪
-- "Seven of the fastest growing AI tools on GitHub" (Richard Eve, `YvTZwQ05geE`): nomes só no vídeo/comentário; YouTube bloqueou a leitura.
+- "Seven of the fastest growing AI tools on GitHub" (Richard Eve, `YvTZwQ05geE`): 2 de 7 identificadas pelas miniaturas (achado do Arquiteto, conferido). As outras 5 só aparecem como ícone.
+  - **OpenWorker** (`andrewyng/openworker`, MIT): agente de computador que entrega o trabalho pronto e se liga a Gmail, Agenda e Slack. ⏸ Beta; repete o que a frota já faz, e a API do modelo é paga à parte. Nunca com dado de paciente. Não testado; só busca web.
+  - **Context Mode** (`mksglu/context-mode`, Elastic License 2.0): plugin que tira saídas longas do contexto do agente. ⏸ A economia divulgada (98%) é medida pelo autor, que admitiu não ter medido a qualidade das respostas; roda ganchos na sessão. Se um dia testar: num agente só, sem dado sensível.
 - "4 plugins para turbinar o Claude Code" (fabrica de software, `6leRWuaXBLY`): descrição sem os nomes.
 - Falta: print ou nomes, do Giuseppe.
+
+> **Quadros de um Short sem abrir o vídeo:** `https://i.ytimg.com/vi/<ID>/oar1.jpg` a `oar3.jpg` (vertical) ou `maxres1.jpg` a `maxres3.jpg`. Dica do Arquiteto.
 
 > **Como ler a descrição de um Short:** a tag `<meta description>` vem genérica. O texto completo está em `attributedDescription`, na página `watch?v=<id>`.
