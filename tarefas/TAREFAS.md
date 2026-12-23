@@ -4,8 +4,9 @@
 Fonte única da verdade. Formato: `- [ ] descrição — prazo — dono (usuário | concierge | agente:<nome>) — nível (A/B/C)`
 
 ## 🔴 Precisa do usuário
-### Trazidas do Claude Duet em 23/12/2026 (Duet pausado)
-- [ ] 🔥 TCC, versão final (aprovado em 16/12, sem correções no texto): passar ORCID dele e do Prof. Edson; nomes, titulação e instituição dos 2 da banca; enviar o rascunho à COREME sobre prazo e forma (Gmail). A Biblioteca leva 15 dias úteis (dado do Duet) — usuário — C
+### Trazidas do Claude Duet em 23/12/2026 (só o resumo de segunda foi pausado)
+- [ ] Desligar o resumo da manhã e as checagens do Duet: claude.ai/messages no navegador do computador, Configurações > Notificações, Morning brief e Check-ins — usuário
+- [ ] 🔥 TCC, versão final (aprovado em 16/12, sem correções no texto): passar ORCID dele e do Prof. Edson; nomes, titulação e instituição dos 2 da banca; enviar o rascunho à COREME sobre prazo e forma (Gmail). A Biblioteca leva 15 dias úteis (dado do Duet). 23/12: a COREME enviou o Termo de Concordância; anexar à versão final e entregar à Biblioteca (sem data no e-mail). Na rodada das 16:20, conferir se o agente do TCC já viu — usuário — C
 - [ ] TCC: decidir com o Prof. Edson se e como responder às recomendações do CEP do HMMG (tarefa T31 do agente, prazo marcado 23/12) — usuário — C
 - [ ] Robótica: COREME liberou em 17/12, mas a janela ia até 18/12; pedir novas datas ao laboratório pelo WhatsApp do e-mail. Confirmar antes se ele já marcou — usuário — C
 - [ ] Unimed/Tekyou: 3 das 4 perguntas sem resposta (declaração de residência, outra forma de prova, convocação depois com título e RQE). Oferecer réplica pronta — usuário — C
