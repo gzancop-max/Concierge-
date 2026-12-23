@@ -12,6 +12,14 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### "5 conectores que deixam o Claude mais forte pra trazer clientes" (Vendas com IA, `MfQ1p83A000`, 23/12/2026)
+Nomes na descrição. Avaliação por pesquisa; nada criado nem conectado.
+- **Playwright**: ✅ já em uso na frota.
+- **PostHog** (onde as pessoas abandonam o site): ⏸ a ideia serve ao Projeto Online só na parte pública. Nunca em triagem ou área logada; o Arquiteto já proíbe script de terceiros ali. Para quem: Arquiteto.
+- **Firecrawl** (lê sites): 🔽 1.000 créditos grátis/mês, depois pago; a frota já lê páginas.
+- **Perplexity** (pesquisa): 🔽 API paga; repete a busca que os agentes já têm.
+- **Composio** (um acesso para todos os apps): ❌ incidente em 21/05/2026, com milhares de chaves e acessos de clientes expostos. Concentra o acesso a tudo num terceiro.
+
 ### "3 projetos incríveis do GitHub" (fabrica de software, `iNwMWRj7tAM`, 23/12/2026)
 O vídeo não mostra nomes (só por DM). Identificação por dedução, a partir da descrição e das imagens. Nenhuma testada.
 - **Auditoria de segurança da Cloudflare** (`cloudflare/security-audit-skill`, MIT, oficial): ✅ para o Projeto Online, antes do lançamento. Auditoria completa: cerca de US$ 15 a 100 em uso de modelo (relato de terceiros) = nível C. Não substitui revisão profissional. Para quem: Arquiteto.
@@ -56,6 +64,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
+| 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | aguardando |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
 | 23/12 | Arquiteto do Projeto Online | Ponytail (só a ideia), Founder Skill | 23/12: **Ponytail adotado**, só o arquivo do método principal (lido inteiro), sem plugin nem ganchos; Founder Skill em "talvez depois" (planilha de custos, quando for definir preço) |
