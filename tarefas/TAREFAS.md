@@ -32,7 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
-- **Artigo do TCC** | Plano e lista de dados prontos. Revista sugerida: Einstein, sem taxa. Pedi uma correção: o artigo precisa dizer que a análise começou antes do parecer do Mário Gatti. Depois levo a você para decidir com o Prof. Edson | Conferir a correção em 24/12
+- **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson, depois da resposta sobre o título dele | Levar em 24/12
 - **Editor: próximo vídeo** | Preparação entregue e lida em 23/12 (estrategia/pacote_espera_2026-12-23.md). Tema: por que dói o ombro depois da cirurgia por vídeo. Conferir a primeira versão antes de levar a ele. Ele já respondeu: no serviço é pouco frequente e some em 2 a 3 dias; pode seguir a literatura | 7h40 de 24/12
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
