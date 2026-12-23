@@ -12,9 +12,24 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
-### "Claude Code ACABOU de MATAR as agências de sites" (Gabriel Adamuchi, `eG3Rc6fj7gs`, 23/12/2026) — 🧪 nomes pendentes
-- "4 ferramentas grátis" para sites. Nem a descrição nem as imagens dizem quais. Os sites mostrados são de produto, com animação.
-- Relacionadas, achadas por busca (**não** confirmadas como as do vídeo), não testadas: **Hallmark** (`Nutlope/hallmark`, MIT, ~72 mil estrelas), contra "cara de site de IA"; **Web Interface Guidelines** (`vercel-labs/web-interface-guidelines`, MIT), regras de interface. Para quem: Arquiteto, só para revisão.
+### TRIBE v2 + Apify + Modal ("como o cérebro reage aos seus vídeos", Heitmann Highlights, `xS7ImMSxQzo`, 23/12/2026) — 🔽 não usar no Instagram
+- **TRIBE v2** (`facebookresearch/tribev2`, Meta): pesquisa séria. Prevê a resposta cerebral (fMRI) de uma pessoa média a vídeo, áudio e texto.
+- **Não mede** retenção, curtida nem alcance; não achei validação para isso. Um estudo independente (arXiv 2607.16292, lido só no resumo da busca) não viu ganho claro nem para prever vídeo memorável. O próprio autor do vídeo avisa que correlação não é causa.
+- **Licença:** uso não comercial (CC BY-NC, segundo guias; conferir). Perfil profissional pode não caber.
+- Apify e Modal: contas externas, com cobrança por uso (não conferi preços) = nível C. Não testado. O conector oficial do Instagram já dá os números reais.
+
+### "7 FREE Claude Code Skills" (Ben Kimball, `kWxGJdiCIOM`, 23/12/2026) — nomes tirados da fala
+- **Cloudflare security-audit** ✅ e **Ponytail** ✅: já avaliadas, ver abaixo.
+- **Impeccable** (`pbakaus/impeccable`, Apache-2.0, ~130 mil estrelas): revisa telas prontas (espaço, letras, acessibilidade). ⏸ Boa candidata; não testada. O Arquiteto já se cobre com Web Interface Guidelines + axe-core.
+- **Anatomy** (`wheresryan22/anatomy`, MIT, ~33 mil): ilustração interativa de máquinas e sistemas. 🧪 Para quem: Preceptor. Risco: desenho anatômico errado; só com verificação.
+- **Hallmark** (`Nutlope/hallmark`, MIT): 🔽 o Arquiteto leu o método e recusou (é para criar páginas com temas próprios).
+- **Skills do Matt Pocock** (`mattpocock/skills`, MIT, ~356 mil): métodos de engenharia. ⏸ Mesmo papel do Superpowers, já aproveitado.
+- **Everything Claude Code**: pacotão de skills, agentes e comandos. 🔽 Instala muita coisa de uma vez; preferimos escolher uma a uma. Repositório não conferido.
+
+### "Claude Code ACABOU de MATAR as agências de sites" (Gabriel Adamuchi, `eG3Rc6fj7gs`, 23/12/2026) — nomes tirados da fala
+- São 3 além do próprio Claude Code: **Framer Motion**, hoje Motion (`motiondivision/motion`, MIT), animação; **UI UX Pro Max** (`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, ~168 mil), manual de visual; **21st.dev**, galeria de componentes prontos (não conferi licença).
+- 🔽 Para nós: servem para página de divulgação. O Projeto Online tem guia visual próprio e público que pode ser idoso; animação atrapalha.
+- **Web Interface Guidelines** (`vercel-labs/web-interface-guidelines`, MIT; não é do vídeo) — ✅ **em uso** pelo Arquiteto como lista de conferência: achou 3 defeitos reais, já corrigidos (relato dele). Junto com **axe-core** (MPL-2.0), verificador automático de acessibilidade.
 
 ### Paperclip (empresa de agentes) — ⏸ séria, mas não para nós agora (23/12/2026)
 - **Vídeo:** "Paperclip Empresa de Agentes" (João Guirunas, `YErNlKR2IXc`; nome confirmado no quadro). `paperclipai/paperclip`, MIT, ~124 mil estrelas. Não testado.
@@ -75,7 +90,8 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
-| 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | aguardando |
+| 23/12 | Arquiteto do Projeto Online | Web Interface Guidelines, Hallmark (só revisão) | Guidelines **adotada** (3 defeitos corrigidos); Hallmark **não** |
+| 23/12 | Preceptor | Anatomy (ilustração interativa) | aguardando |
 | 23/12 | Arquiteto do Projeto Online | PostHog (ou contador próprio anônimo) | 23/12: **PostHog não entra**; vai usar totais anônimos do próprio banco (começaram, enviaram, pagaram), no backlog para o piloto |
 | 23/12 | Arquiteto do Projeto Online | security-audit-skill (Cloudflare) | 23/12: **entra no plano** (fase 4), antes do 1º paciente real e depois de pagamento, e-mail e assinatura prontos. Custo na página oficial, segundo ele: US$ 17 a 51 em serviço médio. Só roda com ok do Giuseppe |
 | 23/12 | Radar de Oportunidades | Obscura, sem stealth | 23/12: **não adotou**; as lojas dele já abrem sem JavaScript (APIs e JSON), e binário não auditado não compensa. Se precisar, usa o Chromium do ambiente |
@@ -88,6 +104,8 @@ Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm ver
 ---
 
 ## 2026-12-23 — Padrão "Agente-CEO" (orquestrador de um time de agentes) — ⏸ talvez depois (conceito já em uso)
+
+> **Correção (23/12, pela fala do vídeo `uNBYwu9qF0M`):** a ferramenta é o **Paperclip**, a mesma do vídeo `YErNlKR2IXc`. Vale a avaliação da seção "Paperclip".
 - **Fonte:** vídeo "What Happens When You Make an AI Agent the CEO?" (Kayvon Jafarzadeh, YouTube Shorts). Aponta um repo open-source; o vídeo não deixa claro qual. Candidatos prováveis: **OpenExecutive** (Apache-2.0, usa modelos Claude, "digital twin" de executivos) e **OpenCognit** (AI agent OS com CEO orquestrador, memória persistente, loop "Critic", orçamentos atômicos).
 - **O que é:** um agente recebe uma meta, vira "CEO", quebra em tarefas, delega a especialistas, **revisa com um crítico** e escala bloqueios. Alguns projetos miram "IA substitui o executivo e toca a empresa".
 - **Avaliação (não rodei o framework — é pesado; li o que é):** o **conceito central já é a sua frota**. O Concierge é o orquestrador; TCC/Radar/Papelada/Preceptor/Editor/Secretário/Arquiteto são os especialistas; já temos **revisão independente** (revisor/verificador), **orçamentos** (prudência GitHub, limites de crédito) e **escalonamento** (nível C → Giuseppe). Então o vídeo mostra, com roupa nova, o que já rodamos.
@@ -123,13 +141,8 @@ Não avisados por falta de uso claro agora: TCC, Preceptor e Radar (já têm ver
 - **Cuidado:** segundo fontes secundárias, a API grátis da Nvidia é só para avaliação e pode usar o que é enviado (**verificar** nos termos). Nunca mandar dado de paciente.
 - **Onde usaria:** plano B se o Claude ficar indisponível. Teste completo exige criar conta/chave (nível C).
 
-## 2026-12-23 — Dois vídeos de lista, nomes pendentes — 🧪
-- "Seven of the fastest growing AI tools on GitHub" (Richard Eve, `YvTZwQ05geE`): 2 de 7 identificadas pelas miniaturas (achado do Arquiteto, conferido). As outras 5 só aparecem como ícone.
-  - **OpenWorker** (`andrewyng/openworker`, MIT): agente de computador que entrega o trabalho pronto e se liga a Gmail, Agenda e Slack. ⏸ Beta; repete o que a frota já faz, e a API do modelo é paga à parte. Nunca com dado de paciente. Não testado; só busca web.
-  - **Context Mode** (`mksglu/context-mode`, Elastic License 2.0): plugin que tira saídas longas do contexto do agente. ⏸ A economia divulgada (98%) é medida pelo autor, que admitiu não ter medido a qualidade das respostas; roda ganchos na sessão. Se um dia testar: num agente só, sem dado sensível.
-- "4 plugins para turbinar o Claude Code" (fabrica de software, `6leRWuaXBLY`): descrição sem os nomes.
-- Falta: print ou nomes, do Giuseppe.
+## 2026-12-23 — Dois vídeos de lista — nomes resolvidos pela fala
+- **`YvTZwQ05geE`** (Richard Eve): **OpenWorker** ⏸ e **Context Mode** ⏸ (já avaliados); **Strata** (`casoukmilert/strata`) e **Unsloth** (`unslothai/unsloth`, Apache-2.0) 🔽, rodar/treinar IA no próprio PC; **OpenUI** (`thesysdev/openui`, MIT) 🔽, componentes de tela; **LangBot** (`langbot-app/LangBot`, Apache-2.0) 🔽, robô em WhatsApp/Telegram, já temos caminho próprio e não vai em conversa de paciente; **Infisical** (`Infisical/infisical`; há também `Infisical/agent-vault`) ⏸, cofre de senhas para agentes: o mais interessante, reavaliar se o T&E ou o Projeto Online precisarem guardar senha.
+- **`6leRWuaXBLY`** (fabrica de software): **Superpowers** ✅ (métodos em uso), **Claude Mem** ❌, **Context Mode** ⏸, **Impeccable** ⏸.
+- Nada disso foi testado; vi nome, licença e descrição. Strata e OpenUI: repositório deduzido pelo nome falado.
 
-> **Quadros de um Short sem abrir o vídeo:** `https://i.ytimg.com/vi/<ID>/oar1.jpg` a `oar3.jpg` (vertical) ou `maxres1.jpg` a `maxres3.jpg`. Dica do Arquiteto.
-
-> **Como ler a descrição de um Short:** a tag `<meta description>` vem genérica. O texto completo está em `attributedDescription`, na página `watch?v=<id>`.
