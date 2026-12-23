@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | Arquivo completo; Prof. Edson como "Prof. Me.". Confirmo o título na resposta da COREME. O envio é pelo Portal do Aluno, com o seu login | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
+- **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização** | Postar a versão 14 no sábado? Antes de pedir o sim, eu confiro a legenda com o texto do CFM | Sábado, 26/12
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **Vídeo da vesícula, versão 3** | O Editor espera a sua aprovação do vídeo e da trilha | Depois do da cicatrização
@@ -23,7 +23,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
-- **Jogo** | Falta confirmar o formulário do repositório. Recomendo só depois do TCC | Sem cobrança
+- **Jogo "Última Parada" (nome provisório)** | Você só vê quando parecer pronto para lançar. Em pesquisa: ferramentas, arte e design. Repositório próprio ainda depende do seu clique no formulário | Sem pressa
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
@@ -42,7 +42,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
-- **Assumir seus e-mails e prazos no lugar do Duet** | Rodadas das 7:40 e 16:20; resumo da semana às segundas | A partir de 24/12
+- **Triagem dos seus e-mails** | Nas rodadas das 7:40 e 16:20: só te levo o que precisa de resposta, com o texto pronto; você aprova aqui e eu envio | Todo dia (ordem de 23/12)
 - **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
 - **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
