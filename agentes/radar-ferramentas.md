@@ -12,6 +12,13 @@ O Giuseppe manda, de vez em quando, vídeos/links de ferramentas que acha intere
 
 **Regra de ouro:** custo em dinheiro, conta externa, instalação pesada ou deploy = **nível C** (preparo e pergunto ao Giuseppe antes de adotar).
 
+### Paperclip (empresa de agentes) — ⏸ séria, mas não para nós agora (23/12/2026)
+- **Vídeo:** "Paperclip Empresa de Agentes" (João Guirunas, `YErNlKR2IXc`; nome confirmado no quadro). `paperclipai/paperclip`, MIT, ~124 mil estrelas. Não testado.
+- **O que é:** painel instalado em máquina própria para um time de agentes: metas, tarefas, gasto por agente.
+- **Por que não:** a frota já faz isso com o Concierge. Exige servidor próprio e refazer a montagem; quem rodou 13 agentes relatou 6 semanas até funcionar sozinho. Falha crítica CVE-2026-41679 (corrigida na 2026.416.0). Gasto pode disparar com rodadas frequentes.
+- **Ideia a aproveitar:** ver num lugar só o que cada agente fez, o que espera e quanto gastou (item 5 de `planos/melhorar-agentes.md`).
+- **Para quem:** ninguém avisado; é ferramenta de coordenação, então a avaliação é do Concierge.
+
 ### "5 conectores que deixam o Claude mais forte pra trazer clientes" (Vendas com IA, `MfQ1p83A000`, 23/12/2026)
 Nomes na descrição. Avaliação por pesquisa; nada criado nem conectado.
 - **Playwright**: ✅ já em uso na frota.

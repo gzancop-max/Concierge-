@@ -33,3 +33,4 @@
 
 ## 2026-12-23 — Ferramentas para os agentes (Giuseppe)
 - Ferramenta útil do radar: **avisar o agente que ela existe e deixar que ele avalie**. Não mandar usar. Faz parte do manejo (`rotinas/manejo-agentes.md`, passo 10).
+- **Ritmo das minhas rodadas: eu decido** (Giuseppe, 23/12/2026). Quantas forem necessárias por dia, variando conforme a demanda; se não houver nada a resolver, não rodar. Vale para as rodadas do Concierge, não para os agendamentos dos outros agentes.

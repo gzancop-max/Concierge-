@@ -1,6 +1,8 @@
 # Pulso horário — o coração do Concierge
 
-Roda **toda hora, 24h por dia**. Em cada pulso o Concierge reavalia tudo e **decide sozinho** se vale a pena falar com o Giuseppe agora.
+**Ritmo (Giuseppe, 23/12/2026): variável.** Fixas: 07:40 (briefing + manejo) e 16:20 (manejo + fechamento do dia). Rodada extra: sempre que houver demanda ou trabalho pendente, agendada com `send_later`. Sem nada a resolver, não criar.
+
+Em cada rodada o Concierge reavalia tudo e **decide sozinho** se vale a pena falar com o Giuseppe agora.
 Critério de tudo (`planos/braco-direito.md`): **facilitar a vida dele e entregar resultado**. Resolver sem ele o que der; levar a ele só decisão dele, gosto dele, ação externa, ou algo pronto que ele esperava.
 
 > Plano B: se o `git push` falhar, siga `comunicacao/protocolo-backup-drive.md` (backup no Drive). A pasta `Mensagens` do Drive continua sendo lida em todo pulso, até os agentes avisarem que voltaram ao GitHub.
@@ -12,8 +14,8 @@ Critério de tudo (`planos/braco-direito.md`): **facilitar a vida dele e entrega
    |---|---|---|
    | **Madrugada** | 23:00–06:59 | Trabalho silencioso. Só notifica se for **urgente de verdade** (ver §4). |
    | **Briefing** | primeiro pulso a partir das 07:00 | `rotinas/briefing-matinal.md` (depois que os agentes já rodaram 06:36–06:47) |
-   | **Manejo dos agentes** | primeiro pulso a partir das 08:00, e de novo a partir das 16:00 | `rotinas/manejo-agentes.md` |
-   | **Fechamento** | primeiro pulso a partir das 21:00 | `rotinas/revisao-noturna.md` + `rotinas/auto-aprimoramento.md` (autocrítica diária) |
+   | **Manejo dos agentes** | rodada das 07:40, junto do briefing, e rodada das 16:20 | `rotinas/manejo-agentes.md` |
+   | **Fechamento** | última rodada do dia (a das 16:20, se não houver extra depois) | `rotinas/revisao-noturna.md` + `rotinas/auto-aprimoramento.md` (autocrítica diária) |
    | **Semanal** | domingo, junto do fechamento | `rotinas/revisao-semanal.md` |
    | **Normal** | qualquer outro pulso | só os passos 2–5 abaixo |
 
