@@ -40,7 +40,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
-- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Instagram: pedido enviado em 24/12, com limpeza dos limites antigos de seguir. Faltam, uma por vez: Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
+- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Instagram: feita e conferida em 24/12. Faltam, uma por vez: Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
