@@ -332,3 +332,12 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 - **`6leRWuaXBLY`** (fabrica de software): **Superpowers** ✅ (métodos em uso), **Claude Mem** ❌, **Context Mode** ⏸, **Impeccable** ⏸.
 - Nada disso foi testado; vi nome, licença e descrição. Strata e OpenUI: repositório deduzido pelo nome falado.
 
+
+## 2026-12-24 — Craft Anything — ⏸ talvez depois
+- **Fonte:** Short `GHXzJKAKF98` (Storymotion Studio; vídeo marcado como feito com IA, pede comentário para mandar o link).
+- **O que é:** `storytold/craft-anything` (Apache-2.0, ~55 mil ⭐, criado em 31/10/2026, ativo). Programa em Rust, linha de comando e MCP. Estuda um site, app ou jogo, manda o Claude Code construir uma versão nova, compara com o original e refina.
+- **Exageros do vídeo:** não é "o mais perigoso do planeta". Os autores dizem que está em alfa. A comparação de sites é em três larguras de tela; a de comportamento de apps e jogos está parcial. "Pixel a pixel" não está no README.
+- **Cuidados:** não é isolado do computador; instalar dependências roda código. O modo Deep lê o código do original: não usar em produto de terceiros. Copiar app alheio traz risco de direito autoral.
+- **Não testado:** li README e problemas abertos; não instalei.
+- **Onde usaria:** Projeto Online, se houver um site modelo com permissão. No jogo, não: ele precisa ser original.
+- **Ideia que já vale:** comparar cada versão com uma referência e corrigir até bater. Já fazemos parte disso à mão nas telas.
