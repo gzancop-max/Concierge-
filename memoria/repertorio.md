@@ -2,6 +2,16 @@
 
 Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do vídeo, salvo quando digo que conferi.
 
+## 2026-12-24
+- **"Build Agents That Run for Hours", workshop da Anthropic** (`mR-WAvEPRwE`; li cerca de 40 mil dos 73 mil caracteres)
+  - Agente que se avalia aprova demais. Funciona melhor um avaliador separado e severo, que usa o produto de verdade (abre, clica), com critérios escritos e combinados antes. Gosto também dá para avaliar, se estiver escrito.
+  - Plano inicial deve dizer o que se quer, sem detalhar demais a técnica: erro de detalhe se espalha.
+  - Quando o modelo melhora, tirar as etapas que deixaram de fazer falta.
+  - **Mudou:** a próxima etapa do jogo terá avaliador separado (`planos/jogo/TESTE-COM-PESSOA.md`).
+- **"O que 1.000 testadores me ensinaram", Kimbo** (`89zgE4d1LGA`)
+  - Um em três não entendeu como jogar; tutorial resolveu mais do que novidades. Nos comentários, outro criador recomenda medir onde a pessoa para, porque quem desiste cedo não escreve.
+  - **Mudou:** roteiro de teste do jogo começa por "entendeu?", não por "gostou?".
+
 ## 2026-12-23 (16h20)
 - **"How I Got 178k Followers From ONE Reel", Nate Gaffney** (`XOypIh1p8Bw`; vende um guia, números são dele)
   - Antes de gravar, responder "quem vai mandar isto, e para quem?". Motivos de envio: sou eu, é você, alguém me entende, é útil. Ideia que funcionou vira série com nome. Começar no meio da cena.

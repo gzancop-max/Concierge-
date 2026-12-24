@@ -15,6 +15,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
+- **Fatura do cartão C6** | O e-mail de 24/12 avisa que ela vence em 01/01, que é feriado. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Lembrar em 28/12
 
 ## Suas: decisões que podem esperar
 - **T&E: apagar as cópias dos laudos** | Os 36 foram conferidos e as cópias continuam na conversa do Secretário. Recomendo apagar: são dados de saúde e dá para baixar de novo no site do laboratório | Sim ou não
@@ -39,7 +40,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
-- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Faltam, uma por vez: Instagram, Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
+- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Instagram: pedido enviado em 24/12, com limpeza dos limites antigos de seguir. Faltam, uma por vez: Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
 - **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
 - **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez

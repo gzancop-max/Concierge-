@@ -39,6 +39,7 @@ Noites 1 a 3 jogáveis do começo ao fim, em `jogo/`, agora com personagens de v
 - "Texto maior" e "menos movimento" não foram conferidos tela por tela.
 
 ## Próximo passo
+Roteiro do teste e do avaliador separado: `TESTE-COM-PESSOA.md`.
 1. Uma pessoa que nunca viu o jogo joga as três noites num celular; observar onde trava e se hesita com a Íris.
 2. Ajustar a economia em `src/dados/economia.ts` com isso.
 3. Som definitivo, mãos e gestos, e só então as noites 4 em diante.
