@@ -10,7 +10,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
 - **Instagram: vídeo da cicatrização, versão 15** | Pronto e na conversa do Editor. Conferi texto, legenda e CRM: está certo. Falta o seu ok de qualidade | Data depende da troca com o R3 (26 ou 29/12)
-- **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: a versão 6 troca "canal da bile" por "canal da vesícula", para não parecer o ducto principal; o Editor manda a prévia | Depois do da cicatrização
+- **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: versão 6 pronta; conferi imagem, termos, contagem 1/3 a 3/3 e CRM (o som, não) | Depois do da cicatrização
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
@@ -33,9 +33,9 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
-- **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele | Todo dia, a partir de 24/12
-- **Instagram: interação com conhecidos** | Ver se curtidas e comentários em posts de quem ele conhece subiram, sem aviso de bloqueio (base: 18, 13 e 9 curtidas por dia) | 26/12
-- **Editor: acompanhar** | Conferir a vesícula v06. A barra da cicatrização é efeito proposital. Episódio da anestesia espera a seguidora | 7h40 de 24/12
+- **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele. O gestor ainda espera o "pode" dele na própria conversa; até lá vale o limite antigo de 50 | Todo dia
+- **Instagram: interação com conhecidos** | Ver se curtidas e comentários em posts de quem ele conhece subiram, sem aviso de bloqueio (base: 18, 13 e 9 curtidas por dia; 23/12 já teve 29) | 26/12
+- **Editor: acompanhar** | Três vídeos esperam o ok dele, um por vez. Episódio da anestesia espera a seguidora | Todo dia
 - **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
 - **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
