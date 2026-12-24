@@ -341,3 +341,11 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 - **Não testado:** li README e problemas abertos; não instalei.
 - **Onde usaria:** Projeto Online, se houver um site modelo com permissão. No jogo, não: ele precisa ser original.
 - **Ideia que já vale:** comparar cada versão com uma referência e corrigir até bater. Já fazemos parte disso à mão nas telas.
+
+## 2026-12-24 — REA (Reverse Engineer Anything) — 🔽 não por enquanto
+- **Fonte:** Short `fCICa3Rq3Ww` (Heitmann Highlights).
+- **O que é:** `morluto/rea` (MIT, ~510 mil ⭐, criado em 04/2026, ativo, ~1,2 mil itens abertos). MCP e linha de comando que inspeciona programa, APK, site ou jogo no próprio computador e explica, com evidência, como um recurso funciona. O agente pode reconstruir o recurso no projeto.
+- **Diferença do Craft Anything:** o REA é para entender por dentro; o Craft Anything, para montar uma versão parecida e conferir.
+- **Exagero do vídeo:** "refazer toda a suíte da Adobe" não aparece nos exemplos do README, que são recursos pontuais.
+- **Cuidados:** só em software próprio ou autorizado. **Nunca nos sistemas do hospital ou do laboratório.** Não testado; li só o README.
+- **Onde usaria:** nada hoje. Se um programa nosso falhar sem código disponível, reavaliar.
