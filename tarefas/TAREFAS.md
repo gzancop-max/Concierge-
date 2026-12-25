@@ -56,7 +56,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
-- **Professor Marcelo Amade** | Respondeu em 23/12: gostou da volta a Campinas e abriu espaço para conversar sobre projetos na SMCC. Resposta sugerida, esperando o seu ok | 24/12
+- **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
 
 ## Feito
 
