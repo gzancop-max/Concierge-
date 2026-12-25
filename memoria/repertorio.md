@@ -31,3 +31,9 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 **O que mudou:** no radar e na pauta, passei a corrigir a entrada antiga em vez de somar outra. Recomendei: enxugar instruções (TCC), storyboard e cenas separadas (Editor).
 - **Harness², do Google** (`lTeXpOArIAI` e resumo do artigo): melhorar por comparação, a mesma tarefa com e sem a mudança. **Mudou:** nova regra no autoaprimoramento.
 - **Economia de tokens anunciada** costuma ser "por pergunta contra ler tudo". Perguntar sempre pela sessão inteira (Graphify, `c2_61Epl48A`).
+
+## 2026-12-25 (16h20)
+- **"Memória para agentes de pesquisa longa", Stefania Druga, Sakana AI** (`R3-anFK1YM8`; a transcrição veio vazia, li só a descrição, os capítulos e os comentários)
+  - Quando tudo cabe na conversa, um sistema de memória só encareceu, sem acertar mais. Ajudou quando a resposta estava centenas de passos atrás.
+  - Venceu uma lista de decisões em ordem de importância, melhor que busca por semelhança (68 perguntas, teste dela). Memória ruim custa caro: gasta e desvia.
+  - Bate com o que já fazemos (arquivos curtos, decisões anotadas). **Sem mudança.** Não vale instalar sistema de memória na frota.
