@@ -1,0 +1,5 @@
+node_modules/
+# credenciais do aparelho vinculado e conteúdo NUNCA entram no repositório
+*.png
+auth/
+.mcp-whatsapp/

@@ -1,0 +1,25 @@
+{
+  "name": "o-dono-vem-amanha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "robos": "node --experimental-strip-types testes/robos.ts",
+    "testar-regras": "node --experimental-strip-types testes/regras.ts",
+    "testar-tela": "node testes/tela.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "5.3.1",
+    "@fontsource/alfa-slab-one": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

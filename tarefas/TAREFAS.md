@@ -1,0 +1,85 @@
+# Pendências (Giuseppe e Concierge)
+
+Fonte única da verdade. **Antes de responder "o que mais temos para falar?", ler este arquivo inteiro.** Nunca dizer "nada" com item aberto na primeira ou na segunda seção.
+- Assunto que surge na conversa e não se resolve entra aqui na hora, mesmo se ele só disse "depois a gente vê".
+- Pergunta minha sem resposta continua aberta até ele responder ou o fato mudar.
+- Feito sai da seção e vai para "Feito", com a data. A página que ele vê sai deste arquivo: `python3 painel/gerar_pendencias.py`.
+- Formato: `- **Título** | detalhe | prazo ou situação`. O que valia até 23/12 está em `tarefas/arquivo-ate-2026-12-23.md`.
+
+## Suas: têm prazo ou travam algo
+- **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
+- **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
+- **Instagram: vídeo da cicatrização, versão 15** | Pronto e na conversa do Editor. Conferi texto, legenda e CRM: está certo. Falta o seu ok de qualidade | Data depende da troca com o R3 (26 ou 29/12)
+- **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: versão 6 pronta; conferi imagem, termos, contagem 1/3 a 3/3 e CRM (o som, não) | Depois do da cicatrização
+- **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
+- **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
+- **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
+- **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
+- **Fatura do cartão C6** | O e-mail de 24/12 avisa que ela vence em 01/01, que é feriado. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Lembrar em 28/12
+
+## Suas: decisões que podem esperar
+- **T&E: apagar as cópias dos laudos** | Os 36 foram conferidos e as cópias continuam na conversa do Secretário. Recomendo apagar: são dados de saúde e dá para baixar de novo no site do laboratório | Sim ou não
+- **Liberar espaço no computador** | Eu levanto as pastas e confiro se os vídeos finais estão salvos; depois peço um sim para apagar cerca de 75 GB. Jogos não precisam sair | Depois do levantamento
+- **Configurações que só você alcança** | Desligar o resumo da manhã e as checagens do Duet (claude.ai/messages, Configurações, Notificações) e os conectores Bright Data, HyperFrames e Higgsfield | 2 minutos no computador
+- **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
+- **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
+- **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
+- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Você só vê quando parecer pronto para lançar. Noites 1 a 3 já funcionam do começo ao fim, testadas só por robôs. Personagens refeitos em 23/12, com expressões. Próximo: tela do celular deitado, equilíbrio da dificuldade, som e um teste com alguém que nunca viu o jogo. Repositório próprio ainda depende do seu clique no formulário | Sem pressa
+
+## Minhas: o que eu estou devendo
+- **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
+- **Roteiro para o computador religar após queda de luz** | Decidi preparar; a mudança na BIOS é sua | Até 30/12
+- **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
+- **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
+- **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
+- **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
+- **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
+- **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele. O gestor ainda espera o "pode" dele na própria conversa; até lá vale o limite antigo de 50 | Todo dia
+- **Instagram: interação com conhecidos** | Ver se curtidas e comentários em posts de quem ele conhece subiram, sem aviso de bloqueio (base: 18, 13 e 9 curtidas por dia; 23/12 já teve 29) | 26/12
+- **Editor: acompanhar** | Três vídeos esperam o ok dele, um por vez. Episódio da anestesia espera a seguidora | Todo dia
+- **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
+- **Ferramentas: respostas dos agentes** | Instagram, Editor, Arquiteto e T&E dizem o que adotaram e por quê; levo só o resultado | Conferir em 26/12
+- **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
+- **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Instagram: feita e conferida em 24/12. Faltam, uma por vez: Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
+- **Radar: abrir e conferir a rodada do dia** | A rotina automática falhou por falta do repositório. Até resolver, eu abro a conversa nova às 7:40 e confiro às 16:20 | Todo dia até 06/01
+- **Resultado do teste do Radar** | Dizer se presta ou se é melhor encerrar | 06/01/2027
+- **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
+- **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
+- **Triagem dos seus e-mails** | Nas rodadas das 7:40 e 16:20: só te levo o que precisa de resposta, com o texto pronto; você aprova aqui e eu envio | Todo dia (ordem de 23/12)
+- **Mensagens de Natal e Ano Novo no WhatsApp** | Natal enviado em 25/12, sem falha. Ano Novo vai só para 23 pessoas; rever com ele os textos dos amigos próximos, que soaram artificiais | Revisar até 30/12; envio 01/01 às 9h30
+- **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
+- **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
+- **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
+
+## Esperando outras pessoas
+- **COREME** | E-mail de 23/12: titulação da banca, quem presidiu, prazo e caminho da entrega | Conferir às 7h40 e 16h20; cobrar em 04/01
+- **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
+- **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
+- **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
+- **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
+
+## Feito
+
+- 23/12 | Vídeo da vesícula: ele aprovou a versão 3; depois o Editor refez a anatomia, e a versão 5 está em produção
+- 23/12 | Projeto Online: primeira versão de teste pronta, segundo o Arquiteto (38 testes)
+- 23/12 | TCC: ORCID do Prof. Edson e o seu (de 2022) encontrados; banca preenchida; 100 páginas conferidas
+- 23/12 | TCC: mensagens enviadas à COREME (e-mail) e ao Prof. Edson (WhatsApp), com o ok dele
+- 23/12 | TCC: nome do orientador corrigido (Edson Soares Bezerra) e nota do Anexo B atualizada
+- 23/12 | Netflix e Amazon em 20/12: foi ele. Afya: ele diz que a cobrança é indevida; ignorar e não avisar mais
+- 23/12 | T&E: ele deu como resolvido por enquanto. Não reabrir sem fato novo
+- 23/12 | Saíram da lista por decisão minha: Papelada (volta depois do TCC), Memed, WhatsApp na nuvem, Android parado e o robô "renovaqui" (só avisos de acesso vencido, o último em 11/12)
+- 23/12 | Constituições do Concierge e do TCC corrigidas, com o ok dele
+- 23/12 | T&E: ele deu como ok os três laudos indicados (entendimento meu da resposta; não sei se abriu os laudos)
+- 23/12 | Radar reformado: canais abertos, conferência de preço, conversa nova por dia; rotina antiga desligada
+- 23/12 | Bio do Instagram: conferi e já está com o seu CRM
+- 23/12 | Mensagem ao professor Marcelo enviada
+- 23/12 | Pendências do Duet trazidas para cá; resumo de segunda dele desligado
+- 23/12 | Rodada diária do Preceptor pausada
+- 23/12 | Tabela de ferramentas e jogo de teste prontos
+- 23/12 | Agente do Projeto Online configurado
+- 23/12 | Secretário T&E terminou os 36 participantes
+- 20/12 | Instagram: ação de seguir contas retomada com limite menor
+- 19/12 | Plantão cobrado do Dr. Edson; dúvidas da Unimed cobradas da Tekyou
+- 16/12 | TCC aprovado na defesa
+- 14/12 | Projeto aprovado no CEP do Mário Gatti
+- 12/12 | Contrato do curso de robótica assinado
