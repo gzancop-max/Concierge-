@@ -349,3 +349,6 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 - **Exagero do vídeo:** "refazer toda a suíte da Adobe" não aparece nos exemplos do README, que são recursos pontuais.
 - **Cuidados:** só em software próprio ou autorizado. **Nunca nos sistemas do hospital ou do laboratório.** Não testado; li só o README.
 - **Onde usaria:** nada hoje. Se um programa nosso falhar sem código disponível, reavaliar.
+
+## 26/12/2026 — Reel "Comment CITY", @adilet.fndr (mandado pelo Giuseppe)
+Seis termos técnicos para um jogo 3D ficar realista em vez de pedir "deixe realista". Conferi pelos quadros e textos da tela; a fala não foi transcrita. Os termos são técnicas conhecidas e dispensam a lista de prompts que o autor manda a quem comenta. **Uso:** jogo (`planos/jogo/ESTADO.md`). Não instala nada.

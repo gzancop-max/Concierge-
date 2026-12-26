@@ -45,3 +45,9 @@ Roteiro do teste e do avaliador separado: `TESTE-COM-PESSOA.md`.
 3. Som definitivo, mãos e gestos, e só então as noites 4 em diante.
 
 Refazer um personagem: `cd arte && python3 personagens.py iris [--so=neutro]` e depois `python3 preparar.py gente` (precisa de bpy, numpy, scikit-image e Pillow; uns 10 minutos por pessoa).
+
+## Acabamento visual, a testar (Reel que o Giuseppe mandou em 26/12, @adilet.fndr)
+O vídeo mostra um jogo 3D simples ficando com cara de cinema em seis camadas, pedidas uma a uma: cópias em massa de objetos, texturas físicas (PBR), reflexo no chão, brilho das luzes (bloom), luz visível no ar e correção de cor.
+- **Servem aqui:** texturas físicas no balcão e nos objetos, brilho só na luminária, poeira na luz e correção de cor por noite (cada noite com um tom).
+- **Não agora:** reflexo no chão e cópias em massa; o cenário é um balcão, e reflexo pesa no celular.
+- **Como:** uma camada por vez, foto antes e depois, e medir a velocidade num celular. Se não melhorar a leitura do rosto ou pesar, volta atrás. Vem depois do teste com pessoa: beleza não conserta jogo chato.
