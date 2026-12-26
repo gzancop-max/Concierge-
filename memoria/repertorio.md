@@ -37,3 +37,12 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
   - Quando tudo cabe na conversa, um sistema de memória só encareceu, sem acertar mais. Ajudou quando a resposta estava centenas de passos atrás.
   - Venceu uma lista de decisões em ordem de importância, melhor que busca por semelhança (68 perguntas, teste dela). Memória ruim custa caro: gasta e desvia.
   - Bate com o que já fazemos (arquivos curtos, decisões anotadas). **Sem mudança.** Não vale instalar sistema de memória na frota.
+
+## 2026-12-26 (16h20)
+- **"7 padrões de orquestração de agentes", CS Dojo, do Google** (`IA6tr2Vq-3s`; transcrição inteira, não abri os estudos citados)
+  - Mais agentes não quer dizer melhor: coordenar custa. Dividir só o que é independente; quem confere não é quem fez; revisores com um foco cada.
+  - Chefe intermediário distorce o pedido. Solução: repassar as palavras exatas de quem pediu.
+  - **Mudou:** ao repassar pedido do Giuseppe a um agente, incluo a frase dele entre aspas, além do meu resumo.
+- **"Como criar jogos com Claude + Three.js", Skai Generated** (`Blu9ZDyThY4`; transcrição inteira, promove o OpenArt)
+  - Jogo pequeno, plano antes do código, imagens de referência iguais para tudo, uma fase por vez jogada antes da próxima. Um robô que joga com os controles reais prova que tudo é alcançável.
+  - A IA não percebeu sozinha que o jogo estava fácil demais; quem viu foi o autor, jogando. **Sem mudança:** reforça o teste com pessoa, já planejado.

@@ -87,3 +87,5 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - 23/12: busca de número no WhatsApp Web só acha com o formato completo ("+55 19 9xxxx-xxxx") ou só dígitos com DDI. Antes de dizer "não consegui ver", tentar os dois.
 
 - 23/12/2026: mandei o Giuseppe criar um ORCID que ele já tinha desde 2022. Antes de pedir que ele crie conta ou cadastro, procurar no Gmail o e-mail de boas-vindas do serviço.
+- 26/12/2026 — **WhatsApp: conversa que não é de festas se vê pela prévia, sem abrir** (`wa-previa.mjs`). Abrir apaga a marca de não lida, e ele pode esquecer de responder. Evidência: abri uma conversa pessoal em andamento.
+- 26/12/2026 — **Conferir por amostra os comentários públicos do gestor**, sobretudo os que citam nome, idade ou número. Evidência: idade trocada num post de futebol.
