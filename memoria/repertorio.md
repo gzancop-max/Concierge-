@@ -46,3 +46,8 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 - **"Como criar jogos com Claude + Three.js", Skai Generated** (`Blu9ZDyThY4`; transcrição inteira, promove o OpenArt)
   - Jogo pequeno, plano antes do código, imagens de referência iguais para tudo, uma fase por vez jogada antes da próxima. Um robô que joga com os controles reais prova que tudo é alcançável.
   - A IA não percebeu sozinha que o jogo estava fácil demais; quem viu foi o autor, jogando. **Sem mudança:** reforça o teste com pessoa, já planejado.
+
+## 2026-12-27 (16h20)
+- **"Personal Agents, Clearly Explained", Jeff Su** (`HdI_aYzgJIg`; transcrição inteira; vende curso)
+  - Agentes prontos (Muse, Dots, Grok) fazem o mesmo que o nosso sistema de arquivos, com menos controle e com risco de ficar preso a uma empresa. A vantagem deles é avisar antes de alguém pedir.
+  - Bom exemplo de aviso: na véspera de um compromisso, oferecer o material já pronto. **Sem mudança de sistema:** não vale migrar. Reforça levar o lembrete junto com a coisa pronta.

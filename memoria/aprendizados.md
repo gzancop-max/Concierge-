@@ -89,3 +89,5 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - 23/12/2026: mandei o Giuseppe criar um ORCID que ele já tinha desde 2022. Antes de pedir que ele crie conta ou cadastro, procurar no Gmail o e-mail de boas-vindas do serviço.
 - 26/12/2026 — **WhatsApp: conversa que não é de festas se vê pela prévia, sem abrir** (`wa-previa.mjs`). Abrir apaga a marca de não lida, e ele pode esquecer de responder. Evidência: abri uma conversa pessoal em andamento.
 - 26/12/2026 — **Conferir por amostra os comentários públicos do gestor**, sobretudo os que citam nome, idade ou número. Evidência: idade trocada num post de futebol.
+- 27/12/2026 — **Disco do PC-PEPE se confere todo dia na rodada das 7:40** até sobrarem mais de 50 GB. Evidência: caiu de 19 para 5 GB em quatro dias sem eu ver.
+- 27/12/2026 — **Antes de pedir ok para apagar, olhar o que há dentro da pasta.** Evidência: a lista de "cache" incluía vídeos originais do celular dele.

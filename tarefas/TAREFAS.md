@@ -9,7 +9,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
-- **Instagram: vídeo da cicatrização, versão 15** | Pronto e na conversa do Editor. Conferi texto, legenda e CRM: está certo. Falta o seu ok de qualidade | Data depende da troca com o R3 (26 ou 29/12)
+- **Instagram: vídeo da cicatrização, versão 15** | Mandei a você em 27/12. Falta o seu ok de qualidade (o som eu não ouvi) | Publicar em 29/12 às 19h, se você aprovar
 - **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: versão 6 pronta; conferi imagem, termos, contagem 1/3 a 3/3 e CRM (o som, não) | Depois do da cicatrização
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
@@ -19,7 +19,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: decisões que podem esperar
 - **T&E: apagar as cópias dos laudos** | Os 36 foram conferidos e as cópias continuam na conversa do Secretário. Recomendo apagar: são dados de saúde e dá para baixar de novo no site do laboratório | Sim ou não
-- **Liberar espaço no computador** | Eu levanto as pastas e confiro se os vídeos finais estão salvos; depois peço um sim para apagar cerca de 75 GB. Jogos não precisam sair | Depois do levantamento
+- **Liberar espaço no computador** | Conferi em 27/12: sobram de 5 a 12 GB de 930. Peço o ok para apagar 67 GB de programas e modelos de vídeo por IA, que dá para baixar de novo; as pastas com vídeos do seu celular ficam | Sim ou não
+- **Computador religar após queda de luz** | Roteiro pronto (`planos/religar-computador.md`): 3 minutos na BIOS. Ele liga sozinho, mas ainda espera a sua senha | Quando estiver na frente dele
 - **Configurações que só você alcança** | Desligar o resumo da manhã e as checagens do Duet (claude.ai/messages, Configurações, Notificações) e os conectores Bright Data, HyperFrames e Higgsfield | 2 minutos no computador
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
@@ -28,10 +29,9 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
-- **Roteiro para o computador religar após queda de luz** | Decidi preparar; a mudança na BIOS é sua | Até 30/12
 - **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
-- **Espaço em disco e tabela do GitHub** | Levantar os fatos das duas decisões | Até 30/12
+- **Tabela do GitHub** | Montar com o que recomendo juntar na versão principal | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
 - **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele. O gestor ainda espera o "pode" dele na própria conversa; até lá vale o limite antigo de 50 | Todo dia
