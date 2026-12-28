@@ -3,7 +3,8 @@ import os, json, glob, sys
 import numpy as np
 from PIL import Image, ImageFilter, ImageChops, ImageEnhance
 A = os.path.dirname(os.path.abspath(__file__)); R = A + '/render/'; P = A + '/../public/arte/'; os.makedirs(P, exist_ok=True)
-FORMA = {'guardachuva': (2, 3), 'mala': (3, 2), 'radio': (2, 2), 'relogio': (1, 1), 'camera': (2, 1), 'livro': (1, 2), 'filtro': (2, 3), 'bule': (2, 2), 'broche': (1, 1), 'alianca': (1, 1), 'santo': (1, 2), 'acordeao': (2, 2)}
+FORMA = {'guardachuva': (2, 3), 'mala': (3, 2), 'radio': (2, 2), 'relogio': (1, 1), 'camera': (2, 1), 'livro': (1, 2), 'filtro': (2, 3), 'bule': (2, 2), 'broche': (1, 1), 'alianca': (1, 1), 'santo': (1, 2), 'acordeao': (2, 2),
+         'violino': (1, 3), 'boneca': (1, 2), 'casaco': (2, 2), 'colar': (1, 1), 'pasta': (2, 2), 'oculos': (2, 1), 'cachorro': (2, 2)}
 def caixa(im): return im.split()[3].point(lambda a: 255 if a > 10 else 0).getbbox()
 def salva(im, nome, q=84): im.save(P + nome + '.webp', quality=q, method=6, alpha_quality=90)
 # ---------- gente: uma folha por pessoa (corpo, 4 cabeças, piscar e falar de cada expressão) ----------
@@ -38,7 +39,7 @@ def pessoas():
     json.dump(dados, open(A + '/../src/dados/pessoas-arte.json', 'w'), separators=(',', ':'))
     print('gente', len(dados))
 if 'gente' in sys.argv: pessoas(); sys.exit()
-marcas = {}
+marcas = json.load(open(A + '/../src/dados/marcas.json'))      # quem não tem render no disco fica como está
 for o, (cw, ch) in FORMA.items():
     fs = sorted(glob.glob(R + f'obj_{o}_*.png'))
     if not fs: continue
