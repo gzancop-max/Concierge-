@@ -1062,7 +1062,7 @@ export class Balcao extends Phaser.Scene {
       a = this.arr,
       L = this.lente;
     if (L.on) {
-      if (L.fixa && !ptr.isDown) return;
+      if (L.fixa && (!ptr.isDown || !this.noObjeto(x, y))) return; // tocar num recorte não leva a lupa junto
       if (!L.fixa && Math.hypot(x - L.x0, y - L.y0) > 9) L.ini = 0;
       this.moveLente(x, y, ptr.wasTouch && !L.fixa);
       return;
@@ -1328,7 +1328,7 @@ export class Balcao extends Phaser.Scene {
         r.push({
           f: 'carimbo-' + i,
           rotulo: `Carimbo ${rot.replace('\n', ' ')}: segure Espaço`,
-          r: { x: d.carimbo[i].x - k * 0.58, y: d.carimbo[i].y - k * 0.5, w: k * 1.16, h: d.rotulo.y - d.carimbo[i].y + k * 0.5 },
+          r: { x: d.carimbo[i].x - k * 0.58, y: d.carimbo[i].y - k * 0.5, w: k * 1.16, h: d.rotulo.y - d.carimbo[i].y + k * 0.5 + 5 },
           desce: () => this.apertaCarimbo(i),
           sobe: () => this.soltaCarimbo(),
         });
@@ -1696,6 +1696,7 @@ export class Balcao extends Phaser.Scene {
     if (m.visita.tipo === 'compra') return this.naoVale(PORQUE.comprador);
     if (m.perguntou) return this.naoVale(PORQUE.jaPerguntou);
     if (!alvoCerto(m.visita, o)) return this.naoVale(PORQUE.perguntaErrada);
+    if (this.lente.on) this.repousaLupa();
     this.feitas.add('perguntou-' + id);
     await this.executar({ t: 'perguntar', marca: id });
     if (!m.perguntou) this.naoVale(PORQUE.semPergunta);
@@ -2025,7 +2026,8 @@ export class Balcao extends Phaser.Scene {
         this.entregando = true;
         if (this.p.ops.calmo) await this.anda({ targets: g.obj, alpha: 0, duration: 260 });
         else {
-          await this.anda({ targets: g.obj, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + d.objeto.tam * 0.06, scale: s * 0.62, duration: 330, ease: 'Sine.inOut' });
+          g.obj.setDepth(7.55); // os dedos ficam por cima: são eles que levam
+          await this.anda({ targets: g.obj, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + d.objeto.tam * 0.06, scale: s * 0.6, duration: 330, ease: 'Sine.inOut' });
           await espera(90);
           g.obj.setDepth(6.9);
           await this.anda({ targets: g.obj, y: `+=${d.objeto.tam * 0.7}`, duration: 230, ease: 'Sine.in' });
@@ -2067,6 +2069,7 @@ export class Balcao extends Phaser.Scene {
 
   // ---------- gente
   private vestir(q: string) {
+    this.semBalanco();
     const C = this.d.cliente;
     this.gente.sombra(!!this.vozNoEscuro);
     this.gente.vestir(q, C.x, C.topo, C.peito, this.quina());
@@ -2252,7 +2255,7 @@ export class Balcao extends Phaser.Scene {
       this.gente.poeMaos(true);
       return void (await espera(150));
     }
-    // os dois se cruzam: um recua e escurece, o outro passa por trás dele e chega à luz
+    // os dois se cruzam: um recua e escurece, o outro chega à luz por trás dele
     const zA = A.depth;
     this.tweens.add({ targets: B, x: C.x, y: b.y, scaleX: b.k, scaleY: b.k, duration: 440, ease: 'Sine.inOut' });
     const cruza = this.tweens.add({
@@ -2262,11 +2265,14 @@ export class Balcao extends Phaser.Scene {
       onUpdate: () => {
         this.gente.cor(cor(frente, tras));
         this.outro.cor(cor(tras, frente));
-        if (luz.v > 0.5) A.setDepth(3.7);
       },
     });
-    await this.anda({ targets: A, x: L.x, y: a.y, scaleX: a.k, scaleY: a.k, duration: 440, ease: 'Sine.inOut' });
+    // quem recua passa do lugar, some para trás quando os rostos já não se cobrem, e só então encosta
+    const folga = (C.peito - C.topo) * (this.d.modo === 'retrato' ? 0.3 : 0.42);
+    await this.anda({ targets: A, x: L.x + folga, y: a.y, scaleX: a.k, scaleY: a.k, duration: 440, ease: 'Sine.inOut' });
     cruza.remove();
+    A.setDepth(3.7);
+    await this.anda({ targets: A, x: L.x, duration: 220, ease: 'Sine.inOut' });
     A.setDepth(zA);
     this.pessoa = q;
     this.vestir(q);
@@ -2357,9 +2363,19 @@ export class Balcao extends Phaser.Scene {
       batente = Math.max(0, x + (pre === 'h' ? 311 : 231) * e);
     return batente - this.gente.c.scaleX * 330;
   }
+  /** Balanços e reações: ninguém espera por eles, e não podem continuar no corpo de quem chega depois. */
+  private soltos = new Set<Phaser.Tweens.Tween>();
+  private balanca(cfg: object) {
+    const t = this.tweens.add(cfg as any) as Phaser.Tweens.Tween;
+    this.soltos.add(t);
+  }
+  private semBalanco() {
+    for (const t of this.soltos) t.remove();
+    this.soltos.clear();
+  }
   /** O balanço de quem anda. */
   private passos(ms: number) {
-    this.tweens.add({ targets: this.g.gente, y: '-=6', duration: ms / 6, yoyo: true, repeat: 2, ease: 'Sine.inOut' });
+    this.balanca({ targets: this.g.gente, y: '-=6', duration: ms / 6, yoyo: true, repeat: 2, ease: 'Sine.inOut' });
   }
   private async sair(feliz: boolean) {
     const g = this.g;
@@ -2368,7 +2384,7 @@ export class Balcao extends Phaser.Scene {
     this.gente.poeMaos(false);
     this.someOutro();
     this.tweens.add({ targets: g.lant, alpha: 0, duration: 300 });
-    if (feliz) this.tweens.add({ targets: g.cab, angle: 7, duration: 170, yoyo: true });
+    if (feliz) this.balanca({ targets: g.cab, angle: 7, duration: 170, yoyo: true });
     await espera(feliz ? 300 : this.outro.c.visible ? 200 : 100);
     if (this.p.ops.calmo) await this.anda({ targets: g.gente, alpha: 0, duration: 260 });
     else {
@@ -2382,7 +2398,7 @@ export class Balcao extends Phaser.Scene {
   private reagir(t: string) {
     const g = this.g,
       X = this.d.cliente.x,
-      T = (o: object) => this.tweens.add(o as any);
+      T = (o: object) => this.balanca(o);
     if (t === 'sorri') {
       T({ targets: g.cab, angle: 6, y: '-=14', duration: 160, yoyo: true, hold: 260 });
       if (!this.p.ops.calmo) T({ targets: g.gente, x: X + 9, duration: 190, yoyo: true, hold: 300 });
@@ -2810,7 +2826,8 @@ export class Balcao extends Phaser.Scene {
         if (!q(0, 1)) g.lineBetween(X + k, Y, X + k, Y + k);
       }),
     );
-    this.p.girar({ x, y, w: f[0].length * k, h: f.length * k }, () => this.girarPeca(p));
+    const vizinhas = [...this.pecas.values()].filter(v => v !== p && !this.obj(v.uid)?.lugar).map(v => v.c.getBounds()).map(b => ({ x: b.x, y: b.y, w: b.width, h: b.height }));
+    this.p.girar({ x, y, w: f[0].length * k, h: f.length * k }, () => this.girarPeca(p), vizinhas);
   }
 
   // ================================================================ vida da cena
@@ -2824,10 +2841,11 @@ export class Balcao extends Phaser.Scene {
       t = g.trem;
     if (t.visible) return;
     som.trem();
+    if (this.p.ops.calmo) return this.p.legenda('O trem passa'); // menos movimento: ouve-se, ou lê-se, sem nada cruzar a tela
     this.andaTrem(0);
     this.tweens.add({
       targets: g.varre,
-      alpha: { from: 0, to: this.p.ops.calmo ? 0.08 : 0.26 },
+      alpha: { from: 0, to: 0.26 },
       duration: 900,
       yoyo: true,
       repeat: 2,

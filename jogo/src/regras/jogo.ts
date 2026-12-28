@@ -127,7 +127,7 @@ export const sentenca = (e: Estado) => e.confianca + ECO.sentenca.honra * (e.fat
 export function agir(e: Estado, a: Acao): Evento[] {
   const ev: Evento[] = [];
   const m = e.mesa, vi = m?.visita, R = m ? roteiro(m) : null, quem = m ? naFrente(m) : '';
-  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? (k === 'p' ? v.P?.toLowerCase() : undefined) ?? '?'); if (e.mesa && ROTEIROS[e.mesa.visita.id]) (e.falas ??= {})[quem] = [e.falas?.[quem]?.[0] ?? s, s]; if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
+  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? (k === 'p' ? v.P?.toLowerCase() : undefined) ?? '?'); if (e.mesa && (ROTEIROS[e.mesa.visita.id] || e.mesa.visita.tipo === 'audiencia')) (e.falas ??= {})[quem] = [e.falas?.[quem]?.[0] ?? s, s]; if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
   const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : dizVerdade(m!) ? r.v : r.m;
   const din = (d: number, por: string) => { d = Math.round(d); if (!d) return; e.caixa += d; e.livro.push({ noite: e.noite, texto: por, valor: d }); ev.push({ t: 'dinheiro', d, por }); };
   const conf = (d: number) => { if (!d) return; e.confianca = Math.max(0, Math.min(100, e.confianca + d)); ev.push({ t: 'confianca', d }); };

@@ -506,6 +506,8 @@ input:focus-visible,
 .grande .deitado .caderno .rot {
   font-size: 18px;
 }
+.grande .retrato .recorte { padding-inline: 1px; }
+.grande .retrato .recorte span + span { font-size: 14px; }
 .grande .retrato .recorte .foto {
   min-height: 10px;
 }

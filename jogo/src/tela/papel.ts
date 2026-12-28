@@ -485,9 +485,15 @@ export class Papel {
     z.hidden = false;
     z.classList.toggle('motivo', this.explicando);
     z.style.left = r.x + 'px';
-    z.style.top = r.y + 'px';
     z.style.maxWidth = r.w + 'px';
     z.classList.toggle('estreita', r.w < 190);
+    // o botão de abrir e a frase dele ficam à mostra: a fala desce para baixo deles
+    const a = this.abre?.getBoundingClientRect(),
+      cobre = a && r.y < a.bottom && r.y + z.offsetHeight > a.top && r.x < a.right && r.x + z.offsetWidth > a.left;
+    const topo = cobre ? Math.min(this.d.h - z.offsetHeight - 4, a.bottom + 6) : r.y;
+    const l = cobre && !this.btLista.hidden && this.btLista.getBoundingClientRect(); // e não passa por cima de "Lista"
+    if (l && topo < l.bottom && topo + z.offsetHeight > l.top && r.x < l.left && r.x + z.offsetWidth > l.left) z.style.maxWidth = l.left - r.x - 6 + 'px';
+    z.style.top = topo + 'px';
   }
   pularDicas(v: boolean) {
     this.btPular.hidden = !v;
@@ -549,7 +555,7 @@ export class Papel {
     a.style.transform = `translate(${x}px, ${y}px) scale(${g.tipo === 'toca' ? 1.7 - anel * 0.8 : 1})`;
   }
   /** Botão "Girar" junto da peça escolhida (jogar sem arrastar). */
-  girar(r: Ret | null, fn = () => {}) {
+  girar(r: Ret | null, fn = () => {}, vizinhas: Ret[] = []) {
     const c = this.chip;
     if (!r) {
       c.hidden = true;
@@ -563,8 +569,28 @@ export class Papel {
     c.hidden = false;
     const w = c.offsetWidth,
       h = c.offsetHeight,
-      acima = r.y - h - 8 > this.d.barra + 74;
-    poe(c, { x: Math.max(4, Math.min(this.d.w - w - 4, r.x + r.w / 2 - w / 2)), y: acima ? r.y - h - 8 : Math.min(this.d.h - h - 4, r.y + r.h + 8) });
+      X = (x: number) => Math.max(4, Math.min(this.d.w - w - 4, x)),
+      Y = (y: number) => Math.max(this.d.barra + 4, Math.min(this.d.h - h - 4, y)),
+      // acima, abaixo ou ao lado da peça: onde não tapar nem ela, nem "Abrir o balcão", nem a frase
+      evita = [r, r, ...vizinhas, ...this.caixas()],
+      tapa = (p: { x: number; y: number }) => evita.reduce((s, q) => s + Math.max(0, Math.min(p.x + w, q.x + q.w) - Math.max(p.x, q.x)) * Math.max(0, Math.min(p.y + h, q.y + q.h) - Math.max(p.y, q.y)), 0),
+      meio = r.x + r.w / 2 - w / 2,
+      lado = r.y + r.h / 2 - h / 2;
+    let melhor = { x: X(meio), y: Y(r.y - h - 8) },
+      menos = tapa(melhor);
+    for (const [x, y] of [[meio, r.y + r.h + 8], [r.x - w - 8, lado], [r.x + r.w + 8, lado], [r.x - w - 8, r.y + r.h - h], [r.x + r.w + 8, r.y + r.h - h]]) {
+      const p = { x: X(x), y: Y(y) },
+        t = tapa(p);
+      if (t < menos) [melhor, menos] = [p, t];
+    }
+    poe(c, melhor);
+  }
+  /** Onde estão, no carrinho, o botão de abrir, a frase dele e a fala da Zulmira. */
+  private caixas(): Ret[] {
+    return [...(this.abre?.children ?? []), ...(this.zul.hidden ? [] : [this.zul])]
+      .map(x => x.getBoundingClientRect())
+      .filter(q => q.width)
+      .map(q => ({ x: q.left - 4, y: q.top - 4, w: q.width + 8, h: q.height + 8 }));
   }
   private aoGirar = () => {};
   /** Os dois lados de uma oferta antes do prazo, perto dos carimbos. */

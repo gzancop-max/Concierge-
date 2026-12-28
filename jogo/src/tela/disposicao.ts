@@ -120,7 +120,7 @@ function retrato(w: number, h: number, t: number): Disp {
       { x: w * 0.868, y: cy },
     ],
     tamCarimbo,
-    rotulo: { tam: grande ? 18.5 : 13, y: topo - 3, larg: w * (w < 380 ? 0.215 : grande ? 0.262 : 0.235) },
+    rotulo: { tam: grande ? 18.5 : 13, y: topo - 3, larg: w * (w < 380 ? 0.206 : 0.226) },
     carrinho: { x: w / 2, y: Y(985), w: w * 0.97 },
     relogio: { x: X(760), y: Y(517), r: 42 * e, solto: false },
     placa: null,
