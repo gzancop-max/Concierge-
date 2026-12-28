@@ -46,12 +46,14 @@ for o, (cw, ch) in FORMA.items():
     ims = {os.path.basename(f)[5 + len(o):-4]: Image.open(f).convert('RGBA') for f in fs}
     try: mj = json.load(open(R + f'marcas_{o}.json'))
     except Exception: mj = {}
+    icone = ims.pop('icone', None)                                       # desenho só da estante, quando o objeto é escuro ou fino demais
     for v, im in ims.items():
         b = caixa(im); W = im.width; lado = max(b[2] - b[0], b[3] - b[1]) * 1.04; cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; x0, y0 = cx - lado / 2, cy - lado / 2
         g = im.crop((round(x0), round(y0), round(x0 + lado), round(y0 + lado))).resize((1024, 1024), Image.LANCZOS); salva(g, f'{o}_{v}', 82)
         k = {'caixa': [round((b[0] - x0) / lado, 3), round((b[1] - y0) / lado, 3), round((b[2] - x0) / lado, 3), round((b[3] - y0) / lado, 3)], 'pontos': {m: [round((p[0] * W - x0) / lado, 3), round((p[1] * W - y0) / lado, 3)] for m, p in mj.get(v, {}).items()}}
         marcas[f'{o}_{v}'] = k
         if v == 'frente':
+            if icone: im = icone; b = caixa(im)
             c = im.crop(b); w, h = cw * 160, ch * 160; esc = min((w - 16) / c.width, (h - 16) / c.height); c = c.resize((round(c.width * esc), round(c.height * esc)), Image.LANCZOS); t = Image.new('RGBA', (w, h)); t.paste(c, ((w - c.width) // 2, (h - c.height) // 2)); salva(t, 'est_' + o, 86)
 json.dump(marcas, open(A + '/../src/dados/marcas.json', 'w'), indent=0)
 for f in glob.glob(R + 'sala*.png'): n = os.path.basename(f)[:-4]; salva(Image.open(f).convert('RGBA' if not n.endswith('fundo') else 'RGB'), n, 84)
@@ -60,5 +62,13 @@ for n in ('trem', 'estante', 'carrinho', 'carimbo', 'lupa', 'etiqueta', 'bilhete
         im = Image.open(R + n + '.png').convert('RGBA')
         if n not in ('estante', 'trem', 'lupa', 'carrinho', 'carimbo'): im = im.crop(caixa(im))
         salva(im, n, 84)
+if os.path.exists(R + 'lanterna.png'):       # 256 px, com o halo da chama por trás
+    im = Image.open(R + 'lanterna.png').convert('RGBA'); c = im.crop(caixa(im)); k = 232 / max(c.size); c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS); t = Image.new('RGBA', (256, 256)); y, x = np.mgrid[0:256, 0:256]; d = np.hypot(x - 128, y - 142) / 112
+    h = np.zeros((256, 256, 4), np.uint8); h[..., :3] = (255, 158, 58); h[..., 3] = (np.clip(1 - d, 0, 1) ** 2 * 120).astype(np.uint8); t = Image.fromarray(h, 'RGBA'); t.alpha_composite(c, ((256 - c.width) // 2, (256 - c.height) // 2)); salva(t, 'lanterna', 84)
+for f in glob.glob(R + 'final_*.png'):       # cartões de final: o terço de baixo escurece para o texto
+    n = os.path.basename(f)[:-4]; W, H = (1600, 900) if n.endswith('_h') else (900, 1200); v = np.asarray(Image.open(f).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32); y = np.linspace(0, 1, H)[:, None, None]; e = np.clip((y - .56) / .20, 0, 1); e = e * e * (3 - 2 * e); v = v * (1 - .62 * e) + np.array((8, 14, 18)) * .30 * e; im = Image.fromarray(v.clip(0, 255).astype(np.uint8))
+    for q in (88, 84, 80, 76, 72, 66, 60, 52):
+        im.save(P + n + '.webp', quality=q, method=6)
+        if os.path.getsize(P + n + '.webp') < 158e3: break
 pessoas()
 print('total MB', round(sum(os.path.getsize(f) for f in glob.glob(P + '*')) / 1e6, 2), len(marcas))
