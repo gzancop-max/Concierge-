@@ -1,6 +1,6 @@
-# Estado do jogo (28/12/2026, terceira etapa)
+# Estado do jogo (28/12/2026, quarta etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: espera a avaliação separada (`AVALIACAO.md`) e gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: a 3ª rodada da avaliação separada está em curso (`AVALIACAO.md`); falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -10,6 +10,7 @@
 | `tela.mjs [em-pe\|deitado\|mesa] [cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse |
 | `noites.mjs [formato] [pontos] [-g]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
+| `derrota.mjs [formato\|todos]` | fecha cada uma das 7 noites sem dinheiro e chega à derrota |
 | `velocidade.mjs`, `som.mjs` | MB baixados e trabalho por quadro; estalo, pico e silêncio |
 
 ## Feito
@@ -26,22 +27,23 @@
 | Robô (1.500 partidas) | Vence | Critério |
 |---|---|---|
 | aleatório | 0% | até 3%: passa |
-| cuidadoso | 54% | 50 a 70%: passa |
-| misto | 72% | até 75%: passa |
-| ganancioso (vende tudo) | 0% | 10 a 35%: **não passa** |
-| esperto (vende até a suspeita apertar) | 48% | até 75%: passa |
-| perfeito (nunca erra) | 80% | até 75%: **não passa** |
+| cuidadoso | 49% | 50 a 70%: **falta 1 ponto** |
+| misto | 74% | até 75%: passa |
+| ganancioso (vende tudo) | 9% | 10 a 35%: **falta 1 ponto** |
+| esperto (vende até a suspeita apertar) | 45% | até 75%: passa |
+| perfeito (nunca erra) | 79% | até 75%: **não passa** |
 
-- **Derrotas do misto:** cerca de 85% caem na 7ª noite (critério: até 60%). **Não passa.** As do afobado se espalham.
-- Campanha inteira na tela: em pé com vitória, deitado e computador até a derrota da 7ª noite, sem erro no jogo (havia um caminho errado de imagem no final, já corrigido).
-- Baixa 3,2 a 3,4 MB até o menu e 4,8 a 5,8 MB com música e som. Trabalho por quadro, com processador 4x mais lento: 1,5 ms em pé e 2,6 ms no computador. **Celular real não medido.**
+- A margem do sorteio é de cerca de 1,3 ponto. O critério não foi mudado para caber.
+- **Derrotas:** nenhuma noite concentra mais de 60%. O afobado está no limite (60% na 3ª); o misto tem 42% na 3ª.
+- **Campanha inteira jogada na tela:** vitória nos três formatos, sem erro. Derrota conferida nas 7 noites e nos 3 formatos.
+- **Peso:** 3,0 a 4,0 MB até o menu; 3,3 a 3,5 MB até poder jogar, com o texto comprimido como em qualquer hospedagem (4,7 a 4,8 MB sem comprimir). O resto chega durante o jogo.
+- **Trabalho por quadro**, com processador 4x mais lento: 3,0 ms em pé e 3,4 ms no computador. **Celular real não medido.**
 
 ## Não feito ou não provado
 - **Diversão:** só gente jogando prova (`TESTE-COM-PESSOA.md`).
 - **Som:** nenhuma nota até alguém ouvir.
 - **Safari, iPhone e Firefox:** não testados; só Chromium.
-- Economia: ganancioso, perfeito e a concentração na 7ª noite, acima.
-- Texto a 150%: falas longas encolhem para caber e rótulos dos carimbos crescem pouco.
+- **Quem nunca erra** ainda vence um pouco mais que o critério.
 
 ## Próximo passo
 1. Corrigir o que a avaliação separada der abaixo de 8 e avaliar de novo.
