@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada |
-|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 |
-| Arte | 7,2 | 7 | 7 |
-| Animação | 6,3 | 7 | 6 |
-| Som | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 |
-| Tensão e justiça | 6 | 6 | 6 |
-| Final | 7,5 | 8,5 | 8,7 |
-| Telas e aparelhos | 7,8 | 3 | 6 |
-| Velocidade | 7,2 | 7 | 8 |
-| Acessibilidade | 7 | 6 | 7 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) |
+|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 |
+| Arte | 7,2 | 7 | 7 | 7 |
+| Animação | 6,3 | 7 | 6 | 6,5 |
+| Som | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 |
+| Tensão e justiça | 6 | 6 | 6 | 7 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 |
+| Velocidade | 7,2 | 7 | 8 | 8,5 |
+| Acessibilidade | 7 | 6 | 7 | 7,5 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -69,3 +69,25 @@ Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter pio
 | Carimbo quebrava o título da derrota; texto cobria a cena do final, com texto maior | corrigidos |
 | Trovão sem sinal na tela com "menos movimento" ou sem som | aparece escrito |
 | Em tela de 360x640, um recorte cobria a letra de um carimbo | afastados |
+
+## O que a 4ª rodada achou e o que foi feito
+As notas da 4ª rodada são de antes destes consertos. Eles ainda não foram reavaliados por ninguém de fora.
+| Defeito | Situação |
+|---|---|
+| 5ª noite: o tio mandava não comprar o que está na lista, mas comprar compensava | o fiscal leva o que foi comprado e não paga; o papel da lista diz isso |
+| 3ª noite juntava regras demais | o último trem passou para a 4ª; a 3ª ensina a pechinchar o que venceu |
+| O "não vendo" da Íris não mostrava o custo a quem estava em dia | diz quanto falta para a dívida ou a caução |
+| Tirar coisa da estante só arrastando | tocar na peça e depois no carrinho devolve, com teste |
+| Mostrar pista neutra gastava tempo e ninguém respondia | não gasta mais, e o jogo diz por quê |
+| A 3ª noite concentrava 60,5% das derrotas do afobado | 58% |
+| Audiência acusava injustamente quem entregou o cachorro a quem veio buscar | a pergunta não aparece nesse caso; as outras dizem "vendeu" ou "deu" |
+| Livro-caixa escondia a dívida de quem fica devendo | mostra |
+| Falso fiscal pedia 33 e o carimbo dizia 29 | iguais |
+| Em pé, a etiqueta tapava parte do objeto examinado | objeto chega para o lado e encolhe se preciso; todas as pistas ficam livres |
+| Carga se soltava do carrinho | sai em cima dele |
+| Trem voava ao girar o aparelho | segue do mesmo ponto, na altura nova |
+| Moedas paradas no ar; objeto entregue sumia no caminho | caem ao aparecer; a coisa chega às mãos e some atrás do balcão |
+| Tinta do carimbo brigava com o texto da etiqueta | o texto clareia |
+| "150%" crescia pouco nas falas do computador | balão largo por cima da pessoa, letra cheia |
+
+**Ficou como está:** rótulo dos carimbos, contas da 1ª noite no computador e etiquetas da estante não chegam a 150%, por falta de espaço. Quem anda aparece sem braços até parar.

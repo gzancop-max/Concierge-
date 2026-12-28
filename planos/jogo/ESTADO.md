@@ -1,6 +1,6 @@
-# Estado do jogo (28/12/2026, quinta etapa)
+# Estado do jogo (28/12/2026, sexta etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: três rodadas de avaliação separada feitas e corrigidas, a 4ª a caminho (`AVALIACAO.md`); falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: quatro rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -24,17 +24,17 @@
 - Licenças em `LICENCAS.md` e no jogo, em Opções.
 
 ## Medido
-| Robô (5.000 partidas) | Vence | Critério |
+| Robô (20.000 partidas) | Vence | Critério |
 |---|---|---|
 | aleatório | 0% | até 3%: passa |
-| cuidadoso | 50% | 50 a 70%: passa, no limite |
-| misto | 71% | até 75%: passa |
+| cuidadoso | 51% | 50 a 70%: passa, no limite |
+| misto | 74% | até 75%: passa, no limite |
 | ganancioso (vende tudo) | 10% | 10 a 35%: passa, no limite |
-| esperto (vende até a suspeita apertar) | 43% | até 75%: passa |
+| esperto (vende até a suspeita apertar) | 44% | até 75%: passa |
 | perfeito (nunca erra) | 75% | até 75%: passa, no limite |
 
-- A margem do sorteio é de cerca de 0,7 ponto. O critério não foi mudado para caber.
-- **Derrotas:** o afobado perde perto de 60% das vezes na 3ª noite, no limite do critério; o misto, menos da metade.
+- A margem do sorteio é de cerca de 0,35 ponto. O critério não foi mudado para caber.
+- **Derrotas:** o afobado tem 58% das derrotas na 3ª noite (limite: 60%); o misto, menos da metade.
 - **Campanha inteira jogada na tela:** vitória nos três formatos, sem erro. Derrota conferida nas 7 noites e nos 3 formatos.
 - **Peso:** 3,0 a 4,0 MB até o menu; 3,3 a 3,5 MB até poder jogar, com o texto comprimido como em qualquer hospedagem (4,7 a 4,8 MB sem comprimir). O resto chega durante o jogo.
 - **Trabalho por quadro**, com processador 4x mais lento: 3,0 ms em pé e 3,4 ms no computador. **Celular real não medido.**
@@ -43,10 +43,11 @@
 - **Diversão:** só gente jogando prova (`TESTE-COM-PESSOA.md`).
 - **Som:** nenhuma nota até alguém ouvir.
 - **Safari, iPhone e Firefox:** não testados; só Chromium.
-- **Três robôs passam no limite** (cuidadoso, ganancioso e perfeito): robô mede conta, não gosto. Gente jogando é que vai dizer se está difícil demais.
+- **A 3ª noite depende do trem que chega.** Quem nunca vende antes do prazo perde ali 37% das vezes com o cargueiro e 1% com o expresso. Quem vende uma coisa no aperto passa em 93%. É uma escolha difícil ou parece azar? Só gente jogando diz.
+- **Quatro robôs passam no limite** (cuidadoso, misto, ganancioso e perfeito): robô mede conta, não gosto. Gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Corrigir o que a avaliação separada der abaixo de 8 e avaliar de novo.
+1. Reavaliar os seis grupos que ficaram abaixo de 8 na 4ª rodada, com avaliadores novos, e corrigir o que faltar.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).
