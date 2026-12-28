@@ -6,7 +6,7 @@ from types import SimpleNamespace as NS
 PADRAO = dict(pele=(.36, .19, .12), rubor=(.55, .13, .08), cw=.44, cz=.46, fw=.40, jw=.30, jz=-.36, ch=.10, cx=0, chz=-.50, chy=-.33, boch=.13, bx=.23, bz=-.17,
     ex=.170, ez=.0, ey=-.335, re=.120, arq=.03, nl=.16, nt=.066, nb=.034, nz=-.155, na=.040, nx=0, corc=0, ore=1.0, oz=-.03,
     mz=-.325, mw=.135, lu=.024, ll=.030, labio=(.42, .10, .08), rugas=0, bolsa=0, barba=None, sardas=0, papada=0,
-    iris=(.16, .07, .025), branco=(.80, .74, .64), sob=(.03, .02, .015), sg=.022, sl=.115, sz=.185, cilio=.012, cil_cor=(.015, .008, .008), rabo=0, sombra=None, pinta=None)
+    iris=(.16, .07, .025), branco=(.80, .74, .64), sob=(.03, .02, .015), sg=.022, sl=.115, sz=.185, cilio=.012, cil_cor=(.015, .008, .008), rabo=0, sombra=None, pinta=None, vao=0)
 NEUTRO = dict(ps=26, pi=-30, tilt=0, sh=0, sa=0, sd=0, gx=0, gz=0, sm=.10, mw=1, op=0, tor=0, bico=0, boch=0, dentes=0, fr=0, cab=(0, 0, 0))
 def expr(**k): return {**NEUTRO, **k}
 
@@ -75,7 +75,8 @@ def cabeca(P, E, m_pele, m_cabelo):
         if P.barba: ca.append((P.barba[1] * suave(-z, .20, .30) * suave(-y, -.12, .02) * (.75 + .25 * r), P.barba[0]))
         if P.sardas:
             rg = np.random.default_rng(3)
-            for _ in range(26): fx, fz = rg.uniform(-.27, .27), rg.uniform(-.22, -.09); ca.append((P.sardas * (1 - suave(np.sqrt((x - fx) ** 2 + (z - fz) ** 2), .005, .012)) * (y < -.2), tuple(k * .5 for k in P.pele)))
+            fs_ = 1 if P.sardas < .7 else 1.45
+            for _ in range(26 if fs_ == 1 else 44): fx, fz = rg.uniform(-.27, .27), rg.uniform(-.22, -.09); ca.append((P.sardas * (1 - suave(np.sqrt((x - fx) ** 2 + (z - fz) ** 2), .005 * fs_, .012 * fs_)) * (y < -.2), tuple(k * .5 for k in P.pele)))
         L = labios(v); ca.append((1 - suave(L, -.002, .006), P.labio)); dm = fio(v, meio, .010); ca.append((1 - suave(dm, -.001, .003), (.05, .012, .010)))
         if E.op > .02: ca.append((1 - suave(vao(v), -.001, .004) if False else ((vao(v) < .006) & (L > .004)).astype(F), (.045, .008, .008)))
         if P.pinta: ca.append((1 - suave(np.sqrt((x - P.pinta[0]) ** 2 + (z - P.pinta[1]) ** 2), .010, .015), (.03, .012, .008)))
@@ -108,6 +109,6 @@ def cabeca(P, E, m_pele, m_cabelo):
     # ---- dentes e língua
     if E.op > .05:
         de = liso('dente', (.74, .66, .52), .3, .5); li = liso('lingua', (.36, .07, .06), .45, .3); yk = ys[6]
-        if E.dentes: R.append(malha(lambda p: np.maximum(np.maximum(np.abs(np.sqrt((p[0]) ** 2 + (p[1] - yk - .20) ** 2) - .172) - .012, np.abs(p[2] - (linha[6][1] + E.op * .035 - .004)) - .028 * E.dentes), np.abs(p[0]) - mw * .82) - .004, ((-.2, .2), (yk - .02, yk + .2), (P.mz - .12, P.mz + .12)), .008, mat_cor('de', .3, coat=.5, bump=0), lambda v: pinta(len(v[0]), (.72, .64, .50), (.55 * (np.abs(((v[0] / .036) % 1) - .5) > .44), (.25, .16, .10)))))
+        if E.dentes: R.append(malha(lambda p: np.maximum(np.maximum(np.abs(np.sqrt((p[0]) ** 2 + (p[1] - yk - .20) ** 2) - .172) - .012, np.abs(p[2] - (linha[6][1] + E.op * .035 - .004)) - .028 * E.dentes), np.maximum(np.abs(p[0]) - mw * .82, P.vao - np.abs(p[0]) if P.vao else -9)) - .004, ((-.2, .2), (yk - .02, yk + .2), (P.mz - .12, P.mz + .12)), .008, mat_cor('de', .3, coat=.5, bump=0), lambda v: pinta(len(v[0]), (.72, .64, .50), (.55 * (np.abs(((v[0] / .036) % 1) - .5) > .44), (.25, .16, .10)))))
         R.append(esf((0, yk + .09, P.mz - E.op * .115), .07, li, (mw * 9, 1.0, .5)))
     return R, sup
