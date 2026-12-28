@@ -9,7 +9,7 @@ export const FINAIS: Record<'fica' | 'viaja' | 'mercado', (e: Estado) => Final> 
       titulo: 'O dono veio', imagem: 'mala',
       cenas: levou ? ['O tio Vicente abre a mala no balcão. Está vazia, fora o bilhete. Ele dobra o casaco e põe lá dentro.', 'O trem para em Pedra Funda por três minutos. Pela primeira vez em onze anos, ele sobe.']
         : ['O tio Vicente olha o lugar vazio onde a mala ficava. Ri baixo. “Ela foi sem mim.”', 'Ele compra uma passagem só de ida e não leva nada nas mãos.'],
-      ultima: 'A placa agora tem o seu nome. Alguém toca o sino.',
+      ultima: 'Tem um pacote preso na placa. Dentro, uma plaquinha com o seu nome.',
     };
   },
   viaja: () => ({

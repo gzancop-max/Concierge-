@@ -433,6 +433,17 @@ export class Balcao extends Phaser.Scene {
     q.clip();
     q.drawImage(fonte('salah_plat'), 616, 215, 134, 134, 0, 0, 134, 134);
     r.refresh();
+    // a plataforma sem o relógio pintado: solto na parede, ele não pode aparecer duas vezes
+    const f = this.textures.get('salah_plat').getSourceImage() as HTMLImageElement,
+      m = this.textures.createCanvas('salah_plat_sem', f.width, f.height)!,
+      z = m.context;
+    z.drawImage(f, 0, 0);
+    z.globalCompositeOperation = 'destination-out';
+    z.beginPath();
+    z.arc(684, 286, 67, 0, 7);
+    z.fill();
+    z.fillRect(675, 183, 18, 42);
+    m.refresh();
   }
 
   // ================================================================ arrumação para o formato da tela
@@ -488,6 +499,7 @@ export class Balcao extends Phaser.Scene {
       .setVisible(d.modo === 'retrato');
     if (d.relogio.solto || d.placa) this.soltarPlacaERelogio();
     g.rel.setVisible(d.relogio.solto);
+    if (d.relogio.solto && this.textures.exists('salah_plat_sem')) g.plat.setTexture('salah_plat_sem');
     if (d.relogio.solto)
       g.rel
         .setTexture('relogio_solto')

@@ -18,3 +18,5 @@
 .deitado .cena-final .titulo { font-size: 1.5rem; }
 .epilogo { --cena: var(--cena-h); } @media (orientation: portrait) { .epilogo { --cena: var(--cena-v); } }
 .cena-final { position: relative; } .cena-final p { background: #04090ce0; padding: .15em .7em; border-radius: 4px; } .cena-final .titulo + p { padding-top: .15em; margin-top: 8vh; }
+@media (orientation: landscape) { .cena-final .titulo { align-self: flex-end; } .epilogo .cena-final { width: 100%; } }
+@media (orientation: landscape) { .mesa .cena-final .titulo { font-size: 2.3rem; } }
