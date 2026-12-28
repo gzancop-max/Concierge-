@@ -1,6 +1,7 @@
 // Tudo que é texto: bilhetes, régua do alto, recortes, livro-caixa, cartas. HTML por cima do quadro.
 import './estilo.css';
-import { taxa, falta, ganchos, vencido, type Estado, type Objeto } from '../regras/jogo.ts';
+import { taxa, taxaBase, falta, ganchos, vencido, contaGrande, extra, caucao, podePendurar, juros, type Estado, type Objeto } from '../regras/jogo.ts';
+import { blocoDaLicao, epilogo } from './noites.ts';
 import { OBJETOS, oObj, type Marca } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
 import { DERROTAS } from '../dados/falas.ts';
@@ -54,6 +55,9 @@ export const PORQUE = {
   naoTira: 'Agora fica: o carrinho já foi embora.',
   tremPrimeiro: 'Escolhe um trem antes de apagar a luz.',
   pessoa: 'Procura na estante o que pediram.',
+  vendedor: 'Agora você é quem compra. Olha o que trouxeram.',
+  soDinheiro: 'Aqui não é objeto, é dinheiro. Escolhe um carimbo.',
+  audiencia: 'O fiscal quer resposta, não objeto. O livro ajuda.',
   teclas: 'Setas escolhem, Enter pega, R gira, Espaço carimba.',
 };
 
@@ -267,8 +271,9 @@ export class Papel {
       f ? 'faltam ' + f : v.caixa > dev ? 'sobram ' + (v.caixa - dev) : 'na conta',
     );
     I.falta.classList.toggle('ok', !f);
-    I.divida.hidden = e.noite >= ECO.noites || fechou || (this.d.modo === 'retrato' && this.ops.texto <= 1.2);
-    texto('divida', curto ? `Dívida, ${ECO.noites}ª noite` : `Dívida na ${ECO.noites}ª noite`, String(ECO.parcela));
+    const c = contaGrande(e);
+    I.divida.hidden = extra(e) > 0 || fechou || (this.d.modo === 'retrato' && this.ops.texto <= 1.2);
+    texto('divida', curto ? `${c.nome.split(' ')[0]}, ${c.noite}ª noite` : `${c.nome.split(' ')[0]} na ${c.noite}ª noite`, String(c.valor));
     I.conf.style.setProperty('--v', v.conf + '%');
     I.susp.style.setProperty('--v', v.susp + '%');
     I.conf.setAttribute('aria-label', `Confiança: ${v.conf} de 100`);
@@ -299,9 +304,12 @@ export class Papel {
       falta: f
         ? `A taxa desta noite é ${dev}: faltam ${f}, que entram com gratificações ou vendas.`
         : `A taxa desta noite é ${dev}, e a gaveta já cobre.`,
-      divida: `Seu tio deixou uma dívida de ${ECO.parcela}, cobrada no fim da ${ECO.noites}ª noite.`,
+      divida:
+        e.noite <= ECO.noiteDivida
+          ? `Seu tio deixou uma dívida de ${ECO.parcela}, cobrada no fim da ${ECO.noiteDivida}ª noite.`
+          : `Para ficar com o balcão, você paga uma caução na ${ECO.noites}ª noite. Hoje ela seria de ${caucao(e)}: confiança abaixa, suspeita aumenta.`,
       conf: `Confiança ${v.conf} de 100: cai quando alguém sai sem o que é seu; no zero, acabou.`,
-      susp: `Suspeita ${v.susp} de 100: sobe quando você vende antes do prazo; em ${ECO.interdicao}, interditam o balcão.`,
+      susp: `Suspeita ${v.susp} de 100: sobe quando você vende antes do prazo; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
     };
     const x = (this.expl = el('div', 'explica clica', `<p>${frase[k]}</p>`));
     x.dataset.k = k;
@@ -331,12 +339,11 @@ export class Papel {
       b.style.setProperty('--rx', C.x - r.x + 'px');
     } else b.style.top = r.y + (this.d.modo === 'mesa' ? Math.max(0, r.h - 14 - b.offsetHeight) : 0) + 'px';
   }
-  async fala(quem: string, texto: string, esperar: boolean): Promise<void> {
+  async fala(quem: string, texto: string, esperar: boolean, nome = PESSOAS[quem]?.nome ?? quem): Promise<void> {
     this.balao?.remove();
-    const p0 = PESSOAS[quem],
-      b = (this.balao = el('div', 'fala clica'));
+    const b = (this.balao = el('div', 'fala clica'));
     b.setAttribute('role', 'status');
-    b.innerHTML = `<div class="quem">${p0?.nome ?? quem}</div><div class="tx"><span></span><span class="resto"></span></div><i class="rabo"></i>`;
+    b.innerHTML = `<div class="quem">${nome}</div><div class="tx"><span></span><span class="resto"></span></div><i class="rabo"></i>`;
     const [ja, resto] = [...b.querySelectorAll('.tx span')] as HTMLElement[];
     resto.textContent = texto;
     this.poeBalao(b);
@@ -372,7 +379,7 @@ export class Papel {
       resto.textContent = texto.slice(n);
       if (n - voz >= 3) {
         voz = n;
-        som.fala(PESSOAS[quem]?.voz ?? 180);
+        som.fala(PESSOAS[quem]?.voz ?? 180, quem);
         this.aoVoz(quem);
       }
     }
@@ -457,8 +464,10 @@ export class Papel {
     this.btPular.hidden = !v;
   }
   /** Botão guardado para a lista de quem vem hoje. Sem função, não aparece. */
-  lista(fn: (() => void) | null) {
+  lista(fn: (() => void) | null, rot = 'Lista') {
     this.btLista.hidden = !fn;
+    if (this.btLista.textContent !== rot) this.btLista.textContent = rot;
+    this.btLista.dataset.f = 'consulta';
     if (fn) this.btLista.onclick = fn;
   }
   /** O dedo que mostra o gesto. `s` = segundos desde que ele apareceu. */
@@ -658,10 +667,11 @@ export class Papel {
     this.abrir(null);
     this.semDesfazer();
     this.explica(null);
+    this.lista(null);
   }
 
   // ================================================================ telas cheias
-  private tela(cls: string, nome: string) {
+  tela(cls: string, nome: string) {
     const t = el('div', 'tela ' + cls);
     t.setAttribute('role', 'dialog');
     t.setAttribute('aria-label', nome);
@@ -681,7 +691,7 @@ export class Papel {
     }).observe(t, { childList: true, subtree: true });
     return t;
   }
-  private fechaTela(t: HTMLElement) {
+  fechaTela(t: HTMLElement) {
     t.classList.add('sai');
     setTimeout(() => t.remove(), 340);
   }
@@ -798,8 +808,9 @@ export class Papel {
       const t = this.tela('penumbra', 'Livro-caixa'),
         g = el('div', 'fecha', '', t),
         ult = e.noite === ECO.noites,
+        grande = extra(e) > 0,
         k = ganchos(e);
-      el('div', 'folha', this.livroCaixa(e, ult), g);
+      el('div', 'folha', this.livroCaixa(e), g);
       const d = el('div', 'ganchos', '', g),
         ga = (tit: string, txt: string, img: string, c = '') => {
           el(
@@ -822,13 +833,9 @@ export class Papel {
         }
         if (k.volta)
           ga(
-            'PROMETEU VOLTAR',
-            k.volta === 'celina'
-              ? e.fatos.prometi
-                ? 'Celina, com a mãe e o recibo. No último trem.'
-                : 'Celina. Mesmo sem você ter prometido nada.'
-              : 'Otacílio. Todo dia ele pergunta pelo mesmo guarda-chuva.',
-            'ret_' + k.volta,
+            'VEM AMANHÃ',
+            k.volta.texto,
+            'ret_' + k.volta.quem,
             'gente',
           );
         if (k.trens.length) {
@@ -867,14 +874,14 @@ export class Papel {
         );
         ga(
           'NA PLATAFORMA',
-          e.suspeita >= ECO.fiscalMin ? 'Anselmo Prata vem com a pasta. Ele andou ouvindo coisas.' : 'Anselmo Prata vem cobrar a dívida.',
+          'Anselmo Prata vem receber a caução e dizer o que decidiu.',
           'ret_anselmo',
           'gente',
         );
       }
       const ok = botao(
         'placa' + (sel ? '' : ' espera'),
-        ult ? 'Receber o fiscal' : 'Pagar e apagar a luz',
+        grande ? 'Receber o fiscal' : 'Pagar e apagar a luz',
         () => {
           if (sel) {
             this.fechaTela(t);
@@ -893,25 +900,29 @@ export class Papel {
       );
     });
   }
-  private livroCaixa(e: Estado, ult: boolean) {
+  private livroCaixa(e: Estado) {
     const dev = taxa(e),
       f = falta(e),
       linhas = e.livro.filter(l => l.noite === e.noite),
-      abriu = e.caixa - linhas.reduce((a, l) => a + l.valor, 0);
+      abriu = e.caixa - linhas.reduce((a, l) => a + l.valor, 0),
+      c = contaGrande(e),
+      hoje = extra(e);
     const li = (a: string, b: number, c = '') =>
       `<div class="conta ${b < 0 ? 'neg' : ''} ${c}"><span>${a}</span><b>${b < 0 ? '− ' : ''}${Math.abs(b)}</b></div>`;
+    const k = juros(e),
+      vira = Math.round(f * k);
     const nota = f
-      ? `<p class="aviso">${ult ? 'Não fecha. O fiscal está subindo a plataforma.' : +e.fiou >= ECO.fiados ? 'Não fecha, e não há mais fiado.' : `Dá para pendurar${ECO.fiados - +e.fiou > 1 ? '' : ' só mais esta vez'}: amanhã vira ${Math.round(f * ECO.fiado)}.`}</p>`
-      : ult
+      ? `<p class="aviso">${hoje ? 'Não fecha. O fiscal está subindo a plataforma.' : !podePendurar(e) ? 'Não fecha, e não há mais fiado.' : k === 1 ? `Dá para pendurar sem juros: amanhã você deve mais ${vira}.` : `Dá para pendurar${e.noite === 1 ? '' : ' só mais esta vez'}: amanhã vira ${vira}.`}</p>`
+      : hoje
         ? ''
-        : `<p>Dívida do tio na ${ECO.noites}ª noite: <b>${ECO.parcela}</b></p>`;
+        : `<p>${c.nome} na ${c.noite}ª noite: <b>${c.valor}</b>${c.nome === 'Caução' ? '<br><small>Confiança baixa a caução. Suspeita aumenta.</small>' : ''}</p>`;
     return (
       `<h2>Livro-caixa · ${e.noite}ª noite</h2>` +
       li('Na gaveta, ao abrir', abriu) +
       linhas.map(l => li(l.texto, l.valor)).join('') +
-      li('Taxa da noite', -ECO.taxa(e.noite)) +
+      (taxaBase(e) ? li('Taxa da noite', -taxaBase(e)) : '') +
       (e.fiado ? li('Fiado de ontem', -e.fiado) : '') +
-      (ult ? li('Dívida do tio', -ECO.parcela) : '') +
+      (hoje ? li(c.nome, -hoje) : '') +
       li(f ? 'Falta' : 'Sobra', e.caixa - dev, 'tot') +
       nota
     );
@@ -941,6 +952,7 @@ export class Papel {
   derrota(e: Estado, noites: Estado[]): Promise<Destino> {
     return new Promise(r => {
       som.porta();
+      som.derrota();
       const k = DERROTAS[e.derrota!.causa],
         t = this.tela('derrota', k.titulo),
         f = el(
@@ -948,8 +960,8 @@ export class Papel {
           'folha',
           `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x))}</b></p>`,
           t,
-        );
-      this.destinos(e, f);
+        ),
+        nasceu = blocoDaLicao(e, f);
       const v = (x: Destino) => {
         this.fechaTela(t);
         r(x);
@@ -957,10 +969,11 @@ export class Papel {
       if (noites.length) {
         el('p', 'sub', '<b>Voltar a qual noite?</b>', f);
         const g = el('div', 'noites', '', f);
-        noites.forEach((n, i) => {
+        const boa = noites.some(n => n.noite === nasceu) ? nasceu : noites.at(-1)!.noite;
+        noites.forEach(n => {
           const b = botao(
-            'bilh' + (i === noites.length - 1 ? ' sel' : ''),
-            `<b>${n.noite}ª noite</b><span>Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
+            'bilh' + (n.noite === boa ? ' sel' : ''),
+            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde começou a pesar · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
             () => v({ t: 'noite', n: n.noite }),
             g,
           );
@@ -970,44 +983,9 @@ export class Papel {
       botao('placa', 'Começar de novo', () => v({ t: 'nova' }), el('div', 'botoes', '', f));
     });
   }
-  private destinos(e: Estado, f: HTMLElement) {
-    const N = {
-      devolvido: 'voltou ao dono',
-      golpe: 'foi com outro',
-      cedo: 'vendido antes da hora',
-      legal: 'vendido no prazo',
-      perdido: 'o trem levou',
-      dado: 'foi dado',
-    };
-    if (!e.destinos.length) return;
-    el('p', 'sub', '<b>O que passou por você</b>', f);
-    const g = el('div', 'destinos', '', f);
-    for (const d of e.destinos.slice(-10)) el('div', '', `<i style="background-image:url(${arte('est_' + d.tipo)})"></i>${N[d.como]}`, g);
-  }
-  fim(e: Estado): Promise<void> {
-    return new Promise(r => {
-      const quantas =
-        ['', 'Uma noite', 'Duas noites', 'Três noites', 'Quatro noites', 'Cinco noites', 'Seis noites', 'Sete noites'][ECO.noites] ??
-        ECO.noites + ' noites';
-      som.bom();
-      const t = this.tela('derrota', 'Fim'),
-        f = el(
-          'div',
-          'folha',
-          `<h2>O balcão ainda é seu</h2><p>${quantas}, uma dívida paga e ${e.caixa ? `<b>R ${e.caixa}</b> na gaveta` : 'a gaveta vazia'}. ${e.confianca >= 60 ? 'Na plataforma, já dizem o seu nome quando alguém perde alguma coisa.' : e.confianca >= 35 ? 'Na plataforma, dizem que depende da noite.' : 'Na plataforma, dizem para perguntar em outro lugar.'}</p>`,
-          t,
-        );
-      this.destinos(e, f);
-      botao(
-        'placa',
-        'Voltar à plataforma',
-        () => {
-          this.fechaTela(t);
-          r();
-        },
-        el('div', 'botoes', '', f),
-      );
-    });
+  fim(e: Estado, aoMudar?: (parte: number) => void): Promise<void> {
+    som.final(e.fatos.final ?? 'fica');
+    return epilogo(this, e, aoMudar);
   }
 }
 
@@ -1018,14 +996,16 @@ export function ondeParou(e: Estado): string {
   return {
     carrinho: `${n}, arrumando a estante`,
     fechamento: `${n}, fechando a gaveta`,
-    carta: e.noite > ECO.noites ? 'A manhã seguinte' : `${n}, com as cartas da manhã`,
+    carta: `${n}, com as cartas da manhã`,
     derrota: `${n}, balcão encerrado`,
     fim: 'O fim da história',
     balcao: n,
   }[e.fase];
 }
 export const vencidoTxt = (e: Estado, o: Objeto) =>
-  o.prazo === null
+  o.comprado != null
+    ? 'comprado'
+    : o.prazo === null
     ? '—'
     : vencido(e, o)
       ? 'livre'

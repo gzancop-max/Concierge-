@@ -1,9 +1,12 @@
 // Quem está do outro lado do balcão: corpo, cabeça com quatro expressões, piscar, falar e respirar.
 import Phaser from 'phaser';
 import arte from '../dados/pessoas-arte.json';
+import maos from '../dados/maos-arte.json';
 import { PESSOAS, type Expr } from '../dados/pessoas.ts';
 type Arte = Record<string, { piv: number[]; q: Record<string, number[]> }>; // q: [x, y, w, h na folha, x, y no quadro]
 const A = arte as unknown as Arte;
+const M = maos as unknown as Record<string, Record<Pose, number[]>>; // [x, y, w, h, âncora x, âncora y]
+export type Pose = 'repouso' | 'aberta' | 'aponta';
 const L = 880,
   H = 1120;
 const PEITO = 880; // altura do peito no quadro da pessoa (o queixo fica perto de 740)
@@ -16,14 +19,18 @@ export class Gente {
   private rosto: Phaser.GameObjects.Image;
   private olhos: Phaser.GameObjects.Image;
   private boca: Phaser.GameObjects.Image;
-  private q = '';
+  /** As mãos ficam presas ao balcão, não ao corpo que respira. */
+  maos: Phaser.GameObjects.Image;
+  private pose: Pose = 'repouso';
+  private voltaMao = 0;
+  q = '';
   private piv = [0, 0];
   private pisca = 2;
   private volta = 0;
   private boa = 0;
   private cena: Phaser.Scene;
   private troca = 0;
-  constructor(cena: Phaser.Scene) {
+  constructor(cena: Phaser.Scene, z = 4) {
     this.cena = cena;
     const im = () => cena.add.image(0, 0, 'brilho').setOrigin(0);
     this.corpo = im();
@@ -31,7 +38,8 @@ export class Gente {
     this.boca = im().setVisible(false);
     this.olhos = im().setVisible(false);
     this.cab = cena.add.container(0, 0, [this.rosto, this.boca, this.olhos]);
-    this.c = cena.add.container(0, 0, [this.corpo, this.cab]).setDepth(4).setVisible(false);
+    this.c = cena.add.container(0, 0, [this.corpo, this.cab]).setDepth(z).setVisible(false);
+    this.maos = cena.add.image(0, 0, 'brilho').setDepth(7.6).setVisible(false).setAlpha(0);
   }
   private poe(im: Phaser.GameObjects.Image, k: string, ox: number, oy: number) {
     const f = A[this.q].q[k];
@@ -48,7 +56,7 @@ export class Gente {
     return { x: this.c.x + (this.piv[0] - L / 2 + r.x) * k, y: this.c.y + (this.piv[1] - H + r.y) * k, w: r.width * k, h: r.height * k };
   }
   /** Do chapéu (topo) ao peito, na linha em que o balcão corta (peito). Quem usa pluma alta encolhe só um pouco. */
-  vestir(q: string, x: number, topo: number, peito: number) {
+  vestir(q: string, x: number, topo: number, peito: number, quina = peito) {
     if (this.q !== q) {
       this.q = q;
       const t = this.cena.textures.get('pes_' + q);
@@ -62,6 +70,34 @@ export class Gente {
       k = (((peito - topo) / (PEITO - alto)) * PESSOAS[q].altura) / 1.03;
     this.c.setScale(k).setPosition(x, peito + (H - PEITO) * k);
     this.repousa(0);
+    this.maos.setPosition(x, quina).setScale(k);
+    this.mao(this.pose);
+  }
+  /** Troca a pose das mãos. Com `ms`, elas voltam ao repouso sozinhas. */
+  mao(p: Pose, ms = 0) {
+    this.voltaMao = ms / 1000;
+    const k = 'mao_' + this.q;
+    if (!M[this.q] || !this.cena.textures.exists(k)) {
+      this.maos.setVisible(false);
+      return;
+    }
+    const t = this.cena.textures.get(k),
+      f = M[this.q][p];
+    if (!t.has(p)) t.add(p, 0, f[0], f[1], f[2], f[3]);
+    this.pose = p;
+    this.maos.setTexture(k, p).setOrigin(f[4] / f[2], f[5] / f[3]);
+  }
+  /** As mãos chegam ao balcão depois do corpo e saem antes dele. */
+  poeMaos(v: boolean, ms = 180) {
+    if (v) {
+      this.mao('repouso');
+      this.maos.setVisible(this.cena.textures.exists('mao_' + this.q)).setAlpha(0);
+    }
+    this.cena.tweens.add({ targets: this.maos, alpha: v ? 1 : 0, duration: ms });
+  }
+  /** Escurece quem está atrás, esperando a vez. */
+  cor(c: number) {
+    for (const i of [this.corpo, this.rosto, this.olhos, this.boca, this.maos]) i.setTint(c);
   }
   /** Rosto a que a pessoa volta quando a reação passa. */
   humor(x: Expr) {
@@ -102,6 +138,7 @@ export class Gente {
   update(s: number, dt: number, calmo: boolean) {
     if (!this.c.visible || !this.q) return;
     if (this.boa > 0 && (this.boa -= dt) <= 0) this.cala();
+    if (this.voltaMao > 0 && (this.voltaMao -= dt) <= 0) this.mao('repouso');
     if (this.volta > 0 && !this.boa && (this.volta -= dt) <= 0) this.expr(this.base);
     if ((this.pisca -= dt) <= 0) {
       const n = ++this.troca;

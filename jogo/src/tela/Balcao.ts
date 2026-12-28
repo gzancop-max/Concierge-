@@ -12,6 +12,9 @@ import {
   vencido,
   alvoCerto,
   textoPrazo,
+  naFrente,
+  impede,
+  precoDoSim,
   type Estado,
   type Acao,
   type Evento,
@@ -19,7 +22,7 @@ import {
 } from '../regras/jogo.ts';
 import { OBJETOS, oObj } from '../dados/objetos.ts';
 import { PESSOAS, type Expr } from '../dados/pessoas.ts';
-import { Gente } from './gente.ts';
+import { Gente, type Pose } from './gente.ts';
 import { ECO } from '../dados/economia.ts';
 import { ROTEIROS, FISCAL } from '../dados/falas.ts';
 import { cabe, casas, girar, lugares, BLOQUEADAS, COLS, LINS, type Lugar } from '../regras/estante.ts';
@@ -29,6 +32,7 @@ import { proximoPasso, plano, contaDaOferta, type Passo, type Vista } from './gu
 import { Teclado, type Alvo } from './teclado.ts';
 import { som } from './som.ts';
 import { salvar } from './salvar.ts';
+import { consulta } from './noites.ts';
 import { dpr } from './dpr.ts';
 
 type Img = Phaser.GameObjects.Image;
@@ -58,8 +62,17 @@ const ZOOM = 2.5; // quanto a lupa aumenta
 const SEGURAR = 0.4; // segundos com o carimbo apertado
 const PRESSA = 14; // quanto um toque acelera uma animação
 const CAMADAS = ['fundo', 'plat', 'parede', 'balcao'];
-/** Luz de cada noite. Noite sem linha usa a primeira. (As noites novas entram aqui.) */
-const LUZ: { lampada: number; poca: number }[] = [{ lampada: 0xffa448, poca: 0xffa54a }];
+/** Luz de cada noite: lâmpada, poça de luz no chão, a cor da plataforma lá fora, a da sala e quanto chove. */
+const LUZ: { lampada: number; poca: number; fora: number; sala: number; chuva: number }[] = [
+  { lampada: 0xffa448, poca: 0xffa54a, fora: 0xffffff, sala: 0xffffff, chuva: 22 },
+  { lampada: 0xffb05a, poca: 0xffb060, fora: 0xc9d8ff, sala: 0xf4f4ff, chuva: 30 },
+  { lampada: 0xff9438, poca: 0xff9a40, fora: 0xffd9b8, sala: 0xfff0e0, chuva: 60 },
+  { lampada: 0xffa860, poca: 0xff8f7a, fora: 0xe2c4ff, sala: 0xfbeeff, chuva: 26 },
+  { lampada: 0xffc070, poca: 0xe8d070, fora: 0xc4e6c0, sala: 0xf6f6e4, chuva: 40 },
+  { lampada: 0x5a78a0, poca: 0x5a78a0, fora: 0x6f86b4, sala: 0x8a96b8, chuva: 9 },
+  { lampada: 0xffb678, poca: 0xffb088, fora: 0xffd2c4, sala: 0xfff2ea, chuva: 90 },
+];
+const BREU = 0x1b2838; // quem está no escuro é só um vulto
 
 export class Balcao extends Phaser.Scene {
   e!: Estado;
@@ -70,6 +83,10 @@ export class Balcao extends Phaser.Scene {
   private g: Record<string, any> = {};
   private pecas = new Map<string, Peca>();
   private gente!: Gente;
+  /** O segundo dono da disputa, ou a testemunha da audiência: espera atrás. */
+  private outro!: Gente;
+  private vozNoEscuro = ''; // nome que a voz deu, até a lanterna mostrar o rosto
+  private raio = 6;
   private teclado!: Teclado;
   private vista = 0;
   private preco = 0;
@@ -136,7 +153,9 @@ export class Balcao extends Phaser.Scene {
   private texturasDaNoite() {
     const e = this.e,
       objetos = [...e.estante, ...e.carrinho].flatMap(x => vistas(x).map(v => v.vista.img));
-    return this.carrega([...objetos, ...e.fila.map(v => 'pes_' + v.pessoa), 'pes_anselmo']);
+    const gente = new Set(['anselmo', ...e.fila.flatMap(v => [v.pessoa, v.rival, v.testemunha].filter(q => q && PESSOAS[q]) as string[])]);
+    const trazidos = e.fila.filter(v => v.tipo === 'vende').flatMap(v => (v.alvo === 'relogio' ? ['relogio_frente', 'relogio_frente-def', 'relogio_verso-ap', 'relogio_verso-jb'] : ['santo_frente', 'santo_frente-def', 'santo_verso', 'santo_verso-def']));
+    return this.carrega([...objetos, ...trazidos, ...[...gente].flatMap(q => ['pes_' + q, 'mao_' + q]), ...(e.noite === 6 ? ['lanterna'] : [])]);
   }
 
   // ================================================================ montagem
@@ -207,6 +226,7 @@ export class Balcao extends Phaser.Scene {
         tint: 0xbfe0dc,
       })
       .setDepth(3.4);
+    this.outro = new Gente(this, 3.8);
     this.gente = new Gente(this);
     g.gente = this.gente.c;
     g.cab = this.gente.cab;
@@ -221,6 +241,9 @@ export class Balcao extends Phaser.Scene {
     g.madeira = a.rectangle(0, 0, 10, 10, 0x140805).setOrigin(0).setDepth(6.5);
     g.balcao = this.im(`sala${pre}_balcao`, 7).setOrigin(0);
     g.balcao2 = this.im(`sala${pre}_balcao`, 6.9).setOrigin(0).setFlipX(true).setVisible(false);
+    g.treva = a.rectangle(0, 0, 10, 10, 0x02060c).setOrigin(0).setDepth(6.4).setAlpha(0);
+    g.treva2 = a.rectangle(0, 0, 10, 10, 0x030a14).setOrigin(0).setDepth(9.9).setAlpha(0);
+    g.lant = a.image(0, 0, 'brilho').setDepth(7.7).setBlendMode('ADD').setTint(0xff9a3c).setAlpha(0);
     g.varre = a.image(0, 0, 'brilho').setDepth(7.5).setBlendMode('ADD').setTint(0xffc27a).setAlpha(0);
   }
   private montaMesa() {
@@ -477,6 +500,9 @@ export class Balcao extends Phaser.Scene {
         .setDisplaySize(d.placa.w, (d.placa.w * 126) / 564);
     g.vinheta.setDisplaySize(d.w, d.h);
     g.breu.setSize(d.w, d.h);
+    g.treva.setSize(d.w, d.h);
+    g.treva2.setSize(d.w, d.h);
+    g.lant.setPosition(d.cliente.x, d.cliente.peito - 30).setDisplaySize(900 * e, 900 * e);
     const t = Math.min(150, d.h * 0.28);
     g.inter.setPosition(d.w / 2, d.h * 0.5).setDisplaySize(t, t);
     g.claro.setPosition(d.w / 2, d.h * 0.5).setDisplaySize(500, 500);
@@ -503,9 +529,27 @@ export class Balcao extends Phaser.Scene {
     if (t.width > r.larg) t.setFontSize(Math.max(11, (r.tam * r.larg) / t.width));
   }
   private luzDaNoite(n: number) {
-    const l = LUZ[n - 1] ?? LUZ[0];
-    this.g.lamp.setTint(l.lampada);
-    this.g.poca.setTint(l.poca);
+    const l = LUZ[n - 1] ?? LUZ[0],
+      g = this.g;
+    g.lamp.setTint(l.lampada);
+    g.poca.setTint(l.poca);
+    for (const k of ['fundo', 'plat', 'trem']) (k === 'trem' ? g.trem.list : [g[k]]).forEach((x: Img) => x.setTint(l.fora));
+    for (const k of ['parede', 'parede2', 'balcao', 'balcao2']) g[k].setTint(l.sala);
+    g.chuva.setFrequency(l.chuva);
+  }
+  /** Noite do apagão: a sala some, quem chega é um vulto, e só a lanterna mostra o rosto. */
+  private escurece(ja = false) {
+    const g = this.g,
+      noite = this.jogando && this.e?.noite === 6 && this.e.fase === 'balcao',
+      v = noite ? 0.66 : 0;
+    if (g.treva.alpha !== v) {
+      this.tweens.add({ targets: g.treva, alpha: v, duration: ja ? 1 : 500 });
+      this.tweens.add({ targets: g.treva2, alpha: v * 0.45, duration: ja ? 1 : 500 });
+    }
+    som.apagao(noite);
+  }
+  private get apagada() {
+    return this.e?.noite === 6 && this.e.fase === 'balcao';
   }
   private poeRelogio() {
     const { x, y, r } = this.d.relogio,
@@ -584,7 +628,10 @@ export class Balcao extends Phaser.Scene {
     this.mesaVisivel(false);
     this.limpaPecas();
     this.pessoa = null;
-    this.g.gente.setVisible(false);
+    this.someGente();
+    som.noite(1);
+    this.luzDaNoite(1);
+    this.escurece(true);
     const tem = salvar.partida(),
       r = await this.p.menu(tem);
     if (r === 'continuar') this.iniciar(tem!, false);
@@ -613,6 +660,8 @@ export class Balcao extends Phaser.Scene {
     this.jogando = true;
     this.ocupado = true;
     this.luzDaNoite(e.noite);
+    this.escurece(true);
+    som.noite(e.noite);
     await this.texturasDaNoite();
     const pend = salvar.pendente();
     if (nova) await this.acenderLuz();
@@ -665,13 +714,17 @@ export class Balcao extends Phaser.Scene {
     if (e.fase === 'fim') return this.venceu();
     this.mesaVisivel(true);
     this.poeRelogio();
-    const v = e.mesa!.visita;
-    await this.entrar(v.pessoa);
+    const v = e.mesa!.visita,
+      quem = naFrente(e.mesa!);
+    this.escurece(true);
+    this.vozNoEscuro = this.apagada && !e.mesa!.luz ? PESSOAS[v.finge ?? v.pessoa].nome + '?' : '';
+    await this.entrar(quem);
+    this.poeOutro();
     if (e.mesa!.item) this.mostraObjeto(true);
     const ult = Object.keys(e.ditas)
       .filter(k => !k.startsWith('c:'))
       .at(-1);
-    this.p.fala(v.pessoa, ult ?? ROTEIROS[v.id].entra, false);
+    this.p.fala(quem, ult ?? ROTEIROS[v.id]?.entra ?? '', false, this.vozNoEscuro || undefined);
     this.ocupado = false;
     this.sincronizar();
   }
@@ -1296,12 +1349,15 @@ export class Balcao extends Phaser.Scene {
   private async trazer(uid: string) {
     const m = this.e.mesa;
     if (!m || m.carimbo || m.item === uid || m.visita.tipo === 'cena') return;
+    if (m.trazido) return this.naoVale(PORQUE.vendedor);
+    if (['taxa', 'repara', 'audiencia'].includes(m.visita.tipo)) return this.naoVale(m.visita.tipo === 'audiencia' ? PORQUE.audiencia : PORQUE.soDinheiro);
     const ant = m.item ? this.pecas.get(m.item) : null,
       o = this.obj(uid);
     this.vista = 0;
     this.teclado.quer = 'objeto';
     this.p.semMotivo();
-    som.pegar(OBJETOS[o.tipo].material);
+    if (o.tipo === 'cachorro') som.cachorro('choro');
+    else som.pegar(OBJETOS[o.tipo].material);
     await this.executar({ t: 'trazer', uid }, () => {
       if (ant) this.assentar(ant, true);
       this.preco = 0;
@@ -1347,9 +1403,9 @@ export class Balcao extends Phaser.Scene {
       .setAlpha(0.8);
     this.poeEtiqueta(a.o);
     if (ja) return;
-    const p = this.pecas.get(a.o.uid)!,
+    const p = this.pecas.get(a.o.uid)?.c ?? { x: this.d.cliente.x, y: this.d.cliente.peito - 20 }, // o que o vendedor traz sai das mãos dele
       sc = g.obj.scaleX;
-    g.obj.setPosition(p.c.x, p.c.y + O.tam * 0.2).setScale(sc * 0.45);
+    g.obj.setPosition(p.x, p.y + O.tam * 0.2).setScale(sc * 0.45);
     this.tweens.add({
       targets: g.obj,
       x: X,
@@ -1553,7 +1609,9 @@ export class Balcao extends Phaser.Scene {
       compra = m.visita.tipo === 'compra';
     if (m.visita.tipo === 'oferta') this.feitas.add('quisVender');
     this.tweens.add({ targets: [c.c, c.t], x: '+=4', duration: 45, yoyo: true, repeat: 2, onComplete: () => this.poeMesa() });
-    this.naoVale(!m.item ? (compra ? PORQUE.semMercadoria : PORQUE.semObjeto) : compra ? PORQUE.semPreco : PORQUE.naoPediram);
+    this.naoVale(
+      ['vende', 'taxa', 'repara'].includes(m.visita.tipo) ? (impede(this.e) ?? '') : !m.item ? (compra ? PORQUE.semMercadoria : PORQUE.semObjeto) : compra ? PORQUE.semPreco : PORQUE.naoPediram,
+    );
   }
   private async carimbou(i: number) {
     const e = this.e,
@@ -1707,12 +1765,16 @@ export class Balcao extends Phaser.Scene {
         depois = ev.slice(i + 1).some(k => ['fala', 'sai', 'entra', 'fase'].includes(k.t));
       switch (x.t) {
         case 'entra':
+          this.anuncia(x.pessoa);
           await this.entrar(x.pessoa, x.modo === 'cobra' ? 'contrariado' : x.modo === 'sem' ? 'desconfiado' : undefined);
           break;
         case 'fala':
           if (x.quem === 'anselmo' && this.pessoa !== 'anselmo') await this.entrar('anselmo');
-          if (x.quem === this.pessoa) this.gente.expr(this.caraDaFala(ev, i), 5200);
-          await this.p.fala(x.quem, x.texto, depois);
+          if (x.quem === this.pessoa) {
+            this.gente.expr(this.caraDaFala(ev, i), 5200);
+            this.gente.mao(this.maoDaFala(ev, i), 2600);
+          } else if (x.quem === this.outro.q && this.outro.c.visible) this.outro.expr(this.caraDaFala(ev, i), 5200);
+          await this.p.fala(x.quem, x.texto, depois, (x.quem === this.pessoa && this.vozNoEscuro) || undefined);
           break;
         case 'reacao':
           this.gente.expr(this.caraDaReacao(x.tipo), 5200);
@@ -1741,7 +1803,20 @@ export class Balcao extends Phaser.Scene {
           this.p.regua(this.e, 'susp');
           if (x.d > 0) som.ruim();
           break;
+        case 'troca':
+          this.p.calar();
+          await this.trocaDeLugar(x.pessoa);
+          break;
+        case 'rosto':
+          await this.mostraRosto(x.finge);
+          break;
+        case 'juri':
+          som.martelo();
+          this.tremer(2);
+          await espera(260);
+          break;
         case 'tempo':
+          som.tensao(this.e.fase === 'balcao' ? Math.max(0, (this.e.minutos / (ECO.limite[this.e.noite] ?? 999) - 0.7) / 0.3) : 0);
           this.poeRelogio();
           this.p.regua(this.e);
           som.tique();
@@ -1761,8 +1836,12 @@ export class Balcao extends Phaser.Scene {
           if (x.perdidos) await this.ficaramSem(x.perdidos);
           break;
         case 'fase':
-          if (x.fase === 'balcao') await this.carrinhoVai();
-          else if (x.fase === 'fechamento' || x.fase === 'derrota') await espera(350);
+          if (x.fase === 'balcao') {
+            this.escurece();
+            await this.carrinhoVai();
+          } else som.tensao(0);
+          if (x.fase !== 'balcao') this.escurece();
+          if (x.fase === 'fechamento' || x.fase === 'derrota') await espera(350);
           break;
       }
     }
@@ -1817,8 +1896,13 @@ export class Balcao extends Phaser.Scene {
       p?.c.destroy();
       this.pecas.delete(uid);
     } else if (para === 'estante') {
-      if (!p || !g.obj.visible) return;
-      const o = this.obj(uid),
+      if (!g.obj.visible) return;
+      const o = this.obj(uid);
+      if (!o) return;
+      const novo = !this.pecas.has(uid),
+        p = this.pecas.get(uid) ?? this.novaPeca(o); // o que você acabou de comprar ganha lugar na estante
+      if (novo) this.assentar(p, true);
+      const
         c = this.centro(o.tipo, o.lugar!);
       p.c
         .setVisible(true)
@@ -1830,6 +1914,7 @@ export class Balcao extends Phaser.Scene {
       som.soltar(OBJETOS[o.tipo].material);
       p.c.setDepth(9);
     } else if (p) {
+      if (p.tipo === 'cachorro') som.cachorro('choro');
       this.tweens.add({ targets: p.c, x: -200, duration: 600, ease: 'Cubic.in', onComplete: () => p.c.destroy() });
       this.pecas.delete(uid);
     }
@@ -1838,7 +1923,92 @@ export class Balcao extends Phaser.Scene {
   // ---------- gente
   private vestir(q: string) {
     const C = this.d.cliente;
-    this.gente.vestir(q, C.x, C.topo, C.peito);
+    this.gente.vestir(q, C.x, C.topo, C.peito, this.quina());
+    this.gente.cor(this.vozNoEscuro ? BREU : this.apagada ? 0xffc890 : 0xffffff);
+    if (this.outro.c.visible) this.vesteOutro(this.outro.q);
+  }
+  /** A linha de trás do balcão, onde as mãos descansam. */
+  private quina() {
+    const { pre, y, e } = this.d.sala;
+    return y + (pre === 'h' ? 812 : 810) * e;
+  }
+  /** Lugar de quem espera: um passo atrás, entre a pessoa da frente e o objeto. */
+  private lugarDoOutro() {
+    const C = this.d.cliente,
+      alt = C.peito - C.topo;
+    return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
+  }
+  private vesteOutro(q: string) {
+    const L = this.lugarDoOutro();
+    this.outro.vestir(q, L.x, L.topo, L.peito);
+    this.outro.cor(this.apagada ? BREU : 0x8d8693);
+  }
+  /** Traz para trás quem disputa o objeto, ou quem veio testemunhar. */
+  private poeOutro() {
+    const m = this.e.mesa,
+      v = m?.visita,
+      q = m && v!.tipo === 'disputa' ? (m.frente ? v!.pessoa : v!.rival!) : v?.tipo === 'audiencia' ? v.testemunha : undefined;
+    if (!q || !PESSOAS[q] || q === this.pessoa) {
+      this.someOutro();
+      return;
+    }
+    this.vesteOutro(q);
+    this.outro.c.setVisible(true).setAlpha(0);
+    const x = this.lugarDoOutro().x;
+    this.outro.c.setX(x - this.d.w * 0.08);
+    this.tweens.add({ targets: this.outro.c, x, alpha: 1, duration: 420, ease: 'Sine.out' });
+  }
+  private someOutro() {
+    const c = this.outro.c;
+    if (!c.visible) return;
+    this.tweens.add({ targets: c, alpha: 0, x: '-=' + this.d.w * 0.08, duration: 320, onComplete: () => c.setVisible(false) });
+  }
+  private someGente() {
+    this.g.gente.setVisible(false);
+    this.gente.maos.setVisible(false);
+    this.outro.c.setVisible(false);
+    this.vozNoEscuro = '';
+  }
+  /** Quem chega no escuro é um nome dito por uma voz, até a lanterna. */
+  private anuncia(q: string) {
+    const v = this.e.fila.find(x => x.pessoa === q);
+    this.vozNoEscuro = this.apagada && v ? PESSOAS[v.finge ?? q].nome + '?' : '';
+  }
+  /** Na disputa, quem estava atrás vem para a frente. */
+  private async trocaDeLugar(q: string) {
+    const antes = this.pessoa!,
+      A = this.g.gente,
+      B = this.outro.c;
+    this.gente.poeMaos(false, 120);
+    som.virar();
+    await this.anda({ targets: [A, B], alpha: 0, duration: 170 });
+    this.pessoa = q;
+    this.vestir(q);
+    this.gente.humor(PESSOAS[q].humor);
+    this.gente.expr(this.gente.base);
+    this.vesteOutro(antes);
+    await this.anda({ targets: [A, B], alpha: 1, duration: 220 });
+    this.gente.poeMaos(true);
+  }
+  /** A lanterna sobe: o vulto ganha cor. Se a voz mentiu o nome, dá para ver. */
+  private async mostraRosto(finge: boolean) {
+    const g = this.g;
+    this.vozNoEscuro = '';
+    som.interruptor();
+    g.lant.setAlpha(0);
+    this.tweens.add({ targets: g.lant, alpha: 0.85, duration: 260, ease: 'Back.out' });
+    this.gente.cor(0xffc890);
+    if (finge) {
+      som.ruim();
+      this.gente.expr('contrariado', 4000);
+      this.tremer(2);
+    }
+    await espera(420);
+  }
+  /** Quem pede abre a mão, quem acusa aponta. */
+  private maoDaFala(ev: Evento[], i: number): Pose {
+    const c = this.caraDaFala(ev, i);
+    return c === 'contrariado' ? 'aponta' : this.e.mesa?.item ? 'aponta' : 'aberta';
   }
   /** O rosto de uma fala vem do que acontece logo depois dela: a reação ou a saída. */
   private caraDaFala(ev: Evento[], i: number): Expr {
@@ -1866,8 +2036,9 @@ export class Balcao extends Phaser.Scene {
   }
   private async entrar(q: string, humor?: Expr) {
     const g = this.g;
-    await this.carrega(['pes_' + q]);
+    await this.carrega(['pes_' + q, 'mao_' + q]);
     this.pessoa = q;
+    this.g.lant.setAlpha(0);
     this.vestir(q);
     const lim = ECO.limite[this.e.noite] ?? 999;
     this.gente.humor(humor ?? (PESSOAS[q].humor === 'neutro' && this.e.minutos > lim * 0.8 ? 'desconfiado' : PESSOAS[q].humor));
@@ -1881,12 +2052,17 @@ export class Balcao extends Phaser.Scene {
     this.tweens.add({ targets: g.gente, y: '-=5', duration: 155, yoyo: true, repeat: 1 });
     await this.anda({ targets: g.gente, x: X, alpha: { value: 1, duration: 260 }, duration: 620, ease: 'Sine.out' });
     g.gente.setAlpha(1);
+    this.gente.poeMaos(true);
     if (this.sujo) this.vestir(q);
+    this.poeOutro();
   }
   private async sair(feliz: boolean) {
     const g = this.g;
     if (!this.pessoa) return;
     this.pessoa = null;
+    this.gente.poeMaos(false);
+    this.someOutro();
+    this.tweens.add({ targets: g.lant, alpha: 0, duration: 300 });
     if (feliz) this.tweens.add({ targets: g.cab, angle: 7, duration: 170, yoyo: true });
     await espera(feliz ? 300 : 60);
     await this.anda({ targets: g.gente, x: '-=' + this.d.w * 0.2, alpha: 0, duration: 480, ease: 'Sine.in' });
@@ -1916,6 +2092,7 @@ export class Balcao extends Phaser.Scene {
     this.pl = undefined;
     p.regua(e);
     this.poeRelogio();
+    this.cantoDeConsulta();
     p.pularDicas(e.noite === 1 && !this.semDicas && (e.fase === 'carrinho' || e.fase === 'balcao'));
     if (e.fase === 'fechamento') {
       this.fechar();
@@ -1938,9 +2115,23 @@ export class Balcao extends Phaser.Scene {
     if (!m.item) this.recolheObjeto();
     const at = this.vistaAtual();
     p.limparMesa();
-    if (!at) return;
-    this.acoesDoObjeto(at);
-    if (m.modo === 'normal') this.recortesDoObjeto(at);
+    this.acoesDaMesa(at);
+    if (at && m.modo === 'normal') this.recortesDoObjeto(at);
+  }
+  /** A lista do fiscal ou o livro do balcão, no canto, quando a noite tem um. */
+  private cantoDeConsulta() {
+    const c = consulta(this.e);
+    this.p.lista(
+      c
+        ? async () => {
+            if (this.ocupado || temTela()) return;
+            this.largarTudo();
+            await c.abre(this.p);
+            this.feitas.add('consultou');
+          }
+        : null,
+      c?.rot,
+    );
   }
   private telaDoCarrinho() {
     const p = this.p,
@@ -1975,34 +2166,43 @@ export class Balcao extends Phaser.Scene {
       m = e.mesa!,
       car = this.g.car,
       [a, b] = rotulosDe(e),
-      preco = m.modo !== 'normal' ? 0 : m.visita.tipo === 'oferta' ? m.oferta : (m.pech?.fechou ?? 0);
+      preco = precoDoSim(e);
     car[0].t.setText(preco ? `${a}\npor ${preco}` : a);
     car[1].t.setText(b);
     car.forEach((c: any) => this.cabeRotulo(c.t));
     for (const x of ['c', 's']) car[0][x].setVisible(!!a);
     car[0].c.setTint(podeSim(e) ? 0xffffff : 0x77706a);
   }
-  private acoesDoObjeto(at: NonNullable<ReturnType<Balcao['vistaAtual']>>) {
+  private acoesDaMesa(at: ReturnType<Balcao['vistaAtual']>) {
     const nomes: Record<string, string> = { frente: 'Frente', verso: 'Virar', aberto: 'Abrir' },
-      n = this.vista % at.vs.length;
-    this.p.acoes([
-      ...at.vs
-        .map((v, i) => ({ v, i }))
-        .filter(({ i }) => i !== n)
-        .map(({ v, i }) => ({
-          txt: v.nome === 'frente' && at.v.nome === 'aberto' ? 'Fechar' : nomes[v.nome],
-          fn: () => {
-            this.virar(i);
-          },
-        })),
-      {
-        txt: 'Guardar',
+      e = this.e,
+      m = e.mesa!,
+      bs: { txt: string; fn: () => void; pulsa?: boolean }[] = [];
+    if (this.apagada && !m.luz) bs.push({ txt: 'Lanterna', pulsa: true, fn: () => this.executar({ t: 'iluminar' }) });
+    if (m.visita.tipo === 'disputa' && m.modo === 'normal')
+      bs.push({
+        txt: 'Ouvir ' + PESSOAS[m.frente ? m.visita.pessoa : m.visita.rival!].nome,
+        pulsa: m.perguntou && !m.ouviu[m.frente ? 0 : 1],
         fn: () => {
           this.repousaLupa();
-          this.executar({ t: 'devolver' });
+          this.executar({ t: 'ouvir', quem: m.frente ? 0 : 1 });
         },
-      },
-    ]);
+      });
+    if (at) {
+      const n = this.vista % at.vs.length;
+      at.vs.forEach((v, i) => {
+        if (i !== n) bs.push({ txt: v.nome === 'frente' && at.v.nome === 'aberto' ? 'Fechar' : nomes[v.nome], fn: () => void this.virar(i) });
+      });
+      if (!m.trazido)
+        bs.push({
+          txt: 'Guardar',
+          fn: () => {
+            this.repousaLupa();
+            this.executar({ t: 'devolver' });
+          },
+        });
+    }
+    this.p.acoes(bs);
   }
   private recortesDoObjeto(at: NonNullable<ReturnType<Balcao['vistaAtual']>>) {
     const m = this.e.mesa!,
@@ -2020,7 +2220,7 @@ export class Balcao extends Phaser.Scene {
       novo: this.ultimaPista === k.ponto,
     }));
     this.ultimaPista = '';
-    if (!compra && certo) it.push({ marca: null, img: '', rot: 'Etiqueta', id: 'etiqueta', off: m.perguntou });
+    if (!compra && certo && !m.trazido) it.push({ marca: null, img: '', rot: 'Etiqueta', id: 'etiqueta', off: m.perguntou });
     const titulo = !it.length || !certo ? '' : compra ? 'Mostrar:' : m.perguntou ? 'Já perguntou' : 'Pergunte sobre:';
     this.p.recortes(titulo, it, r =>
       !compra
@@ -2074,26 +2274,26 @@ export class Balcao extends Phaser.Scene {
       await this.sair(false);
     }
     if (e.fase === 'derrota') return this.perdeu();
+    if ((e.fase as string) === 'fim') return this.venceu();
     som.interruptor();
     await this.anda({ targets: this.g.breu, alpha: 0.92, duration: 350 });
     await this.manha();
   }
   /** Do escuro às cartas, e das cartas ao carrinho da noite seguinte. */
   private async manha() {
-    const e = this.e,
-      acabou = e.noite > ECO.noites;
+    const e = this.e;
     this.p.mostraBarra(false);
     if (salvar.pendente() === 'mala') {
       await this.revelaMala();
       salvar.guardarPendente(null);
     }
-    await this.p.cartas(e, acabou ? 'Na manhã seguinte' : 'De manhã, por baixo da porta', acabou ? 'Fechar a porta' : 'Abrir outra noite');
+    await this.p.cartas(e, 'De manhã, por baixo da porta', 'Abrir outra noite');
     agir(e, { t: 'levantar' });
     salvar.guardar(e);
-    if ((e.fase as string) === 'fim') return this.venceu();
     salvar.guardarNoite(e);
     await this.texturasDaNoite();
     this.luzDaNoite(e.noite);
+    som.noite(e.noite);
     this.p.mostraBarra(true);
     this.p.visto = { caixa: e.caixa, conf: e.confianca, susp: e.suspeita };
     for (const [u, p] of this.pecas)
@@ -2140,7 +2340,7 @@ export class Balcao extends Phaser.Scene {
       salvar.noites().filter(n => n.semente === e.semente && n.noite <= Math.min(e.noite, ECO.noites)),
     );
     this.p.mostraBarra(false);
-    this.g.gente.setVisible(false);
+    this.someGente();
     this.pessoa = null;
     if (r.t === 'nova') {
       this.nova();
@@ -2154,8 +2354,14 @@ export class Balcao extends Phaser.Scene {
     this.iniciar(n, false);
   }
   private async venceu() {
+    this.ocupado = true;
     this.jogando = false;
     this.p.limpar();
+    this.p.mostraBarra(false);
+    this.mesaVisivel(false);
+    await this.anda({ targets: this.g.breu, alpha: 0.9, duration: 700 });
+    this.someGente();
+    this.pessoa = null;
     await this.p.fim(this.e);
     salvar.guardar(null);
     this.scene.restart();
@@ -2313,6 +2519,16 @@ export class Balcao extends Phaser.Scene {
       onComplete: () => t.setVisible(false),
     });
   }
+  /** De tempos em tempos o céu clareia e o vulto aparece recortado. */
+  private tempestade(dt: number) {
+    const g = this.g;
+    if (g.lant.alpha > 0.5 && !this.tweens.isTweening(g.lant)) g.lant.setAlpha(0.8 + (this.p.ops.calmo ? 0 : (Math.random() - 0.5) * 0.09));
+    if ((this.raio -= dt) > 0) return;
+    this.raio = 11 + Math.random() * 14;
+    this.time.delayedCall(500, () => som.trovao());
+    if (this.p.ops.calmo) return; // sem clarão para quem pediu calma
+    this.tweens.add({ targets: g.treva, alpha: 0.28, duration: 70, yoyo: true, hold: 60, repeat: 1, onComplete: () => this.apagada && g.treva.setAlpha(0.66) });
+  }
   private animaArrasto(dt: number) {
     const a = this.arr;
     if (!a?.moveu) return;
@@ -2336,9 +2552,12 @@ export class Balcao extends Phaser.Scene {
     this.luz += (Math.random() - 0.5) * 0.08;
     this.luz *= 0.92;
     if (calmo) this.luz = 0;
-    g.lamp.setAlpha(0.4 + (calmo ? 0 : 0.035 * Math.sin(s * 2.1)) + this.luz * 0.35);
+    if (this.apagada) g.lamp.setAlpha(0.06);
+    else g.lamp.setAlpha(0.4 + (calmo ? 0 : 0.035 * Math.sin(s * 2.1)) + this.luz * 0.35);
     g.poca.setAlpha(0.13 + this.luz * 0.1);
     this.gente.update(s, dt, calmo);
+    this.outro.update(s + 1.7, dt, calmo);
+    if (this.apagada && this.jogando) this.tempestade(dt);
     this.proxTrem -= dt;
     if (this.proxTrem < 0) {
       this.proxTrem = 48 + Math.random() * 30;

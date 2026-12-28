@@ -3,6 +3,7 @@ import { createRequire } from 'module';
 import { mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { agir, novaCampanha, naGrade, encaixar, marcasDe, alvoCerto } from '../src/regras/jogo.ts';
+import { TRENS } from '../src/dados/falas.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 
 const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
@@ -76,7 +77,9 @@ export function traz(e, marcas = false, pergunta = false) {
 const atende = e => {
   const m = e.mesa, v = m.visita;
   if (v.tipo === 'cena') return agir(e, { t: 'seguir' });
-  let sim = v.verdade !== false && v.tipo !== 'oferta' && v.tipo !== 'compra' && m.modo === 'normal';
+  if (v.tipo === 'audiencia') { agir(e, { t: 'carimbar', qual: v.verdade && m.modo === 'normal' ? 'sim' : 'nao' }); return agir(e, { t: 'confirmar' }); }
+  if (v.tipo === 'disputa' && !v.verdade) agir(e, { t: 'ouvir', quem: 1 });
+  let sim = v.verdade !== false && !['oferta', 'compra', 'vende', 'taxa', 'repara'].includes(v.tipo) && m.modo === 'normal';
   if (sim) { traz(e); sim = !!m.item; }
   agir(e, { t: 'carimbar', qual: sim ? 'sim' : 'nao' });
   if (!m.carimbo) agir(e, { t: 'carimbar', qual: 'nao' });
@@ -91,7 +94,7 @@ export function ate(ponto, semente = 5, antes = () => {}) {
     if (e.fase === 'carrinho') { arruma(e); agir(e, { t: 'abrir' }); }
     else if (e.fase === 'balcao') atende(e);
     else if (e.fase === 'fechamento') {
-      const id = { 1: 'salinas', 2: 'litoral' }[e.noite];
+      const id = { 1: 'salinas', 2: 'litoral' }[e.noite] ?? TRENS[e.noite + 1]?.[0].id;
       if (id) agir(e, { t: 'trem', id });
       agir(e, { t: 'dormir' });
     } else if (e.fase === 'carta') agir(e, { t: 'levantar' });

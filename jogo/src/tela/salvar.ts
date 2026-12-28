@@ -30,7 +30,7 @@ const por = (k: string, v: unknown) => {
 };
 const estado = (k: string) => {
   const e = ler<Estado>(k);
-  return e?.versao === 1 ? e : null;
+  return e?.versao === 2 ? e : null;
 };
 /** Números das noites guardadas, em ordem. */
 const quais = (): number[] => {
