@@ -1,53 +1,50 @@
-# Estado do jogo (23/12/2026, segunda etapa)
+# Estado do jogo (28/12/2026, terceira etapa)
 
-Noites 1 a 3 jogáveis do começo ao fim, em `jogo/`, agora com personagens de verdade. Entrega interna: ainda não é para mostrar ao dono.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: espera a avaliação separada (`AVALIACAO.md`) e gente de verdade jogando.
 
-**Rodar:** `npm ci`, `npm run dev` (ou `npm run build` e `npm run preview`). **Testar:** `npm run testar-regras`, `npm run robos`; com o preview aberto, `node testes/tela.mjs todos cuidadoso 259` (vitória), `misto 7` e `ruim 5` (derrotas), e `node testes/rostos.mjs todos` (11 pessoas x 4 caras; acusa objeto ou fala sobre o rosto ou o relógio). Fotos em `testes/fotos/` (fora do git).
+**Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
+**Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
+| Teste | Confere |
+|---|---|
+| `novato.mjs todos` | segue só o que a tela manda na 1ª noite |
+| `tela.mjs [em-pe\|deitado\|mesa] [cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse |
+| `noites.mjs [formato] [pontos] [-g]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto |
+| `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
+| `velocidade.mjs`, `som.mjs` | MB baixados e trabalho por quadro; estalo, pico e silêncio |
 
-## Funciona
-- Tutorial, estante, virar/abrir/lupa, pergunta, carimbo com Desfazer, pechincha, prazo, cartas, taxa, fiado, vitória e derrota, refazer a noite, salvar e recarregar.
-- **Personagens:** 11 bonecos esculpidos por script (`arte/escultura.py`, `rosto.py`, `personagens.py`), 4 expressões cada. Piscam, respiram, mexem a boca enquanto falam e reagem ao objeto, à lupa, à pergunta e ao carimbo (`src/tela/gente.ts`).
-  - Na chegada e na pergunta, quem mente e quem não mente fazem a mesma cara: o rosto não entrega a resposta. O movimento da cabeça ainda é um pouco diferente.
-- **Tela:** nos três formatos nada tapa o rosto e a fala não cobre o relógio. Placa sem reflexo. No celular em pé, os recortes têm nome.
-- Tela conferida em 390x844, 844x390 e 1440x900: três noites completas com vitória e com derrota, sem erro de console.
+## Feito
+- **Entrada:** tutorial com gesto e uma frase por vez, motivo para todo toque que não vale, esperas puláveis, os dois lados de cada oferta antes de decidir.
+- **Noites 4 a 7** (desenho em `NOITES-4-A-7.md`): dois donos para um violino; você compra, com a lista do fiscal na mão; noite sem luz, em que a voz dá um nome e a lanterna mostra o rosto; audiência com o livro do que você fez, e o tio que volta pela mala.
+- **Finais:** fica, viaja, mercado. Citam atos da partida e o que foi feito de cada pessoa.
+- **Derrota:** o que pesou, quanto custou, um conselho e a noite sugerida para voltar.
+- **Acabamento:** mãos com três gestos em 14 pessoas, segunda pessoa ao fundo na disputa e na audiência, luz, céu e chuva próprios de cada noite, relâmpago (desligado em "menos movimento").
+- **Som** refeito por script: efeitos, vozes, música por noite e finais. **Ninguém ouviu.**
+- **Salvar:** só no aparelho; volta na mesma noite e no mesmo cliente. Partidas da versão de três noites não abrem mais.
+- Licenças em `LICENCAS.md` e no jogo, em Opções.
 
-## Economia (4.000 partidas por robô)
-| Robô | Antes | Agora |
+## Medido
+| Robô (1.500 partidas) | Vence | Critério |
 |---|---|---|
-| aleatório | 10% | 1% |
-| afobado | 24% | 30% |
-| cuidadoso (nunca vende cedo) | 58% | 66% |
-| misto (vende cedo quando falta dinheiro) | 73% | 63% |
-| vende cedo uma vez só, na primeira oferta | não medido | 53% |
-| ganancioso | 50% | 0% |
+| aleatório | 0% | até 3%: passa |
+| cuidadoso | 54% | 50 a 70%: passa |
+| misto | 72% | até 75%: passa |
+| ganancioso (vende tudo) | 0% | 10 a 35%: **não passa** |
+| esperto (vende até a suspeita apertar) | 48% | até 75%: passa |
+| perfeito (nunca erra) | 80% | até 75%: **não passa** |
 
-- Noite 1: ao recusar a Íris faltam 8 para a taxa, e ela oferece 45 (55 se insistir). Antes a taxa já estava quase paga.
-- Vender cedo rende menos, levanta suspeita conforme o valor e, na noite 2, o dono cobra parte de manhã (a carta diz quanto).
-- O fiado agora vale duas vezes, com juros de 30% em vez de 50%.
-- Relógio: último trem às 22h48 (noite 2) e 23h06 (noite 3). Quem examina tudo e pergunta a todos perde o último da fila em 61% das partidas.
+- **Derrotas do misto:** cerca de 85% caem na 7ª noite (critério: até 60%). **Não passa.** As do afobado se espalham.
+- Campanha inteira na tela: em pé com vitória, deitado e computador até a derrota da 7ª noite, sem erro no jogo (havia um caminho errado de imagem no final, já corrigido).
+- Baixa 3,2 a 3,4 MB até o menu e 4,8 a 5,8 MB com música e som. Trabalho por quadro, com processador 4x mais lento: 1,5 ms em pé e 2,6 ms no computador. **Celular real não medido.**
 
-## Ainda ruim
-- **Diversão não provada.** Só robôs jogaram. Os números mostram que a oferta tem preço dos dois lados, não que alguém hesita.
-- O ganancioso agora sempre perde por interdição. Talvez esteja duro demais para quem quer jogar sujo.
-- Todo cuidadoso termina a noite 1 pendurando a taxa: pode parecer injusto a quem acertou tudo. Observar com gente de verdade.
-- Quase toda derrota vem só na terceira noite; o jogador ruim demora a descobrir que perdeu.
-- **Celular deitado:** a placa "Achados e perdidos" e o relógio da parede ficam fora do quadro (a hora aparece no alto).
-- Celular em pé: a fala cobre o chapéu de quem fala. No computador, abas de chapéu (Íris, Otacílio, Bento) encostam no relógio.
-- Personagens: só cabeça e rosto se mexem, sem braços nem mãos. Golas em blocos, costeletas do Bento em bloco, bolinhas da Zulmira irregulares.
-- O pisca e a boca foram vistos em fotos; ninguém avaliou o movimento em vídeo.
-- Som e música sintetizados, nunca ouvidos por ninguém. Velocidade não medida em celular real.
-- "Texto maior" e "menos movimento" não foram conferidos tela por tela.
+## Não feito ou não provado
+- **Diversão:** só gente jogando prova (`TESTE-COM-PESSOA.md`).
+- **Som:** nenhuma nota até alguém ouvir.
+- **Safari, iPhone e Firefox:** não testados; só Chromium.
+- Economia: ganancioso, perfeito e a concentração na 7ª noite, acima.
+- Texto a 150%: falas longas encolhem para caber e rótulos dos carimbos crescem pouco.
 
 ## Próximo passo
-Roteiro do teste e do avaliador separado: `TESTE-COM-PESSOA.md`.
-1. Uma pessoa que nunca viu o jogo joga as três noites num celular; observar onde trava e se hesita com a Íris.
-2. Ajustar a economia em `src/dados/economia.ts` com isso.
-3. Som definitivo, mãos e gestos, e só então as noites 4 em diante.
+1. Corrigir o que a avaliação separada der abaixo de 8 e avaliar de novo.
+2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
-Refazer um personagem: `cd arte && python3 personagens.py iris [--so=neutro]` e depois `python3 preparar.py gente` (precisa de bpy, numpy, scikit-image e Pillow; uns 10 minutos por pessoa).
-
-## Acabamento visual, a testar (Reel que o Giuseppe mandou em 26/12, @adilet.fndr)
-O vídeo mostra um jogo 3D simples ficando com cara de cinema em seis camadas, pedidas uma a uma: cópias em massa de objetos, texturas físicas (PBR), reflexo no chão, brilho das luzes (bloom), luz visível no ar e correção de cor.
-- **Servem aqui:** texturas físicas no balcão e nos objetos, brilho só na luminária, poeira na luz e correção de cor por noite (cada noite com um tom).
-- **Não agora:** reflexo no chão e cópias em massa; o cenário é um balcão, e reflexo pesa no celular.
-- **Como:** uma camada por vez, foto antes e depois, e medir a velocidade num celular. Se não melhorar a leitura do rosto ou pesar, volta atrás. Vem depois do teste com pessoa: beleza não conserta jogo chato.
+Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).
