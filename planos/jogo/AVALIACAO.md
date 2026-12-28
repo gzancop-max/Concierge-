@@ -12,15 +12,15 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 | Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada |
 |---|---|---|---|
 | Clareza | 7,5 | 7 | 7 |
-| Arte | 7,2 | 7 | |
-| Animação | 6,3 | 7 | |
+| Arte | 7,2 | 7 | 7 |
+| Animação | 6,3 | 7 | 6 |
 | Som | sem nota | sem nota | sem nota |
 | Sensação ao tocar | 8,5 | 8,5 | 7,5 |
 | Tensão e justiça | 6 | 6 | 6 |
 | Final | 7,5 | 8,5 | 8,7 |
-| Telas e aparelhos | 7,8 | 3 | |
-| Velocidade | 7,2 | 7 | |
-| Acessibilidade | 7 | 6 | |
+| Telas e aparelhos | 7,8 | 3 | 6 |
+| Velocidade | 7,2 | 7 | 8 |
+| Acessibilidade | 7 | 6 | 7 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -60,3 +60,12 @@ Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter pio
 | Interruptor sem explicação | depois de dois segundos, mão e frase |
 | Mentiras que se entregavam pela própria frase | reescritas |
 | Mancha do relógio não podia ser achada com a lupa (achado meu, conferindo as fotos) | corrigido, com teste para todas as pistas |
+| Girar o aparelho durante a entrada deixava a pessoa sem mãos, afundada ou solta no ar | corrigido; o teste gira em 11 instantes da entrada, da saída e da troca de lugar, e reprova a versão antiga |
+| Mãos piscavam e apareciam em dobro ao trocar de gesto | saem do balcão num impulso, trocam no alto e pousam |
+| Relógio tapava quem espera atrás, em pé | vai para a parede enquanto há dois rostos |
+| Balão tapava o segundo rosto, deitado | quem espera fica mais baixo que o balão |
+| Fichas da oferta tapavam o objeto pedido, deitado | vão para cima do balcão |
+| "Texto maior" quase não aumentava recortes e etiqueta | recortes até 25% maiores e etiqueta 25% (o espaço não dá os 50%) |
+| Carimbo quebrava o título da derrota; texto cobria a cena do final, com texto maior | corrigidos |
+| Trovão sem sinal na tela com "menos movimento" ou sem som | aparece escrito |
+| Em tela de 360x640, um recorte cobria a letra de um carimbo | afastados |
