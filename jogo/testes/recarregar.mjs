@@ -19,7 +19,7 @@ const MOMENTOS = [
     async p => {
       await p.click('.menu .placa');
       await p.waitForTimeout(900);
-      await cena(p, () => window.__jogo.scene.getScene('balcao').pular());
+      for (let i = 0; i < 60 && !(await p.locator('.cartas .placa').count()); i++) { await p.evaluate(() => window.__jogo.scene.getScene('balcao').confirmaJa?.()); await p.waitForTimeout(400); } // a luz pode demorar a aparecer com a máquina cheia
       await p.waitForSelector('.cartas .placa');
     },
     'carta',
