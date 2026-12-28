@@ -1,5 +1,5 @@
 // A ação guiada: olha o estado e diz qual é o próximo gesto. Um alvo por vez; some quando a pessoa acerta.
-import { objeto, falta, vencido, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, podeLuz, caucao, taxaBase, extra, podePendurar, juros } from '../regras/jogo.ts';
+import { objeto, falta, vencido, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, podeLuz, caucao, taxa, taxaBase, extra, podePendurar, juros } from '../regras/jogo.ts';
 import { OBJETOS, oObj } from '../dados/objetos.ts';
 import { ECO } from '../dados/economia.ts';
 import { girar, lugares, type Lugar } from '../regras/estante.ts';
@@ -136,7 +136,7 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
     m = e.mesa;
   if (e.noite === 1) return e.fase === 'carrinho' ? noCarrinho(v, p) : m ? aoAtender(v) : null;
   const travou = (id: string, frase: string): Passo => ({ id, frase, depois: 14 });
-  if (e.fase === 'carrinho') return e.carrinho.length ? travou('cheio', ZULMIRA.cheio) : null;
+  if (e.fase === 'carrinho') return e.carrinho.length ? e.noite <= 2 ? travou('cheio', ZULMIRA.cheio) : null : null;
   if (!m) return null;
   const vi = m.visita,
     ja = (id: string, frase: string, sel = ''): Passo => ({ id, frase, depois: 1.6, gesto: sel ? toca(canto(v.botao(sel))) : undefined });
@@ -191,8 +191,10 @@ export function contaDaOferta(e: Estado): Conta | null {
     if (c > 0) vende.push(`a caução sobe ${c}`);
   }
   if (o.prometido) vende.push('você prometeu guardar');
+  const dividaTio = e.noite < ECO.noiteDivida,
+    porVir = extra(e) ? 0 : (dividaTio ? ECO.parcela : caucao(e)) - (e.caixa - taxa(e));
   const guarda = f
     ? [`${faltam(f)} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para dever até amanhã, sem juros' : `dá para dever: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
-    : ['a conta de hoje já está paga', 'a coisa espera o dono'];
+    : ['hoje já está pago', ...(porVir > 0 ? [`${faltam(porVir)} para a ${dividaTio ? 'dívida' : 'caução'}`] : []), 'a coisa espera o dono'];
   return faz(vende, guarda, e.noite === 1 ? (m.subiu ? GUIA.insiste : GUIA.decidir) : '');
 }

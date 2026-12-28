@@ -144,21 +144,21 @@ export const ZULMIRA: Record<string, string> = {
   inspecionar: 'Vira o cabo. Passa a lupa.', carimbar: 'É dela? Segura o carimbo.', perguntar1: 'Toca na etiqueta. Pergunta para ele.', trazer: 'Puxa da estante para o balcão.',
   contas1: 'Taxa de hoje: vinte e quatro. E na terceira noite vem a dívida do seu tio.', radio1: 'Essa etiqueta diz isso faz três semanas. Seu tio renovava toda noite.',
   mentira2: 'Moço que decora a resposta, eu desconfio.', prazo3: 'Vencido não tem dono. O resto tem.', alianca3: 'Etiqueta qualquer um lê. Pergunta do que só a lupa mostra.', pede3: 'Sobe no + e pede. Se exagerar, ele cansa.', pechincha3: 'O preço está na cara dele. Repara.', tarde: 'O último trem não demora. Anda.',
-  dois4: 'São dois. Etiqueta, qualquer um lê. Pergunta do que a lupa acha.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Óleo para um rosto só. Quem dá para conferir, pergunta.', audiencia7: 'Responde o que aconteceu. O livro, ele só deixa abrir uma vez.', fama: 'A Irmã Celeste passou reto. Fama corre.',
+  dois4: 'São dois. Ouve os dois. Pergunta do que só a lupa acha.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Óleo para um rosto só. Quem dá para conferir, pergunta.', audiencia7: 'Responde o que aconteceu. O livro, ele só deixa abrir uma vez.', fama: 'A Irmã Celeste passou reto. Fama corre.',
 };
 export const FISCAL = {
   paga: 'Está certo. Conferi duas vezes, por educação.', falta: 'Não é nada pessoal. Se fosse, eu teria vindo sem a pasta.',
   flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', advertencia: 'Isto é um aviso, com multa. Aviso eu só dou um. O segundo vem com fita e lacre.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Com juros, que papel também custa.', fiado2: 'De novo. Eu anoto, com letra maior. Amanhã eu não anoto mais.', fiado0: 'Falta dinheiro, mas não falta coisa na estante. Eu anoto. Sem juros, desta vez.', fiado4: 'Página nova, dívida nova. Esta eu anoto a lápis.',
   resto: 'A dívida eu levo hoje. O resto da multa fica anotado para amanhã.',
-  listaViu5: 'Este é da lista, e você separou. Aqui está a recompensa.', listaCego5: 'Isto está na lista. Estava na sua estante. Você não viu, ou não quis ver?', listaViu6: 'Mais um da lista. Você está fazendo o meu serviço.', listaCego6: 'Outra vez coisa da lista aqui. Eu levo, e levo nota.',
+  listaViu5: 'Este é da lista, e você separou. Aqui está a recompensa.', listaCego5: '{O} está na lista. Estava na sua estante. Você não viu, ou não quis ver?', listaComprou: '{O} é da lista, e você pagou por isso. Eu levo. O dinheiro, peça a quem vendeu.', listaViu6: 'Mais um da lista. Você está fazendo o meu serviço.', listaCego6: '{O}, da lista, aqui de novo. Eu levo, e levo nota.',
   louvor: 'A concessão é sua. Vou escrever “sem ressalvas”. Nunca escrevi isso.', aprova: 'A concessão é sua. Com ressalvas. Todo mundo tem.', raspa: 'A concessão é sua. Por pouco. Eu assino antes que eu mude de ideia.', devo: 'Abati vinte da caução. Agora não devo mais nada.',
 };
 export const TIO = {
   inicio: `A chave é sua. A dívida também. Eu vendi antes da data uma vez só. Foi o bastante.|Cada coisa fica guardada até a data da etiqueta; só depois é sua para vender. No fim da terceira noite cobram R ${ECO.parcela}, fora a taxa de cada noite.`,
   noite2: `Gaveta três emperra. Levanta e puxa.|Hoje vem quem mente: quem perdeu de verdade lembra do defeito, quem inventa não.`,
-  noite3: 'Você vai fazer a conta, eu sei. Eu também fiz.|Hoje cobram a dívida, e tem último trem: quem ainda estiver na fila quando ele sair vai embora. A hora está lá no alto.',
-  noite4: 'Você pagou. A audiência é na sétima noite.|Hoje duas pessoas vão pedir a mesma coisa, e as duas conhecem o defeito. Ouve as duas antes de decidir.',
-  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre o que está na lista do fiscal.',
+  noite3: 'Hoje cobram a dívida. Você vai fazer a conta, eu sei. Eu também fiz.|O que já venceu é seu: se alguém quiser comprar, dá para pechinchar.',
+  noite4: 'Você pagou. Na sétima noite tem audiência, e uma caução para ficar com o balcão.|Hoje tem último trem: quem ainda estiver na fila quando ele sair vai embora. A hora está lá no alto.',
+  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre o que está na lista do fiscal: é roubado, ele leva e não paga.',
   noite6: 'Vem temporal. No escuro, todo mundo tem a voz de alguém.|No escuro só se vê um vulto, e o óleo dá para um rosto. Os outros, você confere perguntando.',
   noite7: 'Eu vou estar na plataforma.|Hoje quem responde é você, e nem tudo o que ele pergunta aconteceu. Puxa pela memória: o livro só se abre uma vez.',
 };
@@ -189,7 +189,7 @@ export const CARTAS: Record<string, [string, string]> = {
   celina_tarde: ['Celina', 'Chegamos com a luz acesa e a fila andando. O trem não esperou. Amanhã eu tento.'],
   escondeu: ['Um comprador', 'Descobri o defeito em casa. Você sabia? A pergunta é só essa.'],
   honesto: ['Um comprador', 'Você podia ter escondido o defeito. Mandei três amigos aí.'],
-  lista: ['Anselmo Prata', 'Segue a lista do que foi roubado na linha. Se você vir e guardar, eu pago. Se estiver aí e você não vir, quem paga é você.'],
+  lista: ['Anselmo Prata', 'Segue a lista do que foi roubado na linha. Cada coisa tem a sua marca. O senhor da estação tem lupa.'],
   violino_ruth: ['Ruth Maldonado', 'Toquei de janela aberta. Ninguém jogou nada. Para mim, é sucesso.'], violino_caetano: ['Caetano Brum', 'Tirei o verniz. A rachadura continua lá. Agora dá para ver, e é bonita.'],
   violino_semruth: ['Ruth Maldonado', 'Ele já vendeu o meu violino. Quem comprou não sabe afinar. Eu ouvi da rua.'], violino_semcaetano: ['Caetano Brum', 'Ela tocou o meu violino no coreto. Toca bem. Continua sendo meu.'],
   violino_nenhum: ['Zulmira', 'Dois velhos na chuva, sem violino, dividindo um guarda-chuva. Vai entender.'],

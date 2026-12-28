@@ -26,7 +26,7 @@ export const OBJETOS: Record<string, TipoObjeto> = {
     vistas: v => ({ frente: v.def ? V('camera_frente-def', 'lente', 'Lente', 'defeito') : V('camera_frente', 'lente', 'Lente', 'bom'), verso: V('camera_verso', 'placa', 'Plaquinha') }) },
   livro: { nome: 'livro de receitas', artigo: 'o', valor: 45, forma: ['1', '1'], material: 'papel', alca: [.62, .10], chance: .35,
     vistas: v => ({ frente: V('livro_frente'), aberto: v.def ? V('livro_aberto-def', 'rosto', 'Folha de rosto', 'defeito') : V('livro_aberto', 'rosto', 'Folha de rosto', 'bom') }) },
-  filtro: { nome: 'filtro de barro', artigo: 'o', valor: 55, forma: ['11', '11', '11'], material: 'barro', alca: [.62, .10], chance: .35,
+  filtro: { nome: 'filtro de barro', artigo: 'o', valor: 60, forma: ['11', '11', '11'], material: 'barro', alca: [.62, .10], chance: .35,
     vistas: v => ({ frente: V('filtro_frente', 'selo', 'Selo', 'bom'), verso: v.def ? V('filtro_verso-def', 'trinca', 'Barro de trás', 'defeito') : V('filtro_verso') }) },
   bule: { nome: 'bule', artigo: 'o', valor: 40, forma: ['11', '11'], material: 'metal', alca: [.74, .30], chance: .4,
     vistas: v => ({ frente: V('bule_frente', 'esmalte', 'Flor de esmalte', 'bom'), verso: v.def ? V('bule_verso-def', 'lascas', 'Esmalte de trás', 'defeito') : V('bule_verso') }) },

@@ -1010,6 +1010,14 @@ export class Balcao extends Phaser.Scene {
       else this.naoVale(PORQUE.naoCabe);
       return;
     }
+    // tocar no carrinho devolve a peça escolhida, para quem não arrasta
+    const posta = this.sel ? this.pecas.get(this.sel) : null;
+    if (e.fase === 'carrinho' && posta && this.obj(posta.uid)?.lugar && Math.abs(x - d.carrinho.x) < d.carrinho.w / 2 && Math.abs(y - d.carrinho.y) < d.carrinho.w * 0.22) {
+      agir(e, { t: 'tirar', uid: posta.uid });
+      som.soltar(OBJETOS[posta.tipo].material);
+      this.reassentar(posta);
+      return;
+    }
     if (e.fase === 'balcao') {
       if (!e.mesa?.item && Math.hypot(x - d.lupa.x, y - d.lupa.y) < d.lupa.r) return this.naoVale(PORQUE.lupaVazia);
       const c = this.gente.cabeca;
@@ -1860,6 +1868,9 @@ export class Balcao extends Phaser.Scene {
             this.gente.mao(this.maoDaFala(ev, i), 2600);
           } else if (x.quem === this.outro.q && this.outro.c.visible) this.outro.expr(this.caraDaFala(ev, i), 5200);
           await this.p.fala(x.quem, x.texto, depois, (x.quem === this.pessoa && this.vozNoEscuro) || undefined);
+          break;
+        case 'neutra':
+          this.p.porque(PORQUE.neutra);
           break;
         case 'aviso':
           this.p.porque(PORQUE.naoPediram);

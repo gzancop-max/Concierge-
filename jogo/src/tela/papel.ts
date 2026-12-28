@@ -50,6 +50,7 @@ export const PORQUE = {
   etiquetaLivre: 'Venceu: é seu, pode vender sem culpa.',
   etiquetaSua: 'Você comprou: é seu, pode vender.',
   etiquetaSem: 'Esta não tem prazo. Aqui se lê de onde a coisa veio.',
+  neutra: 'Isso não muda o preço. Mostra defeito, ou o que prova que é bom.',
   semPergunta: 'Agora não adianta perguntar. Escolhe um carimbo.',
   jaMostrou: 'Isso você já mostrou.',
   precoFechado: 'O preço já está fechado.',
@@ -960,7 +961,7 @@ export class Papel {
     const k = juros(e),
       vira = Math.round(f * k);
     const nota = f
-      ? `<p class="aviso">${hoje ? 'Não fecha. O fiscal está subindo a plataforma.' : !podePendurar(e) ? 'Não fecha, e não há mais fiado.' : k === 1 ? `Dá para pendurar sem juros: amanhã você deve mais ${vira}.` : `Dá para pendurar${e.noite === 1 ? '' : ' só mais esta vez'}: amanhã vira ${vira}.`}</p>`
+      ? `<p class="aviso">${hoje ? 'Não fecha. O fiscal está subindo a plataforma.' : !podePendurar(e) ? 'Não fecha, e não há mais fiado.' : k === 1 ? `Dá para pendurar sem juros: amanhã você deve mais ${vira}.` : `Dá para pendurar${e.noite === 1 ? '' : ' só mais esta vez'}: amanhã vira ${vira}.`}</p>${hoje ? '' : `<p><small>E ainda vem: ${c.nome.toLowerCase()} de ${c.valor}, na ${c.noite}ª noite.</small></p>`}`
       : hoje
         ? ''
         : `<p>${c.nome} na ${c.noite}ª noite: <b>${c.valor}</b>${c.nome === 'Caução' ? '<br><small>Confiança baixa a caução. Suspeita aumenta.</small>' : ''}</p>`;

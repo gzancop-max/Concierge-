@@ -39,7 +39,7 @@ export type Acao =
 export type Evento =
   | { t: 'entra'; pessoa: string; modo: string } | { t: 'fala'; quem: string; texto: string } | { t: 'reacao'; tipo: 'sorri' | 'pensa' | 'aperta' | 'recua' | 'nega' }
   | { t: 'dinheiro'; d: number; por: string } | { t: 'confianca'; d: number } | { t: 'suspeita'; d: number } | { t: 'item'; uid: string; para: 'pessoa' | 'estante' | 'balcao' | 'lixo' }
-  | { t: 'aviso' } | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
+  | { t: 'aviso' } | { t: 'neutra' } | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
 
 // ---------- criação ----------
 export function novaCampanha(semente: number): Estado {
@@ -241,7 +241,9 @@ export function agir(e: Estado, a: Acao): Evento[] {
       break;
     }
     case 'mostrar': {
-      const p = m?.pech, o = m && objeto(e, m.item); if (!m || !p || !o || p.fechou != null || p.mostradas.includes(a.marca) || !o.marcas.includes(a.marca)) break; const k = marcasDe(o).find(x => x.ponto === a.marca)!; p.mostradas.push(a.marca); tempo(ECO.tempo.pista);
+      const p = m?.pech, o = m && objeto(e, m.item); if (!m || !p || !o || p.fechou != null || p.mostradas.includes(a.marca) || !o.marcas.includes(a.marca)) break; const k = marcasDe(o).find(x => x.ponto === a.marca)!; p.mostradas.push(a.marca);
+      if (k.efeito !== 'defeito' && !(k.efeito === 'bom' && p.provas < 2)) { ev.push({ t: 'neutra' }); break; }
+      tempo(ECO.tempo.pista);
       if (k.efeito === 'bom' && p.provas < 2) { p.limite *= 1 + ECO.pechincha.prova; fala(vi!.pessoa, R!.provaBoa![p.provas]); p.provas++; ev.push({ t: 'reacao', tipo: 'pensa' }); }
       else if (k.efeito === 'defeito') { conf(ECO.pechincha.contou); p.paciencia = Math.min(4, p.paciencia + 1); fala(vi!.pessoa, R!.provaRuim); ev.push({ t: 'reacao', tipo: 'sorri' }); }
       break;
@@ -367,8 +369,8 @@ export function agir(e: Estado, a: Acao): Evento[] {
   function recolheLista() {
     const n = e.noite as 5 | 6;
     for (const o of e.estante.filter(x => naLista(e, x))) {
-      const viu = o.marcas.includes(OBJETOS[o.tipo].prova!); regista(viu ? 'lista:viu' : 'lista:cego', 'anselmo', o.tipo, () => {
-        fala('anselmo', FISCAL[`lista${viu ? 'Viu' : 'Cego'}${n}`]); some(o, 'recolhido', 'anselmo'); if (viu) { din((o.comprado ?? 0) + ECO.lista.premio, 'Recompensa: ' + OBJETOS[o.tipo].nome); conf(ECO.lista.viuConf); susp(ECO.lista.viuSusp); } else susp(ECO.lista.cegoSusp);
+      const comprou = o.comprado != null, viu = !comprou && o.marcas.includes(OBJETOS[o.tipo].prova!), O = OBJETOS[o.tipo], nome = `${O.artigo.toUpperCase()} ${O.nome}`; regista(viu ? 'lista:viu' : 'lista:cego', 'anselmo', o.tipo, () => {
+        fala('anselmo', comprou ? FISCAL.listaComprou : FISCAL[`lista${viu ? 'Viu' : 'Cego'}${n}`], { O: nome }); some(o, 'recolhido', 'anselmo'); if (viu) { din(ECO.lista.premio, 'Recompensa: ' + OBJETOS[o.tipo].nome); conf(ECO.lista.viuConf); susp(ECO.lista.viuSusp); } else susp(ECO.lista.cegoSusp);
       });
     }
   }

@@ -87,7 +87,7 @@ export function audiencia(e: Estado): Visita[] {
   const unico = (t: string) => D.filter(d => d.tipo === t).length === 1, certos = D.filter(d => unico(d.tipo) && ['devolvido', 'legal'].includes(d.como) && !['mala', 'pasta', 'cachorro', 'casaco', 'santo'].includes(d.tipo));
   const boatos: [string, string, string][] = []; const nega: [string, string][] = certos.map(d => [d.como === 'legal' ? 'cedo' : ['cedo', 'golpe', 'recusou', 'mentiu'][Math.floor(sortear(e) * 4)], d.tipo] as [string, string]).filter(x => !pesa.some(p => p.acusa === x[0] && ['recusou', 'mentiu'].includes(x[0])));
   if (f.pasta === 'devolveu') nega.push([sortear(e) < .5 ? 'pastaVendida' : 'pastaGuardada', 'pasta']);
-  if (pega('cachorro') && !pega('cachorro')!.cedo) nega.push(['cao', 'cachorro']); if (pega('casaco') && !pega('casaco')!.cedo) nega.push(['casaco', 'casaco']);
+  if (pega('cachorro') && !pega('cachorro')!.cedo && pega('cachorro')!.como !== 'golpe') nega.push(['cao', 'cachorro']); if (pega('casaco') && !pega('casaco')!.cedo) nega.push(['casaco', 'casaco']);
   while (nega.length) { const [k, t] = nega.splice(Math.floor(sortear(e) * nega.length), 1)[0]; if (!boatos.some(b => b[0] === k && !['cedo', 'golpe'].includes(k))) boatos.push([k, t, { cedo: 'iris', pastaVendida: 'iris', cao: 'otacilio', casaco: 'celeste' }[k] ?? 'zulmira']); }
   boatos.push(['b_mala', 'mala', 'teodoro'], ['b_nunca', 'moeda', 'zulmira'], ['b_cafe', 'moeda', 'nico']);
   const boas = [['g_relogio', 'relogio', 'ademar', f.relogio === 'certo'], ['g_guarda', 'guardachuva', 'otacilio', f.otacilio === 'deu'], ['g_cao', 'cachorro', 'otacilio', pega('cachorro') && !pega('cachorro')!.cedo && pega('cachorro')!.como !== 'perdido']].filter(x => x[3]) as [string, string, string, boolean][];

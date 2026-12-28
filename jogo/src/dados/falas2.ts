@@ -135,7 +135,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sim: 'Recebido. Vinte e nove, conferidos no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
   },
   ademar6: {
-    entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Faço por trinta e três.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},
+    entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Faço por vinte e nove.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},
     sim: 'Obrigado, cidadão. Digo: anotado.', nao: 'A lei é compreensiva. A lei já vai indo.',
   },
   zulmira6: {
@@ -179,13 +179,13 @@ export const ROTEIROS2: Record<string, Roteiro> = {
 };
 /** Perguntas do fiscal na 7ª noite. A resposta certa é a que aconteceu, não a que fica bonita. */
 export const ACUSA: Record<string, string> = {
-  cedo: '{O} saiu daqui antes da data da etiqueta. É verdade?', cedo2: 'Consta que {o} foi embora sem esperar o prazo. É verdade?',
+  cedo: 'Você vendeu {o} antes da data da etiqueta. É verdade?', cedo2: 'Consta que você vendeu {o} sem esperar o prazo. É verdade?',
   golpe: '{O} foi parar na mão de quem não era dono. É verdade?', golpe2: 'Consta que {o} foi entregue à pessoa errada. É verdade?',
   escondeu: 'Um comprador levou coisa com defeito, e você sabia e não avisou. É verdade?', mentiu: 'Perguntaram {pelo} e você disse que nunca chegou. Tinha chegado. É verdade?',
   pastaVendida: 'A minha pasta foi vendida. Pergunto por perguntar. É verdade?', pastaGuardada: 'A minha pasta está aí, embaixo do balcão. É verdade?',
-  cao: 'O cachorro foi dado antes do prazo. É verdade?', casaco: 'O casaco foi dado antes do prazo. É verdade?', recusou: 'Alguém pediu {o}, que era seu de direito, e ouviu não. É verdade?',
+  cao: 'Você deu o cachorro antes do prazo, sem o dono vir. É verdade?', casaco: 'Você deu o casaco antes do prazo, e ninguém tinha vindo. É verdade?', recusou: 'Alguém pediu {o}, que era seu de direito, e ouviu não. É verdade?',
   b_mala: 'A mala do seu tio foi vendida. É verdade?', 
-  b_nunca: 'Você cobra para procurar. É verdade?', b_cafe: 'Você fechou a porta antes do último trem. É verdade?',
+  b_nunca: 'Você cobra para procurar. É verdade?', b_cafe: 'Você fechou a porta com gente ainda na fila. É verdade?',
   g_relogio: 'Você entregou um relógio sem recibo, só pela conversa. É verdade?', g_guarda: 'Você deu um guarda-chuva que ninguém tinha vindo buscar. É verdade?', g_cao: 'Você segurou um cachorro até o último dia do prazo. É verdade?',
 };
 export const JULGA: Record<'admite' | 'desmente' | 'mente' | 'assume' | 'retira', string[]> = {
@@ -195,4 +195,4 @@ export const JULGA: Record<'admite' | 'desmente' | 'mente' | 'assume' | 'retira'
   assume: ['Não foi isso que aconteceu. Por que assumir?', 'Quem assume tudo também está mentindo.', 'Nem eu acredito nessa.'],
   retira: ['A próxima pergunta… era sobre recibos. Eu retiro. Nós dois sabemos por quê.'],
 };
-export const LISTA = { titulo: 'Procura-se', pe: 'Viu? Guarde na estante. Eu recolho no fechamento.', relogio: (l: string) => `Relógio de bolso. Atrás: ${l === 'ap' ? 'A. P., 1931' : 'J. B., 1928'}.`, santo: 'Santo de madeira. Cupim verdadeiro, nas costas.', camera: 'Câmera com plaquinha de R. Moura.' };
+export const LISTA = { titulo: 'Procura-se', pe: 'Já estava na sua estante? Ache a marca com a lupa: eu recolho e pago. O que você comprar, eu recolho e não pago.', relogio: (l: string) => `Relógio de bolso. Atrás: ${l === 'ap' ? 'A. P., 1931' : 'J. B., 1928'}.`, santo: 'Santo de madeira. Cupim verdadeiro, nas costas.', camera: 'Câmera com plaquinha de R. Moura.' };

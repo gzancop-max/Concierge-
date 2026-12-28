@@ -60,6 +60,16 @@ const l = await J(
 );
 await toca(p, casa(l.l, l.c));
 diz(await J(p, u => !!window.__jogo.scene.getScene('balcao').obj(u).lugar, uid), 'tocar a casa guarda');
+// a peça guardada volta ao carrinho com dois toques, sem arrastar
+await toca(p, await J(p, u => window.__jogo.scene.getScene('balcao').pega(u), uid));
+const vago = await J(p, () => {
+  const s = window.__jogo.scene.getScene('balcao'), C = s.d.carrinho;
+  for (let y = C.y; y < C.y + C.w * 0.2 && y < innerHeight - 4; y += 6) for (let x = C.x - C.w * 0.45; x < C.x + C.w * 0.45; x += 8) if (!s.pecaEm(x, y) && document.elementFromPoint(x, y)?.tagName === 'CANVAS') return { x, y };
+  return null;
+});
+diz(!!vago, 'há pedaço livre do carrinho para tocar');
+if (vago) await toca(p, vago);
+diz(await J(p, u => window.__jogo.scene.getScene('balcao').e.carrinho.some(o => o.uid === u), uid), 'tocar no carrinho devolve a peça escolhida');
 await p.context().close();
 
 // 2. lupa por toque
