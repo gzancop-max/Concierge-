@@ -167,7 +167,7 @@ export function contaDaOferta(e: Estado): Conta | null {
   if (!o) return null;
   const mala = o.tipo === 'mala',
     cedo = !vencido(e, o),
-    s = mala ? 20 : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor);
+    s = mala ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor);
   const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga a conta de hoje' : ''}`];
   if (cedo) vende.push(`suspeita sobe ${s}`, mala ? 'o tio vem buscar hoje' : 'o dono pode vir cobrar');
   else vende.push('já venceu: é seu');

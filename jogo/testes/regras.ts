@@ -9,7 +9,7 @@ import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
 // 1. nenhuma frase escrita duas vezes
 const frases: string[] = []; const varre = (x: unknown) => { if (typeof x === 'string') { if (x.length > 3) frases.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(varre); };
-varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); varre(ACUSA); varre(JULGA); varre(ZULMIRA); varre(LISTA); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|pelo\}|o\}|O\}|x\})/.test(f)));
+varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); varre(ACUSA); varre(JULGA); varre(ZULMIRA); varre(LISTA); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|p\}|pelo\}|o\}|O\}|x\})/.test(f)));
 // 2. campanhas: nada repetido, nada quebrado, estado sempre salvável
 const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'ganancioso', 'sujo', 'esperto', 'perfeito']; const finais: Record<string, number> = {};
 for (const est of estilos) for (let i = 1; i <= 400; i++) {

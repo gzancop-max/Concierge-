@@ -72,7 +72,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     cobra: 'Me disseram que tinha um cachorro aqui, num cesto. Cadê?', vendi: 'Deu? Cachorro não é guarda-chuva.', perdeu: 'O trem levou? Qual trem? Para que lado?', mentira: 'Tem pelo no seu balcão. Caramelo.',
   },
   ademar5: {
-    entra: 'Meu avô tinha dois relógios. Este eu vendo: {P}.',
+    entra: 'Meu avô tinha dois relógios. Este eu vendo: {p}.',
     pergunta: {
       gravacao: { v: 'As letras são do sócio dele. Compraram juntos e brigaram separados.', m: 'Letras? Já veio assim. Digo, já nasceu assim.' },
       mancha: { v: 'Café também. É uma família de mão trêmula.', m: 'Essa mancha é de hoje. Eu acho. Ela é que sabe.' }, mostrador: { v: 'O mesmo relojoeiro ruim. Fazia desconto para dois.', m: 'Pintaram? Que capricho de alguém.' },
@@ -80,7 +80,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sobe: '{P}, e eu não conto para o meu avô.', sim: 'Negócio fechado. Um dos dois avôs ia aprovar.', nao: 'Fica para o próximo balcão. A noite é comprida.',
   },
   caetano5: {
-    entra: 'Hoje fui eu que trouxe. Um santo antigo: {P}. Antigo mesmo, ou quase.',
+    entra: 'Hoje fui eu que trouxe. Um santo antigo: {p}. Antigo mesmo, ou quase.',
     pergunta: { furos: 'Cupim muito educado, eu sei. Todos do mesmo tamanho, e só na frente.', costas: 'Cupim de verdade entra pelas costas. De frente, só broca. Este é antigo.' },
     sobe: '{P}. Estou me separando dele, não brigando.', sim: 'Cuida bem. Ele ouve mais do que fala.', nao: 'Compreendo. Fé é assim, custa a entrar.',
   },
@@ -139,11 +139,11 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sim: 'Obrigado, cidadão. Digo: anotado.', nao: 'A lei é compreensiva. A lei já vai indo.',
   },
   zulmira6: {
-    entra: 'Sabe {o}? Comprei de volta no Mercado e entreguei ao dono. Levou o meu mês. Me ajuda com {P}?', pergunta: {}, luz: 'Pode baixar a luz. Eu conheço este chão de olho fechado.',
+    entra: 'Sabe {o}? Comprei de volta no Mercado e entreguei ao dono. Levou o meu mês. Me ajuda com {p}?', pergunta: {}, luz: 'Pode baixar a luz. Eu conheço este chão de olho fechado.',
     sim: 'Não some que aconteceu. Mas já dá para varrer em volta.', nao: 'Tudo bem. Eu sei quanto pesa uma gaveta vazia.',
   },
   defeito6: {
-    entra: 'Aquilo que você me vendeu tinha defeito. No escuro eu achei com o dedo. Quero {P} de volta.', pergunta: {}, luz: 'Pode olhar. Estou com a cara de quem comprou.',
+    entra: 'Aquilo que você me vendeu tinha defeito. No escuro eu achei com o dedo. Quero {p} de volta.', pergunta: {}, luz: 'Pode olhar. Estou com a cara de quem comprou.',
     sim: 'Está justo. Assim dá gosto comprar coisa torta.', nao: 'Então eu conto para a fila. A fila está no escuro, mas escuta.',
   },
   bento6: { entra: 'Trouxe vela. No sítio, escuro nunca falta. E uns trocados: é da parte dela, pela novela.', pergunta: {}, sim: '', nao: '' },

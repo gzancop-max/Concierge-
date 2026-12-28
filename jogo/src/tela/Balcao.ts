@@ -155,7 +155,7 @@ export class Balcao extends Phaser.Scene {
       objetos = [...e.estante, ...e.carrinho].flatMap(x => vistas(x).map(v => v.vista.img));
     const gente = new Set(['anselmo', ...e.fila.flatMap(v => [v.pessoa, v.rival, v.testemunha].filter(q => q && PESSOAS[q]) as string[])]);
     const trazidos = e.fila.filter(v => v.tipo === 'vende').flatMap(v => (v.alvo === 'relogio' ? ['relogio_frente', 'relogio_frente-def', 'relogio_verso-ap', 'relogio_verso-jb'] : ['santo_frente', 'santo_frente-def', 'santo_verso', 'santo_verso-def']));
-    return this.carrega([...objetos, ...trazidos, ...[...gente].flatMap(q => ['pes_' + q, 'mao_' + q]), ...(e.noite === 6 ? ['lanterna'] : [])]);
+    return this.carrega([...objetos, ...trazidos, ...[...gente].flatMap(q => ['pes_' + q, 'mao_' + q])]);
   }
 
   // ================================================================ montagem
@@ -1924,7 +1924,9 @@ export class Balcao extends Phaser.Scene {
   private vestir(q: string) {
     const C = this.d.cliente;
     this.gente.vestir(q, C.x, C.topo, C.peito, this.quina());
-    this.gente.cor(this.vozNoEscuro ? BREU : this.apagada ? 0xffc890 : 0xffffff);
+    this.gente.cor(this.vozNoEscuro ? BREU : this.apagada ? 0xffcf9a : 0xffffff);
+    this.g.gente.setDepth(this.apagada && !this.vozNoEscuro ? 6.45 : 4); // iluminada, a pessoa sai da treva
+    if (this.apagada && !this.vozNoEscuro) this.g.lant.setAlpha(0.6);
     if (this.outro.c.visible) this.vesteOutro(this.outro.q);
   }
   /** A linha de trás do balcão, onde as mãos descansam. */
@@ -1996,8 +1998,9 @@ export class Balcao extends Phaser.Scene {
     this.vozNoEscuro = '';
     som.interruptor();
     g.lant.setAlpha(0);
-    this.tweens.add({ targets: g.lant, alpha: 0.85, duration: 260, ease: 'Back.out' });
-    this.gente.cor(0xffc890);
+    this.tweens.add({ targets: g.lant, alpha: 0.6, duration: 260, ease: 'Back.out' });
+    this.gente.cor(0xffcf9a);
+    g.gente.setDepth(6.45);
     if (finge) {
       som.ruim();
       this.gente.expr('contrariado', 4000);
@@ -2522,7 +2525,7 @@ export class Balcao extends Phaser.Scene {
   /** De tempos em tempos o céu clareia e o vulto aparece recortado. */
   private tempestade(dt: number) {
     const g = this.g;
-    if (g.lant.alpha > 0.5 && !this.tweens.isTweening(g.lant)) g.lant.setAlpha(0.8 + (this.p.ops.calmo ? 0 : (Math.random() - 0.5) * 0.09));
+    if (g.lant.alpha > 0.5 && !this.tweens.isTweening(g.lant)) g.lant.setAlpha(0.57 + (this.p.ops.calmo ? 0 : (Math.random() - 0.5) * 0.09));
     if ((this.raio -= dt) > 0) return;
     this.raio = 11 + Math.random() * 14;
     this.time.delayedCall(500, () => som.trovao());

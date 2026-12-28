@@ -5,12 +5,12 @@ export const ECO = {
   taxa: (n: number) => 25 + 3 * n,
   parcela: 49,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => conf >= 75 ? 40 : conf >= 60 ? 60 : 105, caucaoSuspeita: 2, descontoPasta: 20,
+  caucao: (conf: number) => conf >= 75 ? 40 : conf >= 60 ? 56 : 100, caucaoSuspeita: 2, descontoPasta: 20,
   gratFixa: 10, gratPct: 0.12,
   entregaErrada: { conf: -7, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor
-  vendaCedo: { fator: .7, suspeita: 8, porValor: .22, dono: .5, conf: -8 },
+  vendaCedo: { fator: .6, suspeita: 8, porValor: .22, dono: .5, conf: -10 },
   donoCobra: { vendi: -9, perdeu: -7, mentira: -6, suspeitaMentira: 14, indeniza: .7 },
   guardar: { sim: 2, nao: -2 }, daGuardaChuva: 3,
   suspeitaPorNoite: -2, suspeitaDepois: -6, fiscalMin: 15, multa: (s: number) => Math.round(55 + 1.5 * s), multaConf: -10, restoMulta: .6, interdicao: 92,
@@ -23,9 +23,10 @@ export const ECO = {
   // coisa oferecida ao balcão: [pede, baixa]
   vende: { ademar5: [46, 38], caetano5: [52, 42] } as Record<string, [number, number]>,
   lista: { premio: 18, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
+  malaSusp: 36,              // vender a mala do tio à Íris, na 7ª noite
   taxaAdiantada: 10, vela: 12,
   redime: { parte: .6, conf: 8, susp: -18 }, defeito: { parte: .5, conf: 6, naoConf: -7 },
   // audiência da 7ª noite
   juri: { admite: { conf: -2, susp: -6, honra: 1 }, desmente: { conf: 2, susp: 0, honra: 1 }, mente: { conf: -12, susp: 16, honra: -2 }, assume: { conf: -4, susp: 0, honra: -1 }, retira: { conf: 0, susp: 0, honra: 0 } },
-  sentenca: { honra: 6, susp: .45, passa: 28, louvor: 68, bem: 45 },
+  sentenca: { honra: 6, susp: .45, passa: 36, louvor: 68, bem: 45 },
 };

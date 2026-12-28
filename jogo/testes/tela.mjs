@@ -95,6 +95,12 @@ async function joga(nome) {
         perg: m?.perguntou,
         pech: m?.pech,
         subiu: m?.subiu,
+        luz: m?.luz,
+        frente: m?.frente,
+        ouviu: m?.ouviu,
+        trazido: m?.trazido?.uid,
+        oferta: m?.oferta,
+        final: e.fatos.final,
         sim: document.querySelectorAll('.recorte:not([aria-disabled])').length,
         derrota: e.derrota,
       };
@@ -132,7 +138,7 @@ async function joga(nome) {
       await foto(n ?? k);
     }
   };
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 4000; i++) {
     const s = await L();
     const ch = JSON.stringify([s.tela, s.texto?.slice(0, 40), s.ocupado, s.fala, s.fase, s.v?.id, s.item, s.carrinho?.length, s.pech, s.perg]);
     if (ch === ult) parado++;
@@ -152,6 +158,17 @@ async function joga(nome) {
     }
     if (s.tela) {
       await p.waitForTimeout(700);
+      if (/epilogo/.test(s.tela)) {
+        await p.waitForTimeout(4500);
+        for (let k = 1; k < 4; k++) {
+          await foto('final' + k);
+          if (k === 1) console.log(nome, estilo, 'FINAL:', s.tela, '|', s.texto.split('\n').slice(0, 3).join(' | '));
+          await clica('[data-f="seguir-final"]');
+          await p.waitForTimeout(1500);
+        }
+        await foto('menu_depois');
+        break;
+      }
       if (/derrota/.test(s.tela)) {
         await foto(/ENCERRADO/.test(s.texto) ? 'derrota' : 'fim');
         console.log(nome, estilo, 'terminou:', s.texto.split('\n').slice(0, 3).join(' | '));
@@ -241,6 +258,40 @@ async function joga(nome) {
       continue;
     }
     await uma('chega_' + v.id);
+    if (s.noite === 6 && !s.luz && estilo !== 'ruim') {
+      await clica('[data-f="acao-Lanterna"]');
+      await p.waitForTimeout(500);
+      await uma('luz_' + v.id);
+      continue;
+    }
+    if (v.tipo === 'audiencia') {
+      if (!vis['livro' + v.id] && v.id === 'aud1') {
+        vis['livro' + v.id] = 1;
+        await clica('.canto.lista');
+        await p.waitForTimeout(700);
+        await foto('livro');
+        await clica('[data-f="guardar"]');
+        await p.waitForTimeout(500);
+        continue;
+      }
+      await carimba(s.modo === 'normal' && (v.verdade || estilo === 'ruim') ? 0 : 1);
+      continue;
+    }
+    if (['taxa', 'repara', 'vende'].includes(v.tipo) && !(v.tipo === 'vende' && s.sim && !s.perg)) {
+      await carimba(estilo === 'ruim' || (v.verdade !== false && v.tipo !== 'vende' && s.caixa > 90 && v.tipo !== 'repara') ? 0 : 1);
+      continue;
+    }
+    if (v.tipo === 'disputa' && !s.ouviu[1 - s.frente] && s.ouviu[s.frente]) {
+      await clica('.acoes .latao:has-text("Ouvir")');
+      await p.waitForTimeout(700);
+      await uma('ouvir_outro');
+      continue;
+    }
+    if (v.tipo === 'disputa' && s.ouviu[0] && s.ouviu[1] && (s.frente === 0) !== v.verdade) {
+      await clica('.acoes .latao:has-text("Ouvir")');
+      await p.waitForTimeout(700);
+      continue;
+    }
     if (s.modo !== 'normal') {
       await carimba(1);
       continue;
@@ -265,6 +316,7 @@ async function joga(nome) {
       alvo = s.estante
         .filter(o => o.prazo != null && !o.prometido && (o.prazo < s.noite || estilo === 'ruim'))
         .sort((x, y) => y.uid.length - x.uid.length)[0];
+    if (v.tipo === 'vende') alvo = null;
     if (!alvo) {
       await carimba(1);
       continue;
@@ -331,7 +383,7 @@ async function joga(nome) {
       continue;
     }
     await carimba(
-      v.tipo === 'oferta' ? (estilo === 'misto' && !alvo.prometido && s.caixa < [0, 0, 60, 130][s.noite] ? 0 : 1) : v.verdade === false ? 1 : 0,
+      v.tipo === 'oferta' ? (estilo === 'misto' && !alvo.prometido && s.caixa < [0, 0, 60, 130, 60, 60, 60, 0][s.noite] ? 0 : 1) : v.verdade === false ? 1 : 0,
     );
   }
   console.log(`${nome} ${estilo}: ${erros.length} erros, ${nf} fotos, ${((Date.now() - t0) / 1000) | 0}s`);

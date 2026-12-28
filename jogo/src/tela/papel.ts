@@ -264,14 +264,14 @@ export class Papel {
       if (x[1].textContent !== b) x[1].textContent = b;
     };
     const trem = lim < 900 && !fechou ? (curto ? ` até ${hora(lim)}` : ` · último trem ${hora(lim)}`) : '';
-    texto('rel', `Noite ${Math.min(e.noite, ECO.noites)}${trem}`, hora(e.minutos));
+    texto('rel', curto && trem ? `${e.noite}ª ·${trem}` : `Noite ${Math.min(e.noite, ECO.noites)}${trem}`, hora(e.minutos));
     I.rel.classList.toggle('perto', !fechou && e.fase === 'balcao' && e.minutos > lim * 0.72);
     texto('caixa', 'Gaveta', din(v.caixa));
     I.falta.hidden = fechou;
     texto(
       'falta',
       curto ? `Precisa: ${dev}` : `Para fechar a noite: ${dev}`,
-      f ? 'faltam ' + f : v.caixa > dev ? 'sobram ' + (v.caixa - dev) : 'na conta',
+      f ? 'faltam ' + f : v.caixa > dev ? (curto ? 'sobra ' : 'sobram ') + (v.caixa - dev) : 'na conta',
     );
     I.falta.classList.toggle('ok', !f);
     const c = contaGrande(e);
@@ -799,6 +799,7 @@ export class Papel {
           },
           b,
         );
+      el('p', 'ass', '<a href="./licencas.txt" target="_blank" rel="noopener">Licenças de letra e código</a>', f);
     });
   }
   /** Quem ficou na fila quando o último trem saiu. Só some com um toque. */
@@ -1007,7 +1008,11 @@ export class Papel {
   }
   fim(e: Estado, aoMudar?: (parte: number) => void): Promise<void> {
     som.final(e.fatos.final ?? 'fica');
-    return epilogo(this, e, aoMudar);
+    const img = arte(`final_${e.fatos.final ?? 'fica'}_${innerHeight > innerWidth ? 'v' : 'h'}`);
+    return epilogo(this, e, p => {
+      if (!p) document.querySelector<HTMLElement>('.epilogo')!.style.setProperty('--cena', `url(${img})`);
+      aoMudar?.(p);
+    });
   }
 }
 

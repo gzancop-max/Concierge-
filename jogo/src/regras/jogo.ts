@@ -119,7 +119,7 @@ export const sentenca = (e: Estado) => e.confianca + ECO.sentenca.honra * (e.fat
 export function agir(e: Estado, a: Acao): Evento[] {
   const ev: Evento[] = [];
   const m = e.mesa, vi = m?.visita, R = m ? roteiro(m) : null, quem = m ? naFrente(m) : '';
-  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '?'); if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
+  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? (k === 'p' ? v.P?.toLowerCase() : undefined) ?? '?'); if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
   const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : dizVerdade(m!) ? r.v : r.m;
   const din = (d: number, por: string) => { d = Math.round(d); if (!d) return; e.caixa += d; e.livro.push({ noite: e.noite, texto: por, valor: d }); ev.push({ t: 'dinheiro', d, por }); };
   const conf = (d: number) => { if (!d) return; e.confianca = Math.max(0, Math.min(100, e.confianca + d)); ev.push({ t: 'confianca', d }); };
@@ -326,7 +326,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       }
       case 'oferta':
         if (sim && o) {
-          fala(quem, r.sim as string); const cedo = !vencido(e, o); if (o.tipo === 'pasta') f.pasta = 'vendeu'; some(o, cedo ? 'cedo' : 'legal', v.pessoa, me.oferta); din(me.oferta, 'Íris levou ' + oObj(o.tipo)); if (o.tipo === 'mala') susp(20); else if (cedo) cedoSusp(o);
+          fala(quem, r.sim as string); const cedo = !vencido(e, o); if (o.tipo === 'pasta') f.pasta = 'vendeu'; some(o, cedo ? 'cedo' : 'legal', v.pessoa, me.oferta); din(me.oferta, 'Íris levou ' + oObj(o.tipo)); if (o.tipo === 'mala') susp(ECO.malaSusp); else if (cedo) cedoSusp(o);
         } else fala(quem, r.nao as string);
         if (r.depois && e.estante.some(x => x.tipo === 'broche')) fala(quem, r.depois); return sim;
       case 'guarda': if (sim && o) { o.prometido = v.pessoa; conf(ECO.guardar.sim); f.prometi = true; fala(quem, r.sim as string); ev.push({ t: 'item', uid: o.uid, para: 'estante' }); return true; } conf(ECO.guardar.nao); fala(quem, r.nao as string); return false;
