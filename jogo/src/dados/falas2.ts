@@ -19,7 +19,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     entra: 'O violino é meu, meu bem. Esse homem aí só passou cola nele.',
     errado: ['Não, meu bem. O violino.', 'Quatro cordas, cintura fina. Não tem erro.'], recusa: { acordeao: 'Esse acordeão eu não perdi, empenhei. É diferente, e dói igual.' },
     pergunta: {
-      etiqueta: { v: 'Camarim dois. Saí pela janela, sem pagar a conta. Ele ficou.', m: 'Foi no palco. Ou na coxia. Faz tempo, meu bem.' },
+      etiqueta: { v: 'Camarim dois. Saí pela janela, sem pagar a conta. Ele ficou.', m: 'Vagão de carga. Artista viaja como dá, meu bem.' },
       rotulo: { v: 'Brum é quem fez. Quem toca sou eu. Sapato também tem nome dentro.', m: 'Brum, sim. Foi para ele que eu… deixa. É meu.' },
       racha: { v: 'Caiu comigo, em Serra Velha. Ele envernizou por cima e cobrou duas vezes.', m: 'Conheço essa rachadura de cor. Foi com ela que eu vendi. Emprestei.' },
     },
@@ -30,7 +30,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     entra: 'Boa noite. O violino é meu. Tem o meu nome lá dentro, pode olhar.',
     errado: ['Isso eu nem copiaria.', 'O violino, por favor. E com as duas mãos.'],
     pergunta: {
-      etiqueta: { v: 'Vagão de carga, embrulhado em jornal. Jornal de terça. Fui eu que embrulhei.', m: 'No trem, naturalmente. Onde mais se perde um violino?' },
+      etiqueta: { v: 'Vagão de carga, embrulhado em jornal. Jornal de terça. Fui eu que embrulhei.', m: 'Camarim dois. Fui ouvir. Fui só ouvir, e saí sem ele.' },
       rotulo: { v: 'C. Brum, 1949. Fiz, vendi, me arrependi e comprei de volta.', m: 'Caetano Brum sou eu. Quem faz não é dono?' },
       racha: { v: 'Está por baixo do verniz. Comprei dela justamente para abrir e refazer.', m: 'Fui eu que envernizei por cima. Conheço melhor do que ela.' },
     },
@@ -64,7 +64,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     entra: 'Ô de casa! Café? Tá fraco, mas tá quente. Então: perdi um cachorro.',
     errado: ['Isso não late.', 'Cachorro. Quatro patas. Dorme muito.'],
     pergunta: {
-      etiqueta: { v: 'Embaixo do banco, no trem dos romeiros. Ele se esconde do apito.', m: 'Ele veio a pé, de longe. Muito de longe. Umas dez serras.' },
+      etiqueta: { v: 'Embaixo do banco, no trem dos romeiros. Ele se esconde do apito.', m: 'No trem dos romeiros, debaixo do banco. Está na etiqueta, uai.' },
       coleira: { v: 'Sereno! Porque ele só late depois que o dia clareia.', m: 'O nome? É… Trovão. Mas ele atende por qualquer um.' },
       orelha: { v: 'A pontinha branca é tinta. Fui eu, pintando a carroça.', m: 'Que pontinha? Ah, essa. Nasceu com ele. Ou depois.' },
     },
@@ -115,7 +115,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
   teodoro6: {
     entra: 'É a Dalva, do hospital. Uns óculos, por caridade. Tenho pressa de enfermeira.', luz: 'Boa noite. Eu faço a Dalva bem melhor com a luz apagada.',
     errado: ['A Dalva não usa isso. Eu também não.', 'Óculos, por favor. Eu estou sem os meus.'],
-    pergunta: { etiqueta: 'Vim de ambulância, não de trem nenhum.', lente: 'Riscou na cirurgia. Uma cirurgia de óculos.', haste: 'A haste está perfeita. Como tudo que é meu. Dela.' },
+    pergunta: { etiqueta: 'Trem Postal. O carteiro é meu amigo. Amigo dela. Nosso.', lente: 'Riscou na cirurgia. Uma cirurgia de óculos.', haste: 'A haste está perfeita. Como tudo que é meu. Dela.' },
     sim: 'A Dalva agradece. Seja ela quem for.', nao: 'Está bem. Essa voz me custou um mês de ensaio.',
   },
   ruth6: {

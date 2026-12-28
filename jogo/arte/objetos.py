@@ -225,7 +225,7 @@ def filtro(P, v):
             return {'trinca': (.0, .85, 1.75)}
         return {'costas': (0, .85, 1.7)}
     y = -.86; cil((0, -.86, .28), .075, .2, P.latao, (PI / 2, 0, 0)); cil((0, -1.0, .26), .06, .2, P.latao); cubo((0, -1.0, .40), (.30, .06, .05), P.latao, .02); cil((0, -1.0, .15), .045, .08, P.latao, r2=.055)
-    o = esf((0, -.80, 1.62), .34, fx, (1, .22, .62)); txt('PUREZA', (0, -.885, 1.62), .135, P.azul, 'placa'); return {'selo': (0, -.88, 1.62)}
+    o = torno([(.001, .06), (.36, .055), (.385, .03), (.39, 0), (.39, -.12)], mat('louca', (.80, .74, .60), (.90, .85, .72), 6, .45), (0, -.845, 1.62), 64); o.rotation_euler = (PI / 2, 0, 0); o.scale = (1, .62, 1); txt('PUREZA', (0, -.912, 1.62), .165, mat('anil', (.01, .03, .10), (.02, .05, .16), 6, .6), 'placa', ext=.006); return {'selo': (0, -.88, 1.62)}
 
 def bule(P, v):
     fer = [((-.22, .80, .62), .20, (.02, .014, .012), .72), ((.22, .78, .36), .12, (.02, .014, .012), .7), ((-.38, .70, .28), .07, (.02, .014, .012), .7)]
@@ -622,8 +622,11 @@ def oculos(P, v):
         for s in (-1, 1): cil((s * XH, .12, .22), .045, .15, P.latao); tubo([(s * XH, .14, .22), (s * (XH - .01), .9, .23), (s * (XH - .05), 1.55, .20), (s * (XH - .10), 1.95, -.05), (s * (XH - .12), 2.10, -.36)], .062, tar, raios=[.9, .9, 1, 1.35, 1.2], res=8)
         # risco fundo: sulco claro e lascado de fora a fora da lente
         br = mat('br', (.24, .30, .30), (.36, .43, .43), 20, .5, 0, 0); random.seed(12); Y = lambda x, z: -.075 + .075 * ((x * x + z * z) / .42) - .010
-        pts = [(-.42 + .84 * k / 14, .40 - .78 * k / 14 + .05 * math.sin(k * .8) + random.uniform(-.006, .006)) for k in range(15)]; tubo([(x + X, Y(x, z), z) for x, z in pts], .0048, br, raios=[.25 + .75 * math.sin(PI * (k + .5) / 15) ** .5 * (1.15 if k % 3 else .8) for k in range(15)], res=3); risco([(x + X + .008, Y(x, z) + .003, z + .005) for x, z in pts], .002, P.escuro)
-        for k, (dx, a, b) in enumerate(((.035, 4, 8), (-.03, 8, 11))): risco([(x + X + dx, Y(x, z), z + dx) for x, z in pts[a:b]], .0018, br)
+        pts = [(-.42 + .84 * k / 14, .40 - .78 * k / 14 + .05 * math.sin(k * .8) + random.uniform(-.006, .006)) for k in range(15)]; tubo([(x + X, Y(x, z), z) for x, z in pts], .0105, br, raios=[.25 + .75 * math.sin(PI * (k + .5) / 15) ** .5 * (1.15 if k % 3 else .8) for k in range(15)], res=3); risco([(x + X + .008, Y(x, z) + .003, z + .005) for x, z in pts], .0055, P.escuro)
+        for k, (dx, a, b) in enumerate(((.035, 4, 8), (-.03, 8, 11))): risco([(x + X + dx, Y(x, z), z + dx) for x, z in pts[a:b]], .0045, br)
+        # estrela da batida, no meio: raios curtos saindo do mesmo ponto
+        cx, cz = pts[7]
+        for ang, comp in ((.35, .30), (1.35, .24), (2.75, .27), (4.0, .20), (5.6, .25)): risco([(x + X, Y(x, z) - .002, z) for k in range(5) for x, z in [(cx + math.cos(ang + .12 * (k % 2)) * comp * k / 4, cz + math.sin(ang + .12 * (k % 2)) * comp * k / 4)]], .0065, br)
         return {'lente': (X, -.08, 0)}
     # por trás, hastes dobradas; uma remendada com esparadrapo
     for s, y, dz in ((1, .20, .20), (-1, .34, .16)):
