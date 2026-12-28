@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) |
-|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 |
-| Arte | 7,2 | 7 | 7 | 7 | 7 |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) |
+|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -114,3 +114,21 @@ Só os seis grupos abaixo de 8 foram reavaliados. As notas são de antes destes 
 **Continua valendo:** com texto maior, botões e régua crescem até 25% no celular, porque o espaço não dá os 50%.
 
 **Efeitos de luz (sugestão recebida em 28/12):** não foram testados. A luz das noites teve 8,5 e a unidade visual 9; o que segurava a nota de arte era coisa tapada e a aliança.
+
+## O que a 6ª rodada achou e o que foi feito
+As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| Mãos subiam e flutuavam ao trocar de gesto; na palma aberta a manga acabava em toco | mãos das 14 pessoas refeitas; recuam pelo tampo para trás do balcão e voltam |
+| Moedas passavam pelo rosto, também ao girar o aparelho | escorregam para a gaveta; girar encerra as moedas no ar |
+| A derrota culpava quem pagou o fiscal verdadeiro | não culpa mais |
+| Tocar na lupa parada, com objeto no balcão, não explicava nada | explica o que fazer |
+| Fiscal dizia 29 e o carimbo cobrava 31 | a fala não cita mais número errado |
+| Fiscal virava vulto "Otacílio?" depois da noite sem luz | corrigido |
+| Vender antes da data a comprador comum não mostrava o custo | o painel de preço mostra quanto a suspeita sobe |
+| O último trem quase nunca pesava | limites de 54, 70 e 40 minutos; o robô cuidadoso perde gente em 15% das partidas |
+| "A caução sobe" ignorava a queda da suspeita por noite; a multa da 3ª noite não era explicada | conta certa; a explicação da Suspeita cita a multa |
+| Texto a 150% mal crescia no computador | recortes e painel de preço crescem perto de 30% |
+| Recorte "Rachadura" mostrava só reflexo; placa do final cortava "PEDRA FUNDA" | corrigidos |
+
+**Continua valendo:** no celular deitado, o painel de preço cresce pouco com texto maior, e "Guardar" encosta na mão de quem compra.
