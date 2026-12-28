@@ -25,7 +25,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
-- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Você só vê quando parecer pronto para lançar. Noites 1 a 3 já funcionam do começo ao fim, testadas só por robôs. Personagens refeitos em 23/12, com expressões. Próximo: tela do celular deitado, equilíbrio da dificuldade, som e um teste com alguém que nunca viu o jogo. Repositório próprio ainda depende do seu clique no formulário | Sem pressa
+- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Agora tem agente próprio. Você só vê quando parecer pronto para lançar. Primeiro marco: 30/12; noites 4 a 7: 03/01 | 03/01
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027

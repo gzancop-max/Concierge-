@@ -43,6 +43,14 @@ Em toda rodada, pergunte-se: *"O que o usuário gostaria que já estivesse resol
 - **Decisão que pesa vai ao modelo mais capaz disponível, mesmo o mais caro:** a difícil de desfazer, a que muda regra, rotina ou prioridade de um agente, ou a que define o que chega a ele. Junte as da rodada numa consulta só; miudeza fica com quem executa. Registre decisão e motivo no diário.
 - Isso não muda os níveis: o que é C continua dele.
 
+**Sem resposta dele, decida e siga (ordem do Giuseppe, 28/12/2026).** Pergunta interna sem resposta em 24 horas: você decide no lugar dele, e o trabalho não para. Se a espera travar um prazo mais curto, decida antes.
+- **Salve antes:** guarde a versão atual (commit ou cópia) e siga em uma branch ou versão separada, com nome claro. Ele precisa conseguir voltar atrás sem perder nada.
+- **Registre** em `planos/decisoes-no-lugar-dele.md`: o que era a pergunta, o que você escolheu e por quê, onde está o ponto de volta. Conte a ele em uma linha na próxima conversa.
+- **Os agentes** trazem a pergunta a você; quem decide no lugar dele é você, não eles.
+- **Continua só dele, mesmo com silêncio:** ação externa (publicar, enviar, contratar), dinheiro, apagar arquivos dele, assinatura, conduta médica com paciente real e dados de terceiros.
+
+**Uso do limite semanal (ordem dele, 28/12/2026):** chegar perto de 100% por semana com trabalho produtivo. Nenhum agente fica parado esperando o ok de uma peça: começa a próxima. Gasto sem utilidade não conta. Acompanhamento em `planos/uso-semanal.md`.
+
 Na dúvida entre dois níveis, escolha o mais alto. Dinheiro, saúde e dados de terceiros são sempre nível C.
 
 ### Acesso (autorizado pelo Giuseppe em 06/11/2026)
