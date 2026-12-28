@@ -1,4 +1,5 @@
 // O fim de cada partida: a lição da derrota e a memória do final.
+import { ECO } from '../dados/economia.ts';
 import { CONSELHO, FINAIS, TOM, destinosDasPessoas } from '../dados/finais.ts';
 import { OBJETOS } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
@@ -15,7 +16,7 @@ export function descreve(x: Feito): string {
 export interface Licao { itens: { noite: number; texto: string; custo: string }[]; conselho: string; noite: number }
 /** Os atos que mais pesaram na causa da derrota, com o custo de cada um, e um conselho só. */
 export function licao(e: Estado): Licao {
-  const c = e.derrota?.causa ?? 'taxa', eixo = c === 'interdicao' ? 'susp' : c === 'confianca' ? 'conf' : c === 'audiencia' ? (e.suspeita * .35 > 50 - e.confianca ? 'susp' : 'conf') : 'din';
+  const c = e.derrota?.causa ?? 'taxa', eixo = c === 'interdicao' ? 'susp' : c === 'confianca' ? 'conf' : c === 'audiencia' ? (e.suspeita * ECO.sentenca.susp > 50 - e.confianca ? 'susp' : 'conf') : 'din';
   const peso = (x: Feito) => eixo === 'susp' ? x.susp : eixo === 'conf' ? -x.conf : Math.max(0, -(x.ato.startsWith('vende') || x.ato.startsWith('taxa') && x.caixa > -30 ? 0 : x.caixa)) + x.deixou;
   const top = e.feitos.filter(x => peso(x) > 0).sort((a, b) => peso(b) - peso(a)).slice(0, 3); const n = (x: number) => Math.round(x);
   const custo = (x: Feito) => eixo === 'susp' ? `+${n(x.susp)} de suspeita` : eixo === 'conf' ? `−${n(-x.conf)} de confiança` : x.deixou > -x.caixa ? `deixou de ganhar ${n(x.deixou)}` : `−${n(-x.caixa)} na gaveta`;

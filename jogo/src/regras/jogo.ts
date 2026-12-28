@@ -59,8 +59,8 @@ export const vistas = (o: Objeto): { nome: string; vista: Vista }[] => Object.en
 export const marcasDe = (o: Objeto) => vistas(o).flatMap(v => Object.values(v.vista.marcas));
 export const vencido = (e: Estado, o: Objeto) => o.prazo !== null && o.prazo < e.noite;
 export const naGrade = (e: Estado): NaGrade[] => e.estante.filter(o => o.lugar).map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma, lugar: o.lugar! }));
-/** Caução da concessão, na 7ª noite: confiança baixa o preço; quem devolveu a pasta sabendo o que havia nela ganha um desconto. */
-export const caucao = (e: Estado) => ECO.caucao(e.confianca) - (e.fatos.deve ? ECO.descontoPasta : 0);
+/** Caução da concessão, na 7ª noite: confiança baixa o preço, suspeita sobe; quem devolveu a pasta sabendo o que havia nela ganha um desconto. */
+export const caucao = (e: Estado) => ECO.caucao(e.confianca) + Math.round(e.suspeita * ECO.caucaoSuspeita) - (e.fatos.deve ? ECO.descontoPasta : 0);
 /** A conta grande que vem pela frente. */
 export const contaGrande = (e: Estado) => e.noite <= ECO.noiteDivida ? { nome: 'Dívida do tio', noite: ECO.noiteDivida, valor: ECO.parcela } : { nome: 'Caução', noite: ECO.noites, valor: caucao(e) };
 export const extra = (e: Estado) => { const c = contaGrande(e); return c.noite === e.noite ? c.valor : 0; };
@@ -258,7 +258,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1])) break; const f = e.fatos, ultima = e.noite === ECO.noites, divida = e.noite === ECO.noiteDivida;
       if (divida && !f.fiscal) {
         f.fiscal = true;
-        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); regista('flagra', 'anselmo', '', () => { din(-Math.min(e.caixa, ECO.multa(e.suspeita)), 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
+        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); regista('flagra', 'anselmo', '', () => { const M = ECO.multa(e.suspeita), paga = Math.min(e.caixa >= taxa(e) ? e.caixa - taxa(e) : e.caixa, M); f.restoMulta = Math.round((M - paga) * ECO.restoMulta); din(-paga, 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
         else fala('anselmo', FISCAL.limpo);
       }
       if (e.noite === 5 || e.noite === 6) recolheLista();
@@ -267,7 +267,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       const t = taxa(e);
       if (e.caixa >= t) {
         if (taxaBase(e)) din(-taxaBase(e), 'Taxa da noite'); if (e.fiado) din(-e.fiado, 'Fiado de ontem'); e.fiado = 0;
-        if (divida) { din(-ECO.parcela, 'Dívida do tio'); fala('anselmo', FISCAL.paga); e.fiou = 0; } if (ultima) { if (f.deve) fala('anselmo', FISCAL.devo); din(-caucao(e), 'Caução da concessão'); fala('anselmo', FISCAL[f.sentenca as 'louvor' | 'aprova' | 'raspa']); }
+        if (divida) { din(-ECO.parcela, 'Dívida do tio'); fala('anselmo', FISCAL.paga); e.fiou = 0; if (f.restoMulta) { e.fiado = f.restoMulta; fala('anselmo', FISCAL.resto); } } if (ultima) { if (f.deve) fala('anselmo', FISCAL.devo); din(-caucao(e), 'Caução da concessão'); fala('anselmo', FISCAL[f.sentenca as 'louvor' | 'aprova' | 'raspa']); }
       }
       else if (!podePendurar(e)) { if (divida || ultima) fala('anselmo', FISCAL.falta); perde(divida ? 'parcela' : ultima ? 'caucao' : 'taxa', t - e.caixa); break; }
       else { const x = t - e.caixa, k = juros(e); e.fiou++; if (e.caixa) din(-e.caixa, 'Parte da taxa'); e.fiado = Math.round(x * k); fala('anselmo', e.noite > ECO.noiteDivida ? FISCAL.fiado4 : e.fiou > 1 ? FISCAL.fiado2 : k === 1 ? FISCAL.fiado0 : FISCAL.fiado); }

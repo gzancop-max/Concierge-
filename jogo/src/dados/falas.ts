@@ -80,7 +80,7 @@ export const ROTEIROS: Record<string, Roteiro> = {
       rosto: 'Livro eu compro fechado.',
     },
     sobe: '{P}. É a última vez que eu subo hoje.', sim: 'Você aprende rápido. Não foi elogio.', nao: 'Está bem. Guarda a etiqueta, eu guardo o dinheiro.',
-    depois: 'E aquele broche de andorinha, ali… Amanhã eu volto com cento e cinquenta.', sem: 'Estante vazia. Admiro a coragem.',
+    depois: 'E aquele broche de andorinha, ali… Amanhã eu volto com uma nota de cem.', sem: 'Estante vazia. Admiro a coragem.',
   },
   celina2: {
     entra: 'Um broche de andorinha, azul. É da minha mãe. Ela chega amanhã com o recibo. Você guarda para mim?',
@@ -149,6 +149,7 @@ export const ZULMIRA: Record<string, string> = {
 export const FISCAL = {
   paga: 'Está certo. Conferi duas vezes, por educação.', falta: 'Não é nada pessoal. Se fosse, eu teria vindo sem a pasta.',
   flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', advertencia: 'Isto é um aviso, com multa. Aviso eu só dou um. O segundo vem com fita e lacre.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Com juros, que papel também custa.', fiado2: 'De novo. Eu anoto, com letra maior. Amanhã eu não anoto mais.', fiado0: 'Falta dinheiro, mas não falta coisa na estante. Eu anoto. Sem juros, desta vez.', fiado4: 'Página nova, dívida nova. Esta eu anoto a lápis.',
+  resto: 'A dívida eu levo hoje. O resto da multa fica anotado para amanhã.',
   listaViu5: 'Este é da lista, e você separou. Aqui está a recompensa.', listaCego5: 'Isto está na lista. Estava na sua estante. Você não viu, ou não quis ver?', listaViu6: 'Mais um da lista. Você está fazendo o meu serviço.', listaCego6: 'Outra vez coisa da lista aqui. Eu levo, e levo nota.',
   louvor: 'A concessão é sua. Vou escrever “sem ressalvas”. Nunca escrevi isso.', aprova: 'A concessão é sua. Com ressalvas. Todo mundo tem.', raspa: 'A concessão é sua. Por pouco. Eu assino antes que eu mude de ideia.', devo: 'Abati vinte da caução. Agora não devo mais nada.',
 };
