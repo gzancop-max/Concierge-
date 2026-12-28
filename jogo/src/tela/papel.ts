@@ -299,6 +299,13 @@ export class Papel {
     }
   }
   /** Uma frase sobre o que foi tocado na régua. Sem chave, fecha. */
+  /** O que só se ouviria, escrito por um instante: para quem joga sem som ou sem clarões. */
+  legenda(txt: string) {
+    const x = el('div', 'legenda', `(${txt})`);
+    x.setAttribute('role', 'status');
+    x.style.top = this.d.barra + 6 + 'px';
+    setTimeout(() => x.remove(), 2600);
+  }
   explica(k: string | null, perto?: HTMLElement) {
     const aberta = this.expl?.dataset.k;
     this.expl?.remove();

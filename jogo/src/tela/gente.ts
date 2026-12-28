@@ -21,9 +21,9 @@ export class Gente {
   private boca: Phaser.GameObjects.Image;
   /** As mãos ficam presas ao balcão, não ao corpo que respira. */
   maos: Phaser.GameObjects.Image;
-  private pose: Pose = 'repouso';
   private voltaMao = 0;
-  /** a pose que está saindo, por baixo da nova */ private velha: Phaser.GameObjects.Image;
+  /** a pose pedida, que pode ainda estar a caminho */ private quer: Pose = 'repouso';
+  /** pousadas no balcão (ou pousando): girar o aparelho não pode fazê-las sumir */ private postas = false;
   private quina = 0;
   private vulto: Phaser.GameObjects.Image;
   q = '';
@@ -44,7 +44,6 @@ export class Gente {
     this.vulto = im().setOrigin(0.5, 1).setVisible(false);
     this.c = cena.add.container(0, 0, [this.corpo, this.cab, this.vulto]).setDepth(z).setVisible(false);
     this.maos = cena.add.image(0, 0, 'brilho').setDepth(7.6).setVisible(false).setAlpha(0);
-    this.velha = cena.add.image(0, 0, 'brilho').setVisible(false);
   }
   private poe(im: Phaser.GameObjects.Image, k: string, ox: number, oy: number) {
     const f = A[this.q].q[k];
@@ -81,30 +80,32 @@ export class Gente {
     this.c.setScale(k).setPosition(x, y);
     this.repousa(0);
     this.quina = quina;
-    this.cena.tweens.killTweensOf([this.maos, this.velha]);
-    this.velha.setVisible(false);
+    this.cena.tweens.killTweensOf(this.maos);
     this.maos.setPosition(x, quina).setScale(k);
-    if (this.maos.alpha < 1 && this.maos.visible) this.maos.setAlpha(this.maos.alpha > 0.5 ? 1 : 0);
-    this.poeMao(this.pose);
+    this.maos.setAlpha(this.postas ? 1 : 0);
+    this.poeMao(this.quer);
   }
-  /** Troca a pose das mãos: a nova aparece por cima da antiga, que só então sai. Com `ms`, voltam ao repouso sozinhas. */
+  /** Troca a pose das mãos: elas saem do balcão num impulso, trocam no alto e pousam. Nunca há duas nem meia mão. */
   mao(p: Pose, ms = 0) {
     this.voltaMao = ms / 1000;
-    if (p === this.pose) return;
+    if (p === this.quer) return;
+    this.quer = p;
     const m = this.maos,
-      visivel = m.visible && m.alpha === 1;
-    if (!visivel) return this.poeMao(p);
-    const T = this.cena.tweens,
-      v = this.velha;
-    T.killTweensOf(v);
-    v.setTexture(m.texture.key, m.frame.name).setOrigin(m.originX, m.originY).setPosition(m.x, m.y).setScale(m.scaleX, m.scaleY).setTint(m.tintTopLeft).setDepth(m.depth - 0.01).setAlpha(1).setVisible(true);
-    this.poeMao(p);
-    const y = m.y;
-    m.setAlpha(0.999);
-    // um impulso curto dos pulsos leva de um gesto ao outro
-    T.add({ targets: m, y: { from: y - 7 * this.c.scaleX, to: y }, duration: 190, ease: 'Sine.out', onComplete: () => m.setY(y) });
-    T.add({ targets: m, alpha: { from: 0, to: 1 }, duration: 80 });
-    T.add({ targets: v, alpha: 0, delay: 70, duration: 90, onComplete: () => v.setVisible(false) });
+      T = this.cena.tweens,
+      y = this.quina,
+      alto = 11 * this.c.scaleX;
+    if (!this.postas || !m.visible || m.alpha < 1) return this.poeMao(p);
+    T.killTweensOf(m);
+    T.add({
+      targets: m,
+      y: y - alto,
+      duration: 75,
+      ease: 'Sine.out',
+      onComplete: () => {
+        this.poeMao(this.quer);
+        T.add({ targets: m, y, duration: 150, ease: 'Sine.in' });
+      },
+    });
   }
   /** No escuro só se vê um vulto, igual para todo mundo: nem chapéu, nem mãos. */
   sombra(v: boolean) {
@@ -123,7 +124,6 @@ export class Gente {
     const t = this.cena.textures.get(k),
       f = M[this.q][p];
     if (!t.has(p)) t.add(p, 0, f[0], f[1], f[2], f[3]);
-    this.pose = p;
     this.maos.setTexture(k, p).setOrigin(f[4] / f[2], f[5] / f[3]);
   }
   /** As mãos pousam no balcão quando o corpo chega e se erguem dele, junto com o corpo, na saída. */
@@ -133,10 +133,11 @@ export class Gente {
       k = this.c.scaleX,
       y = this.quina,
       alto = 34 * k;
-    T.killTweensOf([m, this.velha]);
-    this.velha.setVisible(false);
+    T.killTweensOf(m);
+    this.postas = v;
     if (v) {
       this.voltaMao = 0;
+      this.quer = 'repouso';
       this.poeMao('repouso');
       m.setVisible(!this.vulto.visible && this.cena.textures.exists('mao_' + this.q))
         .setAlpha(0)

@@ -2,7 +2,7 @@
 import { createRequire } from 'module';
 import { mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
-import { agir, novaCampanha, naGrade, encaixar, marcasDe, alvoCerto } from '../src/regras/jogo.ts';
+import { agir, falta, novaCampanha, naGrade, encaixar, marcasDe, alvoCerto } from '../src/regras/jogo.ts';
 import { TRENS } from '../src/dados/falas.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 
@@ -114,6 +114,7 @@ export function ate(ponto, semente = 5, antes = () => {}) {
     else if (e.fase === 'fechamento') {
       const id = { 1: 'salinas', 2: 'litoral' }[e.noite] ?? TRENS[e.noite + 1]?.[0].id;
       if (id) agir(e, { t: 'trem', id });
+      if (fase !== 'derrota') e.caixa += falta(e); // aqui importa chegar à tela, não vencer
       agir(e, { t: 'dormir' });
     } else if (e.fase === 'carta') agir(e, { t: 'levantar' });
     else break;
@@ -156,7 +157,9 @@ export const confere = p =>
     }
     if (!tela && s.e?.fase === 'carrinho')
       for (const o of s.e.carrinho) {
-        const c = s.pecas.get(o.uid), f = s.forma(c), k = s.d.estante.cel * c.c.scale;
+        const c = s.pecas.get(o.uid);
+        if (!c) continue;
+        const f = s.forma(c), k = s.d.estante.cel * c.c.scale;
         const a = { left: c.c.x - (f[0].length * k) / 2, right: c.c.x + (f[0].length * k) / 2, top: c.c.y - (f.length * k) / 2, bottom: c.c.y + (f.length * k) / 2 };
         for (const x of document.querySelectorAll('.abrir .placa,.abrir p,.zul'))
           if (x.getBoundingClientRect().width && bate(a, x.getBoundingClientRect())) r.push(`tapa ${o.tipo} no carrinho: ` + nome(x));

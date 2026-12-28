@@ -100,7 +100,7 @@ export class Teclado {
       const b = topo.querySelector<HTMLElement>(`[data-f="${this.quer}"]`);
       if (b) {
         this.quer = '';
-        b.focus();
+        b.focus({ preventScroll: cheia });
         return;
       }
     }
@@ -112,7 +112,7 @@ export class Teclado {
       mesmo ??
       (cheia ? bs.find(b => b.matches('.bilh.sel, .placa')) : this.ult ? this.perto(bs, this.ult.r) : bs.find(b => b.classList.contains('alvo'))) ??
       bs[0]
-    ).focus();
+    ).focus({ preventScroll: cheia });
   }
   private perto(bs: HTMLElement[], r: DOMRect) {
     const d = (b: HTMLElement) => {

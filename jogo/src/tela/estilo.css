@@ -499,10 +499,18 @@ input:focus-visible,
 }
 .grande .retrato .recorte span + span,
 .grande .deitado .recorte span + span {
-  font-size: 13.5px;
+  font-size: 15px;
+  letter-spacing: -0.045em;
+}
+.grande .retrato .caderno .rot,
+.grande .deitado .caderno .rot {
+  font-size: 18px;
+}
+.grande .retrato .recorte .foto {
+  min-height: 10px;
 }
 .grande .retrato .fila[data-n='4'] .recorte span + span {
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .deitado .caderno {
   left: auto !important;
@@ -1571,9 +1579,10 @@ input:focus-visible,
   padding: 1.4em 1.6em 1.2em;
 }
 
-.grande .retrato .derrota .carimbao {
+.grande .derrota .carimbao {
   float: none;
-  margin: 0 0 0.35em;
+  display: table;
+  margin: 0 0 0.45em;
 }
 .grande .deitado .acoes .latao {
   font-size: 18px;

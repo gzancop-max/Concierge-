@@ -11,13 +11,13 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 | Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada |
 |---|---|---|---|
-| Clareza | 7,5 | 7 | |
+| Clareza | 7,5 | 7 | 7 |
 | Arte | 7,2 | 7 | |
 | Animação | 6,3 | 7 | |
 | Som | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | |
-| Tensão e justiça | 6 | 6 | |
-| Final | 7,5 | 8,5 | |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 |
+| Tensão e justiça | 6 | 6 | 6 |
+| Final | 7,5 | 8,5 | 8,7 |
 | Telas e aparelhos | 7,8 | 3 | |
 | Velocidade | 7,2 | 7 | |
 | Acessibilidade | 7 | 6 | |
@@ -43,3 +43,20 @@ Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter pio
 | Derrota mostrava "Aconteceu" como causa | todo ato tem nome, e o teste reprova se faltar |
 | Perguntar da etiqueta resolvia quase toda mentira | das noites 4 a 6, quem mente também a leu |
 | Cartas longas, com regras empilhadas | regra da noite separada e em destaque |
+
+## O que a 3ª rodada achou e o que foi feito
+| Defeito | Situação |
+|---|---|
+| 7ª noite: "Dizem que…" só aparecia nas acusações falsas | verdadeiras e falsas usam as mesmas palavras e a mesma testemunha, com teste que reprova se voltar |
+| Com o livro sempre aberto, a audiência virava consulta | o fiscal deixa abrir o livro uma vez só |
+| Noite sem luz: a silhueta entregava quem era | um vulto igual para todos |
+| Tocar na etiqueta gastava a pergunta | agora ela só explica o prazo |
+| Na derrota, aparecia a multa, mas não a venda que a causou | cita a coisa vendida e a noite |
+| Conselho falso: "sempre cabe tudo na estante" | reescrito |
+| Quem jogou honesto e perdeu levava bronca | conselho próprio para quem não errou |
+| Dicas erradas na 1ª noite (mala em pé, selos já perguntados) | a dica olha o que já foi feito |
+| Nada mudava enquanto o dedo estava encostado | peça, carimbo e botão respondem ao encostar |
+| 2ª noite trazia duas regras novas | o último trem passou para a 3ª |
+| Interruptor sem explicação | depois de dois segundos, mão e frase |
+| Mentiras que se entregavam pela própria frase | reescritas |
+| Mancha do relógio não podia ser achada com a lupa (achado meu, conferindo as fotos) | corrigido, com teste para todas as pistas |

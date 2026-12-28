@@ -446,6 +446,8 @@ export class Balcao extends Phaser.Scene {
   // ================================================================ arrumação para o formato da tela
   private async arrumar(ja = false) {
     this.largarTudo();
+    // quem está andando chega já: a altura e o lugar do formato antigo não servem no novo
+    for (const t of this.tweens.getTweensOf([this.g.gente, this.outro.c])) t.complete();
     this.d = this.medida();
     this.p.dispor(this.d);
     this.cameras.main.setSize(this.d.w * dpr, this.d.h * dpr);
@@ -457,6 +459,7 @@ export class Balcao extends Phaser.Scene {
     this.poeRelogio();
     for (const p of this.pecas.values()) this.assentar(p, true);
     if (this.pessoa) this.vestir(this.pessoa);
+    else if (this.gente.c.visible) this.someGente(); // estava de saída
     if (this.g.carrinho.visible) this.g.carrinho.setPosition(this.d.carrinho.x, this.d.carrinho.y);
     if (!this.jogando || ja) return;
     this.p.regua(this.e);
@@ -1498,7 +1501,7 @@ export class Balcao extends Phaser.Scene {
     g.etiI.setDisplaySize(w, h);
     const linhas: [Txt, string, number][] = [
       [g.et1, textoPrazo(this.e, o), mesa ? 21 : 13],
-      [g.et2, o.origem, mesa ? 18.5 : 12],
+      [g.et2, o.origem, mesa ? 18.5 : 12.5],
       [g.et3, o.prometido ? 'Prometido a Celina' : (o.bilhete ?? ''), mesa ? 24 : 15],
     ];
     g.et1.setColor(vencido(this.e, o) ? '#0d3a20' : o.prazo === this.e.noite ? '#740c04' : '#651010');
@@ -1511,11 +1514,11 @@ export class Balcao extends Phaser.Scene {
         t.setText(s)
           .setFontSize(f * k)
           .setLineSpacing(-f * k * 0.12)
-          .setWordWrapWidth(w * 0.86)
+          .setWordWrapWidth(w * 0.8)
           .setPosition(0, y);
         y += s ? t.height * 0.96 + h * 0.015 : 0;
       }
-      if (y - y0 < cabeEm && linhas.every(l => l[0].width < w * 0.92)) break;
+      if (y - y0 < cabeEm && linhas.every(l => l[0].width < w * 0.83)) break;
     }
     g.tinta.setPosition(0, h * 0.6).setAlpha(0);
   }
@@ -2014,14 +2017,14 @@ export class Balcao extends Phaser.Scene {
     this.g.gente.setDepth(this.apagada && !this.vozNoEscuro ? 6.45 : 4); // iluminada, a pessoa sai da treva
     if (this.apagada && !this.vozNoEscuro) this.g.lant.setAlpha(0.6);
     if (this.outro.c.visible) this.vesteOutro(this.outro.q);
-    this.relogioNaFrente(this.outro.c.visible);
+    this.relogioNaParede(this.outro.c.visible);
     this.abreEspaco();
   }
-  /** Em pé, na disputa, o objeto encolhe e chega para o lado: os dois rostos precisam aparecer. */
+  /** Na disputa, o objeto encolhe e chega para o lado: os dois rostos precisam aparecer. */
   private abreEspaco() {
     const v = this.e?.mesa?.visita,
       o = dispor(this.d.w, this.d.h, this.p.ops.texto).objeto;
-    this.d.objeto = this.d.modo === 'retrato' && v?.tipo === 'disputa' ? { ...o, x: this.d.w * 0.7, tam: o.tam * 0.74 } : o;
+    this.d.objeto = v?.tipo !== 'disputa' ? o : this.d.modo === 'retrato' ? { ...o, x: this.d.w * 0.7, tam: o.tam * 0.74 } : { ...o, x: o.x + o.tam * 0.13, tam: o.tam * 0.8 };
   }
   /** A linha de trás do balcão, onde as mãos descansam. */
   private quina() {
@@ -2034,7 +2037,8 @@ export class Balcao extends Phaser.Scene {
       alt = C.peito - C.topo;
     // em pé, quem espera fica mais alto e mais perto, para o objeto não passar na frente do rosto
     if (this.d.modo === 'retrato') return { x: C.x + alt * 0.5, topo: C.topo + alt * 0.1, peito: C.peito - alt * 0.2 };
-    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * 0.44, peito: C.peito };
+    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * 0.56, peito: C.peito };
+    if (this.d.modo === 'deitado') return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.4, peito: C.peito - alt * 0.02 };
     return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
   }
   private vesteOutro(q: string) {
@@ -2056,25 +2060,40 @@ export class Balcao extends Phaser.Scene {
     this.tweens.killTweensOf(this.outro.c);
     this.outro.c.setVisible(true).setAlpha(1).setX(this.d.cliente.x);
     this.tweens.add({ targets: this.outro.c, x: this.lugarDoOutro().x, duration: 420, ease: 'Sine.out' });
-    this.relogioNaFrente(true);
+    this.relogioNaParede(true);
   }
-  /** Em pé, quem espera atrás ficaria na frente do relógio: o relógio pendurado passa para a frente dele. */
-  private relogioNaFrente(v: boolean) {
-    const { rel, pont } = this.g,
+  /** Em pé, o relógio pendurado cai bem no rosto de quem espera atrás: enquanto há dois, ele vai para a parede. */
+  private relogioNaParede(v: boolean) {
+    const { rel, pont, plat } = this.g,
       d = this.d;
     if (d.modo !== 'retrato') return;
     if (v && !this.textures.exists('relogio_em_pe')) {
       const f = this.textures.get('salav_plat').getSourceImage() as HTMLImageElement,
         k = f.width / 1000,
-        c = this.textures.createCanvas('relogio_em_pe', 100 * k, 100 * k)!;
-      c.context.arc(50 * k, 50 * k, 49 * k, 0, 7);
+        c = this.textures.createCanvas('relogio_em_pe', 104 * k, 104 * k)!,
+        m = this.textures.createCanvas('salav_plat_sem', f.width, f.height)!,
+        z = m.context;
+      c.context.arc(52 * k, 52 * k, 50 * k, 0, 7);
       c.context.clip();
-      c.context.drawImage(f, 710 * k, 467 * k, 100 * k, 100 * k, 0, 0, 100 * k, 100 * k);
+      c.context.drawImage(f, 711 * k, 466 * k, 104 * k, 104 * k, 0, 0, 104 * k, 104 * k);
       c.refresh();
+      z.drawImage(f, 0, 0);
+      z.globalCompositeOperation = 'destination-out';
+      z.beginPath();
+      z.arc(763 * k, 518 * k, 52 * k, 0, 7);
+      z.fill();
+      z.fillRect(760 * k, 322 * k, 11 * k, 150 * k);
+      m.refresh();
     }
-    if (v) rel.setTexture('relogio_em_pe').setPosition(d.relogio.x, d.relogio.y).setDisplaySize(100 * d.sala.e, 100 * d.sala.e).setDepth(3.85).setTint(this.g.plat.tintTopLeft);
+    const casa = this.medida().relogio,
+      disputa = this.e?.mesa?.visita.tipo === 'disputa',
+      r = Math.min(casa.r, d.w * 0.06);
+    d.relogio = v ? { x: d.w - r * 1.3 - 4, y: disputa ? d.lista.y + r * 1.25 : d.lista.y + d.lista.h + r * 1.5, r, solto: false } : casa;
+    plat.setTexture(v ? 'salav_plat_sem' : 'salav_plat');
+    if (v) rel.setTexture('relogio_em_pe').setPosition(d.relogio.x, d.relogio.y).setDisplaySize(r * 2.45, r * 2.45).setDepth(5.3).setTint(this.g.parede.tintTopLeft);
     rel.setVisible(v);
-    pont.setDepth(v ? 3.9 : 3.2);
+    pont.setDepth(v ? 5.4 : 3.2);
+    this.poeRelogio();
   }
   /** As moedas caem no tampo, quicam, param e só então vão para a gaveta. */
   private caiMoedas(n: number) {
@@ -2106,7 +2125,7 @@ export class Balcao extends Phaser.Scene {
   private someOutro() {
     const c = this.outro.c;
     if (!c.visible) return;
-    this.relogioNaFrente(false);
+    this.relogioNaParede(false);
     this.tweens.add({ targets: c, x: this.d.cliente.x, duration: 280, ease: 'Sine.in', onComplete: () => c.setVisible(false) });
   }
   private someGente() {
@@ -2145,7 +2164,7 @@ export class Balcao extends Phaser.Scene {
     // os dois se cruzam: um recua e escurece, o outro passa por trás dele e chega à luz
     const zA = A.depth;
     this.tweens.add({ targets: B, x: C.x, y: b.y, scaleX: b.k, scaleY: b.k, duration: 440, ease: 'Sine.inOut' });
-    this.tweens.add({
+    const cruza = this.tweens.add({
       targets: luz,
       v: 1,
       duration: 440,
@@ -2156,6 +2175,7 @@ export class Balcao extends Phaser.Scene {
       },
     });
     await this.anda({ targets: A, x: L.x, y: a.y, scaleX: a.k, scaleY: a.k, duration: 440, ease: 'Sine.inOut' });
+    cruza.remove();
     A.setDepth(zA);
     this.pessoa = q;
     this.vestir(q);
@@ -2735,6 +2755,7 @@ export class Balcao extends Phaser.Scene {
     if ((this.raio -= dt) > 0) return;
     this.raio = 11 + Math.random() * 14;
     this.time.delayedCall(500, () => som.trovao());
+    if (this.p.ops.calmo || !this.p.ops.som) this.p.legenda('Trovão');
     if (this.p.ops.calmo) return; // sem clarão para quem pediu calma
     this.tweens.add({ targets: g.treva, alpha: 0.28, duration: 70, yoyo: true, hold: 60, repeat: 1, onComplete: () => this.apagada && g.treva.setAlpha(0.66) });
   }

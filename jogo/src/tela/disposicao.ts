@@ -94,7 +94,7 @@ function retrato(w: number, h: number, t: number): Disp {
     tam = Math.min(w * 0.42, base - alto - 26);
   const m = estante.moldura,
     xCli = Math.max(X(227) + w * 0.2, w * 0.28),
-    larEti = Math.min(82, w * 0.21),
+    larEti = grande ? Math.min(102, w * 0.262) : Math.min(82, w * 0.21),
     tamCarimbo = grande ? 72 : Math.min(84, w * 0.215),
     cy = topo - (grande ? 53 : 62);
   const embaixo = { x: 6, y: m.y + m.h - 96, w: w - 12, h: 92 },
@@ -116,11 +116,11 @@ function retrato(w: number, h: number, t: number): Disp {
       { x: xCli + w * 0.1, y: Y(832) },
     ],
     carimbo: [
-      { x: w * 0.628, y: cy },
+      { x: w * (w < 380 ? 0.648 : 0.628), y: cy },
       { x: w * 0.868, y: cy },
     ],
     tamCarimbo,
-    rotulo: { tam: grande ? 14.5 : 13, y: topo - 3, larg: w * 0.235 },
+    rotulo: { tam: grande ? 14.5 : 13, y: topo - 3, larg: w * (w < 380 ? 0.215 : 0.235) },
     carrinho: { x: w / 2, y: Y(985), w: w * 0.97 },
     relogio: { x: X(760), y: Y(517), r: 42 * e, solto: false },
     placa: null,
@@ -128,7 +128,7 @@ function retrato(w: number, h: number, t: number): Disp {
     trem: { y: Y(760), alt: 330 * e, ang: 1.8 },
     lupa: { x: w * 0.09, y: base + 2, r: w * 0.155 },
     fala: { x: 6, y: falaY, w: w - 12, h: falaH, rabo: 'baixo' },
-    caderno: { x: 6, y: topo - 62, w: w * 0.485, h: 58 },
+    caderno: { x: w < 380 ? 2 : 6, y: topo - 62, w: w * 0.485, h: 58 },
     acoes: { x: 6, y: base + 8 },
     preco: { x: 6, y: topo + 3, w: w - 12 },
     dica: {
@@ -166,9 +166,10 @@ function deitado(w: number, h: number, t: number): Disp {
     topo = barra + 14;
   const tam = Math.min(livre * 0.34, base - (falaY + falaH) - 6),
     xCli = livre * 0.235,
-    larEti = Math.min(86, livre * 0.165),
+    larEti = grande ? Math.min(104, livre * 0.2) : Math.min(86, livre * 0.165),
     embaixo = m.y + m.h,
-    cy = h - 42;
+    cy = h - 42,
+    contaH = grande ? 150 : 104;
   return {
     modo: 'deitado',
     w,
@@ -179,7 +180,7 @@ function deitado(w: number, h: number, t: number): Disp {
     sala: { pre: 'h', x, y, e },
     estante,
     objeto: { x: livre * 0.605, base, tam },
-    etiqueta: { x: livre - larEti / 2 - 1, y: base - 148, w: larEti, h: larEti * 1.72 },
+    etiqueta: { x: livre - larEti / 2 - 1, y: base - (grande ? 178 : 148), w: larEti, h: larEti * 1.72 },
     cliente: { x: xCli, topo, peito: Y(806) },
     maos: [
       { x: xCli - 52, y: Y(812) },
@@ -210,8 +211,9 @@ function deitado(w: number, h: number, t: number): Disp {
       ],
     },
     conta: [
-      { x: m.x, y: embaixo - 84, w: m.w, h: 88 },
-      { x: m.x, y: m.y, w: m.w, h: 88 },
+      { x: m.x, y: embaixo + 4 - contaH, w: m.w, h: contaH },
+      { x: m.x, y: m.y, w: m.w, h: contaH },
+      { x: 8, y: h - 6 - contaH, w: livre * 0.86, h: contaH }, // sobre o balcão, quando a estante mostra o que pediram
     ],
     abrir: { x: livre / 2 + 4, y: barra + (grande ? 86 : 70), w: Math.min(livre * 0.9, 420) },
     ...escada(estante),

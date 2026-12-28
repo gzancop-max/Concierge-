@@ -17,7 +17,7 @@ export function consulta(e: Estado): { rot: string; abre: (p: Papel) => Promise<
   if (lista(e).length) return { rot: 'Lista', abre: p => folhaDaLista(p, e) };
   // o fiscal deixa abrir o livro uma vez só: vale para a pergunta que está na mesa
   const v = e.mesa?.visita;
-  if (e.noite === 7 && e.fase === 'balcao' && v?.tipo === 'audiencia' && e.mesa!.modo === 'normal' && (!e.fatos.livroEm || e.fatos.livroEm === v.id)) return { rot: e.fatos.livroEm ? 'Livro' : 'Livro: 1 vez', gasta: !e.fatos.livroEm, abre: p => livroDaAudiencia(p, e) };
+  if (e.noite === 7 && e.fase === 'balcao' && v?.tipo === 'audiencia' && e.mesa!.modo === 'normal' && (!e.fatos.livroEm || e.fatos.livroEm === v.id)) return { rot: e.fatos.livroEm ? 'Livro' : 'Livro ×1', gasta: !e.fatos.livroEm, abre: p => livroDaAudiencia(p, e) };
   return null;
 }
 

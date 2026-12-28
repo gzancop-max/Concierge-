@@ -40,3 +40,8 @@
 /* encostou, afundou: a resposta vem antes de soltar */
 .latao:active, .placa:active, .canto:active, .bilh:active { transform: translateY(3px) scale(.97); filter: brightness(1.22); transition: none; }
 .recorte:active { transform: translateY(2px) scale(.94) !important; filter: brightness(1.14); outline: 3px solid #ffd97a; transition: none; }
+/* com texto maior, a cena do final continua livre: o texto começa abaixo dela e a página rola */
+.grande .mesa .cena-final .titulo + p { margin-top: calc(64vh - 190px); } .grande .retrato .cena-final .titulo + p { margin-top: 44vh; }
+/* o som escrito */
+.legenda { position: absolute; left: 50%; transform: translateX(-50%); z-index: 6; padding: .15em .8em .2em; border-radius: 99px; background: #04090ce6; color: #ffe6a8; font-style: italic; font-weight: 600; pointer-events: none; animation: apa .2s backwards; }
+.grande .retrato .canto.lista { font-size: 18px; line-height: 1; }
