@@ -363,7 +363,7 @@ def verniz(cor=(1, .62, .22), forca=.10):
     t.inputs[0].default_value = (*(1 - (1 - c) * .35 for c in cor), 1); g.inputs['Roughness'].default_value = .06; f.inputs[0].default_value = 1.5; a.inputs[1].default_value = forca; l.new(f.outputs[0], a.inputs[0]); l.new(a.outputs[0], x.inputs[0]); l.new(t.outputs[0], x.inputs[1]); l.new(g.outputs[0], x.inputs[2]); l.new(x.outputs[0], o.inputs[0]); return m
 
 def violino(P, v):
-    mad = mat('mad', (.20, .045, .012), (.50, .155, .035), 3.2, .30, 0, .10, stretch=(5, 5, .4), edge=(.72, .38, .15), coat=.7); eb = mat('eb', (.010, .008, .008), (.035, .026, .022), 6, .32, 0, .12, stretch=(5, 5, .4), edge=(.22, .15, .10), coat=.3)
+    ico = v == 'icone'; mad = mat('mad', *(((.20, .045, .012), (.50, .155, .035)) if v == 'verso' else ((.50, .19, .055), (.86, .43, .13)) if ico else ((.30, .085, .022), (.64, .24, .06))), 3.2, .30, 0, .10, stretch=(5, 5, .4), edge=(.72, .38, .15), coat=.7); eb = mat('eb', *(((.045, .022, .016), (.12, .055, .035)) if ico else ((.010, .008, .008), (.035, .026, .022))), 6, .32, 0, .12, stretch=(5, 5, .4), edge=(.22, .15, .10), coat=.3)
     d2, _ = contorno(espelha([(0, .0), (.34, .03), (.68, .17), (.86, .48), (.82, .80), (.72, .98, 1), (.605, 1.12), (.575, 1.32), (.60, 1.52), (.68, 1.66, 1), (.715, 1.86), (.66, 2.14), (.42, 2.36), (0, 2.42)]))
     A, B = (.43, .72), (.315, 1.60)
     def efe(x, z):  # abertura em f, mais larga no meio para se ler a etiqueta lá dentro
@@ -378,9 +378,9 @@ def violino(P, v):
     from skimage.measure import find_contours
     xs, zs = np.arange(-.95, .95, .02), np.arange(-.05, 2.5, .02); g = d2(*np.meshgrid(xs, zs, indexing='ij')); c = max(find_contours(g, -.075), key=len)[::3]; risco([gruda(o, xs[0] + i * .02, zs[0] + j * .02, lado, -.002) for i, j in c], .010, eb)
     # braço, voluta e cravelhas
-    E.malha(lambda p: E.uni(E.caps(p, (0, -.10, 2.36), (0, -.13, 3.86), .125, .10), E.uni(E.elip(p, (0, .04, 2.40), (.17, .20, .15)), E.caps(p, (0, -.10, 3.86), (0, .06, 4.24), .115, .085), .06), .08), ((-.3, .3), (-.4, .4), (2.2, 4.45)), .014, mad)
-    esp = [(0, .06 + .185 * (1 - k / 26) * math.sin(k * .52 + 2.2) - .13, 4.36 + .185 * (1 - k / 26) * math.cos(k * .52 + 2.2) + .02) for k in range(22)]; tubo(esp, .075, mad, raios=[1.15 - .025 * k for k in range(22)], res=8); cil((0, -.07, 4.38), .055, .30, mad, (0, PI / 2, 0), .02)
-    for i, (z, s) in enumerate(((3.93, -1), (4.03, 1), (4.13, -1), (4.22, 1))): y = -.08 + i * .035; cil((s * .15, y, z), .026, .24, eb, (0, PI / 2, 0)); esf((s * .30, y, z), .075, eb, (1, .45, 1)); esf((s * .372, y, z), .017, P.latao)
+    E.malha(lambda p: E.uni(E.caps(p, (0, -.10, 2.36), (0, -.13, 3.86), .125 + .075 * ico, .10 + .080 * ico), E.uni(E.elip(p, (0, .04, 2.40), (.17, .20, .15)), E.caps(p, (0, -.10, 3.86), (0, .06, 4.24), .115 + .06 * ico, .085 + .06 * ico), .06), .08), ((-.4, .4), (-.5, .5), (2.2, 4.55)), .014, mad)
+    esp = [(0, .06 + .185 * (1 - k / 26) * math.sin(k * .52 + 2.2) - .13, 4.36 + .185 * (1 - k / 26) * math.cos(k * .52 + 2.2) + .02) for k in range(22)]; tubo(esp, .075 + .045 * ico, mad, raios=[1.15 - .025 * k for k in range(22)], res=8); cil((0, -.07, 4.38), .055 + .04 * ico, .30 + .10 * ico, mad, (0, PI / 2, 0), .02)
+    for i, (z, s) in enumerate(((3.93, -1), (4.03, 1), (4.13, -1), (4.22, 1))): y = -.08 + i * .035; cil((s * .15, y, z), .026 + .022 * ico, .24 + .12 * ico, eb, (0, PI / 2, 0)); esf((s * (.30 + .05 * ico), y, z), .075 + .035 * ico, eb, (1, .45, 1)); esf((s * (.372 + .09 * ico), y, z), .017 + .02 * ico, P.latao)
     if v == 'verso':
         risco([gruda(o, 0, z, 1, -.004) for z in np.linspace(.05, 2.36, 40)], .006, eb)
         claro = mat('claro', (.60, .30, .11), (.78, .46, .20), 9, .6); random.seed(9); x = .50; pts = []
@@ -420,7 +420,7 @@ def boneca(P, v):
     E.malha(lambda p: np.minimum(*[E.uni(E.caps(p, (s * .22, -.03, .24), (s * .22, -.05, .12), .155, .14), E.elip(p, (s * .235, -.17, .09), (.145, .24, .115)), .06) for s in (-1, 1)]), ((-.5, .5), (-.5, .25), (-.06, .45)), .014, bota)
     # vestido de chita rodado com pregas, mangas fofas e gola
     def vest(p):
-        a = np.arctan2(p[0], -p[1]); t = np.clip((1.62 - p[2]) / 1.06, 0, 1); r = .20 + .10 * E.suave(t, 0, .25) + .36 * E.suave(t, .30, 1) ** 1.15; r = r * (1 + .085 * np.sin(a * 11 + 1.5 * t) * E.suave(t, .38, .9)); rr = np.sqrt((p[0] / 1.06) ** 2 + (p[1] / .80) ** 2); d = (rr - r) * .8; d = E.corta(d, np.abs(p[2] - 1.10) - .53, .05); d = np.maximum(d, -np.maximum(rr - r + .05, p[2] - .85))
+        a = np.arctan2(p[0], -p[1]); t = np.clip((1.62 - p[2]) / 1.06, 0, 1); r = .20 + .10 * E.suave(t, 0, .25) + .36 * E.suave(t, .18, .95) ** 1.15; liso = (1 - .85 * E.suave(p[1], -.05, .15)) if v == 'verso' else 1; r = r * (1 + .085 * np.sin(a * 11 + 1.5 * t) * E.suave(t, .38, .9) * liso); rr = np.sqrt((p[0] / 1.06) ** 2 + (p[1] / .80) ** 2); d = (rr - r) * .8; d = E.corta(d, np.abs(p[2] - 1.10) - .53, .05); d = np.maximum(d, -np.maximum(rr - r + .05, p[2] - .85))
         for s in (-1, 1): d = E.uni(d, E.elip(p, (s * .345, -.01, 1.46), (.185, .175, .165)), .05)
         return d + .005 * E.ruido(p, 11)
     verde, creme, ver = (.045, .20, .15), (.86, .76, .56), (.66, .05, .045)
@@ -462,13 +462,14 @@ def _nome_boneca(P, ves, linha, crua, preta, pano):
     g = lambda x, z, f=.012: gruda(ves, x, z, 1, f)
     costura([g(0, z) for z in np.linspace(1.56, 1.32, 14)], crua, .013, .05, .03)
     for z in np.linspace(1.53, 1.33, 6): tubo([g(-.045, z + .012), g(0, z, .022), g(.045, z - .012)], .012, crua, res=3)
-    for c, x in zip('LILI', (.395, .155, .035, -.260)):  # visto por trás: a esquerda de quem lê é o +x
-        L = [[(x, 1.10), (x, .785)]] + ([[(x - .012, .792), (x - .118, .792)]] if c == 'L' else [])
+    # ponto cheio, letra de forma: L de pé longo, I com serifa. Visto por trás, a esquerda de quem lê é o +x
+    z0, z1 = .765, 1.075
+    for c, x in zip('LILI', (.385, .092, -.056, -.348)):
+        L = [((x, z1), (x, z0)), ((x + .018, z0), (x - .160, z0))] if c == 'L' else [((x, z1), (x, z0)), ((x + .052, z1), (x - .052, z1)), ((x + .052, z0), (x - .052, z0))]
         for a, b in L:
-            n = 8 if abs(a[1] - b[1]) > .12 else 4
-            for k in range(n):
-                t = (k + .5) / n; px, pz = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t; dx, dz = (.025, .010) if n == 8 else (.006, .024); tubo([g(px - dx, pz - dz, .010), g(px, pz, .028), g(px + dx, pz + dz, .010)], .0155, crua, res=3)
-    return {'nome': tuple(g(.06, .95))}
+            de = abs(a[1] - b[1]) > .1; n = round((abs(a[1] - b[1]) + abs(a[0] - b[0])) / .024)
+            for k in range(n + 1): t = k / n; px, pz = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t; dx, dz = (.023, .004) if de else (.004, .020); tubo([g(px - dx, pz - dz, .004), g(px, pz, .022 if de else .026), g(px + dx, pz + dz, .004)], .0135, crua, res=3)
+    return {'nome': tuple(g(.0, .92))}
 
 def casaco(P, v):
     c1 = (.13, .235, .31); la = E.mat_cor('la', .92, grao=.16, bump=.5, trama=38, sheen=.35); seda = mat('seda', (.15, .012, .024), (.27, .022, .040), 4, .36, 0, .12, edge=(.65, .20, .16)); fel = E.mat_fio('fel', (.05, .10, .14), (.24, .38, .46), .8); chifre = mat('chifre', (.045, .018, .010), (.16, .07, .03), 5, .22, 0, .05, edge=(.4, .22, .12), coat=.6); linha = mat('linha', (.62, .50, .34), (.85, .74, .55), 9, .9)
@@ -481,8 +482,8 @@ def casaco(P, v):
             b = np.maximum(b, -(p[2] - .74)); b = np.maximum(b, -E.caps(q, (s * (1.02 + ab), -.21, .60), (s * (1.02 + ab), -.20, .90), .15)); d = b if d is None else np.minimum(d, b)
         return d
     def feltro(o, N, f=None): r, n = E.amostra(o, N, f); E.fios(r, n, .022, fel, cai=.6, espalha=1.1, raio=.0030, curva=.9, seg=4)
-    # cabide
-    cab = mat('cab', (.22, .10, .04), (.46, .25, .11), 3, .34, 0, .15, stretch=(.4, 4, 4), edge=(.7, .45, .22), coat=.4); tubo([(-.66, 0, 2.36), (-.35, 0, 2.52), (0, 0, 2.62), (.35, 0, 2.52), (.66, 0, 2.36)], .062, cab, res=8); cil((0, 0, 2.68), .035, .12, P.latao); tubo([(0, 0, 2.66), (0, 0, 2.90), (.15, 0, 3.02), (.135, 0, 3.20), (-.02, 0, 3.26), (-.14, 0, 3.16)], .026, P.latao); esf((-.14, 0, 3.155), .035, P.latao)
+    # cabide (sem ele quando o casaco vai dobrado na mala)
+    if v != 'dobrado': cab = mat('cab', (.22, .10, .04), (.46, .25, .11), 3, .34, 0, .15, stretch=(.4, 4, 4), edge=(.7, .45, .22), coat=.4); tubo([(-.66, 0, 2.36), (-.35, 0, 2.52), (0, 0, 2.62), (.35, 0, 2.52), (.66, 0, 2.36)], .062, cab, res=8); cil((0, 0, 2.68), .035, .12, P.latao); tubo([(0, 0, 2.66), (0, 0, 2.90), (.15, 0, 3.02), (.135, 0, 3.20), (-.02, 0, 3.26), (-.14, 0, 3.16)], .026, P.latao); esf((-.14, 0, 3.155), .035, P.latao)
     if aberto:
         y0 = lambda x: .20 * (1 - E.suave(np.abs(x), .40, .56)) - .34 * np.clip(np.abs(x) - .50, 0, 1) ** 1.1      # frentes viradas para nós
         ab, _ = contorno(espelha([(0, .10), (.44, .10, 1), (.52, .0, 1), (1.46, .06, 1), (1.42, .7), (1.38, 1.25), (1.42, 1.58), (1.36, 1.80, 1), (1.16, 1.84, 1), (1.24, 2.04, 1), (.92, 2.22), (.66, 2.40), (.26, 2.55, 1), (.14, 2.42), (0, 2.38)]))
@@ -620,9 +621,9 @@ def oculos(P, v):
     if v == 'frente':
         for s in (-1, 1): cil((s * XH, .12, .22), .045, .15, P.latao); tubo([(s * XH, .14, .22), (s * (XH - .01), .9, .23), (s * (XH - .05), 1.55, .20), (s * (XH - .10), 1.95, -.05), (s * (XH - .12), 2.10, -.36)], .062, tar, raios=[.9, .9, 1, 1.35, 1.2], res=8)
         # risco fundo: sulco claro e lascado de fora a fora da lente
-        br = mat('br', (.85, .92, .92), (1, 1, 1), 20, .5, 0, 0, brilho=.7); random.seed(12); Y = lambda x, z: -.075 + .075 * ((x * x + z * z) / .42) - .010
-        pts = [(-.42 + .84 * k / 14, .40 - .78 * k / 14 + .05 * math.sin(k * .8) + random.uniform(-.006, .006)) for k in range(15)]; tubo([(x + X, Y(x, z), z) for x, z in pts], .030, br, raios=[.25 + .75 * math.sin(PI * (k + .5) / 15) ** .5 * (1.15 if k % 3 else .8) for k in range(15)], res=3); risco([(x + X + .022, Y(x, z) + .006, z + .022) for x, z in pts], .013, P.escuro)
-        for k, (dx, a, b) in enumerate(((.10, 3, 9), (-.09, 6, 12))): risco([(x + X + dx, Y(x, z), z + dx) for x, z in pts[a:b]], .007, br)
+        br = mat('br', (.24, .30, .30), (.36, .43, .43), 20, .5, 0, 0); random.seed(12); Y = lambda x, z: -.075 + .075 * ((x * x + z * z) / .42) - .010
+        pts = [(-.42 + .84 * k / 14, .40 - .78 * k / 14 + .05 * math.sin(k * .8) + random.uniform(-.006, .006)) for k in range(15)]; tubo([(x + X, Y(x, z), z) for x, z in pts], .0048, br, raios=[.25 + .75 * math.sin(PI * (k + .5) / 15) ** .5 * (1.15 if k % 3 else .8) for k in range(15)], res=3); risco([(x + X + .008, Y(x, z) + .003, z + .005) for x, z in pts], .002, P.escuro)
+        for k, (dx, a, b) in enumerate(((.035, 4, 8), (-.03, 8, 11))): risco([(x + X + dx, Y(x, z), z + dx) for x, z in pts[a:b]], .0018, br)
         return {'lente': (X, -.08, 0)}
     # por trás, hastes dobradas; uma remendada com esparadrapo
     for s, y, dz in ((1, .20, .20), (-1, .34, .16)):
@@ -780,7 +781,7 @@ CAT = {
  'alianca': (alianca, ['frente:fechada', 'aberto:gasta', 'aberto-def:nova'], 14),
  'santo': (santo, ['frente:frente', 'frente-def:frente-def', 'verso:verso', 'verso-def:verso-def'], 14),
  'acordeao': (acordeao, ['frente:frente', 'verso:verso', 'verso-def:verso-def'], 14),
- 'violino': (violino, ['frente:frente', 'verso:verso'], 10),
+ 'violino': (violino, ['frente:frente', 'verso:verso', 'icone:icone'], 10),
  'boneca': (boneca, ['frente:frente', 'verso:verso'], 12),
  'casaco': (casaco, ['frente:frente', 'aberto:aberto'], 12),
  'colar': (colar, ['frente:frente', 'verso:real', 'verso-def:falsa'], 8),

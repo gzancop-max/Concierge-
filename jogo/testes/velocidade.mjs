@@ -1,0 +1,21 @@
+// Mede o que pesa: quanto se baixa até a primeira tela jogável e quanto custa cada quadro. Uso: node testes/velocidade.mjs
+import { navegador, pagina, continua, URL_JOGO, TAM } from './comum.mjs';
+import { ate } from './comum.mjs';
+const b = await navegador();
+for (const nome of Object.keys(TAM)) {
+  const [w, h, dedo] = TAM[nome], c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: dedo, isMobile: dedo, deviceScaleFactor: 2 }), p = await c.newPage(), cdp = await c.newCDPSession(p);
+  let bytes = 0; const maiores = {}; const url = {};
+  await cdp.send('Network.enable'); cdp.on('Network.responseReceived', r => (url[r.requestId] = r.response.url)); cdp.on('Network.loadingFinished', r => { bytes += r.encodedDataLength; maiores[url[r.requestId]?.split('/').pop()] = r.encodedDataLength; });
+  await p.goto(URL_JOGO + '?semente=5'); await p.waitForSelector('.menu .placa', { timeout: 90000 }); await p.waitForFunction(() => !document.querySelector('.carrega')); const menu = bytes;
+  await p.click('.menu .placa'); await p.waitForTimeout(3500);
+  console.log(nome, 'baixado até o menu', (menu / 1e6).toFixed(2), 'MB · até a 1ª noite', (bytes / 1e6).toFixed(2), 'MB ·', Object.entries(maiores).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => k + ' ' + ((v / 1e3) | 0) + 'k').join(', '));
+  await c.close();
+}
+for (const [nome, ponto, lento] of [['em-pe', 'dalva1', 1], ['em-pe', 'disputa4', 1], ['em-pe', 'disputa4', 4], ['mesa', 'disputa4', 4]]) {
+  const p = await pagina(b, nome, { partida: ate(ponto, 1, e => { if (e.noite > 2) { e.caixa = Math.max(e.caixa, 160); e.confianca = Math.max(e.confianca, 60); } }) }), cdp = await p.context().newCDPSession(p); await continua(p); await p.waitForTimeout(1500);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: lento });
+  // só o trabalho de código (lógica + montagem do quadro); o desenho aqui é por programa, não por placa de vídeo
+  const r = await p.evaluate(() => new Promise(ok => { const j = window.__jogo, t = [], passo = j.step.bind(j); let n = 0; const s = j.scene.getScene('balcao'), u = s.sys.sceneUpdate; s.sys.sceneUpdate = function (...a) { const i = performance.now(); u.apply(this, a); t.push(performance.now() - i); if (++n > 90) { s.sys.sceneUpdate = u; t.sort((a, b) => a - b); ok({ media: t.reduce((a, b) => a + b) / t.length, p95: t[(t.length * .95) | 0] }); } }; setTimeout(() => ok({ media: t.reduce((a, b) => a + b, 0) / (t.length || 1), n: t.length }), 25000); }));
+  console.log(nome, ponto, `processador ${lento}x mais lento:`, JSON.stringify(r)); await p.context().close();
+}
+await b.close();
