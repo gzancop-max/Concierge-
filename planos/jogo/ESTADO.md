@@ -10,6 +10,7 @@
 | `tela.mjs [em-pe\|deitado\|mesa] [cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse |
 | `noites.mjs [formato] [pontos] [-g]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
+| `cantos.mjs [formato]` | letra grande, toque apressado, lupa e recarga na audiência |
 | `derrota.mjs [formato\|todos]` | fecha cada uma das 7 noites sem dinheiro e chega à derrota |
 | `velocidade.mjs`, `som.mjs` | MB baixados e trabalho por quadro; estalo, pico e silêncio |
 
@@ -47,7 +48,7 @@
 - **Quatro robôs passam no limite** (cuidadoso, misto, ganancioso e perfeito): robô mede conta, não gosto. Gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Reavaliar os quatro grupos que ficaram abaixo de 8 na 6ª rodada, com avaliadores novos, e corrigir o que faltar.
+1. Oitava avaliação de Clareza, Animação, Tensão e justiça e Acessibilidade, com avaliadores novos, na versão já corrigida.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).

@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) |
-|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) |
+|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -132,3 +132,23 @@ As notas são de antes destes consertos.
 | Recorte "Rachadura" mostrava só reflexo; placa do final cortava "PEDRA FUNDA" | corrigidos |
 
 **Continua valendo:** no celular deitado, o painel de preço cresce pouco com texto maior, e "Guardar" encosta na mão de quem compra.
+
+## O que a 7ª rodada achou e o que foi feito
+Só os quatro grupos abaixo de 8 foram reavaliados. As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| A derrota culpava a coisa errada: a caução não citava suspeita nem confiança, a interdição citava o que a advertência já tinha zerado, o conselho não batia com o ato | refeita; conferida em cerca de 27 mil partidas de robô, com quatro testes novos |
+| Placas, sino, banco, tapete e os cartões de consequência não respondiam ao toque | dizem o que são |
+| 1ª noite: "Gira esta" podia se repetir sem fim | girar procura outra casa livre; nenhuma repetição sem fim em 1.866 arrumações da estante |
+| O ano do relógio de bolso, que prova a mentira, ficava fora da lupa e do recorte | gravação refeita; ano visível nos dois |
+| O cartão não avisava quando a venda faria o fiscal multar ou lacrar | avisa |
+| Carimbos se encostavam com texto a 130% ou mais, em pé | sempre com espaço entre eles |
+| Quem tocava para pular via a pessoa seguinte até 24 px fora da altura | erro zero, também com toque apressado |
+| "Girar" tapava o aviso do carrinho; a fala tapava "Abrir o balcão" | os dois desviam |
+| Na disputa, um rosto virava o outro de um quadro para o seguinte | quem sai passa pela frente e só vai para trás quando os rostos já se separaram |
+| A lupa parada fugia para onde se tocava | volta para o lugar ao perguntar |
+| Recarregar na audiência apagava a pergunta do fiscal | a pergunta volta igual |
+| Com "menos movimento", o trem ainda cruzava a tela | vira legenda e som |
+| O objeto entregue flutuava diante do queixo | as mãos o seguram |
+
+`cantos.mjs` cobre os seis casos de tela; ele reprova a versão antiga e aprova a nova.
