@@ -2050,18 +2050,20 @@ export class Balcao extends Phaser.Scene {
     this.relogioNaParede(this.outro.c.visible);
     this.abreEspaco();
   }
-  /** Em pé, a etiqueta fica ao lado do objeto: ele chega para a esquerda, e se não bastar encolhe, até ela não tapar nada. */
+  /** Em pé, o objeto fica entre o rosto e a etiqueta: chega para a esquerda e, se for largo, encolhe até não tapar nem ser tapado. */
   private livraEtiqueta(o: Disp['objeto']): Disp['objeto'] {
     const uid = this.e?.mesa?.item,
       tipo = uid && this.obj(uid)?.tipo;
     if (this.d.modo !== 'retrato' || !tipo) return o;
-    const lados = Object.entries(PONTOS).filter(([k]) => k.startsWith(tipo + '_')).map(([, v]) => v.caixa[2] - 0.5),
-      fim = Math.max(0, ...lados),
+    const caixas = Object.entries(PONTOS).filter(([k]) => k.startsWith(tipo + '_')).map(([, v]) => v.caixa),
+      fim = Math.max(0.01, ...caixas.map(c => c[2] - 0.5)),
+      ini = Math.max(0.01, ...caixas.map(c => 0.5 - c[0])),
+      rosto = this.pessoa && this.outro.c.visible === false ? this.gente.cabeca : null,
       E = this.d.etiqueta,
       cabe = E.x - E.w * 0.47,
-      anda = Math.max(0, Math.min(this.d.w * 0.075, o.x + fim * o.tam - cabe)),
-      x = o.x - anda;
-    return { ...o, x, tam: Math.max(o.tam * 0.78, Math.min(o.tam, (cabe - x) / (fim || 1))) };
+      livre = rosto ? rosto.x + rosto.w : 0,
+      tam = Math.max(o.tam * 0.72, Math.min(o.tam, (cabe - Math.max(livre, o.x - this.d.w * 0.075 - ini * o.tam)) / (fim + ini)));
+    return { ...o, tam, x: Math.min(o.x, cabe - fim * tam) };
   }
   /** Na disputa, o objeto encolhe e chega para o lado: os dois rostos precisam aparecer. */
   private abreEspaco() {
