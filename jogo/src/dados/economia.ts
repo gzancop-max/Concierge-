@@ -1,19 +1,31 @@
 // Todos os números do jogo ficam aqui. Ajuste com `npm run robos`.
 export const ECO = {
-  noites: 3,
+  noites: 7, noiteDivida: 3,
   caixa: 6, confianca: 50, suspeita: 0,
   taxa: (n: number) => 25 + 3 * n,
-  parcela: 70,               // dívida do tio, cobrada na 3ª noite
+  parcela: 52,               // dívida do tio, cobrada na 3ª noite
+  // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
+  caucao: (conf: number) => conf >= 75 ? 45 : conf >= 60 ? 75 : 105, descontoPasta: 20,
   gratFixa: 10, gratPct: 0.12,
   entregaErrada: { conf: -7, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor
-  vendaCedo: { fator: .9, suspeita: 8, porValor: .35, dono: .5 },
-  donoCobra: { vendi: -13, perdeu: -7, mentira: -6, suspeitaMentira: 17, indeniza: 1 },
+  vendaCedo: { fator: .85, suspeita: 8, porValor: .22, dono: .5, conf: -3 },
+  donoCobra: { vendi: -9, perdeu: -7, mentira: -6, suspeitaMentira: 14, indeniza: .7 },
   guardar: { sim: 2, nao: -2 }, daGuardaChuva: 3,
-  suspeitaPorNoite: -2, fiscalMin: 15, multa: (s: number) => Math.round(60 + 1.6 * s), multaConf: -10, interdicao: 92,
-  fiado: 1.3, fiados: 2,    // juros do que fica pendurado · quantas noites dá para pendurar
-  tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4 },
-  limite: [0, 999, 48, 66], perdeTrem: -2,
+  suspeitaPorNoite: -2, suspeitaDepois: -6, fiscalMin: 15, multa: (s: number) => Math.round(55 + 1.5 * s), multaConf: -10, interdicao: 92,
+  advertencia: { parte: .1, conf: -8, volta: 20 }, // a primeira vez que passa do limite
+  fiado: 1.3, fiados: 2,    // juros do que fica pendurado · quantas noites dá para pendurar até a dívida (depois dela, mais uma)
+  tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 },
+  limite: [0, 999, 48, 66, 72, 84, 66, 999], perdeTrem: -2,
   pechincha: { abre: 0.65, paciencia: 3, prova: 0.08, defeito: 0.8, nota: 0.35, contou: 2, escondeu: -3 },
+  iris: { iris1: 45, 'iris3:broche': 150, iris5: 120, iris7: 220 } as Record<string, number>, irisSobe: { 'iris3:broche': 180, iris5: 150, iris7: 280 } as Record<string, number>,
+  // coisa oferecida ao balcão: [pede, baixa]
+  vende: { ademar5: [46, 38], caetano5: [52, 42] } as Record<string, [number, number]>,
+  lista: { premio: 18, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
+  taxaAdiantada: 10, vela: 12,
+  redime: { parte: .6, conf: 8, susp: -18 }, defeito: { parte: .5, conf: 6, naoConf: -7 },
+  // audiência da 7ª noite
+  juri: { admite: { conf: -2, susp: -6, honra: 1 }, desmente: { conf: 2, susp: 0, honra: 1 }, mente: { conf: -12, susp: 16, honra: -2 }, assume: { conf: -4, susp: 0, honra: -1 }, retira: { conf: 0, susp: 0, honra: 0 } },
+  sentenca: { honra: 6, susp: .35, passa: 28, louvor: 68, bem: 45 },
 };

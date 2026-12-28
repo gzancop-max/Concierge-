@@ -2,19 +2,22 @@
 import { jogar, type Estilo } from './robos.ts';
 import { novaCampanha, agir, naGrade, objeto } from '../src/regras/jogo.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
-import { ROTEIROS, CARTAS, TIO, FISCAL } from '../src/dados/falas.ts';
+import { ROTEIROS, CARTAS, TIO, FISCAL, ZULMIRA } from '../src/dados/falas.ts';
+import { ACUSA, JULGA, LISTA } from '../src/dados/falas2.ts';
+import { final, licao } from '../src/regras/final.ts';
 import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
 // 1. nenhuma frase escrita duas vezes
 const frases: string[] = []; const varre = (x: unknown) => { if (typeof x === 'string') { if (x.length > 3) frases.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(varre); };
-varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|pelo\}|o\}|x\})/.test(f)));
+varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); varre(ACUSA); varre(JULGA); varre(ZULMIRA); varre(LISTA); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|pelo\}|o\}|O\}|x\})/.test(f)));
 // 2. campanhas: nada repetido, nada quebrado, estado sempre salvável
-const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'ganancioso'];
+const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'ganancioso', 'sujo', 'esperto', 'perfeito']; const finais: Record<string, number> = {};
 for (const est of estilos) for (let i = 1; i <= 400; i++) {
   let bom = true; const { e, falas } = jogar(i, est, x => { if (x.caixa < 0 || !Number.isInteger(x.caixa) || x.confianca < 0 || x.confianca > 100) bom = false; const u = [...x.estante, ...x.carrinho].map(o => o.uid); if (new Set(u).size !== u.length) bom = false; });
   if (!bom) t(`estado inválido ${est} ${i}`, false); if (new Set(falas).size !== falas.length) t(`fala repetida ${est} ${i}`, false); if (falas.some(f => f.includes('{') || f.includes('?.') || f.includes('undefined'))) t(`fala com buraco ${est} ${i}`, false); if (e.fase !== 'fim' && e.fase !== 'derrota') t(`não terminou ${est} ${i}`, false);
+  const fecho = e.fase === 'fim' ? final(e) : licao(e), txt = JSON.stringify(fecho); if (/undefined|NaN|\{\w+\}/.test(txt)) t(`final com buraco ${est} ${i}: ${txt.slice(0, 200)}`, false); if (e.fase === 'fim') finais[e.fatos.final] = (finais[e.fatos.final] ?? 0) + 1;
 }
-t('campanhas', true);
+t('campanhas', true); t('os três finais acontecem: ' + JSON.stringify(finais), ['fica', 'viaja', 'mercado'].every(k => finais[k] > 0));
 // 3. mesma semente, mesma história; salvar e recarregar não muda nada
 for (let i = 1; i < 60; i++) { const a = jogar(i, 'misto'), b = jogar(i, 'misto'); if (JSON.stringify(a.e) !== JSON.stringify(b.e)) t('determinismo ' + i, false); }
 { const a = novaCampanha(9), b = novaCampanha(9); const passos = (e: any, rec: boolean) => { const sol = encaixar(naGrade(e), e.carrinho.map((o: any) => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma })))!; for (const u of Object.keys(sol)) agir(e, { t: 'guardar', uid: u, lugar: sol[u] }); for (const ac of [{ t: 'abrir' }, { t: 'trazer', uid: 'gca' }, { t: 'achar', marca: 'letras' }, { t: 'perguntar', marca: 'letras' }, { t: 'carimbar', qual: 'sim' }, { t: 'confirmar' }] as any[]) { if (rec) e = JSON.parse(JSON.stringify(e)); agir(e, ac); } return JSON.stringify(e); }; t('salvar e recarregar', passos(a, false) === passos(b, true)); }

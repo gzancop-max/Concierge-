@@ -1,22 +1,32 @@
 // O jogo inteiro em regras puras: estado em JSON + agir(estado, ação) → eventos. Nada aqui sabe desenhar.
 import { ECO } from '../dados/economia.ts';
-import { OBJETOS, pelo, oObj, type Variante, type Vista } from '../dados/objetos.ts';
+import { OBJETOS, pelo, oObj, OObj, type Variante, type Vista } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
 import { ROTEIROS, FISCAL, CARTAS, TIO, TRENS, ZULMIRA, type Resp } from '../dados/falas.ts';
+import { ACUSA, JULGA } from '../dados/falas2.ts';
 import { sortear } from './sorteio.ts';
-import { cabe, encaixar, type Lugar, type NaGrade } from './estante.ts';
+import { cabe, encaixar, lugares, type Lugar, type NaGrade } from './estante.ts';
+import { nova, sortearFatos, carrinhoDaNoite, filaDaNoite, naLista } from './noites.ts';
 import { Extenso } from './extenso.ts';
 
-export interface Objeto { uid: string; tipo: string; v: Variante; prazo: number | null; origem: string; bilhete?: string; marcas: string[]; lugar: Lugar | null; prometido?: string }
-export type TipoVisita = 'reclama' | 'cena' | 'oferta' | 'pedido' | 'guarda' | 'compra';
-export interface Visita { id: string; pessoa: string; tipo: TipoVisita; alvo?: string; letra?: string; verdade?: boolean }
+export interface Objeto { uid: string; tipo: string; v: Variante; prazo: number | null; origem: string; bilhete?: string; marcas: string[]; lugar: Lugar | null; prometido?: string; comprado?: number }
+export type TipoVisita = 'reclama' | 'cena' | 'oferta' | 'pedido' | 'guarda' | 'compra' | 'disputa' | 'vende' | 'taxa' | 'repara' | 'audiencia';
+export interface Visita {
+  id: string; pessoa: string; tipo: TipoVisita; alvo?: string; letra?: string; verdade?: boolean;
+  rival?: string; finge?: string; preco?: number; variante?: string; acusa?: string; testemunha?: string; // disputa · voz no escuro · conserto e taxa · cena · audiência
+}
 export interface Pechincha { limite: number; oferta: number; paciencia: number; rodadas: number; provas: number; mostradas: string[]; fechou: number | null; notou: boolean }
-export interface Mesa { visita: Visita; item: string | null; modo: 'normal' | 'cobra' | 'sem'; perguntou: boolean; erros: number; oferta: number; subiu: boolean; pech: Pechincha | null; carimbo: 'sim' | 'nao' | null }
+export interface Mesa {
+  visita: Visita; item: string | null; modo: 'normal' | 'cobra' | 'sem'; perguntou: boolean; erros: number; oferta: number; subiu: boolean; pech: Pechincha | null; carimbo: 'sim' | 'nao' | null;
+  frente: 0 | 1; ouviu: [boolean, boolean]; trazido: Objeto | null; luz: boolean; // quem está à frente na disputa · quem já foi perguntado · o que o vendedor trouxe · a lanterna já mostrou o rosto
+}
 export type Fase = 'carrinho' | 'balcao' | 'fechamento' | 'carta' | 'derrota' | 'fim';
-export interface Destino { tipo: string; uid: string; como: 'devolvido' | 'golpe' | 'cedo' | 'legal' | 'perdido' | 'dado'; noite: number; preco: number; para: string }
+export interface Destino { tipo: string; uid: string; como: 'devolvido' | 'golpe' | 'cedo' | 'legal' | 'perdido' | 'dado' | 'recolhido'; noite: number; preco: number; para: string; cedo?: boolean; escondido?: boolean; reparado?: boolean }
+/** Cada ato e o que ele custou ou rendeu. É daqui que a derrota tira a lição e o final tira a memória. */
+export interface Feito { noite: number; pessoa: string; alvo: string; ato: string; conf: number; susp: number; caixa: number; deixou: number }
 export interface Estado {
-  versao: 1; semente: number; rng: number; noite: number; fase: Fase; caixa: number; confianca: number; suspeita: number; fiado: number; fiou: number;
-  minutos: number; carrinho: Objeto[]; estante: Objeto[]; fila: Visita[]; vez: number; mesa: Mesa | null; destinos: Destino[]; fatos: Record<string, any>;
+  versao: 2; semente: number; rng: number; noite: number; fase: Fase; caixa: number; confianca: number; suspeita: number; fiado: number; fiou: number;
+  minutos: number; carrinho: Objeto[]; estante: Objeto[]; fila: Visita[]; vez: number; mesa: Mesa | null; destinos: Destino[]; fatos: Record<string, any>; feitos: Feito[];
   cartas: [string, string][]; ditas: Record<string, number>; trem: Record<number, string>; livro: { noite: number; texto: string; valor: number }[]; derrota: { causa: string; x: number } | null; perguntas: number;
 }
 export type Acao =
@@ -24,19 +34,17 @@ export type Acao =
   | { t: 'trazer'; uid: string } | { t: 'devolver' } | { t: 'achar'; marca: string } | { t: 'perguntar'; marca: string }
   | { t: 'carimbar'; qual: 'sim' | 'nao' } | { t: 'desfazer' } | { t: 'confirmar' } | { t: 'seguir' }
   | { t: 'propor'; preco: number } | { t: 'mostrar'; marca: string }
+  | { t: 'ouvir'; quem: 0 | 1 } | { t: 'iluminar' }
   | { t: 'trem'; id: string } | { t: 'dormir' } | { t: 'levantar' };
 export type Evento =
   | { t: 'entra'; pessoa: string; modo: string } | { t: 'fala'; quem: string; texto: string } | { t: 'reacao'; tipo: 'sorri' | 'pensa' | 'aperta' | 'recua' | 'nega' }
   | { t: 'dinheiro'; d: number; por: string } | { t: 'confianca'; d: number } | { t: 'suspeita'; d: number } | { t: 'item'; uid: string; para: 'pessoa' | 'estante' | 'balcao' | 'lixo' }
-  | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number };
+  | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
 
 // ---------- criação ----------
-const nova = (uid: string, tipo: string, prazo: number | null, origem: string, v: Partial<Variante> = {}, extra: Partial<Objeto> = {}): Objeto => ({ uid, tipo, v: { def: false, letra: '', ...v }, prazo, origem, marcas: [], lugar: null, ...extra });
 export function novaCampanha(semente: number): Estado {
-  const e: Estado = { versao: 1, semente, rng: semente | 0, noite: 1, fase: 'carrinho', caixa: ECO.caixa, confianca: ECO.confianca, suspeita: ECO.suspeita, fiado: 0, fiou: 0, minutos: 0, carrinho: [], estante: [], fila: [], vez: 0, mesa: null, destinos: [], fatos: {}, cartas: [], ditas: {}, trem: {}, livro: [], derrota: null, perguntas: 0 };
-  const s = () => sortear(e); const def = (t: string) => s() < (OBJETOS[t].chance ?? 0);
-  const f = e.fatos; f.bentoVem = s() < .6; f.ademarVerdade = s() < .5; f.letra = s() < .5 ? 'ap' : 'jb'; f.teodoroVerdade = s() < .5; f.aliancaNova = !f.teodoroVerdade && s() < .5; f.celinaVem = s() < .85;
-  f.def = Object.fromEntries(['radio', 'relogio', 'camera', 'livro', 'filtro', 'bule', 'broche', 'santo', 'acordeao'].map(t => [t, def(t)]));
+  const e: Estado = { versao: 2, semente, rng: semente | 0, noite: 1, fase: 'carrinho', caixa: ECO.caixa, confianca: ECO.confianca, suspeita: ECO.suspeita, fiado: 0, fiou: 0, minutos: 0, carrinho: [], estante: [], fila: [], vez: 0, mesa: null, destinos: [], fatos: {}, feitos: [], cartas: [], ditas: {}, trem: {}, livro: [], derrota: null, perguntas: 0 };
+  sortearFatos(e); const f = e.fatos;
   e.estante = [
     { ...nova('gcb', 'guardachuva', 2, 'Banco da plataforma 1', { letra: 'b' }), lugar: { l: 0, c: 0, giro: 0 } },
     { ...nova('radio', 'radio', 2, 'Deixado no balcão', { def: f.def.radio }, { bilhete: 'O dono vem amanhã.' }), lugar: { l: 3, c: 4, giro: 0 } },
@@ -44,87 +52,133 @@ export function novaCampanha(semente: number): Estado {
   e.carrinho = [nova('gca', 'guardachuva', 3, 'Trem das 19h', { letra: 'dm' }), nova('mala', 'mala', null, 'Trem de Serra Velha', {}, { bilhete: 'Não vender.' })];
   e.fila = filaDaNoite(e); e.cartas = [['Tio Vicente', TIO.inicio]]; return e;
 }
-function carrinhoDaNoite(e: Estado): Objeto[] {
-  const d = e.fatos.def, t = e.trem[e.noite];
-  if (e.noite === 2) return [
-    ...(e.fatos.malaVolta ? [nova('mala', 'mala', null, 'Devolvida por T.', {}, { bilhete: 'Não vender.' })] : []),
-    t === 'serra' ? nova('acordeao', 'acordeao', 4, 'Misto da Serra', { def: d.acordeao }) : nova('camera', 'camera', 4, 'Noturno de Salinas', { def: d.camera }),
-    nova('livro', 'livro', 2, 'Sala de espera', { def: d.livro }), nova('relogio', 'relogio', 4, 'Trem de Salinas, vagão 3', { def: d.relogio, letra: e.fatos.letra }), nova('broche', 'broche', 3, 'Plataforma 2', { def: d.broche })];
-  if (e.noite === 3) return [
-    t === 'carga' ? nova('filtro', 'filtro', 2, 'Cargueiro da Serra', { def: d.filtro }) : nova('santo', 'santo', 2, 'Expresso do Litoral', { def: d.santo }),
-    nova('bule', 'bule', 2, t === 'carga' ? 'Cargueiro da Serra' : 'Expresso do Litoral', { def: d.bule }), nova('alianca', 'alianca', 5, 'Pia do banheiro', { def: e.fatos.aliancaNova })];
-  return [];
-}
-function filaDaNoite(e: Estado): Visita[] {
-  const f = e.fatos;
-  if (e.noite === 1) return [{ id: 'dalva1', pessoa: 'dalva', tipo: 'reclama', alvo: 'guardachuva', letra: 'dm', verdade: true }, { id: 'otacilio1', pessoa: 'otacilio', tipo: 'cena' }, { id: 'teodoro1', pessoa: 'teodoro', tipo: 'reclama', alvo: 'mala', verdade: false }, { id: 'iris1', pessoa: 'iris', tipo: 'oferta', alvo: 'radio' }];
-  if (e.noite === 2) return [{ id: 'otacilio2', pessoa: 'otacilio', tipo: 'pedido', alvo: 'guardachuva' }, { id: 'ademar2', pessoa: 'ademar', tipo: 'reclama', alvo: 'relogio', verdade: f.ademarVerdade }, ...(f.bentoVem ? [{ id: 'bento2', pessoa: 'bento', tipo: 'reclama', alvo: 'radio', verdade: true } as Visita] : []), { id: 'iris2', pessoa: 'iris', tipo: 'oferta' }, { id: 'celina2', pessoa: 'celina', tipo: 'guarda', alvo: 'broche', verdade: true }];
-  return [{ id: 'caetano3', pessoa: 'caetano', tipo: 'compra' }, { id: 'teodoro3', pessoa: 'teodoro', tipo: 'reclama', alvo: 'alianca', verdade: f.teodoroVerdade }, { id: 'iris3', pessoa: 'iris', tipo: 'oferta', alvo: 'broche' },
-    ...(e.confianca >= 25 ? [{ id: 'celeste3', pessoa: 'celeste', tipo: 'compra' } as Visita] : []), ...(f.celinaVem ? [{ id: 'celina3', pessoa: 'celina', tipo: 'reclama', alvo: 'broche', verdade: true } as Visita] : [])];
-}
 
 // ---------- consultas ----------
-export const objeto = (e: Estado, uid: string | null) => e.estante.find(o => o.uid === uid) ?? null;
+export const objeto = (e: Estado, uid: string | null): Objeto | null => (uid && e.mesa?.trazido?.uid === uid ? e.mesa.trazido : e.estante.find(o => o.uid === uid)) ?? null;
 export const vistas = (o: Objeto): { nome: string; vista: Vista }[] => Object.entries(OBJETOS[o.tipo].vistas(o.v)).filter(([, v]) => v).map(([nome, vista]) => ({ nome, vista: vista as Vista }));
 export const marcasDe = (o: Objeto) => vistas(o).flatMap(v => Object.values(v.vista.marcas));
 export const vencido = (e: Estado, o: Objeto) => o.prazo !== null && o.prazo < e.noite;
 export const naGrade = (e: Estado): NaGrade[] => e.estante.filter(o => o.lugar).map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma, lugar: o.lugar! }));
-export const taxa = (e: Estado) => ECO.taxa(e.noite) + e.fiado + (e.noite === ECO.noites ? ECO.parcela : 0);
+/** Caução da concessão, na 7ª noite: confiança baixa o preço; quem devolveu a pasta sabendo o que havia nela ganha um desconto. */
+export const caucao = (e: Estado) => ECO.caucao(e.confianca) - (e.fatos.deve ? ECO.descontoPasta : 0);
+/** A conta grande que vem pela frente. */
+export const contaGrande = (e: Estado) => e.noite <= ECO.noiteDivida ? { nome: 'Dívida do tio', noite: ECO.noiteDivida, valor: ECO.parcela } : { nome: 'Caução', noite: ECO.noites, valor: caucao(e) };
+export const extra = (e: Estado) => { const c = contaGrande(e); return c.noite === e.noite ? c.valor : 0; };
+export const taxaBase = (e: Estado) => e.noite === 6 && e.fatos.taxaPaga ? 0 : ECO.taxa(e.noite);
+export const taxa = (e: Estado) => taxaBase(e) + e.fiado + extra(e);
+export const podePendurar = (e: Estado) => e.noite !== ECO.noiteDivida && e.noite !== ECO.noites && e.fiou < (e.noite < ECO.noiteDivida ? ECO.fiados : 1);
+/** Juros da vez: a primeira noite de quem não vendeu nada antes da hora sai sem juros. */
+export const juros = (e: Estado) => e.noite === 1 && !e.destinos.some(d => d.como === 'cedo') ? 1 : ECO.fiado;
 export const falta = (e: Estado) => Math.max(0, taxa(e) - e.caixa);
-export const alvoCerto = (vi: Visita, o: Objeto) => vi.alvo === o.tipo && (!vi.letra || vi.letra === o.v.letra) && (vi.id !== 'otacilio2' || true);
+export const alvoCerto = (vi: Visita, o: Objeto) => vi.alvo === o.tipo && (!vi.letra || vi.letra === o.v.letra);
+/** Quem está falando agora. */
+export const naFrente = (m: Mesa) => m.frente ? m.visita.rival! : m.visita.pessoa;
+/** O que essa pessoa diz é verdade? Na disputa, só um dos dois é o dono. */
+export const dizVerdade = (m: Mesa) => m.visita.tipo === 'disputa' ? (m.frente === 0) === m.visita.verdade : m.visita.verdade;
+export const roteiro = (m: Mesa) => ROTEIROS[m.visita.id + (m.frente ? 'b' : '')] ?? null;
+export const escuro = (e: Estado) => e.noite === 6 && e.fase === 'balcao';
+/** Nome no alto da fala: no escuro vale o que a voz diz, até a lanterna mostrar. */
+export const nomeNaFala = (e: Estado) => { const m = e.mesa; if (!m) return ''; return escuro(e) && !m.luz ? PESSOAS[m.visita.finge ?? naFrente(m)].nome + '?' : PESSOAS[naFrente(m)].nome; };
 export function textoPrazo(e: Estado, o: Objeto): string {
+  if (o.comprado != null) return 'COMPRADO'; if (e.mesa?.trazido === o) return 'à venda';
   if (o.prazo === null) return 'sem prazo'; const d = o.prazo - e.noite;
   return d < 0 ? 'VENCIDO' : d === 0 ? 'vence hoje' : d === 1 ? 'vence amanhã' : `vence em ${d} noites`;
 }
 export function rotulos(m: Mesa): [string, string] {
+  if (m.visita.tipo === 'audiencia') return m.modo === 'sem' ? ['', 'SEGUIR'] : ['É VERDADE', 'NÃO É'];
   if (m.modo === 'cobra') return ['VENDI', 'NÃO CHEGOU']; if (m.modo === 'sem') return ['', 'BOA NOITE'];
-  switch (m.visita.tipo) { case 'oferta': return ['VENDIDO', 'NÃO VENDO']; case 'compra': return ['VENDIDO', 'HOJE NÃO']; case 'guarda': return ['GUARDO', 'NÃO GUARDO']; case 'pedido': return ['LEVE ESTE', 'HOJE NÃO']; default: return ['DEVOLVIDO', 'NEGADO']; }
+  if (m.visita.id === 'vicente7') return ['A MALA É SUA', 'VOU COM ELA'];
+  switch (m.visita.tipo) {
+    case 'oferta': return ['VENDIDO', 'NÃO VENDO']; case 'compra': return ['VENDIDO', 'HOJE NÃO']; case 'guarda': return ['GUARDO', 'NÃO GUARDO'];
+    case 'pedido': return m.visita.alvo === 'guardachuva' ? ['LEVE ESTE', 'HOJE NÃO'] : ['PODE LEVAR', 'AINDA NÃO'];
+    case 'disputa': return ['É SEU', 'DE NENHUM']; case 'vende': return ['COMPRO', 'NÃO COMPRO']; case 'taxa': return ['PAGO AGORA', 'NÃO PAGO']; case 'repara': return ['EU PAGO', 'NÃO PAGO']; default: return ['DEVOLVIDO', 'NEGADO'];
+  }
 }
-export const rotulosDe = (e: Estado): [string, string] => { const m = e.mesa!; const r = rotulos(m); if (m.modo === 'cobra' && e.destinos.some(d => d.tipo === m.visita.alvo && d.como === 'perdido')) r[0] = 'SE PERDEU'; return r; };
+export const rotulosDe = (e: Estado): [string, string] => {
+  const m = e.mesa!, r = rotulos(m);
+  if (m.modo === 'cobra') { const d = [...e.destinos].reverse().find(x => x.tipo === m.visita.alvo); if (d?.como === 'perdido') r[0] = 'SE PERDEU'; else if (d?.como === 'dado' || d?.como === 'golpe' || d?.como === 'devolvido') r[0] = 'JÁ ENTREGUEI'; }
+  return r;
+};
+/** Preço escrito embaixo do carimbo "sim", se houver. */
+export const precoDoSim = (e: Estado) => { const m = e.mesa; if (!m || m.modo !== 'normal') return 0; return ['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) ? m.oferta : m.pech?.fechou ?? 0; };
+const vagaPara = (e: Estado, o: Objeto) => lugares(naGrade(e), o.uid, OBJETOS[o.tipo].forma)[0] ?? null;
+/** Por que o carimbo "sim" não desce agora. null = pode. */
+export function impede(e: Estado): string | null {
+  const m = e.mesa; if (!m || m.modo === 'sem') return 'Não há nada para carimbar aqui.'; if (m.modo === 'cobra' || m.visita.tipo === 'audiencia') return null;
+  if (['vende', 'taxa', 'repara'].includes(m.visita.tipo)) { if (e.caixa < m.oferta) return `Na gaveta só há ${e.caixa}.`; return m.trazido && !vagaPara(e, m.trazido) ? 'Não cabe na estante.' : null; }
+  const o = objeto(e, m.item); if (!o) return m.visita.tipo === 'compra' ? 'Põe alguma coisa no balcão primeiro.' : 'Traz o objeto da estante para o balcão.';
+  if (m.visita.tipo === 'compra') return m.pech?.fechou != null ? null : m.pech ? 'Fecha o preço antes do carimbo.' : 'Isso não está à venda para esta pessoa.';
+  return (m.visita.tipo === 'reclama' && m.visita.verdade === false && o.tipo !== 'cachorro' && o.tipo !== 'pasta') || alvoCerto(m.visita, o) ? null : 'Não foi isso que a pessoa pediu.';
+}
 /** O carimbo "sim" pode descer? */
-export function podeSim(e: Estado): boolean {
-  const m = e.mesa; if (!m || m.modo === 'sem') return false; if (m.modo === 'cobra') return true; const o = objeto(e, m.item); if (!o) return false;
-  if (m.visita.tipo === 'compra') return m.pech?.fechou != null; if (m.visita.tipo === 'reclama' && m.visita.verdade === false) return true; return alvoCerto(m.visita, o);
-}
+export const podeSim = (e: Estado) => impede(e) === null;
+/** Placar da audiência, de 0 a 100 e pouco. */
+export const sentenca = (e: Estado) => e.confianca + ECO.sentenca.honra * (e.fatos.honra ?? 0) - ECO.sentenca.susp * e.suspeita;
 
 // ---------- motor ----------
 export function agir(e: Estado, a: Acao): Evento[] {
   const ev: Evento[] = [];
-  const m = e.mesa, vi = m?.visita, R = vi ? ROTEIROS[vi.id] : null;
+  const m = e.mesa, vi = m?.visita, R = m ? roteiro(m) : null, quem = m ? naFrente(m) : '';
   const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '?'); if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
-  const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : vi!.verdade ? r.v : r.m;
+  const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : dizVerdade(m!) ? r.v : r.m;
   const din = (d: number, por: string) => { d = Math.round(d); if (!d) return; e.caixa += d; e.livro.push({ noite: e.noite, texto: por, valor: d }); ev.push({ t: 'dinheiro', d, por }); };
   const conf = (d: number) => { if (!d) return; e.confianca = Math.max(0, Math.min(100, e.confianca + d)); ev.push({ t: 'confianca', d }); };
   const susp = (d: number) => { if (!d) return; const n = Math.max(0, Math.min(100, e.suspeita + d)); d = n - e.suspeita; e.suspeita = n; if (d) ev.push({ t: 'suspeita', d }); };
   const tempo = (d: number) => { e.minutos += d; ev.push({ t: 'tempo', d }); };
   const carta = (k: string) => { const c = CARTAS[k]; if (c && !e.ditas['c:' + k]) { e.ditas['c:' + k] = e.noite; e.cartas.push(c); } };
-  const some = (o: Objeto, como: Destino['como'], para: string, preco = 0) => { e.estante = e.estante.filter(x => x !== o); e.carrinho = e.carrinho.filter(x => x !== o); e.destinos.push({ tipo: o.tipo, uid: o.uid, como, noite: e.noite, preco, para }); ev.push({ t: 'item', uid: o.uid, para: como === 'perdido' ? 'lixo' : 'pessoa' }); };
+  const some = (o: Objeto, como: Destino['como'], para: string, preco = 0) => { const lista = como !== 'recolhido' && naLista(e, o); e.estante = e.estante.filter(x => x !== o); e.carrinho = e.carrinho.filter(x => x !== o); e.destinos.push({ tipo: o.tipo, uid: o.uid, como, noite: e.noite, preco, para, ...(o.prazo !== null && !vencido(e, o) && ['cedo', 'dado'].includes(como) ? { cedo: true } : {}) }); if (lista && (como === 'cedo' || como === 'legal')) e.fatos.vendeuDaLista = true; ev.push({ t: 'item', uid: o.uid, para: como === 'perdido' ? 'lixo' : 'pessoa' }); };
+  /** Anota o que um ato custou ou rendeu. */
+  const regista = (ato: string, pessoa: string, alvo: string, fn: () => void, noite = e.noite, deixou = 0) => { const c = e.confianca, s = e.suspeita, d = e.caixa; fn(); const x: Feito = { noite, pessoa, alvo, ato, conf: e.confianca - c, susp: e.suspeita - s, caixa: e.caixa - d, deixou }; if (x.conf || x.susp || x.caixa || deixou) e.feitos.push(x); };
   const perde = (causa: string, x = 0) => { e.derrota = { causa, x }; e.fase = 'derrota'; e.mesa = null; ev.push({ t: 'fase', fase: 'derrota' }); };
+  /** Passou do limite do fiscal: na primeira vez ele multa e avisa; na segunda, lacra. Devolve se acabou. */
+  const passouDoLimite = (porCarta = false): boolean => {
+    if (e.suspeita < ECO.interdicao) return false; if (e.fatos.advertido) { perde('interdicao'); return true; }
+    e.fatos.advertido = e.noite; regista('advertencia', 'anselmo', '', () => { din(-Math.round(e.caixa * ECO.advertencia.parte), 'Multa: advertência'); conf(ECO.advertencia.conf); susp(ECO.advertencia.volta - e.suspeita); });
+    if (porCarta) carta('advertencia'); else fala('anselmo', FISCAL.advertencia); if (e.confianca <= 0) { perde('confianca'); return true; } return false;
+  };
   const valor = (o: Objeto) => OBJETOS[o.tipo].valor;
-  const precoIris = (o: Objeto, sobe: boolean) => { const base = vi!.id === 'iris3' && o.tipo === 'broche' ? 150 : vi!.id === 'iris1' ? 45 : Math.round(valor(o) * ECO.vendaCedo.fator * (o.v.def ? .85 : .95) / 5) * 5; return sobe ? (base === 150 ? 180 : Math.round(base * 1.2 / 5) * 5) : base; };
+  const precoIris = (v: Visita, o: Objeto, sobe: boolean) => {
+    const base = ECO.iris[v.id + ':' + o.tipo] ?? ECO.iris[v.id] ?? Math.round(valor(o) * ECO.vendaCedo.fator * (o.v.def ? .85 : .95) / 5) * 5;
+    return sobe ? ECO.irisSobe[v.id + ':' + o.tipo] ?? ECO.irisSobe[v.id] ?? Math.round(base * 1.2 / 5) * 5 : base;
+  };
   const fechaBalcao = () => {
     e.mesa = null; e.fase = 'fechamento'; ev.push({ t: 'fase', fase: 'fechamento' });
-    if (e.confianca <= 0) return perde('confianca'); if (e.suspeita >= ECO.interdicao) return perde('interdicao');
+    if (e.confianca <= 0) return perde('confianca'); if (passouDoLimite()) return;
   };
   const proximo = () => {
-    e.vez++; e.mesa = null; if (e.confianca <= 0) return perde('confianca'); if (e.suspeita >= ECO.interdicao) return perde('interdicao');
+    e.vez++; e.mesa = null; if (e.confianca <= 0) return perde('confianca'); if (passouDoLimite()) return;
     if (e.vez >= e.fila.length) return fechaBalcao();
     if (e.minutos >= ECO.limite[e.noite]) {
-      const n = e.fila.slice(e.vez); for (const v of n) { conf(ECO.perdeTrem); if (v.id === 'celina3') e.fatos.celinaTarde = true; }
+      const n = e.fila.slice(e.vez); regista('trem', n[0].pessoa, '', () => { for (const v of n) { conf(ECO.perdeTrem); if (v.id === 'celina3') e.fatos.celinaTarde = true; } });
       e.vez = e.fila.length; ev.push({ t: 'fila', perdidos: n.length }); return fechaBalcao();
     }
     chega();
   };
   const chega = () => {
-    const v = e.fila[e.vez], r = ROTEIROS[v.id]; const me: Mesa = e.mesa = { visita: v, item: null, modo: 'normal', perguntou: false, erros: 0, oferta: 0, subiu: false, pech: null, carimbo: null };
+    const v = e.fila[e.vez], r = ROTEIROS[v.id]; const me: Mesa = e.mesa = { visita: v, item: null, modo: 'normal', perguntou: false, erros: 0, oferta: 0, subiu: false, pech: null, carimbo: null, frente: 0, ouviu: [false, false], trazido: null, luz: false };
     if (v.id !== 'otacilio1') tempo(ECO.tempo.atender);
+    const vars: Record<string, string> = {};
+    if (v.tipo === 'audiencia') {
+      if (v.acusa === 'b_mala' && e.destinos.some(d => d.tipo === 'mala' && d.como === 'cedo')) v.verdade = true;
+      ev.push({ t: 'entra', pessoa: v.pessoa, modo: 'normal' });
+      if (v.id === 'aud3' && e.fatos.pasta === 'guardou' && e.fatos.viuRecibo) { me.modo = 'sem'; e.fatos.retirou = true; fala(v.pessoa, JULGA.retira[0]); ev.push({ t: 'juri', caso: 'retira' }); }
+      else fala(v.pessoa, ACUSA[v.acusa!], { o: OBJETOS[v.alvo!] ? oObj(v.alvo!) : '', O: OBJETOS[v.alvo!] ? OObj(v.alvo!) : '' });
+      return;
+    }
     if (v.tipo === 'oferta') {
-      if (!v.alvo) { const c = e.estante.filter(o => o.prazo !== null && !vencido(e, o) && !['broche', 'guardachuva', 'mala'].includes(o.tipo)).sort((x, y) => valor(y) - valor(x))[0]; if (c) v.alvo = c.tipo; }
-      const o = e.estante.find(x => x.tipo === v.alvo); if (!o) me.modo = 'sem'; else { me.oferta = o ? (() => { const k = v.id === 'iris3' ? 150 : v.id === 'iris1' ? 45 : Math.round(valor(o) * ECO.vendaCedo.fator * (o.v.def ? .85 : .95) / 5) * 5; return k; })() : 0; }
-    } else if (v.alvo && !e.estante.some(o => alvoCerto(v, o))) me.modo = v.tipo === 'reclama' && r.cobra ? 'cobra' : 'sem';
+      if (!v.alvo) { const c = e.estante.filter(o => o.prazo !== null && !vencido(e, o) && !['broche', 'guardachuva', 'mala', 'cachorro', 'pasta', 'boneca', 'casaco'].includes(o.tipo)).sort((x, y) => valor(y) - valor(x))[0]; if (c) v.alvo = c.tipo; }
+      const o = e.estante.find(x => x.tipo === v.alvo); if (!o) me.modo = 'sem'; else me.oferta = precoIris(v, o, false);
+    } else if (v.tipo === 'vende') {
+      const t = v.alvo!, roubado = !v.verdade; me.oferta = ECO.vende[v.id][0];
+      me.trazido = t === 'relogio' ? nova('relogio2', t, 0, 'Trazido por Ademar', { def: e.fatos.def.relogio2, letra: e.fatos.letra === 'ap' ? 'jb' : 'ap' }) : nova('santo2', t, 0, 'Trazido por Caetano', { def: !roubado }); me.item = me.trazido.uid;
+    } else if (v.tipo === 'taxa' || v.tipo === 'repara') { me.oferta = v.preco!; if (v.alvo) { vars.o = oObj(v.alvo); vars.O = OObj(v.alvo); } }
+    else if (v.alvo && !e.estante.some(o => alvoCerto(v, o))) me.modo = v.tipo === 'reclama' && r.cobra ? 'cobra' : 'sem';
     if (v.id === 'teodoro1' && me.modo !== 'normal') me.modo = 'sem';
     ev.push({ t: 'entra', pessoa: v.pessoa, modo: me.modo });
-    if (me.modo === 'cobra') fala(v.pessoa, r.cobra); else if (me.modo === 'sem') fala(v.pessoa, r.sem ?? r.entra); else fala(v.pessoa, r.entra, { P: Extenso(me.oferta || 1), pelo: v.alvo ? pelo(v.alvo) : '' });
+    if (me.modo === 'cobra') fala(v.pessoa, r.cobra); else if (me.modo === 'sem') fala(v.pessoa, r.sem ?? r.entra);
+    else fala(v.pessoa, v.variante ? r.variantes![v.variante] : r.entra, { P: Extenso(me.oferta || 1), pelo: v.alvo ? pelo(v.alvo) : '', ...vars });
+    if (me.trazido) ev.push({ t: 'item', uid: me.trazido.uid, para: 'balcao' });
+    if (v.id === 'bento6') din(ECO.vela, 'Trocados de Bento');
   };
 
   switch (a.t) {
@@ -137,28 +191,35 @@ export function agir(e: Estado, a: Acao): Evento[] {
     case 'tirar': { const o = e.estante.find(x => x.uid === a.uid); if (o && e.fase === 'carrinho') { o.lugar = null; e.estante = e.estante.filter(x => x !== o); e.carrinho.push(o); } break; }
     case 'abrir': {
       if (e.fase !== 'carrinho' || (e.noite === 1 && e.carrinho.length)) break;
-      for (const o of [...e.carrinho]) { some(o, 'perdido', 'trem'); }
+      for (const o of [...e.carrinho]) regista('perdido', '', o.tipo, () => some(o, 'perdido', 'trem'), e.noite, OBJETOS[o.tipo].naoVende ? 1 : Math.round(ECO.gratFixa + ECO.gratPct * valor(o)));
       e.fase = 'balcao'; e.vez = 0; ev.push({ t: 'fase', fase: 'balcao' }); chega(); break;
     }
     // ----- atendimento
     case 'trazer': {
-      const o = objeto(e, a.uid); if (!m || !o || m.carimbo || m.item === a.uid || vi!.tipo === 'cena') break; m.item = o.uid; m.pech = null; ev.push({ t: 'item', uid: o.uid, para: 'balcao' });
+      const o = objeto(e, a.uid); if (!m || !o || m.carimbo || m.item === a.uid || m.trazido || ['cena', 'taxa', 'repara', 'audiencia'].includes(vi!.tipo)) break; m.item = o.uid; m.pech = null; ev.push({ t: 'item', uid: o.uid, para: 'balcao' });
       if (m.modo !== 'normal') break;
       if (vi!.tipo === 'compra') {
-        if (o.prazo === null) { fala(vi!.pessoa, R!.mala); ev.push({ t: 'reacao', tipo: 'nega' }); break; }
+        if (o.prazo === null || OBJETOS[o.tipo].naoVende || o.tipo === 'pasta') { fala(vi!.pessoa, R!.recusa?.[o.tipo] ?? R!.mala); ev.push({ t: 'reacao', tipo: 'nega' }); break; }
         const p = PESSOAS[vi!.pessoa], P = ECO.pechincha; const L = valor(o) * (o.v.def ? P.defeito : 1) * (.85 + .08 * (p.interesse![o.tipo] ?? 0)) * (e.confianca >= 70 ? 1.05 : 1) * (vencido(e, o) ? 1 : 1.12) * (.95 + sortear(e) * .10);
         m.pech = { limite: L, oferta: Math.round(L * P.abre), paciencia: P.paciencia, rodadas: 0, provas: 0, mostradas: [], fechou: null, notou: false };
         fala(vi!.pessoa, R!.abre, { P: Extenso(m.pech.oferta) }); ev.push({ t: 'oferta', preco: m.pech.oferta }, { t: 'reacao', tipo: 'pensa' });
-      } else if (!alvoCerto(vi!, o)) { if (m.erros < 2) fala(vi!.pessoa, R!.errado?.[m.erros]); m.erros++; ev.push({ t: 'reacao', tipo: 'nega' }); }
+      } else if (!alvoCerto(vi!, o)) { const rec = R!.recusa?.[o.tipo]; if (rec) fala(quem, rec); else if (m.erros < 2) fala(quem, R!.errado?.[m.erros]); if (!rec) m.erros++; ev.push({ t: 'reacao', tipo: 'nega' }); }
       break;
     }
-    case 'devolver': if (m && !m.carimbo && m.item) { ev.push({ t: 'item', uid: m.item, para: 'estante' }); m.item = null; m.pech = null; } break;
-    case 'achar': { const o = m && objeto(e, m.item); if (!o || o.marcas.includes(a.marca) || !marcasDe(o).some(x => x.ponto === a.marca)) break; o.marcas.push(a.marca); tempo(ECO.tempo.pista); ev.push({ t: 'pista', marca: a.marca }); break; }
+    case 'devolver': if (m && !m.carimbo && m.item && !m.trazido) { ev.push({ t: 'item', uid: m.item, para: 'estante' }); m.item = null; m.pech = null; } break;
+    case 'achar': { const o = m && objeto(e, m.item); if (!o || o.marcas.includes(a.marca) || !marcasDe(o).some(x => x.ponto === a.marca)) break; o.marcas.push(a.marca); if (a.marca === 'recibo') e.fatos.viuRecibo = true; tempo(ECO.tempo.pista); ev.push({ t: 'pista', marca: a.marca }); break; }
     case 'perguntar': {
-      const o = m && objeto(e, m.item); if (!m || !o || m.perguntou || m.modo !== 'normal' || vi!.tipo === 'compra' || m.carimbo) break; if (a.marca !== 'etiqueta' && !o.marcas.includes(a.marca)) break;
+      const o = m && objeto(e, m.item); if (!m || !o || m.perguntou || m.modo !== 'normal' || vi!.tipo === 'compra' || m.carimbo || !R) break; if (a.marca !== 'etiqueta' && !o.marcas.includes(a.marca)) break;
       if (!alvoCerto(vi!, o)) break;
-      const k = a.marca, q = R!.pergunta; const r = (k === 'gravacao' && o.tipo === 'alianca' && o.v.def ? q.gravacao_nova : undefined) ?? (o.v.letra ? q[k + '_' + o.v.letra] : undefined) ?? (o.v.def ? q[k + '_def'] : undefined) ?? q[k]; if (!r) break;
-      m.perguntou = true; e.perguntas++; tempo(ECO.tempo.pergunta); fala(vi!.pessoa, verso(r)); ev.push({ t: 'reacao', tipo: vi!.verdade === false ? 'aperta' : 'pensa' }); break;
+      const k = a.marca, q = R!.pergunta; if (k === 'etiqueta' && m.trazido) break; const r = (k === 'gravacao' && o.tipo === 'alianca' && o.v.def ? q.gravacao_nova : undefined) ?? (o.v.letra ? q[k + '_' + o.v.letra] : undefined) ?? (o.v.def ? q[k + '_def'] : undefined) ?? q[k]; if (!r) break;
+      m.perguntou = true; e.perguntas++; tempo(ECO.tempo.pergunta); m.ouviu[m.frente] = true; fala(quem, verso(r)); ev.push({ t: 'reacao', tipo: dizVerdade(m) === false ? 'aperta' : 'pensa' }); break;
+    }
+    case 'ouvir': {
+      if (!m || vi!.tipo !== 'disputa' || m.modo !== 'normal' || m.carimbo || m.frente === a.quem) break; m.frente = a.quem; m.perguntou = m.ouviu[a.quem]; m.erros = 0;
+      ev.push({ t: 'troca', pessoa: naFrente(m) }); fala(naFrente(m), roteiro(m)!.entra); break;
+    }
+    case 'iluminar': {
+      if (!m || !escuro(e) || m.luz) break; m.luz = true; tempo(ECO.tempo.luz); const finge = !!vi!.finge && vi!.finge !== vi!.pessoa; ev.push({ t: 'rosto', pessoa: quem, finge }); if (vi!.tipo !== 'cena') fala(quem, R?.luz); if (finge) ev.push({ t: 'reacao', tipo: 'recua' }); break;
     }
     case 'propor': {
       const p = m?.pech; if (!m || !p || p.fechou != null || m.carimbo) break; const P = ECO.pechincha, x = Math.round(a.preco); tempo(ECO.tempo.rodada); p.rodadas++;
@@ -178,83 +239,178 @@ export function agir(e: Estado, a: Acao): Evento[] {
     }
     case 'carimbar': if (m && !m.carimbo && vi!.tipo !== 'cena' && (a.qual === 'nao' || podeSim(e))) {
       // Íris sobe a oferta uma vez: o "não" vem antes de valer.
-      if (a.qual === 'nao' && vi!.tipo === 'oferta' && m.modo === 'normal' && !m.subiu) { m.subiu = true; const o = e.estante.find(x => x.tipo === vi!.alvo)!; m.oferta = precoIris(o, true); fala(vi!.pessoa, R!.sobe, { P: Extenso(m.oferta) }); ev.push({ t: 'oferta', preco: m.oferta }, { t: 'reacao', tipo: 'pensa' }); break; }
+      if (a.qual === 'nao' && (vi!.tipo === 'oferta' || vi!.tipo === 'vende') && m.modo === 'normal' && !m.subiu) { m.subiu = true; m.oferta = vi!.tipo === 'vende' ? ECO.vende[vi!.id][1] : precoIris(vi!, e.estante.find(x => x.tipo === vi!.alvo)!, true); fala(vi!.pessoa, R!.sobe, { P: Extenso(m.oferta) }); ev.push({ t: 'oferta', preco: m.oferta }, { t: 'reacao', tipo: 'pensa' }); break; }
       m.carimbo = a.qual;
     } break;
     case 'desfazer': if (m) m.carimbo = null; break;
     case 'seguir': if (m && vi!.tipo === 'cena') { ev.push({ t: 'sai', pessoa: vi!.pessoa, feliz: true }); proximo(); } break;
     case 'confirmar': {
-      if (!m || !m.carimbo || !vi || !R) break; const sim = m.carimbo === 'sim', o = objeto(e, m.item), f = e.fatos; let feliz = sim;
-      if (m.modo === 'cobra') {
-        const d = [...e.destinos].reverse().find(x => x.tipo === vi.alvo)!; const perdido = d?.como === 'perdido', C = ECO.donoCobra; const mente = vi.verdade === false;
-        if (sim) { fala(vi.pessoa, perdido ? R.perdeu : R.vendi); if (!mente) { conf(perdido ? C.perdeu : C.vendi); if (vi.id !== 'teodoro3') din(-Math.min(e.caixa, OBJETOS[vi.alvo!].valor * C.indeniza * (perdido ? .5 : 1)), 'Indenização: ' + OBJETOS[vi.alvo!].nome); } }
-        else { fala(vi.pessoa, R.mentira); if (!mente) { conf(C.mentira); susp(C.suspeitaMentira); } }
-        feliz = false; if (vi.id === 'celina3') f.celina = 'vendido'; if (vi.id === 'bento2') f.radioCobrado = true;
-      } else if (m.modo === 'sem') { feliz = false; }
-      else switch (vi.tipo) {
-        case 'reclama':
-          if (sim && o) {
-            fala(vi.pessoa, verso(R.sim));
-            if (vi.verdade) { some(o, 'devolvido', vi.pessoa); din(ECO.gratFixa + ECO.gratPct * valor(o), 'Gratificação: ' + OBJETOS[o.tipo].nome); conf(ECO.donoAtendido); if (vi.id === 'dalva1') f.dalva = 'sim'; if (vi.id === 'ademar2') f.relogio = 'certo'; if (vi.id === 'celina3') f.celina = 'devolvido'; }
-            else { some(o, 'golpe', vi.pessoa); if (vi.id === 'teodoro1') { f.malaVolta = o.tipo === 'mala'; conf(-4); } if (vi.id === 'ademar2' && o.tipo === 'relogio') f.relogio = 'golpe'; if (vi.id === 'teodoro3' && o.tipo === 'alianca') f.aliancaGolpe = true; }
-          } else { fala(vi.pessoa, verso(R.nao)); feliz = false; if (vi.verdade) { conf(ECO.donoRecusado); if (vi.id === 'dalva1') f.dalva = 'nao'; if (vi.id === 'ademar2') f.relogio = 'injusto'; } else { conf(ECO.golpistaRecusado); if (vi.id === 'ademar2') f.relogio = 'mentiroso'; } }
-          break;
-        case 'oferta':
-          if (sim && o) { fala(vi.pessoa, R.sim as string); const cedo = !vencido(e, o); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.oferta); din(m.oferta, 'Íris levou ' + oObj(o.tipo)); if (cedo) susp(Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * valor(o))); } else fala(vi.pessoa, R.nao as string);
-          if (R.depois && e.estante.some(x => x.tipo === 'broche')) fala(vi.pessoa, R.depois); break;
-        case 'guarda': if (sim && o) { o.prometido = vi.pessoa; conf(ECO.guardar.sim); f.prometi = true; fala(vi.pessoa, R.sim as string); ev.push({ t: 'item', uid: o.uid, para: 'estante' }); } else { conf(ECO.guardar.nao); fala(vi.pessoa, R.nao as string); feliz = false; } break;
-        case 'pedido': if (sim && o) { some(o, 'dado', vi.pessoa); conf(ECO.daGuardaChuva); f.otacilio = 'deu'; fala(vi.pessoa, R.sim as string); } else { fala(vi.pessoa, R.nao as string); f.otacilio = 'nao'; } break;
-        case 'compra':
-          if (sim && o && m.pech?.fechou != null) {
-            const cedo = !vencido(e, o), k = marcasDe(o).find(x => x.efeito === 'defeito'); some(o, cedo ? 'cedo' : 'legal', vi.pessoa, m.pech.fechou); din(m.pech.fechou, PESSOAS[vi.pessoa].nome + ' levou ' + oObj(o.tipo)); if (cedo) susp(Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * valor(o)));
-            if (f.semPechincha) { conf(1); f.semPechincha = false; } else fala(vi.pessoa, R.sim as string);
-            if (k) { if (m.pech.mostradas.includes(k.ponto)) f.honesto = true; else { f.escondeu = true; } }
-          } else { fala(vi.pessoa, R.nao as string); feliz = false; } break;
-      }
-      if (m.item && e.estante.some(x => x.uid === m.item) && vi.tipo !== 'guarda') ev.push({ t: 'item', uid: m.item, para: 'estante' });
-      ev.push({ t: 'sai', pessoa: vi.pessoa, feliz }); proximo(); break;
+      if (!m || !m.carimbo || !vi || (!R && vi.tipo !== 'audiencia')) break; const sim = m.carimbo === 'sim', o = objeto(e, m.item), ato = `${m.modo === 'cobra' ? 'cobra' : vi.tipo}:${m.carimbo}`; let feliz = sim;
+      const alvo = o?.tipo ?? vi.alvo ?? '', ideal = m.pech?.fechou != null && sim ? Math.max(0, Math.round(m.pech.limite - m.pech.fechou)) : 0;
+      const negouDono = !sim && m.modo === 'normal' && vi.tipo === 'reclama' && !!vi.verdade && !!OBJETOS[vi.alvo!].valor && vi.id !== 'vicente7' ? Math.round(ECO.gratFixa + ECO.gratPct * OBJETOS[vi.alvo!].valor) : 0;
+      regista(ato, quem, alvo, () => { feliz = decide(sim, o); }, e.noite, ideal + negouDono);
+      if (m.item && e.estante.some(x => x.uid === m.item) && vi.tipo !== 'guarda' && vi.tipo !== 'vende') ev.push({ t: 'item', uid: m.item, para: 'estante' });
+      ev.push({ t: 'sai', pessoa: quem, feliz }); proximo(); break;
     }
     // ----- fim da noite
     case 'trem': if (e.fase === 'fechamento' && TRENS[e.noite + 1]?.some(t => t.id === a.id)) e.trem[e.noite + 1] = a.id; break;
     case 'dormir': {
-      if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1])) break;
-      if (e.noite === ECO.noites && !e.fatos.fiscal) {
-        e.fatos.fiscal = true;
-        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { e.fatos.flagra = true; fala('anselmo', FISCAL.flagra); din(-Math.min(e.caixa, ECO.multa(e.suspeita)), 'Multa do fiscal'); conf(ECO.multaConf); if (e.confianca <= 0) { perde('confianca'); break; } }
+      if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1])) break; const f = e.fatos, ultima = e.noite === ECO.noites, divida = e.noite === ECO.noiteDivida;
+      if (divida && !f.fiscal) {
+        f.fiscal = true;
+        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); regista('flagra', 'anselmo', '', () => { din(-Math.min(e.caixa, ECO.multa(e.suspeita)), 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
         else fala('anselmo', FISCAL.limpo);
       }
+      if (e.noite === 5 || e.noite === 6) recolheLista();
+      if (passouDoLimite()) break;
+      if (ultima) { const s = sentenca(e); if (s < ECO.sentenca.passa) { perde('audiencia'); break; } f.sentenca = s >= ECO.sentenca.louvor ? 'louvor' : s >= ECO.sentenca.bem ? 'aprova' : 'raspa'; }
       const t = taxa(e);
-      if (e.caixa >= t) { din(-ECO.taxa(e.noite), 'Taxa da noite'); if (e.fiado) din(-e.fiado, 'Fiado de ontem'); if (e.noite === ECO.noites) { din(-ECO.parcela, 'Dívida do tio'); fala('anselmo', FISCAL.paga); } e.fiado = 0; }
-      else if (e.noite === ECO.noites || +e.fiou >= ECO.fiados) { if (e.noite === ECO.noites) fala('anselmo', FISCAL.falta); perde(e.noite === ECO.noites ? 'parcela' : 'taxa', t - e.caixa); break; }
-      else { const x = t - e.caixa; e.fiou = +e.fiou + 1; din(-e.caixa, 'Parte da taxa'); e.fiado = Math.round(x * ECO.fiado); fala('anselmo', e.fiou > 1 ? FISCAL.fiado2 : FISCAL.fiado); }
+      if (e.caixa >= t) {
+        if (taxaBase(e)) din(-taxaBase(e), 'Taxa da noite'); if (e.fiado) din(-e.fiado, 'Fiado de ontem'); e.fiado = 0;
+        if (divida) { din(-ECO.parcela, 'Dívida do tio'); fala('anselmo', FISCAL.paga); e.fiou = 0; } if (ultima) { if (f.deve) fala('anselmo', FISCAL.devo); din(-caucao(e), 'Caução da concessão'); fala('anselmo', FISCAL[f.sentenca as 'louvor' | 'aprova' | 'raspa']); }
+      }
+      else if (!podePendurar(e)) { if (divida || ultima) fala('anselmo', FISCAL.falta); perde(divida ? 'parcela' : ultima ? 'caucao' : 'taxa', t - e.caixa); break; }
+      else { const x = t - e.caixa, k = juros(e); e.fiou++; if (e.caixa) din(-e.caixa, 'Parte da taxa'); e.fiado = Math.round(x * k); fala('anselmo', e.noite > ECO.noiteDivida ? FISCAL.fiado4 : e.fiou > 1 ? FISCAL.fiado2 : k === 1 ? FISCAL.fiado0 : FISCAL.fiado); }
+      if (ultima) { e.fase = 'fim'; e.cartas = []; ev.push({ t: 'fase', fase: 'fim' }); break; }
       amanhece(); break;
     }
-    case 'levantar': if (e.fase === 'carta') { if (e.noite > ECO.noites) { e.fase = 'fim'; } else e.fase = 'carrinho'; ev.push({ t: 'fase', fase: e.fase }); } break;
+    case 'levantar': if (e.fase === 'carta') { e.fase = 'carrinho'; ev.push({ t: 'fase', fase: e.fase }); } break;
   }
   return ev;
 
-  function amanhece() {
-    const f = e.fatos, n = e.noite; e.cartas = [];
-    const vendido = (t: string) => e.destinos.find(d => d.tipo === t && d.como === 'cedo');
-    if (n === 1) {
-      e.cartas.push(['Tio Vicente', TIO.noite2]); if (f.malaVolta) carta('mala_teodoro'); carta(vendido('radio') ? 'radio_vendido' : 'radio_guardado'); carta(f.dalva === 'nao' ? 'dalva_nao' : 'dalva_sim');
-    } else {
-      if (n === 2) { e.cartas.push(['Tio Vicente', TIO.noite3]); if (f.prometi) carta('celina_espera'); if (f.relogio === 'golpe') { carta('relogio_golpe'); conf(ECO.entregaErrada.conf); din(-Math.min(e.caixa, OBJETOS.relogio.valor * ECO.entregaErrada.pct), 'Conta: relógio entregue errado'); } else if (f.relogio === 'injusto') { carta('relogio_injusto'); susp(6); } else if (f.relogio) carta('relogio_' + f.relogio); if (f.otacilio) carta('otacilio_' + f.otacilio); }
-      if (n === 3) { if (f.celina === 'devolvido') carta('celina_devolvido'); else if (vendido('broche')) carta('celina_vendido'); else if (e.estante.some(o => o.tipo === 'broche')) carta(f.celinaTarde ? 'celina_tarde' : f.celinaVem ? 'celina_tarde' : 'celina_naoveio'); if (f.escondeu) { carta('escondeu'); conf(ECO.pechincha.escondeu); } if (f.honesto) carta('honesto'); }
-      // o que foi vendido antes do prazo volta em carta
-      for (const d of e.destinos) if (d.como === 'cedo' && d.noite === n && !(d.tipo === 'broche') && !(d.tipo === 'radio' && f.radioCobrado)) { const dono = d.tipo !== 'guardachuva' && d.tipo !== 'radio' || f.bentoVem; if (dono) { carta('dono_' + d.tipo); conf(-6); const q = n < ECO.noites ? Math.round(Math.min(e.caixa, OBJETOS[d.tipo].valor * ECO.vendaCedo.dono)) : 0; if (q) { din(-q, 'O dono cobrou: ' + OBJETOS[d.tipo].nome); const c = e.cartas.pop(); if (c) e.cartas.push([c[0], `${c[1]} (Saíram ${q} da gaveta, para o dono.)`]); } } }
+  /** O carimbo valeu: o que acontece com cada um. Devolve se a pessoa sai contente. */
+  function decide(sim: boolean, o: Objeto | null): boolean {
+    const f = e.fatos, v = vi!, me = m!; const cedoSusp = (x: Objeto) => susp(Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * valor(x)));
+    if (v.tipo === 'audiencia') {
+      if (me.modo === 'sem') return false; const caso = sim ? (v.verdade ? 'admite' : 'assume') : v.verdade ? 'mente' : 'desmente', J = ECO.juri[caso]; f.honra = (f.honra ?? 0) + J.honra; f['juri_' + caso] = (f['juri_' + caso] ?? 0) + 1;
+      fala('anselmo', JULGA[caso][+v.id.slice(3) - 1]); ev.push({ t: 'juri', caso }); conf(J.conf); susp(J.susp); return caso !== 'mente';
     }
-    if (!e.cartas.length) carta('silencio');
-    susp(ECO.suspeitaPorNoite); e.noite++; e.minutos = 0; e.vez = 0;
-    if (e.confianca <= 0 && e.noite <= ECO.noites) { perde('confianca'); return; }
-    if (e.noite <= ECO.noites) { e.carrinho = carrinhoDaNoite(e); e.fila = filaDaNoite(e); } else e.carrinho = [];
-    e.fase = 'carta'; ev.push({ t: 'fase', fase: 'carta' });
+    const r = R!;
+    if (me.modo === 'cobra') {
+      const d = [...e.destinos].reverse().find(x => x.tipo === v.alvo)!, perdido = d?.como === 'perdido', C = ECO.donoCobra, mente = v.verdade === false, dei = d?.como === 'dado';
+      if (sim) { fala(quem, perdido ? r.perdeu : r.vendi); if (!mente && v.id !== 'vicente7') { conf(perdido || dei ? C.perdeu : v.id === 'anselmo5' ? -4 : C.vendi); if (v.id === 'anselmo5') susp(perdido ? 6 : 18); else if (v.id !== 'teodoro3') din(-Math.min(e.caixa, OBJETOS[v.alvo!].valor * C.indeniza * (perdido ? .5 : 1)), 'Indenização: ' + OBJETOS[v.alvo!].nome); } }
+      else { fala(quem, r.mentira); if (!mente) { conf(C.mentira); susp(C.suspeitaMentira); f.mentiuSobre ??= v.alvo; } }
+      if (v.id === 'celina3') f.celina = 'vendido'; if (v.id === 'bento2') f.radioCobrado = true; if (v.id === 'vicente7') f.final = perdido || d?.como === 'golpe' ? 'fica' : 'mercado'; if (v.id === 'anselmo5' && perdido) f.pasta = 'perdida'; return false;
+    }
+    if (me.modo === 'sem') return false;
+    switch (v.tipo) {
+      case 'reclama': {
+        if (v.id === 'vicente7') { fala(quem, verso(sim ? r.sim : r.nao)); f.final = sim ? 'fica' : 'viaja'; if (sim && o) some(o, 'devolvido', 'vicente'); return true; }
+        if (sim && o) {
+          fala(quem, verso(r.sim));
+          if (v.verdade) {
+            some(o, 'devolvido', v.pessoa); if (valor(o)) din(ECO.gratFixa + ECO.gratPct * valor(o), 'Gratificação: ' + OBJETOS[o.tipo].nome); conf(ECO.donoAtendido);
+            if (v.id === 'dalva1') f.dalva = 'sim'; if (v.id === 'ademar2') f.relogio = 'certo'; if (v.id === 'celina3' || v.id === 'celina4') f.celina = 'devolvido'; if (v.id === 'dalva4') f.boneca = 'sim'; if (v.id === 'nico5') { f.nico = 'certo'; conf(3); } if (e.noite === 6) f.voz = 'sim';
+            if (v.id === 'anselmo5') { f.pasta = 'devolveu'; f.deve = !!f.viuRecibo; susp(-20); }
+          } else {
+            some(o, 'golpe', v.pessoa);
+            if (v.id === 'teodoro1') { f.malaVolta = o.tipo === 'mala'; conf(-4); } if (v.id === 'ademar2' && o.tipo === 'relogio') f.relogio = 'golpe'; if (v.id === 'teodoro3' && o.tipo === 'alianca') f.aliancaGolpe = true; if (v.id === 'nico5') f.nico = 'errado'; if (e.noite === 6) f.voz = 'golpe';
+          }
+          return true;
+        }
+        fala(quem, verso(r.nao));
+        if (v.verdade) {
+          if (v.id === 'anselmo5') { f.pasta = 'guardou'; susp(10); return false; }
+          conf(ECO.donoRecusado); f.recusouDono ??= v.alvo; f.recusouQuem ??= v.pessoa; if (v.id === 'dalva1') f.dalva = 'nao'; if (v.id === 'ademar2') f.relogio = 'injusto'; if (v.id === 'dalva4') f.boneca = 'nao'; if (v.id === 'nico5') f.nico = 'injusto'; if (e.noite === 6) f.voz = 'nao';
+        } else { conf(ECO.golpistaRecusado); if (v.id === 'ademar2') f.relogio = 'mentiroso'; if (v.id === 'nico5') f.nico = 'mentira'; }
+        return false;
+      }
+      case 'disputa': {
+        const outro = ROTEIROS[v.id + (me.frente ? '' : 'b')], outroQuem = me.frente ? v.pessoa : v.rival!, certo = !!dizVerdade(me);
+        if (sim && o) {
+          fala(quem, verso(r.sim)); fala(outroQuem, (outro.perde as { v: string; m: string })[certo ? 'm' : 'v']); f.violino = certo ? 'certo' : 'errado';
+          if (certo) { some(o, 'devolvido', quem); din(ECO.gratFixa + ECO.gratPct * valor(o), 'Gratificação: violino'); conf(ECO.donoAtendido + 1); } else { some(o, 'golpe', quem); conf(-3); }
+          return true;
+        }
+        fala(quem, verso(r.nao)); f.violino = 'nenhum'; f.recusouDono ??= 'violino'; f.recusouQuem ??= v.verdade ? v.pessoa : v.rival; conf(ECO.donoRecusado); return false;
+      }
+      case 'oferta':
+        if (sim && o) {
+          fala(quem, r.sim as string); const cedo = !vencido(e, o); if (o.tipo === 'pasta') f.pasta = 'vendeu'; some(o, cedo ? 'cedo' : 'legal', v.pessoa, me.oferta); din(me.oferta, 'Íris levou ' + oObj(o.tipo)); if (o.tipo === 'mala') susp(20); else if (cedo) cedoSusp(o);
+        } else fala(quem, r.nao as string);
+        if (r.depois && e.estante.some(x => x.tipo === 'broche')) fala(quem, r.depois); return sim;
+      case 'guarda': if (sim && o) { o.prometido = v.pessoa; conf(ECO.guardar.sim); f.prometi = true; fala(quem, r.sim as string); ev.push({ t: 'item', uid: o.uid, para: 'estante' }); return true; } conf(ECO.guardar.nao); fala(quem, r.nao as string); return false;
+      case 'pedido':
+        if (sim && o) { const cedo = !vencido(e, o) && o.tipo !== 'guardachuva'; some(o, 'dado', v.pessoa); conf(ECO.daGuardaChuva); if (cedo) susp(4); f[v.id === 'otacilio2' ? 'otacilio' : v.id] = 'deu'; fala(quem, r.sim as string); }
+        else { fala(quem, r.nao as string); f[v.id === 'otacilio2' ? 'otacilio' : v.id] = 'nao'; } return sim;
+      case 'compra':
+        if (sim && o && me.pech?.fechou != null) {
+          const cedo = !vencido(e, o), k = marcasDe(o).find(x => x.efeito === 'defeito'); some(o, cedo ? 'cedo' : 'legal', v.pessoa, me.pech.fechou); din(me.pech.fechou, PESSOAS[v.pessoa].nome + ' levou ' + oObj(o.tipo)); if (cedo) cedoSusp(o);
+          if (f.semPechincha) { conf(1); f.semPechincha = false; } else fala(quem, r.sim as string);
+          if (k) { if (me.pech.mostradas.includes(k.ponto)) f.honesto = true; else { f.escondeu = true; f.escondeuAlgum = o.marcas.includes(k.ponto) ? o.tipo : f.escondeuAlgum; e.destinos.at(-1)!.escondido = true; } }
+          return true;
+        }
+        fala(quem, r.nao as string); return false;
+      case 'vende':
+        if (sim && me.trazido) { const t = me.trazido; t.comprado = me.oferta; t.lugar = vagaPara(e, t); e.estante.push(t); me.trazido = null; me.item = null; din(-me.oferta, 'Comprado: ' + OBJETOS[t.tipo].nome); fala(quem, r.sim as string); ev.push({ t: 'item', uid: t.uid, para: 'estante' }); return true; }
+        fala(quem, r.nao as string); ev.push({ t: 'item', uid: me.trazido!.uid, para: 'pessoa' }); me.trazido = null; me.item = null; if (!v.verdade) conf(1); return false;
+      case 'taxa':
+        fala(quem, verso(sim ? r.sim : r.nao)); if (sim) { din(-me.oferta, v.verdade ? 'Taxa adiantada' : 'Taxa paga no escuro'); if (v.verdade) f.taxaPaga = true; else f.taxaGolpe = true; } else if (!v.verdade) conf(1); return sim;
+      case 'repara': {
+        const d = [...e.destinos].reverse().find(x => x.tipo === v.alvo && (v.id === 'zulmira6' ? x.como === 'cedo' : x.escondido)); const Z = v.id === 'zulmira6';
+        fala(quem, r[sim ? 'sim' : 'nao'] as string); if (sim) { din(-me.oferta, Z ? 'Recomprado: ' + OBJETOS[v.alvo!].nome : 'Dinheiro devolvido'); if (d) d.reparado = true; conf(Z ? ECO.redime.conf : ECO.defeito.conf); if (Z) { susp(ECO.redime.susp); f.redimiu = 'sim'; } else f.defeitoPago = true; } else { if (Z) f.redimiu = 'nao'; else conf(ECO.defeito.naoConf); } return sim;
+      }
+    }
+    return sim;
+  }
+  /** 5ª e 6ª noites: o fiscal leva o que está na lista. Quem achou a prova com a lupa ganha; quem não viu, paga. */
+  function recolheLista() {
+    const n = e.noite as 5 | 6;
+    for (const o of e.estante.filter(x => naLista(e, x))) {
+      const viu = o.marcas.includes(OBJETOS[o.tipo].prova!); regista(viu ? 'lista:viu' : 'lista:cego', 'anselmo', o.tipo, () => {
+        fala('anselmo', FISCAL[`lista${viu ? 'Viu' : 'Cego'}${n}`]); some(o, 'recolhido', 'anselmo'); if (viu) { din((o.comprado ?? 0) + ECO.lista.premio, 'Recompensa: ' + OBJETOS[o.tipo].nome); conf(ECO.lista.viuConf); susp(ECO.lista.viuSusp); } else susp(ECO.lista.cegoSusp);
+      });
+    }
+  }
+  function amanhece() {
+    const f = e.fatos, n = e.noite; e.cartas = []; const tio = [, , TIO.noite2, TIO.noite3, TIO.noite4, TIO.noite5, TIO.noite6, TIO.noite7][n + 1]; if (tio) e.cartas.push(['Tio Vicente', tio]);
+    const vendido = (t: string) => e.destinos.find(d => d.tipo === t && d.como === 'cedo');
+    if (n === 1) { if (f.malaVolta) carta('mala_teodoro'); carta(vendido('radio') ? 'radio_vendido' : 'radio_guardado'); carta(f.dalva === 'nao' ? 'dalva_nao' : 'dalva_sim'); }
+    if (n === 2) {
+      if (f.prometi) carta('celina_espera');
+      if (f.relogio === 'golpe') { carta('relogio_golpe'); regista('carta:golpe', 'ademar', 'relogio', () => { conf(ECO.entregaErrada.conf); din(-Math.min(e.caixa, OBJETOS.relogio.valor * ECO.entregaErrada.pct), 'Conta: relógio entregue errado'); }); }
+      else if (f.relogio === 'injusto') { carta('relogio_injusto'); regista('carta:injusto', 'ademar', 'relogio', () => susp(6)); } else if (f.relogio) carta('relogio_' + f.relogio);
+      if (f.otacilio) carta('otacilio_' + f.otacilio);
+    }
+    if (n === 3) { if (f.celina === 'devolvido') carta('celina_devolvido'); else if (vendido('broche')) carta('celina_vendido'); else if (e.estante.some(o => o.tipo === 'broche')) carta(f.celinaTarde ? 'celina_tarde' : f.celinaVem ? 'celina_tarde' : 'celina_naoveio'); }
+    if (n === 4) {
+      if (f.celina === 'devolvido') carta('celina_devolvido');
+      if (f.violino === 'certo') carta('violino_' + f.violinoDe); else if (f.violino === 'errado') { carta('violino_sem' + f.violinoDe); regista('carta:golpe', f.violinoDe === 'ruth' ? 'caetano' : 'ruth', 'violino', () => conf(ECO.entregaErrada.conf + 2)); } else if (f.violino) carta('violino_nenhum');
+      if (f.boneca) carta('boneca_' + f.boneca); if (f.otacilio4 === 'deu') carta('cao_dado'); if (f.celeste4 === 'nao') carta('casaco_nao');
+    }
+    if (n === 5) {
+      if (f.celeste4 === 'deu') carta('casaco_dado'); if (f.nico) { carta('nico_' + f.nico); if (f.nico === 'errado') regista('carta:golpe', 'nico', 'cachorro', () => conf(-4)); }
+      if (f.pasta) carta('pasta_' + f.pasta);
+    }
+    if (n === 6) {
+      const x = e.trem[6] === 'baile' ? 'colar' : 'oculos'; if (f.voz) carta(`${x}_${f.voz}`); if (f.voz === 'golpe') regista('carta:golpe', x === 'colar' ? 'iris' : 'teodoro', x, () => { conf(ECO.entregaErrada.conf - 2); din(-Math.min(e.caixa, OBJETOS[x].valor * ECO.entregaErrada.pct), 'Conta: entregue errado'); });
+      if (f.taxaGolpe) carta('taxa_golpe'); if (f.redimiu) carta(f.redimiu === 'sim' ? 'redimiu' : 'naoredimiu');
+    }
+    if (n >= 3 && f.escondeu) { carta('escondeu'); regista('carta:escondeu', '', f.escondeuAlgum ?? '', () => conf(ECO.pechincha.escondeu)); f.escondeu = false; } if (n >= 3 && f.honesto) carta('honesto');
+    if (n >= 5 && f.vendeuDaLista && !e.ditas['c:lista_vendido']) { carta('lista_vendido'); regista('carta:lista', 'anselmo', '', () => { susp(ECO.lista.vendidoSusp); conf(ECO.lista.vendidoConf); }); }
+    // o que foi vendido antes do prazo volta em carta, e o dono cobra
+    if (n >= 2) for (const d of e.destinos) if (d.como === 'cedo' && d.noite === n && !['broche', 'pasta', 'mala'].includes(d.tipo) && !(d.tipo === 'radio' && f.radioCobrado)) {
+      if (['guardachuva', 'radio'].includes(d.tipo) && !f.bentoVem) continue; carta('dono_' + d.tipo);
+      regista('carta:dono', d.para, d.tipo, () => { conf(ECO.vendaCedo.conf); const q = n !== ECO.noiteDivida ? Math.round(Math.min(e.caixa, OBJETOS[d.tipo].valor * ECO.vendaCedo.dono)) : 0; if (q) { din(-q, 'O dono cobrou: ' + OBJETOS[d.tipo].nome); const c = e.cartas.pop(); if (c) e.cartas.push([c[0], `${c[1]} (Saíram ${q} da gaveta, para o dono.)`]); } });
+    }
+    if (n === 4) carta('lista');
+    if (e.cartas.length < 2) carta('silencio');
+    susp(e.noite >= ECO.noiteDivida ? ECO.suspeitaDepois : ECO.suspeitaPorNoite); e.noite++; e.minutos = 0; e.vez = 0;
+    if (e.confianca <= 0) { perde('confianca'); return; } if (passouDoLimite(true)) return;
+    e.carrinho = carrinhoDaNoite(e); e.fila = filaDaNoite(e); e.fase = 'carta'; ev.push({ t: 'fase', fase: 'carta' });
   }
 }
-/** Ganchos do fechamento: o prazo que vence, quem prometeu voltar e os trens. */
+/** Ganchos do fechamento: o prazo que vence, quem vem amanhã e os trens. */
 export function ganchos(e: Estado) {
-  const vence = e.estante.filter(o => o.prazo === e.noite + 1).sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor)[0] ?? e.estante.filter(o => o.prazo !== null && o.prazo >= e.noite).sort((a, b) => a.prazo! - b.prazo!)[0] ?? null;
-  const volta = e.noite === 1 ? 'otacilio' : e.noite === 2 ? (e.fila.some(v => v.id === 'celina2') ? 'celina' : 'otacilio') : null;
+  const p = e.estante.filter(o => o.prazo !== null && o.prazo > 0 && o.prazo >= e.noite);
+  const vence = p.filter(o => o.prazo === e.noite + 1).sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor)[0] ?? p.sort((a, b) => a.prazo! - b.prazo!)[0] ?? null;
+  const broche = e.estante.some(o => o.tipo === 'broche'), f = e.fatos;
+  const volta = ([null,
+    { quem: 'otacilio', texto: 'Otacílio. Todo dia ele pergunta pelo mesmo guarda-chuva.' },
+    broche ? { quem: 'celina', texto: f.prometi ? 'Celina, com a mãe e o recibo. No último trem.' : 'Celina. Mesmo sem você ter prometido nada.' } : { quem: 'caetano', texto: 'Caetano, que compra coisa vencida.' },
+    broche && (!f.celinaVem || f.celinaTarde) ? { quem: 'celina', texto: 'Celina, se o trem parar desta vez.' } : { quem: 'dalva', texto: 'Dalva. Alguém do hospital perdeu uma coisa.' },
+    { quem: 'nico', texto: 'Nico, do café. Anda gritando um nome na linha.' }, { quem: 'zulmira', texto: 'Zulmira separou a lanterna. Vem temporal.' }, { quem: 'anselmo', texto: 'Anselmo Prata, com três perguntas para você.' }] as ({ quem: string; texto: string } | null)[])[e.noite] ?? null;
   return { vence, volta, trens: TRENS[e.noite + 1] ?? [] };
 }
 export { encaixar, ZULMIRA };
+export { lista, naLista } from './noites.ts';
