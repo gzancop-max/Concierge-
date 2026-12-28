@@ -55,7 +55,8 @@ export function plano(e: Estado): Plano | null {
 function primeiroSemGirar(e: Estado): Record<string, Lugar> | null {
   const [a, ...resto] = e.carrinho;
   if (e.noite !== 1 || !a || !resto.length) return null;
-  const fixos = naGrade(e), forma = OBJETOS[a.tipo].forma;
+  const fixos = naGrade(e),
+    forma = OBJETOS[a.tipo].forma;
   let r: Record<string, Lugar> | null = null;
   for (const lugar of lugares(fixos, a.uid, forma, [0])) {
     const s = encaixar([...fixos, { uid: a.uid, forma, lugar }], novos(resto));

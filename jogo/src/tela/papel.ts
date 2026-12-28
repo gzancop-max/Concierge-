@@ -205,6 +205,9 @@ export class Papel {
   dispor(d: Disp) {
     this.d = d;
     raiz.className = d.modo;
+    // num telefone baixo a disposição segura o tamanho do texto
+    document.documentElement.style.setProperty('--t', String(d.t));
+    document.body.classList.toggle('grande', d.t > 1.2);
     const px = d.modo === 'mesa' ? 21 * d.u : 16;
     document.documentElement.style.fontSize = `calc(${px.toFixed(1)}px * var(--t))`;
     document.body.style.fontSize = '1rem';
@@ -254,7 +257,7 @@ export class Papel {
       f = Math.max(0, dev - v.caixa),
       lim = ECO.limite[e.noite] ?? 999;
     const fechou = e.fase === 'carta' || e.fase === 'fim',
-      curto = this.d.modo === 'retrato' || this.ops.texto > 1.2;
+      curto = this.d.modo === 'retrato' || this.d.t > 1.2;
     const texto = (k: string, a: string, b: string) => {
       const x = I[k].children;
       if (x[0].textContent !== a) x[0].textContent = a;
@@ -272,7 +275,7 @@ export class Papel {
     );
     I.falta.classList.toggle('ok', !f);
     const c = contaGrande(e);
-    I.divida.hidden = extra(e) > 0 || fechou || (this.d.modo === 'retrato' && this.ops.texto <= 1.2);
+    I.divida.hidden = extra(e) > 0 || fechou || (this.d.modo === 'retrato' && this.d.t <= 1.2);
     texto('divida', curto ? `${c.nome.split(' ')[0]}, ${c.noite}ª noite` : `${c.nome.split(' ')[0]} na ${c.noite}ª noite`, String(c.valor));
     I.conf.style.setProperty('--v', v.conf + '%');
     I.susp.style.setProperty('--v', v.susp + '%');
@@ -294,7 +297,11 @@ export class Papel {
     const v = this.visto,
       dev = taxa(e),
       f = Math.max(0, dev - v.caixa),
-      lim = ECO.limite[e.noite] ?? 999;
+      lim = ECO.limite[e.noite] ?? 999,
+      divida =
+        e.noite <= ECO.noiteDivida
+          ? `Seu tio deixou uma dívida de ${ECO.parcela}, cobrada no fim da ${ECO.noiteDivida}ª noite.`
+          : `Para ficar com o balcão, você paga uma caução na ${ECO.noites}ª noite. Hoje ela seria de ${caucao(e)}: confiança abaixa, suspeita aumenta.`;
     const frase: Record<string, string> = {
       rel:
         lim < 900
@@ -304,13 +311,12 @@ export class Papel {
       falta: f
         ? `A taxa desta noite é ${dev}: faltam ${f}, que entram com gratificações ou vendas.`
         : `A taxa desta noite é ${dev}, e a gaveta já cobre.`,
-      divida:
-        e.noite <= ECO.noiteDivida
-          ? `Seu tio deixou uma dívida de ${ECO.parcela}, cobrada no fim da ${ECO.noiteDivida}ª noite.`
-          : `Para ficar com o balcão, você paga uma caução na ${ECO.noites}ª noite. Hoje ela seria de ${caucao(e)}: confiança abaixa, suspeita aumenta.`,
+      divida,
       conf: `Confiança ${v.conf} de 100: cai quando alguém sai sem o que é seu; no zero, acabou.`,
       susp: `Suspeita ${v.susp} de 100: sobe quando você vende antes do prazo; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
     };
+    // no celular em pé a dívida não cabe na faixa: vai junto com a taxa
+    if (k === 'falta' && e.noite < ECO.noites && this.d.modo === 'retrato') frase.falta += ' ' + divida;
     const x = (this.expl = el('div', 'explica clica', `<p>${frase[k]}</p>`));
     x.dataset.k = k;
     x.setAttribute('role', 'status');
@@ -539,12 +545,13 @@ export class Papel {
   /** Os dois lados de uma oferta antes do prazo, perto dos carimbos. */
   conta(c: Conta | null, r?: Ret) {
     const x = this.conta_,
-      k = c ? JSON.stringify(c) : '';
+      k = c && r ? JSON.stringify([c, r, this.ops.texto]) : ''; // muda também quando a tela muda
     if (!c || !r) {
       x.hidden = true;
       return;
     }
-    if (x.dataset.k !== k) {
+    const nova = x.dataset.k !== k;
+    if (nova) {
       x.dataset.k = k;
       const lado = (l: Conta['sim'], cls: string) => `<div class="${cls}"><b>${l.rot}</b>${l.linhas.map(t => `<span>${t}</span>`).join('')}</div>`;
       x.innerHTML = (c.frase ? `<p><i></i>${c.frase}</p>` : '') + `<div class="lados">${lado(c.sim, 'sim')}${lado(c.nao, 'nao')}</div>`;
@@ -555,8 +562,16 @@ export class Papel {
       junto = !this.btPular.hidden && r.y < P.y + P.h && r.y + r.h > P.y; // divide a linha com "Pular dicas"
     x.style.setProperty('--linha', junto ? P.y + P.h - r.y + 'px' : '0px');
     x.style.setProperty('--frase', junto ? P.x - r.x - 6 + 'px' : '100%');
+    if (nova && this.d.modo === 'mesa') this.encolhe(x, () => x.offsetHeight > r.h);
     const sobe = r.y + r.h - x.offsetHeight;
     x.style.top = ((this.d.modo === 'retrato' && r.y > this.d.h * 0.8) || (this.d.modo === 'deitado' && r.y > this.d.h * 0.4) ? sobe : r.y) + 'px';
+  }
+
+  /** Diminui a letra só o bastante para caber (janela baixa ou texto maior no computador). */
+  private encolhe(x: HTMLElement, sobra: () => boolean) {
+    x.style.fontSize = '';
+    let f = parseFloat(getComputedStyle(x).fontSize);
+    while (f > 12 && sobra()) x.style.fontSize = --f + 'px';
   }
 
   // ================================================================ recortes, ações e preço
@@ -588,6 +603,11 @@ export class Papel {
         f.style.background = `#17383a url(${arte(it.img)}) ${(((p[0] * z - 0.5) / (z - 1)) * 100).toFixed(1)}% ${(((p[1] * z - 0.5) / (z - 1)) * 100).toFixed(1)}% / ${z * 100}%`;
       else f.style.background = `url(${arte('etiqueta')}) center / 86% no-repeat #17383a`;
     });
+    this.cadernoCabe();
+  }
+  private cadernoCabe() {
+    if (this.d.modo === 'mesa') this.encolhe(this.cad, () => this.cad.scrollWidth > this.cad.clientWidth + 1);
+    else this.cad.style.fontSize = '';
   }
   acoes(bs: { txt: string; fn: () => void; pulsa?: boolean }[]) {
     this.ac.innerHTML = '';
@@ -620,8 +640,10 @@ export class Papel {
       ma.dataset.f = 'preco+';
       botao('latao', p.preco <= p.oferta ? `Aceitar ${p.oferta}` : 'Pedir', p.preco <= p.oferta ? aceitar : propor, w).dataset.f = 'pedir';
     }
-    if (this.d.modo === 'mesa') this.cad.insertBefore(w, this.cad.firstChild);
-    else {
+    if (this.d.modo === 'mesa') {
+      this.cad.insertBefore(w, this.cad.firstChild);
+      this.cadernoCabe();
+    } else {
       poe(w, { x: this.d.preco.x, y: this.d.preco.y });
       if (this.d.modo === 'retrato') w.style.width = this.d.preco.w + 'px';
     }

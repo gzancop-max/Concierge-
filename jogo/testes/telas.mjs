@@ -4,35 +4,124 @@ import { writeFileSync } from 'fs';
 import { TAM, FOTOS, navegador, pagina, continua, ate, traz, confere, letras } from './comum.mjs';
 
 const [qual = 'todos', modo = 'normal', so = ''] = process.argv.slice(2);
-const grande = modo === 'grande', toque = (p, f) => p.evaluate(f);
+const grande = modo === 'grande',
+  toque = (p, f) => p.evaluate(f);
 const fala = p => p.evaluate(() => window.__jogo.scene.getScene('balcao').pular());
 const TELAS = {
   menu: [null],
   menu_continuar: [() => ate('ademar2')],
-  carta_inicio: [null, async p => { await p.click('.menu .placa'); await p.waitForTimeout(900); await fala(p); await p.waitForSelector('.cartas .placa'); }],
+  carta_inicio: [
+    null,
+    async p => {
+      await p.click('.menu .placa');
+      await p.waitForTimeout(900);
+      await fala(p);
+      await p.waitForSelector('.cartas .placa');
+    },
+  ],
   carrinho1: [() => ate('carrinho1'), continua],
   dalva: [() => ate('dalva1'), continua],
   dalva_item: [() => traz(ate('dalva1')), continua],
   dalva_marca: [() => traz(ate('dalva1'), true), continua],
-  cena: [() => ate('otacilio1'), async p => { await p.click('.menu .placa'); await p.waitForTimeout(2600); }],
+  cena: [
+    () => ate('otacilio1'),
+    async p => {
+      await p.click('.menu .placa');
+      await p.waitForTimeout(2600);
+    },
+  ],
   teodoro: [() => traz(ate('teodoro1'), true), continua],
   teodoro_resposta: [() => traz(ate('teodoro1'), true, true), continua],
   iris_oferta: [() => ate('iris1'), continua],
   iris_item: [() => traz(ate('iris1'), true), continua],
-  fechamento1: [() => ate('fechamento1'), async p => { await continua(p); await p.waitForSelector('.fecha'); }],
-  carta2: [() => ate('carta2'), async p => { await p.click('.menu .placa'); await p.waitForSelector('.cartas'); await p.waitForTimeout(700); }],
-  carta3: [() => ate('carta3'), async p => { await p.click('.menu .placa'); await p.waitForSelector('.cartas'); await p.waitForTimeout(700); }],
+  fechamento1: [
+    () => ate('fechamento1'),
+    async p => {
+      await continua(p);
+      await p.waitForSelector('.fecha');
+    },
+  ],
+  carta2: [
+    () => ate('carta2'),
+    async p => {
+      await p.click('.menu .placa');
+      await p.waitForSelector('.cartas');
+      await p.waitForTimeout(700);
+    },
+  ],
+  carta3: [
+    () => ate('carta3'),
+    async p => {
+      await p.click('.menu .placa');
+      await p.waitForSelector('.cartas');
+      await p.waitForTimeout(700);
+    },
+  ],
   carrinho2: [() => ate('carrinho2'), continua],
   ademar: [() => traz(ate('ademar2'), true), continua],
   celina: [() => traz(ate('celina2'), true), continua],
   carrinho3: [() => ate('carrinho3'), continua],
   caetano: [() => traz(ate('caetano3'), true), continua],
-  explica: [() => ate('ademar2'), async p => { await continua(p); await p.click('.item.conf'); }],
-  motivo: [() => ate('ademar2'), async p => { await continua(p); await toque(p, () => { const s = window.__jogo.scene.getScene('balcao'); s.apertaCarimbo(0); }); }],
-  pausa: [() => ate('ademar2'), async p => { await continua(p); await p.click('.engr'); }],
-  recado: [() => ate('ademar2'), async p => { await continua(p); p.evaluate(() => { const s = window.__jogo.scene.getScene('balcao'); s.ficaramSem(3); }); await p.waitForSelector('.recado'); }],
-  derrota: [() => { const e = ate('carrinho3'); e.derrota = { causa: 'parcela', x: 23 }; e.fase = 'derrota'; return e; }, async p => { await continua(p); await p.waitForSelector('.derrota'); }, () => [1, 2, 3].map(n => ate('carrinho' + n))],
-  fim: [() => { const e = ate('carrinho3'); e.fase = 'fim'; e.noite = 4; return e; }, async p => { await continua(p); await p.waitForSelector('.derrota'); }],
+  explica: [
+    () => ate('ademar2'),
+    async p => {
+      await continua(p);
+      await p.click('.item.conf');
+    },
+  ],
+  motivo: [
+    () => ate('ademar2'),
+    async p => {
+      await continua(p);
+      await toque(p, () => {
+        const s = window.__jogo.scene.getScene('balcao');
+        s.apertaCarimbo(0);
+      });
+    },
+  ],
+  pausa: [
+    () => ate('ademar2'),
+    async p => {
+      await continua(p);
+      await p.click('.engr');
+    },
+  ],
+  recado: [
+    () => ate('ademar2'),
+    async p => {
+      await continua(p);
+      p.evaluate(() => {
+        const s = window.__jogo.scene.getScene('balcao');
+        s.ficaramSem(3);
+      });
+      await p.waitForSelector('.recado');
+    },
+  ],
+  derrota: [
+    () => {
+      const e = ate('carrinho3');
+      e.derrota = { causa: 'parcela', x: 23 };
+      e.fase = 'derrota';
+      return e;
+    },
+    async p => {
+      await continua(p);
+      await p.waitForSelector('.derrota');
+    },
+    () => [1, 2, 3].map(n => ate('carrinho' + n)),
+  ],
+  fim: [
+    () => {
+      const e = ate('carrinho3');
+      e.fase = 'fim';
+      e.noite = 4;
+      return e;
+    },
+    async p => {
+      await continua(p);
+      await p.waitForSelector('.derrota');
+    },
+  ],
 };
 
 const b = await navegador();
@@ -40,11 +129,17 @@ let ruins = 0;
 for (const nome of qual === 'todos' ? Object.keys(TAM) : [qual])
   for (const [tela, [estado, vai, noites]] of Object.entries(TELAS)) {
     if (so && !so.split(',').includes(tela)) continue;
-    const p = await pagina(b, nome, { partida: estado?.() ?? null, noites: noites?.() ?? [], opcoes: { som: 0, musica: 0, texto: grande ? 1.5 : 1, calmo: grande } });
+    const p = await pagina(b, nome, {
+      partida: estado?.() ?? null,
+      noites: noites?.() ?? [],
+      opcoes: { som: 0, musica: 0, texto: grande ? 1.5 : 1, calmo: grande },
+    });
     try {
       await vai?.(p);
       await p.waitForTimeout(/^(dalva|carrinho1|teodoro|iris)/.test(tela) ? 1800 : 1000);
-    } catch (e) { p.erros.push('NÃO CHEGOU ' + e.message.split('\n')[0]); }
+    } catch (e) {
+      p.erros.push('NÃO CHEGOU ' + e.message.split('\n')[0]);
+    }
     const mal = await confere(p);
     if (process.env.CONTRASTE) writeFileSync(`${FOTOS}tela_${nome}_${modo}_${tela}.json`, JSON.stringify(await letras(p)));
     await p.screenshot({ path: `${FOTOS}tela_${nome}_${modo}_${tela}.png` });
