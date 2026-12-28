@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | Arquivos prontos. Faltam o título do Prof. Edson (o termo da COREME diz só "Professor(a)") e o formulário, que fica atrás do login do Portal do Aluno (CONECTA, provável) | Começo de janeiro; Biblioteca leva 15 dias úteis; residência termina em 28/02/2027
+- **TCC: entregar à Biblioteca** | A COREME respondeu em 28/12: não há recesso e é para enviar o quanto antes, porque sem a aprovação da Biblioteca até 28/02 não sai o certificado. O agente do TCC está fechando o arquivo com a banca. O envio exige o seu login no Portal do Aluno; o caminho exato ainda não foi achado nos e-mails | Esta semana; a Biblioteca leva 15 dias úteis
 - **Instagram: vídeo "Plantão da virada"** | Mandei em 28/12 de madrugada. Só serve para 31/12, ao meio-dia. Também dizer se a mensagem da mãe fica | Ok até a noite de 30/12
 - **Instagram: vídeo da cicatrização, versão 15** | Mandei a você em 27/12. Falta o seu ok de qualidade (o som eu não ouvi) | Publicar em 29/12 às 19h, se você aprovar
 - **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: versão 6 pronta; conferi imagem, termos, contagem 1/3 a 3/3 e CRM (o som, não) | Depois do da cicatrização
@@ -39,12 +39,11 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **CRM em posts antigos do Instagram** | Lista e texto prontos no relatório do gestor de 28/12 (item 7). Falta só o ok dele para editar 5 legendas: pôr "Médico · CRM-SP 238339" em 4 e trocar #cirurgiageral por #cirurgia em 3. Recomendo sim | Levar depois dos vídeos com data
 - **Tabela do GitHub** | Montar com o que recomendo juntar na versão principal | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
-- **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
 - **Instagram: regra nova de seguir** | 60 por dia, e deixar de seguir até 60 à parte. Conferir números e avisos; no 1º aviso, parar e reavaliar com ele. O gestor ainda espera o "pode" dele na própria conversa; até lá vale o limite antigo de 50 | Todo dia
 - **Instagram: interação com conhecidos** | Subiu: 47, 46 e 47 curtidas por dia (era 9 a 18) e 3 comentários por dia, sem aviso. O número de 26/12 fecha à noite | Rever em 02/01
 - **Instagram: comentário com idade errada** | Em um post do ge, o gestor deu 19 anos ao jogador errado. Perguntei se pode apagar; o gestor espera | Resposta dele
 - **Editor: acompanhar** | Três vídeos esperam o ok dele, um por vez. Episódio da anestesia espera a seguidora | Todo dia
-- **Instagram: tendências do nicho** | Pedido em 23/12: toda segunda, os vídeos que mais fugiram da média em contas médicas viram ideias para o Editor | Conferir em 28/12
+- **Instagram: tendências do nicho** | Primeira leitura feita em 28/12: funcionou opinião clara, coisa de dentro da residência, meme de fim de ano e macete. Regra nova: toda peça precisa de alguém óbvio para quem mandar | Toda segunda; conferir em 04/01
 - **Ferramentas: respostas dos agentes** | Três ainda sem resposta (Editor, Arquiteto e T&E), parados desde 23/12 por causa do feriado. Não são urgentes; leio quando voltarem a trabalhar | Rever em 04/01
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
 - **Quatro regras nas constituições** | Feitas: a minha e a do TCC. Instagram: feita e conferida em 24/12. Faltam, uma por vez: Editor, Radar, T&E e Projeto Online. Preceptor e Papelada, quando voltarem | Uma por rodada, a partir das 16:20 de 24/12
@@ -59,7 +58,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
-- **COREME** | E-mail de 23/12: titulação da banca, quem presidiu, prazo e caminho da entrega | Conferir às 7h40 e 16h20; cobrar em 04/01
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
@@ -67,6 +65,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
+- 28/12 | COREME respondeu sobre banca, prazo e envio do TCC
+- 28/12 | Projeto Online: rodei os testes em banco novo, 92 de 92 passam. Nova tarefa até 30/12
 - 28/12 | Projeto Online: achei nos e-mails a cidade do CNPJ (São Paulo), a opção pelo Simples e o CRM do começo de 2023; repassei ao agente. O registro da empresa no Cremesp foi pedido em 14/03/2023 e suspenso por falta de uma declaração
 - 23/12 | Vídeo da vesícula: ele aprovou a versão 3; depois o Editor refez a anatomia, e a versão 5 está em produção
 - 23/12 | Projeto Online: primeira versão de teste pronta, segundo o Arquiteto (38 testes)

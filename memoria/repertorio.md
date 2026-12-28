@@ -51,3 +51,12 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 - **"Personal Agents, Clearly Explained", Jeff Su** (`HdI_aYzgJIg`; transcrição inteira; vende curso)
   - Agentes prontos (Muse, Dots, Grok) fazem o mesmo que o nosso sistema de arquivos, com menos controle e com risco de ficar preso a uma empresa. A vantagem deles é avisar antes de alguém pedir.
   - Bom exemplo de aviso: na véspera de um compromisso, oferecer o material já pronto. **Sem mudança de sistema:** não vale migrar. Reforça levar o lembrete junto com a coisa pronta.
+
+## 2026-12-28 (16h20)
+- **"The future of AI swarms", Lex Clips com Boris Cherny e Katelyn Lesse, da Anthropic** (`hsEXSfCd5_w`; transcrição inteira)
+  - Mais agentes não resolvem melhor por si só: ganham tempo em trabalho que se divide. Problema simples pede um agente. Rende mais dar funções diferentes (quem faz, quem avalia, quem aconselha) do que pôr vários a executar.
+  - Agentes fixos por cargo perderam espaço: melhor montar o time na hora, conforme a tarefa. Comentário útil: as decisões do coordenador precisam poder ser conferidas depois.
+  - **Para nós:** confirma o revisor separado, que já usamos. Para gastar o limite semanal, preferir revisão independente a mais gente fazendo a mesma coisa. **Sem mudança de regra.**
+- **"10 Ways to Improve Game Feel", Design Diary** (`qCj9CZoAvFY`; transcrição e 20 comentários)
+  - Toda ação do jogador precisa de resposta visível. Dos comentários: efeito demais atrapalha a leitura, som deve variar a cada repetição, e tremor de tela precisa poder ser desligado.
+  - **Para o Jogo:** guardar "variar o som repetido" e "resposta a cada toque" para depois da 4ª avaliação. Hoje já recebeu uma recomendação (12 termos).
