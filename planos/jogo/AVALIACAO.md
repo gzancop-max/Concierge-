@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) |
-|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 |
-| Arte | 7,2 | 7 | 7 | 7 |
-| Animação | 6,3 | 7 | 6 | 6,5 |
-| Som | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 |
-| Tensão e justiça | 6 | 6 | 6 | 7 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 |
-| Velocidade | 7,2 | 7 | 8 | 8,5 |
-| Acessibilidade | 7 | 6 | 7 | 7,5 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) |
+|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 |
+| Arte | 7,2 | 7 | 7 | 7 | 7 |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -91,3 +91,26 @@ As notas da 4ª rodada são de antes destes consertos. Eles ainda não foram rea
 | "150%" crescia pouco nas falas do computador | balão largo por cima da pessoa, letra cheia |
 
 **Ficou como está:** rótulo dos carimbos, contas da 1ª noite no computador e etiquetas da estante não chegam a 150%, por falta de espaço. Quem anda aparece sem braços até parar.
+
+## O que a 5ª rodada achou e o que foi feito
+Só os seis grupos abaixo de 8 foram reavaliados. As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| "Desfazer" não desfazia: ao apertar o meio do botão, ele fugia do dedo | corrigido, com teste que toca em cinco pontos do botão |
+| A derrota marcava a noite errada e não citava coisa vencida que ficou sem vender | marca a noite do que mais pesou, cita o que ficou na estante e tem conselho próprio |
+| Derrota na audiência sempre dizia "respostas que não bateram" | texto vale para qualquer motivo |
+| Recarregar podia pôr a fala de um na boca de outro | cada pessoa guarda as próprias falas |
+| Na disputa, voltar a quem já falou mostrava a pessoa sem balão | repete a última fala dela |
+| 3ª noite no limite de 60% das derrotas | dívida menor; caiu para 56% |
+| Girar o aparelho deixava objeto e etiqueta no lugar antigo ou cortados | vão para o lugar novo em qualquer instante; medido em 8 momentos nos dois sentidos |
+| Mãos trocavam de pose de um quadro para o outro | recuam para trás do balcão, trocam fora de vista e voltam |
+| Etiqueta tapava parte do relógio que alguém vende; aviso do carrinho tapava o relógio da parede | afastados, também com texto a 150% |
+| "Texto maior" não aumentava os rótulos dos carimbos | crescem; os compridos vão para duas linhas |
+| "Menos movimento" ainda jogava moedas, objetos, carrinho e pessoas | tudo isso agora esmaece ou não se mexe |
+| Gravação nova e velha da aliança eram parecidas; havia riscos no ar | arte refeita: a nova é limpa e nítida, a velha é riscada e apagada |
+| Letra da etiqueta escura demais para o fundo, no computador | tinta mais escura e borda da tela mais clara |
+| Mão e botões cobriam a dica ou os recortes, deitado | afastados; a dica estreita perde o retrato para não cortar palavra |
+
+**Continua valendo:** com texto maior, botões e régua crescem até 25% no celular, porque o espaço não dá os 50%.
+
+**Efeitos de luz (sugestão recebida em 28/12):** não foram testados. A luz das noites teve 8,5 e a unidade visual 9; o que segurava a nota de arte era coisa tapada e a aliança.

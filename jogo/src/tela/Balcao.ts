@@ -2744,7 +2744,7 @@ export class Balcao extends Phaser.Scene {
     this.mostraGirar(mudo);
     const rConta = this.poeConta(conta);
     const importa: Ret[] = rConta ? [rConta] : [];
-    if (alvo) importa.push(alvo.y > this.d.h - (this.d.modo === 'mesa' ? 84 : 66) ? { x: alvo.x - 30, y: alvo.y - 84, w: 78, h: 114 } : { x: alvo.x - 30, y: alvo.y - 30, w: 78, h: 100 }); // o alvo e a mão inteira, que perto do pé da tela aponta de cima
+    if (alvo) importa.push(alvo.y > this.d.h - (this.d.modo === 'mesa' ? 84 : 66) ? { x: alvo.x - 30, y: alvo.y - 84, w: 68, h: 114 } : { x: alvo.x - 30, y: alvo.y - 30, w: 78, h: 100 }); // o alvo e a mão inteira, que perto do pé da tela aponta de cima
     if (alvo?.x2 != null) importa.push({ x: alvo.x2 - 30, y: alvo.y2! - 30, w: 60, h: 60 });
     const it = e.mesa ? this.pecaDoPedido() : null;
     if (it) importa.push(it);

@@ -278,7 +278,7 @@ async function joga(nome) {
       continue;
     }
     if (['taxa', 'repara', 'vende'].includes(v.tipo) && !(v.tipo === 'vende' && s.sim && !s.perg)) {
-      await carimba(estilo === 'ruim' || (v.verdade !== false && v.tipo !== 'vende' && s.caixa > 90 && v.tipo !== 'repara') ? 0 : 1);
+      await carimba((estilo === 'ruim' && s.caixa >= s.oferta) || (v.verdade !== false && v.tipo !== 'vende' && s.caixa > 90 && v.tipo !== 'repara') ? 0 : 1);
       continue;
     }
     if (v.tipo === 'disputa' && !s.ouviu[1 - s.frente] && s.ouviu[s.frente]) {

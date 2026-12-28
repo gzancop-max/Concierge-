@@ -3,15 +3,15 @@ export const ECO = {
   noites: 7, noiteDivida: 3,
   caixa: 10, confianca: 50, suspeita: 0,
   taxa: (n: number) => (n > 3 ? 23 : 21) + 3 * n,
-  parcela: 73,               // dívida do tio, cobrada na 3ª noite
+  parcela: 71,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => Math.round(Math.max(32, Math.min(89, 32 + (68 - conf) * .9))), caucaoSuspeita: 3, descontoPasta: 20,
-  golpe: 2, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
+  caucao: (conf: number) => Math.round(Math.max(31, Math.min(88, 31 + (68 - conf) * .9))), caucaoSuspeita: 3, descontoPasta: 20,
+  golpe: 1, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
   gratFixa: 6, gratPct: 0.11,
   entregaErrada: { conf: -5, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor
-  vendaCedo: { fator: .4, suspeita: 9, porValor: .24, dono: .35, conf: -2 },
+  vendaCedo: { fator: .4, suspeita: 9.5, porValor: .24, dono: .35, conf: -2 },
   donoCobra: { vendi: -2, perdeu: -7, mentira: -6, suspeitaMentira: 14, indeniza: .7 },
   guardar: { sim: 2, nao: -2 }, daGuardaChuva: 3,
   suspeitaPorNoite: -2, suspeitaDepois: -6, fiscalMin: 15, multa: (s: number) => Math.round(55 + 1.5 * s), multaConf: -10, restoMulta: .6, interdicao: 92,

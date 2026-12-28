@@ -482,6 +482,7 @@ export class Papel {
     z.style.left = r.x + 'px';
     z.style.top = r.y + 'px';
     z.style.maxWidth = r.w + 'px';
+    z.classList.toggle('estreita', r.w < 190);
   }
   pularDicas(v: boolean) {
     this.btPular.hidden = !v;

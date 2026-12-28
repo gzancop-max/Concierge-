@@ -1709,3 +1709,11 @@ input:focus-visible,
   padding-inline: 0.36em;
   font-size: 17px;
 }
+/* no canto da estante só cabe a frase: sem o retrato, nenhuma palavra é cortada */
+.zul.estreita {
+  padding: 5px 9px;
+  border-radius: 12px;
+}
+.zul.estreita i {
+  display: none;
+}
