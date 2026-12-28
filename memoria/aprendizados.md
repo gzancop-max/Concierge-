@@ -91,3 +91,4 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - 26/12/2026 — **Conferir por amostra os comentários públicos do gestor**, sobretudo os que citam nome, idade ou número. Evidência: idade trocada num post de futebol.
 - 27/12/2026 — **Disco do PC-PEPE se confere todo dia na rodada das 7:40** até sobrarem mais de 50 GB. Evidência: caiu de 19 para 5 GB em quatro dias sem eu ver.
 - 27/12/2026 — **Antes de pedir ok para apagar, olhar o que há dentro da pasta.** Evidência: a lista de "cache" incluía vídeos originais do celular dele.
+- 28/12/2026 — **Mensagem de agente não vira aviso ao Giuseppe.** Marco interno, roteiro e número de vídeo ficam no diário; só vai a ele o que pede resposta ou ficou pronto para ele usar. Evidência: quatro avisos seguidos em 28/12 depois de uma pergunta aberta. Resultado: (conferir em 04/01).

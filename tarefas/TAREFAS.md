@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | A COREME respondeu em 28/12: não há recesso e é para enviar o quanto antes, porque sem a aprovação da Biblioteca até 28/02 não sai o certificado. O agente do TCC está fechando o arquivo com a banca. O envio exige o seu login no Portal do Aluno; o caminho exato ainda não foi achado nos e-mails | Esta semana; a Biblioteca leva 15 dias úteis
+- **TCC: entregar à Biblioteca** | Arquivo final (100 páginas) e termo assinado enviados a você na conversa em 28/12. Falta: seu ok para eu mandar à Biblioteca as três dúvidas (qual opção do CONECTA, quem presidiu a banca, se o termo vai assinado); depois, abrir a solicitação com o seu login no Portal do Aluno | Esta semana; a Biblioteca leva 15 dias úteis e sem a aprovação dela até 28/02 não sai o certificado
 - **Instagram: vídeo "Plantão da virada"** | Mandei em 28/12 de madrugada. Só serve para 31/12, ao meio-dia. Também dizer se a mensagem da mãe fica | Ok até a noite de 30/12
 - **Instagram: vídeo da cicatrização, versão 15** | Mandei a você em 27/12. Falta o seu ok de qualidade (o som eu não ouvi) | Publicar em 29/12 às 19h, se você aprovar
 - **Vídeos do ombro (versão 3) e da vesícula (versão 6)** | Ombro pronto, na conversa do Editor. Vesícula: versão 6 pronta; conferi imagem, termos, contagem 1/3 a 3/3 e CRM (o som, não) | Depois do da cicatrização
@@ -59,12 +59,12 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Esperando outras pessoas
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
-- **Tekyou (Unimed)** | Terceiro e-mail enviado em 23/12, com o ok dele: a inscrição é aceita só com a declaração da residência? Pode apresentar título e RQE depois? Eu confiro a resposta às 7:40 e às 16:20 | Inscrição até 02/02/2027, 18h
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
 
 ## Feito
 
+- 28/12 | Unimed Campinas, processo de 2026: a Tekyou respondeu que não aceita declaração da residência. Exige residência concluída, RQE e um ano de experiência. Encerrado para este ano
 - 28/12 | COREME respondeu sobre banca, prazo e envio do TCC
 - 28/12 | Projeto Online: rodei os testes em banco novo, 92 de 92 passam. Nova tarefa até 30/12
 - 28/12 | Projeto Online: achei nos e-mails a cidade do CNPJ (São Paulo), a opção pelo Simples e o CRM do começo de 2023; repassei ao agente. O registro da empresa no Cremesp foi pedido em 14/03/2023 e suspenso por falta de uma declaração
