@@ -10,12 +10,26 @@ export const URL_JOGO = `http://127.0.0.1:${process.env.PORTA ?? 4173}/`;
 export const FOTOS = fileURLToPath(new URL('./fotos/', import.meta.url));
 mkdirSync(FOTOS, { recursive: true });
 export const TAM = { 'em-pe': [390, 844, true], deitado: [844, 390, true], mesa: [1440, 900, false] };
+/** Aparelhos menores, só quando pedidos pelo nome. */
+const OUTROS = {
+  pequeno: [360, 640, true],
+  'pequeno-deitado': [667, 375, true],
+  tablet: [820, 1180, true],
+  largo: [1920, 1080, false],
+  janela: [1100, 640, false],
+};
 export const navegador = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 /** Página no formato pedido, já anotando erros. `partida` entra direto no armazenamento do aparelho. */
 export async function pagina(b, nome, { partida = null, noites = [], opcoes = null, semDicas = false, calmo = false, semente = 5, escala = 1 } = {}) {
-  const [w, h, dedo] = TAM[nome];
-  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: dedo, isMobile: dedo, deviceScaleFactor: escala, reducedMotion: calmo ? 'reduce' : 'no-preference' });
+  const [w, h, dedo] = TAM[nome] ?? OUTROS[nome];
+  const c = await b.newContext({
+    viewport: { width: w, height: h },
+    hasTouch: dedo,
+    isMobile: dedo,
+    deviceScaleFactor: escala,
+    reducedMotion: calmo ? 'reduce' : 'no-preference',
+  });
   const p = await c.newPage();
   p.erros = [];
   p.on('console', m => {
@@ -74,22 +88,29 @@ export function traz(e, marcas = false, pergunta = false) {
   return e;
 }
 const atende = e => {
-  const m = e.mesa, v = m.visita;
+  const m = e.mesa,
+    v = m.visita;
   if (v.tipo === 'cena') return agir(e, { t: 'seguir' });
   let sim = v.verdade !== false && v.tipo !== 'oferta' && v.tipo !== 'compra' && m.modo === 'normal';
-  if (sim) { traz(e); sim = !!m.item; }
+  if (sim) {
+    traz(e);
+    sim = !!m.item;
+  }
   agir(e, { t: 'carimbar', qual: sim ? 'sim' : 'nao' });
   if (!m.carimbo) agir(e, { t: 'carimbar', qual: 'nao' });
   agir(e, { t: 'confirmar' });
 };
 /** Joga com cuidado até o ponto pedido: 'carrinho2', 'ademar2', 'fechamento1', 'carta2', 'fim'... */
 export function ate(ponto, semente = 5, antes = () => {}) {
-  const e = novaCampanha(semente), [, fase, n] = ponto.match(/^(carrinho|fechamento|carta|fim|derrota)(\d*)$/) ?? [];
+  const e = novaCampanha(semente),
+    [, fase, n] = ponto.match(/^(carrinho|fechamento|carta|fim|derrota)(\d*)$/) ?? [];
   const chegou = () => (fase ? e.fase === fase && (!n || e.noite === +n) : e.mesa?.visita.id === ponto);
   for (let i = 0; i < 400 && !chegou(); i++) {
     antes(e);
-    if (e.fase === 'carrinho') { arruma(e); agir(e, { t: 'abrir' }); }
-    else if (e.fase === 'balcao') atende(e);
+    if (e.fase === 'carrinho') {
+      arruma(e);
+      agir(e, { t: 'abrir' });
+    } else if (e.fase === 'balcao') atende(e);
     else if (e.fase === 'fechamento') {
       const id = { 1: 'salinas', 2: 'litoral' }[e.noite];
       if (id) agir(e, { t: 'trem', id });
@@ -104,45 +125,97 @@ export function ate(ponto, semente = 5, antes = () => {}) {
 /** Texto cortado, coisa fora do quadro, alvo pequeno, letra miúda, rosto tapado, um elemento sobre o outro. */
 export const confere = p =>
   p.evaluate(() => {
-      const s = window.__jogo.scene.getScene('balcao'), r = [], W = innerWidth, H = innerHeight, tela = [...document.querySelectorAll('.tela:not(.sai)')].at(-1);
-      const nome = x => (x.className || x.tagName) + ' “' + (x.textContent ?? '').trim().slice(0, 24) + '”';
-      for (const x of (tela ?? document.getElementById('papel')).querySelectorAll('button,span,p,b,small,h1,h2,.fala,.zul,.conta-oferta,.explica,.recorte')) {
-        const q = x.getBoundingClientRect();
-        if (!q.width || x.closest('.alvo,.dedo,.sai') || getComputedStyle(x).opacity === '0') continue;
-        const alto = tela ? tela.scrollHeight : H;
-        if (q.left < -2 || q.right > W + 2 || (!tela && (q.top < -2 || q.bottom > H + 2)) || (tela && q.bottom + tela.scrollTop > alto + 2)) r.push('fora do quadro: ' + nome(x));
-        if (x.scrollWidth > x.clientWidth + 2 && x.clientWidth && getComputedStyle(x).display !== 'inline') r.push('cortado: ' + nome(x));
-        if (x.tagName === 'BUTTON' && !x.closest('.alvo') && (q.width < 43.5 || q.height < 43.5)) r.push(`alvo pequeno (${q.width | 0}x${q.height | 0}): ${nome(x)}`);
-        const f = parseFloat(getComputedStyle(x).fontSize), min = W > 1000 ? 17.9 : 11;
-        if (x.children.length === 0 && x.textContent.trim() && f < min) r.push(`letra de ${f.toFixed(1)}: ${nome(x)}`);
+    const s = window.__jogo.scene.getScene('balcao'),
+      r = [],
+      W = innerWidth,
+      H = innerHeight,
+      tela = [...document.querySelectorAll('.tela:not(.sai)')].at(-1);
+    const nome = x => (x.className || x.tagName) + ' “' + (x.textContent ?? '').trim().slice(0, 24) + '”';
+    for (const x of (tela ?? document.getElementById('papel')).querySelectorAll(
+      'button,span,p,b,small,h1,h2,.fala,.zul,.conta-oferta,.explica,.recorte',
+    )) {
+      const q = x.getBoundingClientRect();
+      if (!q.width || x.closest('.alvo,.dedo,.sai') || getComputedStyle(x).opacity === '0') continue;
+      const alto = tela ? tela.scrollHeight : H;
+      if (q.left < -2 || q.right > W + 2 || (!tela && (q.top < -2 || q.bottom > H + 2)) || (tela && q.bottom + tela.scrollTop > alto + 2))
+        r.push('fora do quadro: ' + nome(x));
+      if (x.scrollWidth > x.clientWidth + 2 && x.clientWidth && getComputedStyle(x).display !== 'inline') r.push('cortado: ' + nome(x));
+      if (x.tagName === 'BUTTON' && !x.closest('.alvo') && (q.width < 43.5 || q.height < 43.5))
+        r.push(`alvo pequeno (${q.width | 0}x${q.height | 0}): ${nome(x)}`);
+      const f = parseFloat(getComputedStyle(x).fontSize),
+        min = W > 1000 ? 17.9 : 11;
+      if (x.children.length === 0 && x.textContent.trim() && f < min) r.push(`letra de ${f.toFixed(1)}: ${nome(x)}`);
+    }
+    const bate = (a, c) => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1;
+    if (!tela && s.pessoa) {
+      const k = s.gente.cabeca,
+        cab = { left: k.x + k.w * 0.12, right: k.x + k.w * 0.88, top: k.y + k.h * 0.05, bottom: k.y + k.h * 0.92 };
+      for (const q of ['.fala', '.zul', '.conta-oferta', '.preco', '.acoes button', '.recorte', '.explica'])
+        for (const x of document.querySelectorAll(q))
+          if (!x.hidden && q !== '.explica' && bate(cab, x.getBoundingClientRect())) r.push('tapa a cabeça: ' + q);
+    }
+    if (!tela && s.e?.fase === 'carrinho')
+      for (const o of s.e.carrinho) {
+        const c = s.pecas.get(o.uid), f = s.forma(c), k = s.d.estante.cel * c.c.scale;
+        const a = { left: c.c.x - (f[0].length * k) / 2, right: c.c.x + (f[0].length * k) / 2, top: c.c.y - (f.length * k) / 2, bottom: c.c.y + (f.length * k) / 2 };
+        for (const x of document.querySelectorAll('.abrir .placa,.abrir p,.zul'))
+          if (x.getBoundingClientRect().width && bate(a, x.getBoundingClientRect())) r.push(`tapa ${o.tipo} no carrinho: ` + nome(x));
       }
-      const bate = (a, c) => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1;
-      if (!tela && s.pessoa) {
-        const k = s.gente.cabeca, cab = { left: k.x + k.w * .12, right: k.x + k.w * .88, top: k.y + k.h * .05, bottom: k.y + k.h * .92 };
-        for (const q of ['.fala', '.zul', '.conta-oferta', '.preco', '.acoes button', '.recorte', '.explica']) for (const x of document.querySelectorAll(q)) if (!x.hidden && q !== '.explica' && bate(cab, x.getBoundingClientRect())) r.push('tapa a cabeça: ' + q);
-      }
-      if (!tela) {
-        const cs = [...document.querySelectorAll('.fala,.zul,.conta-oferta p,.conta-oferta .lados,.preco,.acoes button,.recorte,.canto,.abrir .placa,.girar button')].filter(x => x.getBoundingClientRect().width && !x.closest('[hidden]'));
-        cs.forEach((a, i) => cs.slice(i + 1).forEach(c => { if (!a.contains(c) && !c.contains(a) && bate(a.getBoundingClientRect(), c.getBoundingClientRect())) r.push(`um sobre o outro: ${nome(a)} / ${nome(c)}`); }));
-      }
-      return [...new Set(r)];
-    });
+    if (!tela && s.e?.mesa) {
+      const t = s.d.tamCarimbo;
+      for (const q of s.d.carimbo)
+        for (const x of document.querySelectorAll('.recorte,.preco,.acoes button,.zul,.conta-oferta p,.conta-oferta .lados'))
+          if (
+            x.getBoundingClientRect().width &&
+            bate({ left: q.x - t * 0.4, right: q.x + t * 0.4, top: q.y - t * 0.3, bottom: s.d.rotulo.y }, x.getBoundingClientRect())
+          )
+            r.push('tapa um carimbo: ' + nome(x));
+    }
+    if (!tela) {
+      const cs = [
+        ...document.querySelectorAll(
+          '.fala,.zul,.conta-oferta p,.conta-oferta .lados,.preco,.acoes button,.recorte,.canto,.abrir .placa,.girar button',
+        ),
+      ].filter(x => x.getBoundingClientRect().width && !x.closest('[hidden]'));
+      cs.forEach((a, i) =>
+        cs.slice(i + 1).forEach(c => {
+          if (!a.contains(c) && !c.contains(a) && bate(a.getBoundingClientRect(), c.getBoundingClientRect()))
+            r.push(`um sobre o outro: ${nome(a)} / ${nome(c)}`);
+        }),
+      );
+    }
+    return [...new Set(r)];
+  });
 
 /** Onde está cada letra na tela e de que cor é, para medir contraste na foto. */
 export const letras = p =>
   p.evaluate(() => {
-    const s = window.__jogo.scene.getScene('balcao'), r = [], tela = [...document.querySelectorAll('.tela:not(.sai)')].at(-1);
+    const s = window.__jogo.scene.getScene('balcao'),
+      r = [],
+      tela = [...document.querySelectorAll('.tela:not(.sai)')].at(-1);
     const w = document.createTreeWalker(tela ?? document.getElementById('papel'), NodeFilter.SHOW_TEXT);
     while (w.nextNode()) {
-      const n = w.currentNode, x = n.parentElement;
+      const n = w.currentNode,
+        x = n.parentElement;
       if (!n.textContent.trim() || x.closest('.resto,.sai,[hidden],.rola,.dedo')) continue;
       const g = document.createRange();
       g.selectNodeContents(n);
-      const q = g.getClientRects()[0], c = getComputedStyle(x).color.match(/[\d.]+/g).map(Number);
+      const q = g.getClientRects()[0],
+        c = getComputedStyle(x)
+          .color.match(/[\d.]+/g)
+          .map(Number);
       if (q?.width) r.push({ t: n.textContent.trim().slice(0, 30), x: q.x, y: q.y, w: q.width, h: q.height, c });
     }
     const cor = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    const vivo = o => { for (let k = o; k; k = k.parentContainer) if (!k.visible) return false; return true; };
-    if (!tela) for (const t of [s.g.et1, s.g.et2, s.g.et3, ...s.g.car.map(c => c.t), ...[...s.pecas.values()].map(p => p.etxt)]) if (t.text && vivo(t)) { const b = t.getBounds(); r.push({ t: 'desenho: ' + t.text, x: b.x, y: b.y, w: b.width, h: b.height, c: cor(t.style.color) }); }
+    const vivo = o => {
+      for (let k = o; k; k = k.parentContainer) if (!k.visible) return false;
+      return true;
+    };
+    if (!tela)
+      for (const t of [s.g.et1, s.g.et2, s.g.et3, ...s.g.car.map(c => c.t), ...[...s.pecas.values()].map(p => p.etxt)])
+        if (t.text && vivo(t)) {
+          const b = t.getBounds();
+          r.push({ t: 'desenho: ' + t.text, x: b.x, y: b.y, w: b.width, h: b.height, c: cor(t.style.color) });
+        }
     return r;
   });

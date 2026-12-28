@@ -1420,7 +1420,7 @@ export class Balcao extends Phaser.Scene {
   private soltaLupa(ptr: Phaser.Input.Pointer) {
     const L = this.lente,
       { x, y } = this.pt(ptr);
-    if (L.ini && performance.now() - L.ini < 350 && this.noObjeto(L.x0, L.y0)) {
+    if (L.ini && ptr.upTime - ptr.downTime < 350 && this.noObjeto(L.x0, L.y0)) {
       L.fixa = true;
       L.alvo = '';
       L.t = L.ini = performance.now();
@@ -2221,7 +2221,7 @@ export class Balcao extends Phaser.Scene {
     const mostra = passo && this.parado > (passo.depois ?? 0.7),
       alvo = passo?.gesto,
       conta = mudo || e.fase !== 'balcao' ? null : contaDaOferta(e);
-    if (conta && this.semDicas) conta.frase = '';
+    if (conta && (this.semDicas || mostra)) conta.frase = ''; // uma frase por vez
     this.mostraGirar(mudo);
     const rConta = this.poeConta(conta);
     const importa: Ret[] = rConta ? [rConta] : [];

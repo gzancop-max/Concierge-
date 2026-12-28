@@ -19,7 +19,6 @@ export interface Disp {
   u: number;
   /** Tamanho do texto pedido nas opções (1 a 1,5). */
   t: number;
-  /** espelho: desenha a parede outra vez, virada, à direita, quando o desenho não cobre a tela. */
   sala: { pre: 'h' | 'v'; x: number; y: number; e: number };
   estante: { x: number; y: number; cel: number; moldura: Ret };
   objeto: { x: number; base: number; tam: number };
@@ -74,14 +73,16 @@ export function dispor(w: number, h: number, t = 1): Disp {
 }
 
 function retrato(w: number, h: number, t: number): Disp {
+  const baixo = h < 720; // telefone baixo: a letra para em 120% e tudo aperta um pouco, senão a cena some
+  if (baixo) t = Math.min(t, 1.2);
   const grande = t > 1.2,
     barra = grande ? 92 : 48;
-  const cel = Math.max(40, Math.min((w - 10) / (COLS + 2 * MOLDURA), h * (grande ? 0.054 : 0.0595)));
+  const cel = Math.max(baixo ? 36 : 40, Math.min((w - 10) / (COLS + 2 * MOLDURA), h * (grande ? 0.054 : 0.0595)));
   const alt = cel * (LINS + 2 * MOLDURA),
     topo = h - alt - 6;
   const estante = fazEstante((w - cel * COLS) / 2, topo + cel * MOLDURA, cel);
   const base = topo - (grande ? 158 : 132),
-    falaH = grande ? 116 : 78;
+    falaH = grande ? 116 : baixo ? 58 : 78;
   // a sala desce até o objeto pousar logo acima dos carimbos
   const e = Math.max(w / 830, (topo - barra + 20) / 1240, 0.43),
     y = base - 905 * e,
@@ -271,7 +272,7 @@ function mesa(w: number, h: number, t: number): Disp {
     preco: { x: X(40), y: h - 96, w: 0 },
     dica: { carrinho: faixa, balcao: [faixa, { x: m.x + 6, y: embaixo - 96, w: m.w - 12, h: 90 }] },
     conta: [faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
-    abrir: { x: X(640), y: h - 122 - (t > 1.2 ? 30 : 0), w: Math.min(livre * 0.9, 460 * t) },
+    abrir: { x: m.x + m.w / 2, y: Math.min(embaixo + h * 0.175, h - 118), w: m.w * 0.96 }, // nesta hora os carimbos ainda não estão ali
     ...escada(estante),
   };
 }
