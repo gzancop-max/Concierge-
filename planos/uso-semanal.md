@@ -13,6 +13,11 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | Projeto Online | 37,46 |
 | Jogo (conversa nova, session_01PodH6BzpQxeSG5Zb1a1wJa) | 0 |
 
+## Conferências (custo acumulado e quanto subiu desde a base)
+| Quando | Editor | Concierge | TCC | Instagram | Projeto Online | Jogo | Total que subiu |
+|---|---|---|---|---|---|---|---|
+| 28/12 11h48 | 2.496,24 (+322) | 1.328,70 (+19) | 1.147,76 (+25) | 365,72 (+13) | 76,83 (+39) | 154,91 (+155) | +573 em 10 h |
+
 ## Encomendas da semana
 | Agente | O quê | Até |
 |---|---|---|
@@ -20,5 +25,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | Jogo | Entrada do jogador e 1ª avaliação; noites 4 a 7 | 30/12 e 03/01, 18h |
 | Projeto Online | Lacunas do sistema, rascunhos de LGPD, dossiê Cremesp/CFM | 30/12 e 03/01 |
 | TCC | Primeira versão do artigo (não enviar a ninguém) | 31/12, 18h |
+| Editor | Página única para ele aprovar as 9 peças prontas | 28/12, 20h30 |
+| Projeto Online | Local do paciente; revisão independente das travas | 30/12, 18h |
 
 Conferência: 11h48 e 20h48 (trig_01LE9Z32cQMvRsFqtTz4g563), além de 7h40 e 16h20.
