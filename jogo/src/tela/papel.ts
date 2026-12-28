@@ -961,10 +961,10 @@ export class Papel {
     const k = juros(e),
       vira = Math.round(f * k);
     const nota = f
-      ? `<p class="aviso">${hoje ? 'Não fecha. O fiscal está subindo a plataforma.' : !podePendurar(e) ? 'Não fecha, e não há mais fiado.' : k === 1 ? `Dá para pendurar sem juros: amanhã você deve mais ${vira}.` : `Dá para pendurar${e.noite === 1 ? '' : ' só mais esta vez'}: amanhã vira ${vira}.`}</p>${hoje ? '' : `<p><small>E ainda vem: ${c.nome.toLowerCase()} de ${c.valor}, na ${c.noite}ª noite.</small></p>`}`
+      ? `<p class="aviso">${hoje ? 'Não fecha. O fiscal está subindo a plataforma.' : !podePendurar(e) ? 'Não fecha, e não há mais fiado.' : k === 1 ? `Dá para pendurar sem juros: amanhã você deve mais ${vira}.` : `Dá para pendurar${e.noite === 1 ? '' : ' só mais esta vez'}: amanhã vira ${vira}.`}</p>${hoje ? '' : `<p>E ainda vem: ${c.nome.toLowerCase()} de ${c.valor}, na ${c.noite}ª noite.</p>`}`
       : hoje
         ? ''
-        : `<p>${c.nome} na ${c.noite}ª noite: <b>${c.valor}</b>${c.nome === 'Caução' ? '<br><small>Confiança baixa a caução. Suspeita aumenta.</small>' : ''}</p>`;
+        : `<p>${c.nome} na ${c.noite}ª noite: <b>${c.valor}</b>${c.nome === 'Caução' ? '<br>Confiança baixa a caução. Suspeita aumenta.' : ''}</p>`;
     return (
       `<h2>Livro-caixa · ${e.noite}ª noite</h2>` +
       li('Na gaveta, ao abrir', abriu) +

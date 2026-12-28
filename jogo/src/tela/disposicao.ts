@@ -264,17 +264,18 @@ function mesa(w: number, h: number, t: number): Disp {
     tamCarimbo: h * 0.165,
     rotulo: { tam: 19 * u * Math.min(1.35, t), y: h - 12, larg: lw * 0.42 },
     carrinho: { x: X(640), y: Y(985), w: Math.min(livre * 0.92, 1040 * e) },
-    relogio: { x: X(680), y: Y(282), r: 57 * e, solto: false },
+    relogio: t > 1.2 ? { x: X(112), y: Y(330), r: 57 * e, solto: true } : { x: X(680), y: Y(282), r: 57 * e, solto: false },
     placa: null,
     lampada: { x: X(1175), y: Y(222) },
     trem: { y: Y(742), alt: 330 * e, ang: 2.4 },
     lupa: { x: X(285), y: Y(950), r: h * 0.105 },
-    fala: { x: X(765), y: Y(142), w: Math.min(livre - X(765), 480 * Math.min(1.2, t)), h: base - tam - Y(142) - 8, rabo: 'esquerda' },
+    // com letra grande o balão passa por cima da pessoa, onde há largura; senão a letra teria de encolher
+    fala: t > 1.2 ? { x: X(330), y: barra + 22, w: livre - X(330) - 6, h: Y(347) - barra - 34, rabo: 'baixo' } : { x: X(765), y: Y(142), w: Math.min(livre - X(765), 480), h: base - tam - Y(142) - 8, rabo: 'esquerda' },
     caderno: { x: X(40), y: h - 92, w: livre - X(40), h: 80 },
     acoes: { x: X(480), y: h - 150 - (t > 1.2 ? 14 : 0) },
     preco: { x: X(40), y: h - 96, w: 0 },
     dica: { carrinho: faixa, balcao: [faixa, { x: m.x + 6, y: embaixo - 96, w: m.w - 12, h: 90 }] },
-    conta: [faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
+    conta: [...(t > 1.2 ? [{ x: m.x, y: embaixo - 30, w: m.w, h: h * 0.155 + 38 }] : []), faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
     abrir: { x: m.x + m.w / 2, y: Math.min(embaixo + h * 0.175, h - 118), w: m.w * 0.96 }, // nesta hora os carimbos ainda não estão ali
     ...escada(estante),
   };
