@@ -71,7 +71,7 @@ def maos():
         fo = Image.new('RGBA', (larg, y + alt + 4)); [fo.paste(ims[p].crop(cx[p]), pos[p][:2]) for p in pos]
         for q in (86, 80, 74, 68):
             salva(fo, 'mao_' + n, q, 82)
-            if os.path.getsize(P + f'mao_{n}.webp') <= 60000: break
+            if os.path.getsize(P + f'mao_{n}.webp') <= 80000: break
         dados[n] = {p: [*pos[p], round(anc[p][0] - cx[p][0]), round(anc[p][1] - cx[p][1])] for p in pos}; print('mãos', n, fo.size, os.path.getsize(P + f'mao_{n}.webp') // 1000, 'KB q', q)
     json.dump(dict(sorted(dados.items())), open(J, 'w'), separators=(',', ':'))
 if 'gente' in sys.argv: pessoas(); sys.exit()

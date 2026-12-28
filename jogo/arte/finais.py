@@ -41,7 +41,7 @@ def etiq(P, texto, loc, tam=.2, rz=0, ang=.1):
 
 # ================================================================ a estação vista da plataforma
 AX0, AX1, AZ, QX = -3.3, .9, 1.70, 1.95; CH = -1.25     # vão do guichê, quina do prédio e chão
-def estacao(P, frio, v):
+def estacao(P, frio, v, letreiro=None):
     cx, R = (AX0 + AX1) / 2, (AX1 - AX0) / 2; azl = mat('azl', (.008, .085, .08), (.02, .17, .15), 2, .18, 0, .04, edge=(.12, .35, .3)); azc = mat('azc', (.30, .24, .15), (.48, .40, .27), 3, .2, 0, .04, edge=(.6, .5, .35)); vi = mat('vz', (.10, .012, .016), (.19, .03, .03), 2, .2, 0, .05, edge=(.4, .15, .1))
     fer = mat('fer', (.010, .045, .042), (.03, .10, .09), 5, .4, .3, .2, edge=(.25, .3, .24)); piso = mat('piso', (.030, .036, .036), (.075, .078, .070), 1.6, .20 if not frio else .12, 0, .25, edge=(.14, .13, .11)); dentro = lambda x, z, f=0: abs(x - cx) <= R + f and z < AZ + f + math.sqrt(max(0, 1 - ((x - cx) / (R + f)) ** 2)) * .75; pc = .40
     # molde do vão: recorta os azulejos que a curva do arco atravessa
@@ -60,7 +60,9 @@ def estacao(P, frio, v):
     a, b = pt(.20, .95), pt(0, .75); n = len(a); vs = [(p[0], -.05 + s * .23, p[1]) for s in (-1, 1) for lin in (a, b) for p in lin]; fs = []
     for i in range(n - 1): fs += [(i, i + 1, n + i + 1, n + i), (2 * n + i, 3 * n + i, 3 * n + i + 1, 2 * n + i + 1), (i, 2 * n + i, 2 * n + i + 1, i + 1), (n + i, n + i + 1, 3 * n + i + 1, 3 * n + i)]
     me = bpy.data.meshes.new('mold'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('mold', me); bpy.context.scene.collection.objects.link(o); me.materials.append(P.madeira_v); m = o.modifiers.new('b', 'BEVEL'); m.width = .03; m.segments = 3; m.limit_method = 'ANGLE'; tubo([(p[0], -.30, p[1]) for p in b[1:-1]], .022, P.latao)
-    zp = AZ + 1.02; cubo((cx, -.32, zp), (2.9, .06, .42), mat('esm', (.008, .04, .09), (.014, .065, .13), 3, .62, 0, .04), .04); cubo((cx, -.305, zp), (2.98, .05, .49), P.latao, .05); txt('ACHADOS E PERDIDOS', (cx, -.36, zp), .27, mat('esc', (.8, .72, .55), (.95, .88, .7), 6, .6, brilho=.30), 'placa')
+    zp = AZ + 1.02; cubo((cx, -.32, zp), (2.9, .06, .42), mat('esm', (.008, .04, .09), (.014, .065, .13), 3, .62, 0, .04), .04); cubo((cx, -.305, zp), (2.98, .05, .49), P.latao, .05); es_ = mat('esc', (.8, .72, .55), (.95, .88, .7), 6, .6, brilho=.30)
+    if letreiro: letreiro(P, cx, zp, es_)
+    else: txt('ACHADOS E PERDIDOS', (cx, -.36, zp), .27, es_, 'placa')
     # balcão
     tampo = mat('tampo', (.045, .012, .012), (.21, .062, .034), 2.4, .26, 0, .22, stretch=(.30, 4, 4), coat=.5, edge=(.5, .24, .12)); bx, bw = cx, 2 * R + .9
     for i in range(4): cubo((bx, -.98 + i * .45, -.06), (bw, .442, .13), tampo, .012)
@@ -90,11 +92,42 @@ def estacao(P, frio, v):
     return cx, fer
 def camera_est(v): camera((1.75, -12.4, 2.85), (1.02, 0, .62), 46) if v == 'h' else camera((1.35, -11.8, 3.0), (.42, 0, .42), 47)
 
+def casaco_dobrado(P):
+    """O casaco do balcão dobrado em três, deitado: gola para trás (+y), mangas recolhidas por cima, os quatro botões à vista."""
+    c1 = (.13, .235, .31); la = E.mat_cor('la', .92, grao=.16, bump=.5, trama=38, sheen=.35); fel = E.mat_fio('fel', (.05, .10, .14), (.24, .38, .46), .8); X = lambda k, c, h, q=.09: E.caixa(k, c, h, q)
+    def f(p):
+        x, y, z = p; o = .012 * np.sin(x * 5 + 1) + .010 * np.sin(x * 11 + y * 4); q = (x, y, z - o); d = X(q, (0, 0, 0), (1.10, .72, .115), .11)
+        for k, (dx, h) in enumerate(((.03, 1.13), (-.04, 1.09))): d = E.uni(d, X((x, y, z - o * (1 - k)), (dx, -.02 * k, -.225 * (k + 1)), (h, .73, .115), .11), .03)      # as dobras de baixo
+        hh = .60 - y; u = np.abs(x); vv = .20 * np.clip(1 - hh / .62, 0, 1); lw = np.clip(.30 - .42 * np.maximum(0, hh - .12), 0, 1); cima = z > 0
+        lap = E.suave(u - vv, -.004, .010) * E.suave(vv + lw - u, -.004, .012) * (hh > -.04) * (hh < .66); d = d - cima * .038 * lap + cima * .030 * E.suave(vv - u, -.004, .02) * (hh < .62) + cima * .020 * lap * (1 - E.suave(np.abs(hh - .20 + u * .25), .004, .014))                    # lapelas
+        d = d - cima * .030 * (1 - E.suave(x - .30, -.006, .006)) * (hh > .60)                                                                # trespasse
+        for s in (-1, 1):
+            m = E.fio((x, y, (z - .15) * 1.35), [(s * .92, .52, 0), (s * .90, .10, .03), (s * .78, -.38, .02)], [.20, .185, .165], .05); m = E.tira(m, E.fio(p, [(s * .66, .02, .30), (s * .90, .08, .34), (s * 1.10, .20, .28)], .012), .06); m = np.maximum(m, -(y + .46)); d = E.uni(d, m, .025)
+        d = E.uni(d, E.fio((x, y, z), [(-.36, .52, .12), (-.20, .67, .20), (.20, .67, .20), (.36, .52, .12)], [.07, .095, .095, .07], .04), .04)       # gola
+        return d + .004 * E.ruido(p, 11)
+    o = E.malha(f, ((-1.32, 1.32), (-.86, .86), (-.62, .46)), .0125, la, lambda q: E.pinta(len(q[0]), c1, (.35 * (E.ruido(q, 5) * .5 + .5), (.06, .115, .16)))); r_, n_ = E.amostra(o, 26000, lambda c, n: (n[:, 2] > .1) | (n[:, 1] < -.2)); E.fios(r_, n_, .022, fel, cai=.6, espalha=1.1, raio=.0030, curva=.9, seg=4)
+    chifre = mat('chifre', (.045, .018, .010), (.16, .07, .03), 5, .22, 0, .05, edge=(.4, .22, .12), coat=.6); outro = mat('outro', (.72, .30, .03), (.98, .55, .08), 5, .16, 0, 0, coat=1, brilho=.10); z = .165
+    for i, (x, y) in enumerate(((-.17, -.16), (.17, -.16), (-.17, -.50), (.17, -.50))):
+        if i == 3: forma([(.115 * (1 + .16 * math.cos(5 * a)) * math.cos(a), .115 * (1 + .16 * math.cos(5 * a)) * math.sin(a)) for a in np.linspace(0, 2 * PI, 60, endpoint=False)], .035, outro, (x, y, z + .015), (0, 0, 0), bev=.012); toro((x, y, z + .038), .062, .012, outro)
+        else: cil((x, y, z + .012), .095, .040, chifre, bev=.014); toro((x, y, z + .032), .074, .015, chifre)
+        for a, b in ((-1, -1), (1, 1), (-1, 1), (1, -1)): cil((x + a * .025, y + b * .025, z + .040), .010, .014, P.escuro, bev=.001)
+def placa_nova(P, cx, z, letra):
+    """O letreiro cede lugar a uma plaquinha nova, embrulhada em papel pardo: o nome é de quem joga, então não aparece."""
+    txt('ACHADOS E PERDIDOS', (cx - .50, -.36, z), .195, letra, 'placa'); pp = mat('pardo', (.36, .20, .085), (.56, .36, .17), 4, .85, 0, .45, stretch=(1, 1, 2.2)); bar = mat('barb', (.62, .50, .34), (.88, .78, .58), 9, .9); novo = mat('novo', (.010, .10, .20), (.02, .16, .29), 3, .22, 0, .03, coat=1)
+    def f():
+        cubo((0, 0, 0), (1.02, .05, .40), novo, .03); cubo((0, -.004, 0), (1.06, .04, .44), P.latao, .03); forma([(-.46, -.155), (.46, -.155), (.46, .155), (-.46, .155)], .004, letra, (0, -.030, 0), bev=0); forma([(-.445, -.14), (.445, -.14), (.445, .14), (-.445, .14)], .004, novo, (0, -.034, 0), bev=0)
+        am = lambda u, w: -.052 - .012 * math.sin(u * 17 + w * 9) * math.sin(w * 13 + 1) - .008 * math.sin(u * 41 + 2 * w)      # papel amassado, com um canto rasgado
+        G = lambda a, b: (a, am(a, b), b); nx, nz = 64, 28; vs = [G(-.555 + 1.11 * i / nx, -.245 + .49 * k / nz) for k in range(nz + 1) for i in range(nx + 1)]; corte = lambda a, b: a - .30 + (b - .02) * .9 + .025 * math.sin(b * 60) > 0 and b > .02 + .02 * math.sin(a * 50)
+        fs = [(k * (nx + 1) + i, k * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i + 1, (k + 1) * (nx + 1) + i) for k in range(nz) for i in range(nx) if not corte(-.555 + 1.11 * (i + .5) / nx, -.245 + .49 * (k + .5) / nz)]
+        me = bpy.data.meshes.new('papel'); me.from_pydata(vs, [], fs); [setattr(p, 'use_smooth', True) for p in me.polygons]; me.materials.append(pp); o = bpy.data.objects.new('papel', me); bpy.context.scene.collection.objects.link(o); so = o.modifiers.new('e', 'SOLIDIFY'); so.thickness = .010; so.offset = 1
+        tubo([(-.17, -.02, -.262), (-.17, -.075, -.20), (-.165, -.078, 0), (-.17, -.075, .20), (-.17, -.02, .262)], .010, bar); tubo([(-.575, -.02, -.01), (-.50, -.075, -.01), (-.165, -.082, 0), (.30, -.078, -.02), (.50, -.075, -.03), (.575, -.02, -.03)], .010, bar)
+        for s in (-1, 1): tubo([(-.165, -.09, 0), (-.165 + s * .07, -.11, .055), (-.165 + s * .11, -.10, .01), (-.165 + s * .05, -.10, -.02), (-.165, -.09, 0)], .009, bar); tubo([(-.165, -.09, 0), (-.165 + s * .05, -.105, -.06), (-.165 + s * .08, -.10, -.13)], .009, bar)
+    grupo(O.novos(f), (cx + .98, -.385, z - .005), (0, .035, 0), .92)
 def fica(v):
-    P = M(); cx, fer = estacao(P, False, v)
+    P = M(); cx, fer = estacao(P, False, v, placa_nova)
     for fn, var, x, z, e, r in ((O.radio, 'frente', -1.65, .86, .30, .1), (O.livro, 'capa', -1.04, .86, .27, -.2), (O.boneca, 'frente', -.35, .85, .245, .1), (O.camera, 'frente', .38, .90, .33, -.1), (O.filtro, 'frente', 1.22, .86, .235, 0), (O.bule, 'frente', -1.6, 1.62, .33, .2), (O.santo, 'frente', -1.02, 1.62, .22, .1), (O.relogio, 'frente', -.32, 1.86, .20, 0), (O.livro, 'capa', .42, 1.62, .25, .25), (O.radio, 'frente', 1.2, 1.62, .27, -.1), (O.violino, 'frente', -2.05, .10, .15, 0)): bota(fn, var, (cx + x, 2.05, z), (0, 0, r), e, P)
     # a mala aberta, com o casaco dentro
-    def ma(): O.mala(P, 'aberta'); grupo(O.novos(lambda: O.casaco(P, 'dobrado')), (.02, -1.00, .62), (-1.12, 0, .04), .84)
+    def ma(): O.mala(P, 'aberta'); grupo(O.novos(lambda: casaco_dobrado(P)), (.02, -.36, 1.06), (.46, 0, .03), .98)
     grupo(O.novos(ma), (-.95, -.36, .01), (.02, 0, -.10), .60)
     tr = O.novos(lambda: trem_corpo(P)); grupo(tr, (7.6, 5.7, CH - .52))
     for o in tr:
