@@ -81,7 +81,7 @@ function noCarrinho(v: Vista, p: ReturnType<typeof plano>): Passo | null {
     q = v.pega(uid);
   if (!q || !l) return null;
   if (!mesmaForma(o.tipo, l.giro, q.giro))
-    return { id: 'girar-' + uid, frase: o.tipo === 'mala' ? GUIA.girar : GUIA.girarOutro, escolhe: uid, gesto: toca(canto(v.botao('.girar .latao'))) };
+    return { id: 'girar-' + uid, frase: o.tipo === 'mala' ? (q.giro % 2 ? GUIA.girarMala : GUIA.girar) : GUIA.girarOutro, escolhe: uid, gesto: toca(canto(v.botao('.girar .latao'))) };
   // a peça anda junto do dedo: o deslocamento é o que falta do centro dela até a casa
   const c = v.centro(o.tipo, l),
     z = { x: c.x + q.x - q.cx, y: c.y + q.y - q.cy + (v.dedo ? d.estante.cel * 0.55 : 0) };
@@ -122,6 +122,7 @@ function aoAtender(v: Vista): Passo | null {
   }
   if (vi.id === 'teodoro1') {
     if (!m.perguntou) return { id: 'etiqueta', frase: GUIA.etiqueta, gesto: toca(canto(v.botao('.recorte[data-id="etiqueta"]'))) };
+    if (v.feitas.has('perguntou-selos')) return { id: 'negar', frase: GUIA.negarSelos, gesto: segura(1) };
     return v.feitas.has('comparou')
       ? { id: 'negar', frase: GUIA.negar, gesto: segura(1) }
       : { id: 'comparar', frase: GUIA.comparar, gesto: toca({ x: d.etiqueta.x, y: d.etiqueta.y + d.etiqueta.h * 0.6 }) };
@@ -142,7 +143,6 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.tipo === 'audiencia' && vi.id === 'aud1' && m.modo === 'normal') return ja('audiencia', ZULMIRA.audiencia7);
   if (m.modo !== 'normal') return null;
   if (podeLuz(e) && vi.tipo !== 'cena' && !e.vez) return ja('lanterna', ZULMIRA.escuro6);
-  if (e.noite === 2 && vi.id === 'otacilio2') return ja('trem', `Hoje tem último trem, às ${hora(ECO.limite[2])}. Quem ficar na fila vai embora.`);
   if (vi.tipo === 'disputa' && !m.ouviu[1] && !m.ouviu[0]) return m.item ? ja('dois', ZULMIRA.dois4) : null;
   if (vi.tipo === 'disputa' && m.ouviu[0] && m.ouviu[1]) return travou('dois2', ZULMIRA.dois4b);
   if (vi.id === 'ademar5') return ja('lista', ZULMIRA.lista5, m.trazido?.marcas.length ? '' : '.canto.lista');
@@ -162,6 +162,10 @@ export function contaDaOferta(e: Estado): Conta | null {
   if (m?.visita.id === 'vicente7' && m.modo === 'normal' && !m.carimbo) {
     const [a, b] = rotulosDe(e);
     return { frase: '', sim: { rot: a.replace('\n', ' '), linhas: ['o tio viaja com a mala', 'você fica com o balcão'] }, nao: { rot: b.replace('\n', ' '), linhas: ['você viaja com a mala', 'o tio fica no balcão'] } };
+  }
+  if (m?.modo === 'cobra' && !m.carimbo && m.visita.id !== 'vicente7') {
+    const [a, b] = rotulosDe(e), fiscal = m.visita.id === 'anselmo5';
+    return { frase: '', sim: { rot: a, linhas: ['confiança cai', ...(fiscal ? ['suspeita sobe'] : m.visita.id === 'teodoro3' ? [] : ['a indenização sai da gaveta'])] }, nao: { rot: b, linhas: ['suspeita sobe muito', 'e a mentira pode voltar na audiência'] } };
   }
   if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
   const [sim, nao] = rotulosDe(e),

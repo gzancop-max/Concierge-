@@ -25,6 +25,7 @@ export class Gente {
   private voltaMao = 0;
   /** a pose que está saindo, por baixo da nova */ private velha: Phaser.GameObjects.Image;
   private quina = 0;
+  private vulto: Phaser.GameObjects.Image;
   q = '';
   private piv = [0, 0];
   private pisca = 2;
@@ -40,7 +41,8 @@ export class Gente {
     this.boca = im().setVisible(false);
     this.olhos = im().setVisible(false);
     this.cab = cena.add.container(0, 0, [this.rosto, this.boca, this.olhos]);
-    this.c = cena.add.container(0, 0, [this.corpo, this.cab]).setDepth(z).setVisible(false);
+    this.vulto = im().setOrigin(0.5, 1).setVisible(false);
+    this.c = cena.add.container(0, 0, [this.corpo, this.cab, this.vulto]).setDepth(z).setVisible(false);
     this.maos = cena.add.image(0, 0, 'brilho').setDepth(7.6).setVisible(false).setAlpha(0);
     this.velha = cena.add.image(0, 0, 'brilho').setVisible(false);
   }
@@ -104,9 +106,17 @@ export class Gente {
     T.add({ targets: m, alpha: { from: 0, to: 1 }, duration: 80 });
     T.add({ targets: v, alpha: 0, delay: 70, duration: 90, onComplete: () => v.setVisible(false) });
   }
+  /** No escuro só se vê um vulto, igual para todo mundo: nem chapéu, nem mãos. */
+  sombra(v: boolean) {
+    if (v) this.vulto.setTexture('vulto').setPosition(0, 0).setDisplaySize(L, H);
+    this.vulto.setVisible(v);
+    this.corpo.setVisible(!v);
+    this.cab.setVisible(!v);
+    if (v) this.maos.setVisible(false);
+  }
   private poeMao(p: Pose) {
     const k = 'mao_' + this.q;
-    if (!M[this.q] || !this.cena.textures.exists(k)) {
+    if (this.vulto.visible || !M[this.q] || !this.cena.textures.exists(k)) {
       this.maos.setVisible(false);
       return;
     }
@@ -128,7 +138,7 @@ export class Gente {
     if (v) {
       this.voltaMao = 0;
       this.poeMao('repouso');
-      m.setVisible(this.cena.textures.exists('mao_' + this.q))
+      m.setVisible(!this.vulto.visible && this.cena.textures.exists('mao_' + this.q))
         .setAlpha(0)
         .setPosition(this.c.x, y - alto)
         .setScale(k);

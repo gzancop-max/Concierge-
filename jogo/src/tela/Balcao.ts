@@ -28,7 +28,7 @@ import { ECO } from '../dados/economia.ts';
 import { ROTEIROS, FISCAL } from '../dados/falas.ts';
 import { cabe, casas, girar, lugares, BLOQUEADAS, COLS, LINS, type Lugar } from '../regras/estante.ts';
 import { dispor, menosTapa, type Disp, type Ret } from './disposicao.ts';
-import { Papel, PONTOS, PORQUE, cap, vencidoTxt, espera, pularEsperas, matarEsperas, temTela, type Recorte } from './papel.ts';
+import { Papel, PONTOS, GUIA, PORQUE, cap, vencidoTxt, espera, pularEsperas, matarEsperas, temTela, type Recorte } from './papel.ts';
 import { proximoPasso, plano, contaDaOferta, type Passo, type Vista } from './guia.ts';
 import { Teclado, type Alvo } from './teclado.ts';
 import { som } from './som.ts';
@@ -130,6 +130,7 @@ export class Balcao extends Phaser.Scene {
       'interruptor',
       ...Object.keys(OBJETOS).map(t => 'est_' + t),
       'pes_dalva',
+      'vulto',
     ].filter(n => !this.textures.exists(n));
     if (!nomes.length) return;
     const c = document.createElement('div');
@@ -695,9 +696,19 @@ export class Balcao extends Phaser.Scene {
     claro.setVisible(true).setAlpha(0);
     this.tweens.add({ targets: inter, alpha: 1, duration: 500 });
     const pulso = this.tweens.add({ targets: claro, alpha: { from: 0.08, to: 0.34 }, duration: 900, yoyo: true, repeat: -1 });
+    // quem não percebe o interruptor recebe a mão e a frase
+    const ajuda = this.time.delayedCall(2200, () => {
+      this.p.zulmira(GUIA.acende, this.d.dica.carrinho);
+      this.p.dedo({ tipo: 'toca', x: inter.x, y: inter.y + inter.displayHeight * 0.1 }, 0);
+      const t0 = performance.now();
+      const mexe = this.time.addEvent({ delay: 30, loop: true, callback: () => (this.confirmaJa ? this.p.dedo({ tipo: 'toca', x: inter.x, y: inter.y + inter.displayHeight * 0.1 }, (performance.now() - t0) / 1000) : mexe.remove()) });
+    });
     await new Promise<void>(r => {
       this.confirmaJa = () => {
         this.confirmaJa = null;
+        ajuda.remove();
+        this.p.zulmira(null, this.d.dica.carrinho);
+        this.p.dedo(null);
         r();
       };
     });
@@ -960,7 +971,7 @@ export class Balcao extends Phaser.Scene {
         return;
       }
       if (this.naEtiqueta(x, y)) {
-        this.pergunta('etiqueta');
+        this.leEtiqueta();
         return;
       }
       const L = this.d.lupa;
@@ -973,6 +984,7 @@ export class Balcao extends Phaser.Scene {
     const p = this.pecaEm(x, y);
     if (p) {
       this.arr = { p, dx: p.c.x - x, dy: p.c.y - y, x0: x, y0: y, moveu: false, vx: 0, toque: ptr.wasTouch };
+      this.encosta(p);
       return;
     }
     this.tocaVazio(x, y);
@@ -1130,6 +1142,20 @@ export class Balcao extends Phaser.Scene {
     const f = this.forma(p),
       E = this.d.estante;
     return { l: Math.round((y - E.y) / E.cel - f.length / 2), c: Math.round((x - E.x) / E.cel - f[0].length / 2), giro: p.giro };
+  }
+  /** A peça responde já ao encostar o dedo, antes de se saber se é toque ou arrasto. */
+  private encosta(p: Peca) {
+    p.img.setTint(0xffe2a0).setTintMode(Phaser.TintModes.MULTIPLY);
+    p.sombra.setAlpha(0.7).setPosition(3, 7);
+    p.img.y = -5;
+    const solta = () => {
+      if (!p.img.active) return;
+      p.img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY);
+      p.img.y = 0;
+      p.sombra.setAlpha(0.45);
+    };
+    this.input.once('pointerup', solta);
+    this.input.once('pointerupoutside', solta);
   }
   private realce() {
     this.g.casas.clear();
@@ -1617,18 +1643,25 @@ export class Balcao extends Phaser.Scene {
       this.repousaLupa();
     }
   }
+  /** Ler a etiqueta não gasta a pergunta: explica o prazo. */
+  private leEtiqueta() {
+    const m = this.e.mesa,
+      o = m?.trazido ?? (m && objeto(this.e, m.item));
+    if (!m || !o) return;
+    som.papel();
+    if (m.perguntou && m.visita.id === 'teodoro1') this.feitas.add('comparou');
+    const d = o.prazo == null ? null : o.prazo - this.e.noite;
+    this.p.porque(o.comprado != null ? PORQUE.etiquetaSua : d == null || m.trazido ? PORQUE.etiquetaSem : d < 0 ? PORQUE.etiquetaLivre : d === 0 ? PORQUE.etiquetaHoje : PORQUE.etiquetaPresa);
+  }
   private async pergunta(id: string) {
     const m = this.e.mesa,
       o = m && objeto(this.e, m.item);
     if (!m || !o || this.ocupado || m.carimbo) return;
-    if (id === 'etiqueta' && m.perguntou && m.visita.id === 'teodoro1') {
-      this.feitas.add('comparou');
-      return;
-    }
     if (m.modo !== 'normal') return this.naoVale(PORQUE.semPergunta);
     if (m.visita.tipo === 'compra') return this.naoVale(PORQUE.comprador);
     if (m.perguntou) return this.naoVale(PORQUE.jaPerguntou);
     if (!alvoCerto(m.visita, o)) return this.naoVale(PORQUE.perguntaErrada);
+    this.feitas.add('perguntou-' + id);
     await this.executar({ t: 'perguntar', marca: id });
     if (!m.perguntou) this.naoVale(PORQUE.semPergunta);
   }
@@ -1825,6 +1858,9 @@ export class Balcao extends Phaser.Scene {
           } else if (x.quem === this.outro.q && this.outro.c.visible) this.outro.expr(this.caraDaFala(ev, i), 5200);
           await this.p.fala(x.quem, x.texto, depois, (x.quem === this.pessoa && this.vozNoEscuro) || undefined);
           break;
+        case 'aviso':
+          this.p.porque(PORQUE.naoPediram);
+          break;
         case 'reacao':
           this.gente.expr(this.caraDaReacao(x.tipo), 5200);
           this.reagir(x.tipo);
@@ -1972,8 +2008,9 @@ export class Balcao extends Phaser.Scene {
   // ---------- gente
   private vestir(q: string) {
     const C = this.d.cliente;
+    this.gente.sombra(!!this.vozNoEscuro);
     this.gente.vestir(q, C.x, C.topo, C.peito, this.quina());
-    this.gente.cor(this.vozNoEscuro ? BREU : this.apagada ? 0xffcf9a : 0xffffff);
+    this.gente.cor(this.apagada ? 0xffcf9a : 0xffffff);
     this.g.gente.setDepth(this.apagada && !this.vozNoEscuro ? 6.45 : 4); // iluminada, a pessoa sai da treva
     if (this.apagada && !this.vozNoEscuro) this.g.lant.setAlpha(0.6);
     if (this.outro.c.visible) this.vesteOutro(this.outro.q);
@@ -2135,7 +2172,9 @@ export class Balcao extends Phaser.Scene {
     som.interruptor();
     g.lant.setAlpha(0);
     this.tweens.add({ targets: g.lant, alpha: 0.6, duration: 260, ease: 'Back.out' });
+    this.gente.sombra(false);
     this.gente.cor(0xffcf9a);
+    this.gente.poeMaos(true);
     g.gente.setDepth(6.45);
     if (finge) {
       som.ruim();
@@ -2178,6 +2217,7 @@ export class Balcao extends Phaser.Scene {
     await this.carrega(['pes_' + q, 'mao_' + q]);
     this.pessoa = q;
     this.g.lant.setAlpha(0);
+    g.car.forEach((c: any) => c.t.setText('')); // os carimbos de quem saiu não ficam para quem chega
     this.vestir(q);
     const lim = ECO.limite[this.e.noite] ?? 999;
     this.gente.humor(humor ?? (PESSOAS[q].humor === 'neutro' && this.e.minutos > lim * 0.8 ? 'desconfiado' : PESSOAS[q].humor));
@@ -2285,6 +2325,7 @@ export class Balcao extends Phaser.Scene {
         ? async () => {
             if (this.ocupado || temTela()) return;
             this.largarTudo();
+            if (c.gasta) await this.executar({ t: 'livro' });
             await c.abre(this.p);
             this.feitas.add('consultou');
           }
@@ -2569,6 +2610,7 @@ export class Balcao extends Phaser.Scene {
     };
   }
   private guia(dt: number) {
+    if (this.confirmaJa && this.g.inter.visible) return; // no escuro do começo, quem ensina é o interruptor
     const p = this.p,
       e = this.e,
       mudo = this.ocupado || this.pausado || !!this.arr?.moveu || this.lente.on || !!this.pousa || !!this.segura || temTela();

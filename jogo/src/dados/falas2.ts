@@ -21,7 +21,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     pergunta: {
       etiqueta: { v: 'Camarim dois. Saí pela janela, sem pagar a conta. Ele ficou.', m: 'Vagão de carga. Artista viaja como dá, meu bem.' },
       rotulo: { v: 'Brum é quem fez. Quem toca sou eu. Sapato também tem nome dentro.', m: 'Brum, sim. Foi para ele que eu… deixa. É meu.' },
-      racha: { v: 'Caiu comigo, em Serra Velha. Ele envernizou por cima e cobrou duas vezes.', m: 'Conheço essa rachadura de cor. Foi com ela que eu vendi. Emprestei.' },
+      racha: { v: 'Caiu comigo, em Serra Velha. Ele envernizou por cima e cobrou duas vezes.', m: 'Caiu comigo, em Serra Velha. Faz anos que eu não vejo essa rachadura.' },
     },
     sim: { v: 'Escuta. Ele ainda sabe o meu nome.', m: 'Você acaba de me dar o que eu vendi. Não conta para ele.' }, nao: 'Nenhum dos dois? Então hoje ninguém toca. Parabéns.',
     perde: { v: 'Dá para ele, dá. Consertar ele sabe. Tocar é que não.', m: 'Justo. Quem vende não chora. Chora no ensaio.' }, sem: 'Um violino. Não veio? Então nós dois brigamos à toa, Caetano.',
@@ -64,7 +64,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     entra: 'Ô de casa! Café? Tá fraco, mas tá quente. Então: perdi um cachorro.',
     errado: ['Isso não late.', 'Cachorro. Quatro patas. Dorme muito.'],
     pergunta: {
-      etiqueta: { v: 'Embaixo do banco, no trem dos romeiros. Ele se esconde do apito.', m: 'No trem dos romeiros, debaixo do banco. Está na etiqueta, uai.' },
+      etiqueta: { v: 'Embaixo do banco, no trem dos romeiros. Ele se esconde do apito.', m: 'No trem dos romeiros, debaixo do banco. Ele se assusta com gente.' },
       coleira: { v: 'Sereno! Porque ele só late depois que o dia clareia.', m: 'O nome? É… Trovão. Mas ele atende por qualquer um.' },
       orelha: { v: 'A pontinha branca é tinta. Fui eu, pintando a carroça.', m: 'Que pontinha? Ah, essa. Nasceu com ele. Ou depois.' },
     },
@@ -115,7 +115,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
   teodoro6: {
     entra: 'É a Dalva, do hospital. Uns óculos, por caridade. Tenho pressa de enfermeira.', luz: 'Boa noite. Eu faço a Dalva bem melhor com a luz apagada.',
     errado: ['A Dalva não usa isso. Eu também não.', 'Óculos, por favor. Eu estou sem os meus.'],
-    pergunta: { etiqueta: 'Trem Postal. O carteiro é meu amigo. Amigo dela. Nosso.', lente: 'Riscou na cirurgia. Uma cirurgia de óculos.', haste: 'A haste está perfeita. Como tudo que é meu. Dela.' },
+    pergunta: { etiqueta: 'Trem Postal. O carteiro é meu amigo. Amigo dela. Nosso.', lente: 'É um risquinho de bolso. Foi a chave de casa.', haste: 'As hastes estão perfeitas. Ele é cuidadoso.' },
     sim: 'A Dalva agradece. Seja ela quem for.', nao: 'Está bem. Essa voz me custou um mês de ensaio.',
   },
   ruth6: {
@@ -127,12 +127,12 @@ export const ROTEIROS2: Record<string, Roteiro> = {
   iris6: {
     entra: 'É a Ruth. A cantora. Um colar de pérolas, e depressa.', luz: 'Tira essa luz. Eu sou mais cara no escuro.',
     errado: ['Eu disse pérolas.', 'A Ruth não tem a noite toda.'],
-    pergunta: { etiqueta: 'No baile. Onde mais se usa pérola?', fecho: 'R de… Ruth. Eu acabei de dizer Ruth.', furo_def: 'Legítimas, todas. Descascando? Pérola não descasca.', furo: 'Pérola é pérola. Você quer que eu cante?' },
+    pergunta: { etiqueta: 'No baile. Onde mais se usa pérola?', fecho: 'No fecho está o meu nome inteiro. Ruth, com todas as letras.', furo_def: 'Legítimas, todas. Nenhuma tem defeito.', furo: 'São de vidro, coitadas. Eu nunca tive das boas.' },
     sim: 'Que gentileza com a Ruth. Ela nunca vai saber.', nao: 'Você aprendeu a acender a luz. Era só o que faltava.',
   },
   anselmo6: {
     entra: 'Anselmo Prata. Se adiantar a taxa agora, abato dez. Não gosto de subir escada no escuro.', luz: 'Sou eu mesmo. Molhado, mas dentro do regulamento.', pergunta: {},
-    sim: 'Recebido. Trinta e três, conferidos no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
+    sim: 'Recebido. Vinte e nove, conferidos no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
   },
   ademar6: {
     entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Faço por trinta e três.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},
@@ -179,13 +179,13 @@ export const ROTEIROS2: Record<string, Roteiro> = {
 };
 /** Perguntas do fiscal na 7ª noite. A resposta certa é a que aconteceu, não a que fica bonita. */
 export const ACUSA: Record<string, string> = {
-  cedo: '{O} saiu daqui antes da data da etiqueta. É verdade?', cedo2: 'E {o}? Também saiu antes da hora?',
-  golpe: '{O} foi parar na mão de quem não era dono. É verdade?', golpe2: 'Consta que {o} também foi com a pessoa errada. É verdade?',
+  cedo: '{O} saiu daqui antes da data da etiqueta. É verdade?', cedo2: 'Consta que {o} foi embora sem esperar o prazo. É verdade?',
+  golpe: '{O} foi parar na mão de quem não era dono. É verdade?', golpe2: 'Consta que {o} foi entregue à pessoa errada. É verdade?',
   escondeu: 'Um comprador levou coisa com defeito, e você sabia e não avisou. É verdade?', mentiu: 'Perguntaram {pelo} e você disse que nunca chegou. Tinha chegado. É verdade?',
   pastaVendida: 'A minha pasta foi vendida. Pergunto por perguntar. É verdade?', pastaGuardada: 'A minha pasta está aí, embaixo do balcão. É verdade?',
   cao: 'O cachorro foi dado antes do prazo. É verdade?', casaco: 'O casaco foi dado antes do prazo. É verdade?', recusou: 'Alguém pediu {o}, que era seu de direito, e ouviu não. É verdade?',
-  b_mala: 'Dizem na fila que a mala do seu tio já foi vendida. É verdade?', b_radio: 'Dizem que o rádio foi parar no Mercado. É verdade?', b_dalva: 'Dizem que você ficou com o guarda-chuva da enfermeira. É verdade?',
-  b_boneca: 'Dizem que a boneca da menina se perdeu aqui dentro. É verdade?', b_broche: 'Dizem que a andorinha de esmalte foi vendida. É verdade?', b_nunca: 'Dizem que você cobra para procurar. É verdade?', b_cafe: 'Dizem que você fecha a porta antes do último trem. É verdade?',
+  b_mala: 'A mala do seu tio foi vendida. É verdade?', 
+  b_nunca: 'Você cobra para procurar. É verdade?', b_cafe: 'Você fechou a porta antes do último trem. É verdade?',
   g_relogio: 'Você entregou um relógio sem recibo, só pela conversa. É verdade?', g_guarda: 'Você deu um guarda-chuva que ninguém tinha vindo buscar. É verdade?', g_cao: 'Você segurou um cachorro até o último dia do prazo. É verdade?',
 };
 export const JULGA: Record<'admite' | 'desmente' | 'mente' | 'assume' | 'retira', string[]> = {

@@ -34,12 +34,12 @@ export type Acao =
   | { t: 'trazer'; uid: string } | { t: 'devolver' } | { t: 'achar'; marca: string } | { t: 'perguntar'; marca: string }
   | { t: 'carimbar'; qual: 'sim' | 'nao' } | { t: 'desfazer' } | { t: 'confirmar' } | { t: 'seguir' }
   | { t: 'propor'; preco: number } | { t: 'mostrar'; marca: string }
-  | { t: 'ouvir'; quem: 0 | 1 } | { t: 'iluminar' }
+  | { t: 'livro' } | { t: 'ouvir'; quem: 0 | 1 } | { t: 'iluminar' }
   | { t: 'trem'; id: string } | { t: 'dormir' } | { t: 'levantar' };
 export type Evento =
   | { t: 'entra'; pessoa: string; modo: string } | { t: 'fala'; quem: string; texto: string } | { t: 'reacao'; tipo: 'sorri' | 'pensa' | 'aperta' | 'recua' | 'nega' }
   | { t: 'dinheiro'; d: number; por: string } | { t: 'confianca'; d: number } | { t: 'suspeita'; d: number } | { t: 'item'; uid: string; para: 'pessoa' | 'estante' | 'balcao' | 'lixo' }
-  | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
+  | { t: 'aviso' } | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
 
 // ---------- criação ----------
 export function novaCampanha(semente: number): Estado {
@@ -165,6 +165,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     if (v.id !== 'otacilio1') tempo(ECO.tempo.atender);
     const vars: Record<string, string> = {};
     if (v.tipo === 'audiencia') {
+      if (v.acusa?.startsWith('cedo') && e.destinos.some(d => d.tipo === v.alvo && d.como === 'cedo' && !d.reparado)) v.verdade = true;
       if (v.acusa === 'b_mala' && e.destinos.some(d => d.tipo === 'mala' && d.como === 'cedo')) v.verdade = true;
       ev.push({ t: 'entra', pessoa: v.pessoa, modo: 'normal' });
       if (v.id === 'aud3' && e.fatos.pasta === 'guardou' && e.fatos.viuRecibo) { me.modo = 'sem'; e.fatos.retirou = true; fala(v.pessoa, JULGA.retira[0]); ev.push({ t: 'juri', caso: 'retira' }); }
@@ -210,7 +211,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
         const p = PESSOAS[vi!.pessoa], P = ECO.pechincha; const L = valor(o) * (o.v.def ? P.defeito : 1) * (.85 + .08 * (p.interesse![o.tipo] ?? 0)) * (e.confianca >= 70 ? 1.05 : 1) * (vencido(e, o) ? 1 : 1.12) * (.95 + sortear(e) * .10);
         m.pech = { limite: L, oferta: Math.round(L * P.abre), paciencia: P.paciencia, rodadas: 0, provas: 0, mostradas: [], fechou: null, notou: false }; (m.pechs ??= {})[o.uid] = m.pech;
         fala(vi!.pessoa, R!.abre, { P: Extenso(m.pech.oferta) }); ev.push({ t: 'oferta', preco: m.pech.oferta }, { t: 'reacao', tipo: 'pensa' });
-      } else if (!alvoCerto(vi!, o)) { const rec = R!.recusa?.[o.tipo]; if (rec) fala(quem, rec); else if (m.erros < 2) fala(quem, R!.errado?.[m.erros]); if (!rec) m.erros++; ev.push({ t: 'reacao', tipo: 'nega' }); }
+      } else if (!alvoCerto(vi!, o)) { const rec = R!.recusa?.[o.tipo]; if (rec) fala(quem, rec); else if (m.erros < 2) fala(quem, R!.errado?.[m.erros]); else ev.push({ t: 'aviso' }); if (!rec) m.erros++; ev.push({ t: 'reacao', tipo: 'nega' }); }
       break;
     }
     case 'devolver': if (m && !m.carimbo && m.item && !m.trazido) { ev.push({ t: 'item', uid: m.item, para: 'estante' }); m.item = null; m.pech = null; } break;
@@ -221,6 +222,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       const k = a.marca, q = R!.pergunta; if (k === 'etiqueta' && m.trazido) break; const r = (k === 'gravacao' && o.tipo === 'alianca' && o.v.def ? q.gravacao_nova : undefined) ?? (o.v.letra ? q[k + '_' + o.v.letra] : undefined) ?? (o.v.def ? q[k + '_def'] : undefined) ?? q[k]; if (!r) break;
       m.perguntou = true; e.perguntas++; tempo(ECO.tempo.pergunta); m.ouviu[m.frente] = true; fala(quem, verso(r)); ev.push({ t: 'reacao', tipo: dizVerdade(m) === false ? 'aperta' : 'pensa' }); break;
     }
+    case 'livro': if (vi?.tipo === 'audiencia' && !e.fatos.livroEm) e.fatos.livroEm = vi.id; break;
     case 'ouvir': {
       if (!m || vi!.tipo !== 'disputa' || m.modo !== 'normal' || m.carimbo || m.frente === a.quem) break; m.frente = a.quem; m.perguntou = m.ouviu[a.quem]; m.erros = 0;
       ev.push({ t: 'troca', pessoa: naFrente(m) }); fala(naFrente(m), roteiro(m)!.entra); break;

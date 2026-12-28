@@ -5,6 +5,7 @@ import { OBJETOS } from '../src/dados/objetos.ts';
 import { ROTEIROS, CARTAS, TIO, FISCAL, ZULMIRA } from '../src/dados/falas.ts';
 import { ACUSA, JULGA, LISTA } from '../src/dados/falas2.ts';
 import { final, licao, descreve } from '../src/regras/final.ts';
+import marcas from '../src/dados/marcas.json' with { type: 'json' };
 import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
 // 1. nenhuma frase escrita duas vezes
@@ -28,4 +29,9 @@ for (let i = 1; i < 60; i++) { const a = jogar(i, 'misto'), b = jogar(i, 'misto'
 { const e = novaCampanha(3); const sol = encaixar(naGrade(e), e.carrinho.map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma })))!; for (const u in sol) agir(e, { t: 'guardar', uid: u, lugar: sol[u] }); agir(e, { t: 'abrir' }); agir(e, { t: 'carimbar', qual: 'sim' }); t('carimbo exige objeto', e.mesa!.carimbo === null); agir(e, { t: 'trazer', uid: 'gcb' }); agir(e, { t: 'carimbar', qual: 'sim' }); t('objeto errado não é devolvido', e.mesa!.carimbo === null); t('objeto continua na estante', !!objeto(e, 'gcb')); }
 // 6. faltou dinheiro e acabou o fiado: a derrota vem em qualquer noite, mesmo sem trem escolhido
 for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]) { const e = novaCampanha(5); e.noite = n; e.fase = 'fechamento'; e.caixa = 0; e.fiou = fiou; e.trem = {} as typeof e.trem; e.mesa = null; agir(e, { t: 'dormir' }); t(`derrota na ${n}ª noite`, (e.fase as string) === 'derrota'); }
+// 7. toda pista tem um ponto na arte: sem ele a lupa nunca a encontra
+{ const falta = new Set<string>(); for (const [tipo, o] of Object.entries(OBJETOS)) for (const letra of [undefined, ...(o.variantes ?? []), 'dm', 'b', 'jb', 'ap']) for (const def of [false, true]) for (const v of Object.values((o.vistas as any)({ letra, def }))) for (const k of Object.keys((v as any).marcas)) { if ((v as any).img.endsWith('undefined') || tipo === 'relogio' && (v as any).img.startsWith('relogio_verso') && !['jb', 'ap'].includes(letra!)) continue; if (!(marcas as any)[(v as any).img]?.pontos[k]) falta.add((v as any).img + ':' + k); } t('pista sem ponto na arte: ' + [...falta].join(' '), !falta.size); }
+// 8. audiência: a forma da pergunta e a testemunha não entregam a resposta; o livro só abre uma vez
+{ const c: Record<string, [number, number]> = {}; let livro = true; for (const est of ['cuidadoso', 'misto', 'esperto'] as Estilo[]) for (let i = 1; i <= 500; i++) { let vi = ''; jogar(i, est, x => { const v = x.mesa?.visita; if (v?.tipo !== 'audiencia' || v.id === vi) return; vi = v.id; (c[v.acusa! + ' de ' + v.testemunha] ??= [0, 0])[v.verdade ? 0 : 1]++; const y = structuredClone(x); agir(y, { t: 'livro' }); const era = y.fatos.livroEm; agir(y, { t: 'livro' }); if (!era || y.fatos.livroEm !== era) livro = false; }); }
+  for (const k of ['cedo', 'cedo2', 'golpe', 'golpe2']) { const f = Object.keys(c).filter(x => x.startsWith(k + ' de ')); t(`${k}: uma testemunha só (${f})`, f.length === 1); const [v, m] = c[f[0]]; t(`${k}: verdade e mentira (${v}/${m})`, Math.min(v, m) / (v + m) > .2); } t('livro abre uma vez', livro); console.log('  audiência:', JSON.stringify(c)); }
 console.log(`${ok} conferências certas, ${erros.length} erros`); process.exit(erros.length ? 1 : 0);

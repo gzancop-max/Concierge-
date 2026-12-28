@@ -146,7 +146,7 @@ def relogio(P, v):
     for ang, l, w in ((2.55, .40, .05), (.95, .60, .034)):
         cubo((l / 2 * math.cos(ang), y - .02, l / 2 * math.sin(ang)), (l, .008, w), P.azul, .003, (0, -ang, 0)); esf((l * .72 * math.cos(ang), y - .02, l * .72 * math.sin(ang)), w * 1.05, P.azul, (1, .1, 1))
     cil((0, y - .025, 0), .05, .02, P.latao, r90); cil((0, y - .003, -.36), .15, .004, mos, r90, .001); toro((0, y - .004, -.36), .15, .006, P.tinta, r90); cubo((.03, y - .01, -.32), (.012, .004, .12), P.azul, 0, (0, .7, 0))
-    return {'mostrador': (0, y, .30)}
+    return {'mancha': (.45, y, -.45)} if v == 'frente' else {'mostrador': (0, y, .30)}
 
 def camera(P, v):
     cour = mat('cour', (.014, .012, .012), (.04, .034, .032), 26, .55, 0, .9, edge=(.16, .12, .09)); r90 = (PI / 2, 0, 0)

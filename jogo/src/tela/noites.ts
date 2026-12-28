@@ -12,10 +12,12 @@ const arte = (n: string) => `./arte/${n}.webp`;
 const foto = (n: string) => `<i style="background-image:url(${arte(n)})"></i>`;
 
 /** Botão de canto desta noite: o que dá para consultar agora. */
-export function consulta(e: Estado): { rot: string; abre: (p: Papel) => Promise<void> } | null {
+export function consulta(e: Estado): { rot: string; abre: (p: Papel) => Promise<void>; gasta?: boolean } | null {
   if (e.fase !== 'balcao' && e.fase !== 'carrinho') return null;
   if (lista(e).length) return { rot: 'Lista', abre: p => folhaDaLista(p, e) };
-  if (e.noite === 7 && e.fase === 'balcao') return { rot: 'Livro', abre: p => livroDaAudiencia(p, e) };
+  // o fiscal deixa abrir o livro uma vez só: vale para a pergunta que está na mesa
+  const v = e.mesa?.visita;
+  if (e.noite === 7 && e.fase === 'balcao' && v?.tipo === 'audiencia' && e.mesa!.modo === 'normal' && (!e.fatos.livroEm || e.fatos.livroEm === v.id)) return { rot: e.fatos.livroEm ? 'Livro' : 'Livro: 1 vez', gasta: !e.fatos.livroEm, abre: p => livroDaAudiencia(p, e) };
   return null;
 }
 

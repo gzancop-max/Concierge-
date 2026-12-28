@@ -38,3 +38,5 @@ ajusta();
 document.addEventListener('contextmenu', e => e.preventDefault());
 // porta de entrada dos testes automáticos (só leitura do estado e das posições)
 (window as any).__jogo = jogo;
+// no Safari, :active só responde ao toque se a página escutar o toque
+document.addEventListener('touchstart', () => {}, { passive: true });

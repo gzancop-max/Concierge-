@@ -1,13 +1,13 @@
 // Todos os números do jogo ficam aqui. Ajuste com `npm run robos`.
 export const ECO = {
   noites: 7, noiteDivida: 3,
-  caixa: 6, confianca: 50, suspeita: 0,
-  taxa: (n: number) => 25 + 3 * n,
-  parcela: 73,               // dívida do tio, cobrada na 3ª noite
+  caixa: 10, confianca: 50, suspeita: 0,
+  taxa: (n: number) => 21 + 3 * n,
+  parcela: 77,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => Math.round(Math.max(40, Math.min(100, 40 + (78 - conf) * 1.6))), caucaoSuspeita: 2.6, descontoPasta: 20,
-  golpe: 6, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
-  gratFixa: 10, gratPct: 0.12,
+  caucao: (conf: number) => Math.round(Math.max(48, Math.min(100, 48 + (68 - conf) * .9))), caucaoSuspeita: 3, descontoPasta: 20,
+  golpe: 5, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
+  gratFixa: 5, gratPct: 0.12,
   entregaErrada: { conf: -5, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor
@@ -18,9 +18,9 @@ export const ECO = {
   advertencia: { parte: .1, conf: -8, volta: 20 }, // a primeira vez que passa do limite
   fiado: 1.3, fiados: 2,    // juros do que fica pendurado · quantas noites dá para pendurar até a dívida (depois dela, mais uma)
   tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 }, oleo: 1, // luzes que a lanterna dá na 6ª noite
-  limite: [0, 999, 48, 66, 72, 84, 66, 999], perdeTrem: -2,
+  limite: [0, 999, 999, 66, 72, 84, 66, 999], perdeTrem: -2,
   pechincha: { abre: 0.65, paciencia: 3, prova: 0.08, defeito: 0.8, nota: 0.35, contou: 2, escondeu: -3 },
-  iris: { iris1: 45, 'iris3:broche': 90, iris5: 55, iris7: 150 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 70, iris7: 190 } as Record<string, number>,
+  iris: { iris1: 45, 'iris3:broche': 90, iris5: 55, iris7: 145 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 70, iris7: 182 } as Record<string, number>,
   // coisa oferecida ao balcão: [pede, baixa]
   vende: { ademar5: [46, 38], caetano5: [52, 42] } as Record<string, [number, number]>,
   lista: { premio: 18, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
@@ -30,5 +30,5 @@ export const ECO = {
   redime: { parte: .6, conf: 8, susp: -18 }, defeito: { parte: .5, conf: 6, naoConf: -7 },
   // audiência da 7ª noite
   juri: { admite: { conf: -2, susp: -6, honra: 1 }, desmente: { conf: 2, susp: 0, honra: 1 }, mente: { conf: -12, susp: 16, honra: -2 }, assume: { conf: -4, susp: 0, honra: -1 }, retira: { conf: 0, susp: 0, honra: 0 } },
-  sentenca: { honra: 6, susp: .43, passa: 10, louvor: 68, bem: 45 },
+  sentenca: { honra: 6, susp: .41, passa: 10, louvor: 68, bem: 45 },
 };

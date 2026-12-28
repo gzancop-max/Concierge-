@@ -76,20 +76,28 @@ export function audiencia(e: Estado): Visita[] {
   const cedo = D.filter(d => d.como === 'cedo' && !d.reparado && !['pasta', 'mala'].includes(d.tipo)).sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor);
   if (f.pasta === 'vendeu') pesa.push({ acusa: 'pastaVendida', alvo: 'pasta', testemunha: 'iris' });
   if (cedo[0]) pesa.push({ acusa: 'cedo', alvo: cedo[0].tipo, testemunha: 'iris' });
-  const golpe = D.filter(d => d.como === 'golpe' && d.tipo !== 'mala'); if (golpe[0]) pesa.push({ acusa: 'golpe', alvo: golpe[0].tipo, testemunha: golpe[0].para });
+  const golpe = D.filter(d => d.como === 'golpe' && d.tipo !== 'mala'); if (golpe[0]) pesa.push({ acusa: 'golpe', alvo: golpe[0].tipo, testemunha: 'zulmira' });
   if (f.mentiuSobre) pesa.push({ acusa: 'mentiu', alvo: f.mentiuSobre, testemunha: 'zulmira' });
-  if (f.recusouDono) pesa.push({ acusa: 'recusou', alvo: f.recusouDono, testemunha: f.recusouQuem });
+  if (f.recusouDono) pesa.push({ acusa: 'recusou', alvo: f.recusouDono, testemunha: 'zulmira' });
   if (f.escondeuAlgum && !f.defeitoPago) pesa.push({ acusa: 'escondeu', alvo: f.escondeuAlgum, testemunha: 'caetano' });
-  if (cedo[1]) pesa.push({ acusa: 'cedo2', alvo: cedo[1].tipo, testemunha: 'iris' }); if (golpe[1]) pesa.push({ acusa: 'golpe2', alvo: golpe[1].tipo, testemunha: golpe[1].para });
+  if (cedo[1]) pesa.push({ acusa: 'cedo2', alvo: cedo[1].tipo, testemunha: 'iris' }); if (golpe[1]) pesa.push({ acusa: 'golpe2', alvo: golpe[1].tipo, testemunha: 'zulmira' });
   if (f.pasta === 'guardou') pesa.push({ acusa: 'pastaGuardada', alvo: 'pasta', testemunha: 'zulmira' });
   if (pega('cachorro')?.cedo) pesa.push({ acusa: 'cao', alvo: 'cachorro', testemunha: 'otacilio' }); if (pega('casaco')?.cedo) pesa.push({ acusa: 'casaco', alvo: 'casaco', testemunha: 'celeste' });
-  const boatos = [['b_radio', 'radio', 'bento', pega('radio')?.como === 'devolvido'], ['b_broche', 'broche', 'celina', pega('broche')?.como === 'devolvido'], ['b_boneca', 'boneca', 'dalva', pega('boneca')?.como === 'devolvido'], ['b_mala', 'mala', 'teodoro', true], ['b_dalva', 'guardachuva', 'dalva', f.dalva === 'sim'], ['b_nunca', 'moeda', 'zulmira', true], ['b_cafe', 'moeda', 'nico', true]].filter(x => x[3]) as [string, string, string, boolean][];
+  // O que não aconteceu é perguntado com as mesmas palavras do que aconteceu: só a memória, ou o livro, separa.
+  const unico = (t: string) => D.filter(d => d.tipo === t).length === 1, certos = D.filter(d => unico(d.tipo) && ['devolvido', 'legal'].includes(d.como) && !['mala', 'pasta', 'cachorro', 'casaco', 'santo'].includes(d.tipo));
+  const boatos: [string, string, string][] = []; const nega: [string, string][] = certos.map(d => [d.como === 'legal' ? 'cedo' : ['cedo', 'golpe', 'recusou', 'mentiu'][Math.floor(sortear(e) * 4)], d.tipo] as [string, string]).filter(x => !pesa.some(p => p.acusa === x[0] && ['recusou', 'mentiu'].includes(x[0])));
+  if (f.pasta === 'devolveu') nega.push([sortear(e) < .5 ? 'pastaVendida' : 'pastaGuardada', 'pasta']);
+  if (pega('cachorro') && !pega('cachorro')!.cedo) nega.push(['cao', 'cachorro']); if (pega('casaco') && !pega('casaco')!.cedo) nega.push(['casaco', 'casaco']);
+  while (nega.length) { const [k, t] = nega.splice(Math.floor(sortear(e) * nega.length), 1)[0]; if (!boatos.some(b => b[0] === k && !['cedo', 'golpe'].includes(k))) boatos.push([k, t, { cedo: 'iris', pastaVendida: 'iris', cao: 'otacilio', casaco: 'celeste' }[k] ?? 'zulmira']); }
+  boatos.push(['b_mala', 'mala', 'teodoro'], ['b_nunca', 'moeda', 'zulmira'], ['b_cafe', 'moeda', 'nico']);
   const boas = [['g_relogio', 'relogio', 'ademar', f.relogio === 'certo'], ['g_guarda', 'guardachuva', 'otacilio', f.otacilio === 'deu'], ['g_cao', 'cachorro', 'otacilio', pega('cachorro') && !pega('cachorro')!.cedo && pega('cachorro')!.como !== 'perdido']].filter(x => x[3]) as [string, string, string, boolean][];
   const V = (acusa: string, alvo: string, testemunha: string, verdade: boolean): Visita => ({ id: 'aud', pessoa: 'anselmo', tipo: 'audiencia', acusa, alvo, testemunha, verdade });
-  const r = pesa.slice(0, 2).map(p => V(p.acusa, p.alvo, p.testemunha, true)); const b = boatos.splice(Math.floor(sortear(e) * Math.min(3, boatos.length)), 1)[0]; r.push(V(b[0], b[1], b[2], false));
+  const r = pesa.slice(0, 2).map(p => V(p.acusa, p.alvo, p.testemunha, true)); const b = boatos.shift()!; r.push(V(b[0], b[1], b[2], false));
   if (r.length < 3 && boas.length) { const g = boas[Math.floor(sortear(e) * boas.length)]; r.push(V(g[0], g[1], g[2], true)); }
   while (r.length < 3) { const x = boatos.shift()!; r.push(V(x[0], x[1], x[2], false)); }
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(sortear(e) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  // a segunda pergunta do mesmo tipo vem com outras palavras
+  const usou = new Set<string>(); for (const v of r) { const k = v.acusa!.replace('2', ''); if (k === 'cedo' || k === 'golpe') { v.acusa = usou.has(k) ? k + '2' : k; usou.add(k); } }
   return r.map((v, i) => ({ ...v, id: 'aud' + (i + 1) }));
 }
 /** O que o fiscal procura nesta campanha (5ª e 6ª noites). A letra e o cupim decidem, não o nome da coisa. */
