@@ -352,3 +352,8 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 
 ## 26/12/2026 — Reel "Comment CITY", @adilet.fndr (mandado pelo Giuseppe)
 Seis termos técnicos para um jogo 3D ficar realista em vez de pedir "deixe realista". Conferi pelos quadros e textos da tela; a fala não foi transcrita. Os termos são técnicas conhecidas e dispensam a lista de prompts que o autor manda a quem comenta. **Uso:** jogo (`planos/jogo/ESTADO.md`). Não instala nada.
+
+## 28/12/2026 — "12 termos em vez de 'deixa realista'", Gabriel Lasmar (mandado pelo Giuseppe) — ✅ método bom; ❌ não comprar o pacote
+- Short `E0qmCuxnWVc`. Li a fala, a descrição e 20 comentários; não vi as imagens. Cena 3D em three.js, melhorada com um efeito nomeado por vez, sempre na mesma cena.
+- Os 12 pedidos são grátis (https://zeeacademy.vercel.app/?m=p6m4). O pacote "Cinema 3D" custa R$ 12,97; o próprio autor diz que o material grátis basta para refazer as cenas à mão e que não testou no Windows.
+- **Nós:** o jogo já usa parte disso no Blender. Recomendei ao agente do Jogo só o método (um efeito por vez, antes e depois) nas cenas mais fracas. Editor: guardar para uma peça 3D futura; nada a fazer agora.
