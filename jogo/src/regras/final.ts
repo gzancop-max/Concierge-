@@ -18,7 +18,7 @@ export interface Licao { itens: { noite: number; texto: string; custo: string }[
 /** Os atos que mais pesaram na causa da derrota, com o custo de cada um, e um conselho só. */
 export function licao(e: Estado): Licao {
   const c = e.derrota?.causa ?? 'taxa', eixo = c === 'interdicao' ? 'susp' : c === 'confianca' ? 'conf' : c === 'audiencia' ? (e.suspeita * ECO.sentenca.susp > 50 - e.confianca ? 'susp' : 'conf') : 'din';
-  const peso = (x: Feito) => eixo === 'susp' ? x.susp : eixo === 'conf' ? -x.conf : Math.max(0, -(x.ato.startsWith('vende') || x.ato.startsWith('taxa') && x.caixa > -30 ? 0 : x.caixa)) + x.deixou;
+  const peso = (x: Feito) => eixo === 'susp' ? x.susp : eixo === 'conf' ? -x.conf : Math.max(0, -(x.ato.startsWith('vende') || x.ato === 'taxa:sim' && e.fatos.taxaPaga ? 0 : x.caixa)) + x.deixou;
   const top = e.feitos.filter(x => peso(x) > 0).sort((a, b) => peso(b) - peso(a)).slice(0, 3); const n = (x: number) => Math.round(x);
   const custo = (x: Feito) => eixo === 'susp' ? `+${n(x.susp)} de suspeita` : eixo === 'conf' ? `−${n(-x.conf)} de confiança` : x.deixou > -x.caixa ? `deixou de ganhar ${n(x.deixou)}` : `−${n(-x.caixa)} na gaveta`;
   const itens = top.map(x => ({ noite: x.noite, texto: descreve(x), custo: custo(x), chave: x.ato.split(':')[0], peso: peso(x) }));

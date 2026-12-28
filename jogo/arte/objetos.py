@@ -395,7 +395,7 @@ def violino(P, v):
         E.malha(lambda p: corpo(p, .022), ((-.95, .95), (.10, .42), (-.08, 2.50)), .0125, verniz(forca=.07))
         pingo = mat('pingo', (.20, .05, .012), (.34, .09, .02), 4, .05, 0, 0, coat=1)
         for x, z, l in ((-.52, .36, .13), (-.30, .22, .10), (.62, .52, .10), (-.62, .75, .12)): esf(gruda(o, x, z, 1, .012), .030, pingo, (1, .6, l / .03))
-        i = 14; return {'racha': tuple(gruda(o, *pts[i], 1))}
+        i = 22; return {'racha': tuple(gruda(o, *pts[i], 1))}
     # etiqueta por dentro, encostada na abertura
     eti = mat('eti', (.72, .58, .36), (.92, .80, .58), 5, .8, 0, .05, brilho=.22); inc = math.atan2(1.38 - 1.00, -.325 + .385); c = Vector((-.350, -.150, 1.19)); cubo(c, (.80, .012, .36), eti, .002, (0, -inc, 0))
     u = Vector((math.cos(inc), 0, math.sin(inc))); w = Vector((-u.z, 0, u.x))

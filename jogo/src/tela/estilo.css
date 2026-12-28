@@ -727,6 +727,14 @@ input:focus-visible,
 .preco .pac {
   white-space: nowrap;
 }
+.preco .ofe:has(.cedo) {
+  line-height: 1;
+}
+.preco .ofe .cedo {
+  color: #ff9a6b;
+  font-size: 1em;
+  white-space: nowrap;
+}
 .preco .fos {
   display: inline-block;
   width: 6px;
@@ -1587,6 +1595,9 @@ input:focus-visible,
   margin: 0 0 0.45em;
 }
 .grande .deitado .acoes .latao {
+  font-size: 20px;
+}
+.grande .deitado .acoes.aperta .latao {
   font-size: 18px;
 }
 .grande .deitado .caderno .fila {
@@ -1599,9 +1610,19 @@ input:focus-visible,
 .grande .mesa .fala .quem {
   font-size: 0.62em;
 }
-/* a faixa de baixo do computador não tem para onde crescer: recortes e preço param em 22 px */
+/* o tamanho cheio; se a faixa não couber, `encolhe` diminui só o preciso */
 .grande .mesa .caderno {
-  font-size: 22px;
+  font-size: 30px;
+}
+.grande .mesa .recorte span + span {
+  line-height: 0.95;
+}
+/* negociando, a faixa leva preço e recortes: com letra grande ficam só os nomes */
+.grande .mesa .caderno:has(.preco) .foto {
+  display: none;
+}
+.grande .mesa .caderno:has(.preco) .recorte {
+  padding-left: 10px;
 }
 .mesa .caderno > * {
   flex: none;

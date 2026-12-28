@@ -12,7 +12,7 @@ COMO POSICIONAR (maos-arte.json: {pessoa: {pose: [x, y, w, h, ancoraX, ancoraY]}
  - Quem posiciona é src/tela/gente.ts (vestir): a quina de trás cai em ~895 do quadro do corpo, isto é, y 812 da sala deitada e 810 da sala em pé;
    os ombros passam só uns 100 px acima dela, por isso o braço de aberta desce de lado e dobra em cima do tampo.
  - A sombra de contato já vem no desenho (preto com alfa). repouso e aberta = as duas mãos; aponta = uma mão só, no lugar das duas.
- - aberta: a mão da esquerda da imagem repousa como em repouso; a da direita vem do ombro, com o cotovelo no balcão e a palma para cima. aponta: braço que cruza por cima do balcão, indicador para a direita da imagem."""
+ - aberta: a mão da esquerda da imagem repousa como em repouso; a da direita sai da mesma manga, com a palma para cima. aponta: braço que cruza por cima do balcão, indicador para a direita da imagem."""
 import sys
 import personagens as PG
 from personagens import *
@@ -257,11 +257,10 @@ def maos(n, pose):
     def repousa(s):
         d = Vt(-s * math.sin(G(14)), -math.cos(G(14)), .10); M_ = Mao((s * larg * .80, BORDA - .03, .16), d, Vt(s * .10, .1, 1), 'repouso', lado=s, **kw).desce(.0)
         braco(n, M_, Vt(s * (larg + .09), .14, -.62), Vt(s * (larg * .90 + .03), BORDA + .17, -.02))
-    ombro = None
     if pose == 'repouso': repousa(-1); repousa(1)
-    elif pose == 'aberta':       # a esquerda dela fica no balcão, igual ao repouso; a outra vem do ombro, dobra no cotovelo e abre a palma
-        repousa(-1); ox = larg + .02; ombro, cot = Vt(ox, BORDA + .20, .02), Vt(ox + .36, BORDA - .05, .15)
-        d = Vt(-.16, -1, -.40); M_ = Mao((ox - .05, BORDA - .34, .34), d, Vt(.10, .50, -1), pose, lado=1, **kw); braco(n, M_, cot, ombro=ombro)
+    elif pose == 'aberta':       # a esquerda dela fica no balcão, igual ao repouso; a outra sai da mesma manga, com a palma para cima
+        repousa(-1); d = Vt(-.10, -1, -.06); M_ = Mao((larg * .86, BORDA - .05, .20), d, Vt(-.22, .16, -1), pose, lado=1, **kw).desce(.0)
+        braco(n, M_, Vt(larg + .09, .14, -.62), Vt(larg * .92 + .03, BORDA + .17, -.02))
     else:
         d = Vt(1, -.30, .06); M_ = Mao((-.04 - .10 * (L > .73), BORDA - .24, .20), d, Vt(-.20, -.72, .66), pose, lado=-1, **kw).desce(.0)
         braco(n, M_, Vt(-larg - .10, .14, -.62), Vt(-larg * .92, BORDA + .04, .07))

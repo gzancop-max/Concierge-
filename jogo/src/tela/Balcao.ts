@@ -29,7 +29,7 @@ import { ROTEIROS, FISCAL } from '../dados/falas.ts';
 import { cabe, casas, girar, lugares, BLOQUEADAS, COLS, LINS, type Lugar } from '../regras/estante.ts';
 import { dispor, menosTapa, type Disp, type Ret } from './disposicao.ts';
 import { Papel, PONTOS, GUIA, PORQUE, cap, vencidoTxt, espera, pularEsperas, matarEsperas, temTela, type Recorte } from './papel.ts';
-import { proximoPasso, plano, contaDaOferta, type Passo, type Vista } from './guia.ts';
+import { proximoPasso, plano, suspeitaDaVenda, contaDaOferta, type Passo, type Vista } from './guia.ts';
 import { Teclado, type Alvo } from './teclado.ts';
 import { som } from './som.ts';
 import { salvar } from './salvar.ts';
@@ -338,7 +338,7 @@ export class Balcao extends Phaser.Scene {
         if (this.jogando) this.p.porque(PORQUE.teclas, 5000);
       },
     });
-    const medir = () => this.arrumar(),
+    const medir = () => (this.semMoedas(), this.arrumar()),
       some = () => {
         if (som.ctx) document.hidden ? som.ctx.suspend() : som.ctx.resume();
       };
@@ -1591,7 +1591,7 @@ export class Balcao extends Phaser.Scene {
       L.ate = L.t + 2600;
       this.moveLente(x, y, false);
     } else {
-      if (Math.hypot(x - L.x0, y - L.y0) > 20 && !L.alvo && this.e.mesa?.item) this.p.porque(PORQUE.nadaAqui);
+      if (!L.alvo && this.e.mesa?.item) this.p.porque(Math.hypot(x - L.x0, y - L.y0) > 20 ? PORQUE.nadaAqui : PORQUE.lupaComo);
       this.repousaLupa();
     }
   }
@@ -2170,30 +2170,38 @@ export class Balcao extends Phaser.Scene {
     pont.setDepth(v ? 5.4 : 3.2);
     this.poeRelogio();
   }
+  private moedas: Phaser.GameObjects.Image[] = [];
+  /** Girar o aparelho acaba com as moedas no ar: o número da gaveta já conta. */
+  private semMoedas() {
+    for (const m of this.moedas) {
+      this.tweens.killTweensOf(m);
+      m.destroy();
+    }
+    this.moedas = [];
+  }
   /** As moedas caem no tampo, quicam, param e só então vão para a gaveta. */
   private caiMoedas(n: number) {
     if (this.p.ops.calmo) return; // o número da gaveta e o som contam
     const O = this.d.objeto,
-      gaveta = document.querySelector('.item.caixa')?.getBoundingClientRect(),
       px = this.d.modo === 'mesa' ? 34 : 22;
+    this.semMoedas();
     for (let i = 0; i < n; i++) {
       const x = O.x + (Math.random() - 0.5) * O.tam * 0.7,
         y = O.base - 6 + Math.random() * 12,
         m = this.add.image(x - 12 + Math.random() * 24, y - O.tam * (0.45 + Math.random() * 0.3), 'moeda').setDisplaySize(px, px).setDepth(12.5).setVisible(false),
         s = m.scaleX;
+      this.moedas.push(m);
       this.tweens.add({ targets: m, y, delay: i * 38, duration: 430, ease: 'Bounce.out', onStart: () => m.setVisible(true) });
       this.tweens.add({ targets: m, x, angle: 200 + Math.random() * 160, scaleY: s * 0.62, delay: i * 38, duration: 300 });
       this.tweens.add({
         targets: m,
-        x: gaveta ? gaveta.left + gaveta.width / 2 : x,
-        y: gaveta ? gaveta.bottom : y - 60,
-        scaleX: s * 0.5,
-        scaleY: s * 0.5,
-        alpha: { value: 0, delay: 1090 + i * 30, duration: 120 },
+        y: y + O.tam * 0.55, // escorregam para a gaveta, embaixo do tampo, sem cruzar ninguém
+        scaleX: s * 0.8,
+        scaleY: s * 0.8,
+        alpha: { value: 0, delay: 960 + i * 30, duration: 130 },
         delay: 820 + i * 30,
-        duration: 390,
+        duration: 280,
         ease: 'Sine.in',
-        onStart: () => m.setDepth(29),
         onComplete: () => m.destroy(),
       });
     }
@@ -2548,7 +2556,7 @@ export class Balcao extends Phaser.Scene {
     if (!this.preco) this.preco = Math.round(Math.max(q.oferta, valor * 0.95));
     this.preco = Math.max(this.preco, q.oferta);
     this.p.pechincha(
-      { ...q, preco: this.preco },
+      { ...q, preco: this.preco, susp: vencido(this.e, o) ? 0 : suspeitaDaVenda(this.e, o) },
       k => {
         this.preco = Math.max(q.oferta, this.preco + k * Math.max(1, Math.round(valor * 0.04)));
         som.tique();
@@ -2562,6 +2570,7 @@ export class Balcao extends Phaser.Scene {
   // ================================================================ fim da noite
   private async fechar() {
     this.ocupado = true;
+    this.vozNoEscuro = '';
     const e = this.e,
       n = e.noite;
     this.p.limpar();

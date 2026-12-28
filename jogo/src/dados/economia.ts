@@ -18,7 +18,7 @@ export const ECO = {
   advertencia: { parte: .1, conf: -8, volta: 20 }, // a primeira vez que passa do limite
   fiado: 1.3, fiados: 2,    // juros do que fica pendurado · quantas noites dá para pendurar até a dívida (depois dela, mais uma)
   tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 }, oleo: 1, // luzes que a lanterna dá na 6ª noite
-  limite: [0, 999, 999, 999, 72, 84, 66, 999], perdeTrem: -2,
+  limite: [0, 999, 999, 999, 54, 70, 40, 999], perdeTrem: -2,
   pechincha: { abre: 0.65, paciencia: 3, prova: 0.08, defeito: 0.8, nota: 0.35, contou: 2, escondeu: -3 },
   iris: { iris1: 45, 'iris3:broche': 90, iris5: 55, iris7: 138 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 70, iris7: 172 } as Record<string, number>,
   // coisa oferecida ao balcão: [pede, baixa]

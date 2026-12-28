@@ -55,6 +55,7 @@ export const PORQUE = {
   jaMostrou: 'Isso você já mostrou.',
   precoFechado: 'O preço já está fechado.',
   lupaVazia: 'A lupa precisa de algo no balcão.',
+  lupaComo: 'Arraste a lupa até o objeto, ou toque nele.',
   nadaAqui: 'Nada aqui. Passa a lupa em outro ponto.',
   naoCabe: 'Aí não cabe. Gira ou muda.',
   escada: 'Aí é a escada. Nada cabe.',
@@ -330,7 +331,7 @@ export class Papel {
       falta: `${extra(e) || e.fiado ? `São ${[`${taxaBase(e)} de taxa`, e.fiado ? `${e.fiado} de ontem` : '', extra(e) ? `${extra(e)} ${e.noite === ECO.noites ? 'de caução' : 'da dívida do tio'}` : ''].filter(Boolean).join(' + ')}: ${dev}.` : `A taxa desta noite é ${dev}.`} ${f ? `${f === 1 ? 'Falta' : 'Faltam'} ${f}, que entram com gratificações ou vendas.` : 'A gaveta já cobre.'}${e.noite === ECO.noites ? ' Confiança baixa a caução; suspeita aumenta.' : ''}`,
       divida,
       conf: `Confiança ${v.conf} de 100: cai quando alguém sai sem o que é seu; no zero, acabou.`,
-      susp: `Suspeita ${v.susp} de 100: sobe se você vende antes do prazo, mente ao dono ou deixa passar coisa da lista do fiscal; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
+      susp: `Suspeita ${v.susp} de 100: sobe se você vende antes do prazo, mente ao dono ou deixa passar coisa da lista do fiscal; ${e.noite <= ECO.noiteDivida ? `a partir de ${ECO.fiscalMin}, pode vir multa na ${ECO.noiteDivida}ª noite; ` : ''}em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
     };
     // no celular em pé a dívida não cabe na faixa: vai junto com a taxa
     if (k === 'falta' && e.noite < ECO.noites && this.d.modo === 'retrato') frase.falta += ' ' + divida;
@@ -641,20 +642,21 @@ export class Papel {
     if (a.right > parede - 2) this.ac.classList.add('aperta');
   }
   pechincha(
-    p: { oferta: number; paciencia: number; preco: number; fechou: number | null },
+    p: { oferta: number; paciencia: number; preco: number; fechou: number | null; susp: number },
     muda: (d: number) => void,
     propor: () => void,
     aceitar: () => void,
   ) {
-    const w = el('div', 'preco');
+    const w = el('div', 'preco'),
+      cedo = p.susp ? `<b class="cedo" title="Ainda não venceu">suspeita +${p.susp}</b>` : '';
     if (p.fechou != null) {
-      w.innerHTML = `<span class="ofe">Fechado por</span><span class="val">R ${p.fechou}</span><span class="ofe">segure o carimbo</span>`;
+      w.innerHTML = `<span class="ofe">Fechado por</span><span class="val">R ${p.fechou}</span><span class="ofe">${cedo || 'segure o carimbo'}</span>`;
     } else {
       const fos = [0, 1, 2].map(i => `<span class="fos ${i < p.paciencia ? '' : 'q'}"></span>`).join('');
       el(
         'span',
         'ofe',
-        `Oferece <b>R ${p.oferta}</b><br><span class="pac" role="img" aria-label="Paciência: ${p.paciencia}">paciência ${fos}</span>`,
+        `Oferece <b>R ${p.oferta}</b><br><span class="pac" role="img" aria-label="Paciência: ${p.paciencia}">paciência ${fos}</span>${cedo && '<br>' + cedo}`,
         w,
       );
       const me = botao('latao red', '−', () => muda(-1), w),
@@ -676,6 +678,7 @@ export class Papel {
       if (this.d.modo === 'retrato') w.style.width = this.d.preco.w + 'px';
     }
     if (this.d.modo === 'deitado') {
+      w.style.top = Math.min(this.d.preco.y, this.d.h - w.offsetHeight - 3) + 'px';
       this.ac.classList.add('sobe');
       this.cad.classList.add('comPreco');
     }

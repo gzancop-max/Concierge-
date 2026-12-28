@@ -46,3 +46,6 @@
 /* o som escrito */
 .legenda { position: absolute; left: 50%; transform: translateX(-50%); z-index: 6; padding: .15em .8em .2em; border-radius: 99px; background: #04090ce6; color: #ffe6a8; font-style: italic; font-weight: 600; pointer-events: none; animation: apa .2s backwards; }
 .grande .retrato .canto.lista { font-size: 18px; line-height: 1; }
+
+/* no computador a placa do final fica por cima da placa da estação, e não pela metade dela */
+@media (min-width: 1000px) and (min-height: 600px) { body:not(.grande) .epilogo .cena-final .titulo { margin-top: 5.5vh; } }

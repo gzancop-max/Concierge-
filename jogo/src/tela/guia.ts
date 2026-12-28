@@ -157,6 +157,9 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
 }
 
 /** O que muda com o sim e com o não, antes de decidir. Só o que a pessoa pode saber na hora. */
+/** Quanto a suspeita sobe se `o` for vendido agora, antes da data. */
+export const suspeitaDaVenda = (e: Estado, o: Objeto) =>
+  Math.min(100 - e.suspeita, Math.max(1, Math.round((o.tipo === 'mala' ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor)) * (1 - e.suspeita * ECO.costume))));
 export function contaDaOferta(e: Estado): Conta | null {
   const m = e.mesa;
   if (m?.visita.id === 'vicente7' && m.modo === 'normal' && !m.carimbo) {
@@ -182,12 +185,14 @@ export function contaDaOferta(e: Estado): Conta | null {
   if (!o) return null;
   const mala = o.tipo === 'mala',
     cedo = !vencido(e, o),
-    s = Math.min(100 - e.suspeita, Math.max(1, Math.round((mala ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor)) * (1 - e.suspeita * ECO.costume))));
+    s = suspeitaDaVenda(e, o);
   const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga hoje' : ''}`];
   if (cedo) vende.push(`suspeita sobe ${s}`, mala ? 'o tio vem buscar hoje' : 'o dono pode vir cobrar');
   else vende.push('já venceu: é seu');
   if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
-    const c = caucao({ ...e, suspeita: Math.min(100, e.suspeita + s) }) - caucao(e);
+    const cai = (ECO.noites - e.noite) * -ECO.suspeitaDepois, // a suspeita ainda desce um pouco por noite até a caução
+      em7 = (x: number) => caucao({ ...e, suspeita: Math.max(0, Math.min(100, x) - cai) }),
+      c = em7(e.suspeita + s) - em7(e.suspeita);
     if (c > 0) vende.push(`a caução sobe ${c}`);
   }
   if (o.prometido) vende.push('você prometeu guardar');

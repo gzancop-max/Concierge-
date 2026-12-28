@@ -135,7 +135,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sim: 'Recebido. Vinte e nove, conferidos no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
   },
   ademar6: {
-    entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Faço por vinte e nove.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},
+    entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Dez a menos que no fim da noite.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},
     sim: 'Obrigado, cidadão. Digo: anotado.', nao: 'A lei é compreensiva. A lei já vai indo.',
   },
   zulmira6: {

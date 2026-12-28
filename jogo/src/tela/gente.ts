@@ -13,7 +13,7 @@ const PEITO = 880; // altura do peito no quadro da pessoa (o queixo fica perto d
 /** Profundidade das mãos no tampo e atrás do balcão, e quanto elas encurtam ao recuar. */
 const NAFRENTE = 7.6,
   ATRAS = 6.9,
-  CURTA = 0.55;
+  CURTA = 0.24;
 export class Gente {
   c: Phaser.GameObjects.Container;
   cab: Phaser.GameObjects.Container;
@@ -104,7 +104,8 @@ export class Gente {
       T.add({ targets: m, y: this.quina + f[5] * k * CURTA + 4, duration: ms * 0.7, onComplete: fim });
     };
     if (m.depth === ATRAS) return desce();
-    T.add({ targets: m, y: this.quina - (f[3] - f[5]) * k * CURTA, scaleY: k * CURTA, duration: ms, ease: 'Sine.in', onComplete: desce });
+    // encolhem na direção da quina, sem subir: os dedos recuam pelo tampo até ela
+    T.add({ targets: m, scaleY: k * CURTA, duration: ms, ease: 'Sine.in', onComplete: desce });
   }
   /** O contrário: sobem de trás do balcão e pousam no tampo. */
   private avanca(ms: number) {
@@ -120,11 +121,11 @@ export class Gente {
       .setPosition(this.c.x, this.quina + f[5] * k * CURTA + 4);
     T.add({
       targets: m,
-      y: this.quina - (f[3] - f[5]) * k * CURTA,
+      y: this.quina,
       duration: ms * 0.7,
       onComplete: () => {
         m.setDepth(NAFRENTE);
-        T.add({ targets: m, y: this.quina, scaleY: k, duration: ms, ease: 'Sine.out' });
+        T.add({ targets: m, scaleY: k, duration: ms, ease: 'Sine.out' });
       },
     });
   }
