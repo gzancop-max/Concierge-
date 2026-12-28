@@ -1,7 +1,8 @@
 """Pessoas do balcão: escultura original feita por fórmula. Cada uma sai em corpo + cabeças (4 expressões, olhos fechados, boca falando).
-Uso: python3 personagens.py [nome ...] [--rapido] [--so=neutro] [--junto]   (--junto: corpo e cabeça na mesma imagem, para olhar)"""
+Uso: python3 personagens.py [nome ...] [--rapido] [--so=neutro] [--junto]   (--junto: corpo e cabeça na mesma imagem, para olhar; --corpo: só o corpo, para preparar.py corpo)"""
 import sys
 from rosto import *
+from base import _fim
 RAPIDO = '--rapido' in sys.argv; W, H = 880, 1120
 def tecido(nome='tecido', **k): return mat_cor(nome, **{**dict(rough=.88, grao=.10, bump=.30, trama=46, sheen=.10), **k})
 def fibra(nome='fibra', **k): return mat_cor(nome, **{**dict(rough=.48, grao=.12, bump=.10, escala=30), **k})
@@ -87,8 +88,10 @@ def ombros(c, c2, larg=.60, alt=-1.02, prof=.36, estampa=None, lapela=True, grav
     def fr(x, z): # frente do corpo
         ys = np.linspace(-.9, .2, 600, dtype=F); d = f((np.full_like(ys, x), ys, np.full_like(ys, z))); return float(ys[np.argmax(d < 0)])
     if colarinho:
-        def col(p): q = gira(p, (0, .05, alt + .16), rx=-.22); r = np.sqrt(q[0] ** 2 + q[1] ** 2); a = np.abs(np.arctan2(q[0], -q[1])); ab = .10 + .55 * np.clip(.10 - q[2], 0, .2); return np.maximum(np.maximum(np.abs(r - .165 - .35 * np.maximum(0, .02 - q[2])) - .014, np.abs(q[2] - .01) - .085), (ab - a) * .15) - .006
-        malha(col, ((-.36, .36), (-.36, .36), (alt - .05, alt + .36)), .0085, tecido('camisa', trama=80, bump=.12), cor_lisa(camisa))
+        def col(p): # pé de gola + folha dobrada, com as duas pontas na frente
+            q = gira(p, (0, .05, alt + .16), rx=-.22); r = np.sqrt(q[0] ** 2 + q[1] ** 2); a = np.abs(np.arctan2(q[0], -q[1])); t = .10 - q[2]; tb = .115 + .095 * np.exp(-((a - .50) / .34) ** 2)
+            folha = np.maximum(np.maximum(np.abs(r - (.176 + .30 * t + 1.1 * np.maximum(0, t) ** 2)) * .90 - .009, np.maximum(t - tb, -t - .004) * .85), (.035 + 2.0 * np.maximum(0, t) - a) * (.17 + .3 * np.abs(t))); pe = np.maximum(np.maximum(np.abs(r - .163) - .009, np.abs(q[2] - .02) - .075), (.03 - a) * .16); return uni(folha, pe, .012) - .004
+        malha(col, ((-.40, .40), (-.40, .40), (alt - .10, alt + .36)), .0070, tecido('camisa', trama=80, bump=.12), cor_lisa(camisa))
     if gravata and gravata != 'borboleta':
         def gv(p): h = alt + .10 - p[2]; w = np.where(h < .07, .052 - .1 * np.clip(h, 0, .1), .034 + .055 * np.clip(h, 0, .8)); y = np.interp(p[2], zs, ys); return np.maximum(np.maximum(np.abs(p[0]) - w, np.abs(p[1] - y + .022) - .016 - .014 * (h < .07)), np.abs(h - .36) - .38) * .8 - .006
         zs = np.linspace(alt - .8, alt + .16, 14); ys = np.array([fr(0, z) for z in zs]); ys[-3:] = ys[-4]; malha(gv, ((-.14, .14), (ys.min() - .1, ys.max() + .1), (alt - .76, alt + .16)), .0085, tecido('grav', trama=90, rough=.55, bump=.1), lambda v: pinta(len(v[0]), gravata, ((np.sin((v[0] + v[2]) * 60) > .6).astype(F), tuple(k * 1.8 + .06 for k in gravata))))
@@ -100,6 +103,14 @@ def xadrez(e, *cs, giro=0):
         a = v[0] + (np.arctan2(v[0], -v[1] + .1) * .15); k1 = np.sin(a * e) , np.sin((v[2] + .05 * np.abs(v[0])) * e); m1 = suave(k1[0], .15, .30) * .5 + suave(k1[1], .15, .30) * .5; b = b * (1 - m1[:, None]) + np.array(cs[0], F) * m1[:, None]
         if len(cs) > 1: f = np.maximum(1 - suave(np.abs(k1[0] + .55), .08, .16), 1 - suave(np.abs(k1[1] + .55), .08, .16))[:, None]; b = b * (1 - f) + np.array(cs[1], F) * f
         return b
+    return g
+def bolas(cor, passo=.105, raio=.026, sem=3):
+    """Bolinhas redondas de verdade: centros espalhados na própria superfície, pintadas pela distância no espaço."""
+    def g(v, b):
+        from scipy.spatial import cKDTree; X = np.stack(v, 1).astype(float); rg = np.random.default_rng(sem); c = X[rg.choice(len(X), min(len(X), 24000), replace=False)]; t = cKDTree(c); vivo = np.ones(len(c), bool); f = []
+        for i in range(len(c)):
+            if vivo[i]: f.append(i); vivo[t.query_ball_point(c[i], passo)] = False
+        d, _ = cKDTree(c[f]).query(X); m = (1 - suave(d, raio - .003, raio + .003))[:, None]; return b * (1 - m) + np.array(cor, F) * m
     return g
 def cachecol(c, c2, z=-.93, r=.27, g=.115, ponta=.16, listra=30, y=.04, comp=.75, dx=.13):
     def f(p):
@@ -152,8 +163,10 @@ def dalva_corpo():
     def capa(p):
         d = elip(p, (0, .10, -1.62), (.80, .47, .90)); d = uni(d, caps(p, (-.46, .10, -1.04), (.46, .10, -1.04), .24), .16); d = np.abs(d + .012 * np.sin(np.arctan2(p[0], -p[1]) * 16) * suave(-p[2], 1.1, 1.8)) - .020; h = -.90 - p[2]; ab = .085 + .30 * np.clip(h, 0, 1.4); d = corta(d, (ab - np.abs(p[0])) * np.where(p[1] < .1, 1, -1) + np.where(p[1] < .1, 0, -1), .015); return np.maximum(d, .215 - np.sqrt(p[0] ** 2 + (p[1] - .08) ** 2))
     malha(capa, ((-1.0, 1.0), (-.62, .70), (-2.1, -.72)), .0135, tecido(trama=40), lambda v: pinta(len(v[0]), az, (.4 * (ruido(v, 6) * .5 + .5), tuple(k * .6 for k in az)), ((1 - suave(np.abs(v[0]) - (.085 + .30 * np.clip(-.90 - v[2], 0, 1.4)), .035, .045)) * (v[1] < .1), fo)))
-    def gol(p): q = gira(p, (0, .06, -.86), rx=-.30); r = np.sqrt(q[0] ** 2 + q[1] ** 2); a = np.abs(np.arctan2(q[0], -q[1])); return np.maximum(np.maximum(np.abs(r - .26 - .30 * (.08 - q[2])) - .018, np.abs(q[2]) - .10), (.42 - a) * .2) - .008
-    malha(gol, ((-.5, .5), (-.5, .5), (-1.06, -.62)), .010, tecido(trama=40), cor_lisa(az)); pescoco(DALVA, .115)
+    def gol(p): # gola da capa: folha larga dobrada, pontas arredondadas
+        q = gira(p, (0, .06, -.86), rx=-.30); r = np.sqrt(q[0] ** 2 + q[1] ** 2); a = np.abs(np.arctan2(q[0], -q[1])); t = .10 - q[2]; tb = .135 + .085 * np.exp(-((a - .82) / .42) ** 2)
+        return np.maximum(np.maximum(np.abs(r - (.242 + .25 * t + 1.1 * np.maximum(0, t) ** 2)) * .88 - .013, np.maximum(t - tb, -t - .006) * .85), (.42 + 1.1 * np.maximum(0, t) - a) * .24) - .006
+    malha(gol, ((-.52, .52), (-.52, .52), (-1.16, -.60)), .0085, tecido(trama=40), cor_lisa(az)); pescoco(DALVA, .115)
     for s in (-1, 1): cil((s * .155, -.365, -1.02), .035, .02, M_.latao, (PI / 2, 0, 0))
     tubo([(-.15, -.38, -1.02), (0, -.41, -1.07), (.15, -.38, -1.02)], .010, M_.latao)
 def dalva_adereco(E, R, sup):
@@ -199,7 +212,10 @@ def bento_corpo():
     for s in (-1, 1): malha(lambda p: np.maximum(np.maximum(np.abs(elip(p, (0, .02, -1.60), (.70, .47, .86))) - .02, np.abs(p[0] - s * (.36 - .05 * (p[2] + 1.0))) - .058), p[1] - .02) - .008, ((-.6, .6), (-.62, .05), (-2.1, -.74)), .012, su, cor_lisa((.13, .065, .03)))
 def bento_adereco(E, R, sup):
     c = (.40, .37, .33); o = capacete(BENTO, c, testa=.28, folga=.015); cabelo_fios(o, 9000, .10, (.22, .20, .17), (.66, .62, .55), filtro=lambda p, n: (p[:, 2] < .44) * (np.abs(p[:, 0]) > .2), dire=(0, .5, -1), cai=1.0)
-    barba_fios(BENTO, R[0], 17000, .115, (.26, .24, .21), (.74, .70, .62), lambda p, n: (p[:, 1] < .10) * (p[:, 2] < -.22 - .0 * np.abs(p[:, 0])) * (((np.abs(p[:, 0]) > .19) | (p[:, 2] < -.475))) * (p[:, 2] > -.70) * 1.0); barba_fios(BENTO, R[0], 5000, .09, (.26, .24, .21), (.74, .70, .62), lambda p, n: (p[:, 1] < .10) * (p[:, 1] > -.24) * (p[:, 2] < -.02) * (p[:, 2] > -.26) * (np.abs(p[:, 0]) > .34) * (np.abs(p[:, 0]) < .47))
+    def linha(p): # a barba desce da costeleta em curva e rareia na borda, sem degrau
+        u, z = np.abs(p[:, 0]), p[:, 2] + .018 * np.sin(p[:, 0] * 41) + .012 * np.sin(p[:, 0] * 97 + p[:, 2] * 60); lim = np.interp(u, [.0, .16, .24, .31, .37, .42, .50], [-.44, -.33, -.285, -.215, -.10, .06, .12]); boca = np.sqrt((p[:, 0] / .195) ** 2 + ((p[:, 2] + .400) / .070) ** 2)
+        return (lim - z), suave(boca, 1.0, 1.35) * (p[:, 1] < .10) * (p[:, 2] > -.70)
+    barba_fios(BENTO, R[0], 21000, .110, (.26, .24, .21), (.74, .70, .62), lambda p, n: (lambda q, k: suave(q, .015, .11) * k)(*linha(p))); barba_fios(BENTO, R[0], 5200, .050, (.26, .24, .21), (.70, .66, .58), lambda p, n: (lambda q, k: suave(q, -.045, .03) * suave(-q, -.13, -.05) * k)(*linha(p)), tufo=.2, raio=.0028)
     bigode(BENTO, sup, .185, .060, .055, (.30, .28, .25), (.80, .76, .68), .095, 4500, z=-.295); chapeu((.52, .34, .13), (.16, .035, .02), R=.455, alt=.30, aba=.40, loc=(0, .06, .385), rx=.06, vira=.13, palha=True, vinco=.09)
 
 # ================================================================ ADEMAR — lápis: magro, óculos enormes, boina de trabalhador, paletó de lã verde
@@ -291,7 +307,7 @@ def celeste_adereco(E, R, sup):
 ZULMIRA_P = dict(pele=(.21, .090, .048), rubor=(.38, .065, .04), cw=.44, cz=.42, fw=.435, jw=.34, jz=-.33, ch=.11, chz=-.46, boch=.165, bx=.245, bz=-.17, ex=.170, re=.116, nl=.110, nt=.084, nb=.038, nz=-.145, na=.056, ore=.95, mz=-.335, mw=.145, lu=.030, ll=.040, labio=(.34, .06, .05), rugas=.7, papada=1.1, iris=(.10, .04, .016), sob=(.016, .011, .010), sg=.022, sl=.118, sz=.168, cilio=.013)
 ZULMIRA_E = dict(neutro=expr(ps=14, pi=-24, sm=.15, sd=.5, gx=3), simpatico=expr(**{**SORRI, 'op': .45}), desconfiado=expr(**{**DESC, 'ps': 7, 'sd': 1.1}), contrariado=expr(**{**BRAVO, 'ps': 10}))
 def zulmira_corpo():
-    c = (.045, .115, .16); fr, M_ = ombros(c, c, .70, -1.02, .42, lapela=False, camisa=(.60, .56, .47), barriga=1.05, peito=1.1, botoes=0, estampa=lambda v, b: np.where((np.sin(v[0] * 34) * np.sin(v[2] * 34) > .80)[:, None], np.array((.55, .50, .40), F), b), passo=.013); pescoco(ZULMIRA_P, .160); b = (.60, .54, .42)
+    c = (.045, .115, .16); fr, M_ = ombros(c, c, .70, -1.02, .42, lapela=False, camisa=(.60, .56, .47), barriga=1.05, peito=1.1, botoes=0, estampa=bolas((.55, .50, .40)), passo=.0095); pescoco(ZULMIRA_P, .160); b = (.60, .54, .42)
     malha(lambda p: np.maximum(np.maximum(np.abs(elip(p, (0, -.02, -1.72), (.70, .53, .72))) - .016, np.abs(p[0]) - .40 - .15 * (-1.2 - p[2])), np.maximum(p[1] + .05, p[2] + 1.20)) - .008, ((-.75, .75), (-.66, .0), (-2.1, -1.14)), .012, tecido(trama=40), cor_lisa(b))
     for s in (-1, 1): tubo([(s * .36, -.40, -1.22), (s * .30, -.42, -1.0), (s * .22, -.18, -.84)], .035, tecido('alca', trama=40) if False else liso('al', b, .9))
     m = mat('vass', (.10, .04, .02), (.30, .14, .06), 5, .5); tubo([(.70, -.42, -2.2), (.72, -.38, .30)], .036, m); r = np.random.default_rng(1); n = 3200; a = r.uniform(0, 2 * PI, n); q = r.uniform(0, 1, n) ** .5; fios(np.stack([.72 + .07 * q * np.cos(a), -.38 + .05 * q * np.sin(a), np.full(n, .22)], 1), np.stack([.55 * q * np.cos(a), .3 * q * np.sin(a), np.full(n, 1.)], 1), .42, mat_fio('piac', (.10, .05, .02), (.55, .34, .13)), cai=-.05, espalha=.04, raio=.006, curva=.05); toro((.72, -.38, .28), .070, .016, liso('barb', (.45, .04, .04), .7)); toro((.72, -.38, .34), .078, .014, liso('barb2', (.45, .04, .04), .7))
@@ -301,17 +317,117 @@ def zulmira_adereco(E, R, sup):
         d = elip(p, (0, .10, .19), (.485, .515, .445)); lim = .262 - .55 * np.clip(np.abs(p[0]) - .10, 0, 1) - .9 * np.clip(p[1] + .15, 0, 1); d = np.maximum(d, (lim - p[2]) * .7); d = d + .007 * np.sin(p[0] * 26 + 14 * np.abs(p[0]) * (p[2] - .3)) * suave(p[2], .2, .5) - .018 * (1 - suave(np.abs(p[2] - lim - .03), .02, .05)); d = uni(d, elip(p, (.03, -.30, .60), (.085, .075, .075)), .03)
         for s in (-1, 1): d = uni(d, elip(gira(p, (.03 + s * .165, -.30, .69), ry=s * .62), (0, 0, 0), (.080, .045, .165)), .035)
         return d
-    malha(f, ((-.62, .62), (-.58, .72), (-.40, .94)), .0105, tecido('lenco', trama=70, bump=.12), lambda q: pinta(len(q[0]), v, (1 - suave(np.sqrt((((q[0] * 1.0 + .5 * q[1]) * 8) % 1 - .5) ** 2 + ((q[2] * 8 + .5 * np.floor((q[0] + .5 * q[1]) * 8)) % 1 - .5) ** 2), .15, .19), br)))
+    malha(f, ((-.62, .62), (-.58, .72), (-.40, .94)), .0088, tecido('lenco', trama=70, bump=.12), lambda q: bolas(br, .115, .030, 5)(q, pinta(len(q[0]), v)))
     M_ = M()
     for s in (-1, 1): toro((s * .475, -.01, -.27), .078, .013, M_.latao, (PI / 2, 0, .4))
 
+# ================================================================ lantejoulas: disquinhos de verdade presos ao pano
+def lantejoulas(o, n, c, raio=.0165, falta=.06, filtro=None, sem=4, rough=.24):
+    r, nn = amostra(o, n * 6, filtro, sem); from scipy.spatial import cKDTree; rg = np.random.default_rng(sem); t = cKDTree(r); vivo = np.ones(len(r), bool); fica = []
+    for i in range(len(r)):                                                      # espaçamento regular (disco de Poisson)
+        if vivo[i]: fica.append(i); vivo[t.query_ball_point(r[i], raio * 1.42)] = False
+    r, nn = r[fica], nn[fica]; k = rg.random(len(r)) > falta + .45 * np.clip(ruido((r[:, 0], r[:, 1], r[:, 2]), 7) - .62, 0, 1) * 3; r, nn = r[k], nn[k]; N = len(r); nn = nn + rg.normal(0, .16, (N, 3)) + np.array((0, 0, .12)); nn /= np.linalg.norm(nn, axis=1, keepdims=True)
+    u = np.cross(nn, np.array((.3, .9, .2))); u /= np.linalg.norm(u, axis=1, keepdims=True); w = np.cross(nn, u); K = 9; vs = np.concatenate([r[:, None] + nn[:, None] * .007] + [(r + nn * .004 + raio * (math.cos(2 * PI * j / K) * u + math.sin(2 * PI * j / K) * w))[:, None] for j in range(K)], 1).reshape(-1, 3)
+    fs = [(i * (K + 1), i * (K + 1) + 1 + j, i * (K + 1) + 1 + (j + 1) % K) for i in range(N) for j in range(K)]; me = bpy.data.meshes.new('lt'); me.from_pydata(vs.tolist(), [], fs); q = np.repeat(np.array(c, F)[None] * rg.uniform(.55, 1.45, (N, 1)), K + 1, 0); at = me.color_attributes.new('cor', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', np.concatenate([np.clip(q, 0, 1), np.ones((len(q), 1))], 1).astype(F).ravel())
+    m = mat_cor('lantejoula', rough, bump=0, grao=.02, coat=.5); m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = .55; me.materials.append(m); x = bpy.data.objects.new('lt', me); bpy.context.scene.collection.objects.link(x); return x
+
+# ================================================================ VICENTE — cabide: ombros caídos, pescoço enterrado no cachecol, quepe velho amassado; o dono de antes
+VICENTE = dict(pele=(.36, .195, .125), rubor=(.50, .13, .09), cw=.415, cz=.45, fw=.345, jw=.215, jz=-.38, ch=.085, chz=-.575, chy=-.35, boch=.095, bx=.215, bz=-.10, ex=.160, re=.118, nl=.200, nt=.058, nb=.034, nz=-.190, na=.038, corc=.26, ore=1.5, oz=-.05, mz=-.400, mw=.125, lu=.014, ll=.024, labio=(.40, .14, .11), rugas=1.35, bolsa=1.25, barba=((.40, .34, .28), .16), iris=(.13, .075, .03), sob=(.52, .49, .44), sg=.021, sl=.112, sz=.185)
+VICENTE_E = dict(neutro=expr(ps=17, pi=-24, tilt=11, sa=-.95, sm=.22, sh=.1, gx=4, gz=-2, cab=(3, 0, -2)), simpatico=expr(ps=16, pi=-14, tilt=9, sa=-.75, sm=.85, mw=1.36, boch=.8, sh=.35, op=.20, dentes=1, cab=(2, 4, 0)),
+    desconfiado=expr(ps=12, pi=-19, tilt=7, sd=.6, sa=-.55, sm=-.15, tor=.35, gx=-12, gz=-4, cab=(4, -3, 5)), contrariado=expr(ps=11, pi=-26, tilt=15, sa=-1.15, sh=.1, sm=-.55, gz=-14, gx=-3, cab=(10, 2, -4)))
+def vicente_corpo():
+    c = (.040, .050, .072); fr, M_ = ombros(c, (.055, .068, .092), .47, -1.10, .31, camisa=(.46, .42, .35), colarinho=False, caido=.75, botoes=3, fundo=.60, abre=.15); pescoco(VICENTE, .10, b=(0, .02, -.45))
+    cachecol((.060, .105, .055), (.44, .37, .24), z=-.90, r=.235, g=.115, comp=.62, dx=-.16, listra=24)
+    for s in (-1, 1): cubo((s * .37, fr(s * .37, -1.12) - .004, -1.115), (.105, .022, .050), M_.latao_velho, .008, (0, s * .16, 0)) # plaquinha da ferrovia na gola
+def vicente_adereco(E, R, sup):
+    c = (.45, .43, .38); c2 = (.74, .71, .64); o = capacete(VICENTE, c, testa=.30, folga=.006); cabelo_fios(o, 6500, .135, (.34, .32, .28), c2, filtro=lambda p, n: (np.abs(p[:, 0]) > .24) * (p[:, 2] < .30) * (p[:, 2] > -.20), dire=(0, .7, -.6), cai=.7, tufo=.55, espalha=.26, curva=.28, pent=lambda q: np.stack([np.sign(q[:, 0]) * .8, .3 + 0 * q[:, 0], 0 * q[:, 0]], 1))
+    bigode(VICENTE, sup, .150, .034, .045, (.40, .38, .34), (.80, .77, .70), .085, 800, z=-.302); barba_fios(VICENTE, R[0], 700, .011, (.40, .38, .34), (.80, .77, .70), lambda p, n: (p[:, 1] < .05) * (p[:, 2] < -.34) * (p[:, 2] > -.66) * 1.0, tufo=0, raio=.0022, cai=.2)
+    m = tecido('quepe', trama=50, bump=.4); az = (.085, .098, .118); fx = (.105, .032, .030); K = dict(rx=-.10, ry=.07); C0 = (0, .08, .365)
+    def f(p): # copa baixa e murcha, caída para um lado
+        q = gira(p, C0, **K); r = np.sqrt(q[0] ** 2 + (q[1] * .92) ** 2); fa = np.maximum(r - .425, np.abs(q[2] - .055) - .080) - .010; a = np.arctan2(q[0], -q[1]); topo = .215 - .16 * np.clip(q[0] + .05, 0, 1) - .10 * np.clip(-q[1], 0, 1) + .012 * np.sin(q[0] * 13 + 2 * q[1]) * np.sin(q[1] * 9)
+        cp = np.maximum(r - (.455 + .025 * np.sin(a * 5 + .6) * suave(q[2], .10, .20)), np.abs(q[2] - topo * .5 - .02) - topo * .5) - .035; cp = tira(cp, elip(q, (.04, -.02, .285), (.26, .24, .085)), .10); cp = tira(cp, fio(q, [(-.40, -.22, .17), (-.18, -.41, .135), (.05, -.46, .15)], .014), .05); return uni(fa, cp, .02) + .004 * ruido(p, 11)
+    malha(f, ((-.66, .66), (-.62, .74), (.18, .86)), .0100, m, lambda v: (lambda q: pinta(len(v[0]), az, (.6 * (ruido(v, 8) * .5 + .5), (.050, .058, .072)), (1 - suave(np.abs(q[2] - .055), .044, .050), fx), (.45 * suave(q[2], .15, .26) * (ruido(v, 13) * .5 + .5), (.17, .17, .165))))(gira(v, C0, **K)))
+    vi = mat('visor', (.010, .008, .007), (.045, .032, .024), 9, .38, 0, .5, edge=(.20, .13, .08)); malha(lambda p: (lambda q: np.maximum(np.maximum(np.abs(q[2] + .010 + 1.0 * np.maximum(0, -q[1] - .34) ** 1.25 + .45 * q[0] ** 2 + .010 * np.sin(q[0] * 11)) - .011, np.sqrt((q[0] / 1.05) ** 2 + (q[1] + .26) ** 2) - .345), q[1] + .28) - .004)(gira(p, C0, **K)), ((-.45, .45), (-.70, -.12), (.04, .56)), .0095, vi)
+    M_ = M(); e = [Matrix.Rotation(.0, 3, 'X')]; 
+    def w(x, y, z): v = Matrix.Rotation(K['ry'], 3, 'Y') @ Matrix.Rotation(K['rx'], 3, 'X') @ Vector((x, y, z)); return tuple(Vector(C0) + v)
+    tubo([w(-.37, -.24, .0), w(-.22, -.40, .004), w(0, -.468, .004), w(.22, -.40, .004), w(.37, -.24, .0)], .011, M_.latao_velho); esf(w(0, -.475, .060), .050, M_.latao_velho, (1.15, .35, 1)); toro(w(0, -.490, .060), .030, .007, M_.latao, (PI / 2, 0, 0))
+    for s in (-1, 1): esf(w(s * .375, -.24, 0), .022, M_.latao_velho)
+
+# ================================================================ RUTH — palmeira: turbante alto de nó na frente, argolas enormes, gola larga de lantejoulas
+RUTH = dict(pele=(.235, .100, .054), rubor=(.44, .055, .050), cw=.43, cz=.43, fw=.405, jw=.300, jz=-.35, ch=.100, chz=-.515, chy=-.34, boch=.160, bx=.235, bz=-.145, ex=.170, re=.126, nl=.110, nt=.070, nb=.032, nz=-.150, na=.050, ore=.95, mz=-.345, mw=.150, lu=.036, ll=.046, labio=(.36, .010, .045), rugas=.45, bolsa=.35, papada=.45, iris=(.13, .055, .018), sob=(.012, .007, .006), sg=.0165, sl=.118, sz=.205, cilio=.0215, rabo=6, sombra=(.20, .055, .20), pinta=(-.200, -.235))
+RUTH_E = dict(neutro=expr(ps=15, pi=-22, sm=.62, mw=1.16, boch=.45, sh=.35, gx=3, cab=(-2, 3, 0)), simpatico=expr(ps=12, pi=-10, sm=1.15, mw=1.42, boch=1.0, sh=.55, op=.62, dentes=1, cab=(-7, 6, 0)),
+    desconfiado=expr(ps=8, pi=-15, sm=.12, tor=-.7, sd=1.1, sa=.15, gx=-12, bico=.4, mw=.95, cab=(-2, -5, 5)), contrariado=expr(ps=9, pi=-24, tilt=-8, sa=.8, sh=-.2, sm=-.65, mw=.95, bico=.5, gx=5, cab=(3, -3, 0)))
+def ruth_corpo():
+    v = (.085, .018, .070); corpo_base(v, .60, -1.03, .38, m=tecido('vest', trama=0, bump=.10, escala=80, rough=.6, sheen=.5), peito=1.1); pe = tuple(k * .92 for k in RUTH['pele']); pescoco(RUTH, .118)
+    malha(lambda p: elip(p, (0, .02, -1.07), (.37, .355, .345)), ((-.42, .42), (-.42, .42), (-1.45, -.70)), .014, pele(), lambda q: pinta(len(q[0]), pe, (.35 * np.exp(-((q[2] + .90 + .25 * np.abs(q[0])) / .022) ** 2) * (np.abs(q[0]) > .04), tuple(k * .6 for k in pe)))) # colo
+    def gola(p): # xale largo que abre em V e sobe nas costas
+        a = np.arctan2(p[0], -(p[1] - .06)); r = np.sqrt((p[0] / 1.16) ** 2 + (p[1] - .06) ** 2); fr = np.cos(a); alt = -.885 - .25 * fr + .02 * np.sin(a * 5); R0 = .415 + .035 * fr; q = np.sqrt(((r - R0) / 1.25) ** 2 + ((p[2] - alt + .62 * (r - R0)) / .85) ** 2) - .150 - .012 * np.sin(a * 9 + 1)
+        return corta(q, np.where(p[1] < 0, .060 + .50 * np.clip(p[2] + 1.30, 0, 1) - np.abs(p[0]), -1), .03)
+    es = (.012, .125, .075); g = malha(gola, ((-.92, .92), (-.74, .80), (-1.60, -.50)), .012, tecido('forro', trama=60), cor_lisa((.010, .055, .035))); lantejoulas(g, 5200, es)
+    M_ = M(); toro((0, .02, -.845), .155, .013, M_.latao, (.22, 0, 0)); tubo([(-.15, -.20, -.90), (-.08, -.350, -1.00), (0, -.385, -1.045), (.08, -.350, -1.00), (.15, -.20, -.90)], .008, M_.latao); esf((0, -.395, -1.09), .040, liso('gota', (.42, .01, .03), .08, 1), (.85, .6, 1.25))
+def ruth_adereco(E, R, sup):
+    mo = (.62, .33, .035); es = (.36, .155, .012); mt = tecido('turb', trama=0, bump=.10, escala=60, rough=.55, sheen=.45)
+    def f(p):
+        d = elip(p, (0, .12, .24), (.500, .535, .44)); lim = .325 - .42 * np.clip(np.abs(p[0]) - .06, 0, 1) - .75 * np.clip(p[1] + .18, 0, 1); d = np.maximum(d, (lim - p[2]) * .72)
+        for s in (-1, 1): # faixas que se cruzam na frente e sobem para o nó
+            for k in range(4): d = uni(d, fio(p, bez((s * .470, .05 + .04 * k, .02 + .105 * k), (s * (.36 - .02 * k), -.42 + .05 * k, .24 + .10 * k), (-s * .03, -.40 + .05 * k, .52 + .055 * k), 9), [.050, .058, .062, .064, .064, .062, .058, .052, .046]), .022)
+        c = (.0, -.24, .70)
+        for s, an, L in ((-1, -.95, .17), (1, .90, .18), (-1, -.30, .20), (1, .38, .19)): q = gira(p, (c[0] + math.sin(an) * L * .85, c[1] + .05 * abs(an), c[2] + math.cos(an) * L * .72), ry=an); d = uni(d, elip(q, (0, 0, 0), (.112, .085, L * .80)) + .007 * np.sin(q[0] * 48 + 4 * q[2]), .020)
+        return uni(d, elip(p, (0, -.35, .60), (.105, .085, .085)), .03) + .004 * np.sin(p[0] * 30 + 22 * p[2] + 5 * np.sin(p[1] * 6))
+    malha(f, ((-.66, .66), (-.62, .74), (-.20, 1.12)), .0105, mt, lambda v: pinta(len(v[0]), mo, (.55 * (ruido(v, 10) * .5 + .5), es), (.30 * (np.sin(v[0] * 30 + 22 * v[2] + 5 * np.sin(v[1] * 6)) < -.4), es)))
+    M_ = M(); esf((0, -.455, .605), .052, M_.latao, (1, .45, 1)); esf((0, -.480, .605), .036, liso('gema', (.01, .28, .16), .08, 1), (1, .5, 1))
+    for s in (-1, 1): esf((s * .435, -.03, -.17), .030, M_.latao); toro((s * .475, -.03, -.375), .180, .015, M_.latao, (PI / 2, 0, .35 * s)); toro((s * .475, -.03, -.330), .120, .010, M_.latao, (PI / 2, 0, .35 * s)); esf((s * .475, -.045, -.565), .036, liso('gema', (.01, .28, .16), .10, 1), (.8, .8, 1.25))
+    # cílios postiços: leque de fios na borda da pálpebra de cima
+    P = {**PADRAO, **RUTH}; ps = E['ps']; rz, dr = [], []
+    for s in (-1, 1):
+        a = math.radians(ps); ti = math.radians(E['tilt'] + P['rabo'])
+        for th in np.linspace(-.55, 1.12, 26):
+            u = Vector((math.sin(th), -math.cos(th) * math.cos(a), math.cos(th) * math.sin(a))); u = Vector((u.x * math.cos(ti) + u.z * math.sin(ti), u.y, u.z * math.cos(ti) - u.x * math.sin(ti) + 2 * u.x * math.sin(ti))); u = Vector((s * u.x, u.y, u.z)).normalized()
+            for _ in range(5): rz.append(tuple(Vector((s * P['ex'], P['ey'], P['ez'])) + u * (P['re'] + .030))); dr.append((u.x * .9 + s * .35, u.y * .8, .75 if ps > 0 else -.35))
+    fios(np.array(rz), np.array(dr), np.repeat(np.tile(np.interp(np.linspace(0, 1, 26), [0, .75, 1], [.030, .075, .070]), 2), 5), liso('postico', (.008, .005, .005), .5), dire=(0, 0, 1), cai=.9, espalha=.05, raio=.0045, curva=.02, tufo=0)
+
+# ================================================================ NICO — cogumelo: boina de jornaleiro grande demais, orelhas de abano, sardas, dente separado
+NICO = dict(pele=(.38, .195, .115), rubor=(.56, .12, .07), cw=.425, cz=.44, fw=.385, jw=.225, jz=-.33, ch=.078, chz=-.455, chy=-.335, boch=.130, bx=.222, bz=-.155, ex=.168, re=.134, ez=-.010, nl=.085, nt=.048, nb=.024, nz=-.130, na=.030, corc=-.10, ore=1.45, oz=-.03, mz=-.305, mw=.125, lu=.017, ll=.025, labio=(.44, .12, .09), sardas=.8, iris=(.13, .11, .035), sob=(.075, .032, .013), sg=.019, sl=.106, sz=.182, arq=.010, cilio=.0115, vao=.011)
+NICO_E = dict(neutro=expr(ps=27, pi=-28, sm=.45, tor=.25, sd=.35, gx=4, op=.0, cab=(-3, 3, 0)), simpatico=expr(**{**SORRI, 'ps': 25, 'pi': -16, 'op': .48, 'dentes': 1.15, 'mw': 1.45, 'cab': (-5, 6, 0)}), desconfiado=expr(**{**DESC, 'ps': 13, 'pi': -15, 'mw': .95}), contrariado=expr(**{**MAGOA, 'ps': 20, 'pi': -30, 'mw': 1.0, 'sm': -.6, 'gz': -6, 'bico': .35}))
+def nico_corpo():
+    cr = (.52, .47, .37); li = (.09, .17, .26); la = (.215, .085, .040)
+    est = lambda v, b: np.where((np.sin((v[0] + .10 * np.sign(v[0]) * np.clip(-1 - v[2], 0, 1)) * 58) > .45)[:, None], np.array(li, F), b); fr, M_ = ombros(cr, cr, .42, -1.06, .29, estampa=est, lapela=False, camisa=cr, botoes=0, caido=.35)
+    def co(p): # colete de tricô, com a gola em V
+        d = elip(p, (0, .08, -1.60), (.485, .345, .80)); d = uni(d, caps(p, (-.25, .10, -1.06), (.25, .10, -1.06), .20), .14); d = d - .012; u = np.abs(p[0]); d = np.abs(d) - .020; d = np.maximum(d, np.where(p[1] < .1, (.050 + .62 * np.clip(p[2] + 1.22, -.08, 1)) - u, -9) * .8); d = np.maximum(d, .20 - np.sqrt(p[0] ** 2 + (p[1] - .08) ** 2)); d = np.maximum(d, u - .375 + .10 * np.clip(-1.0 - p[2], 0, 1)); return d - .006 + .0045 * np.sin(p[0] * 150) * np.sin(p[2] * 95 + 2 * np.sin(p[0] * 150))
+    malha(co, ((-.52, .52), (-.46, .56), (-2.1, -.76)), .0090, tecido('trico', trama=0, bump=.3, escala=90, rough=.95), cor_lisa(la, (lambda v: .8 * (np.abs(np.abs(v[0]) - (.050 + .62 * np.clip(v[2] + 1.22, -.08, 1)) - .030) < .010) * (v[1] < .1), (.50, .36, .16)))); pescoco(NICO, .092)
+    # alça de couro da garrafa térmica, do ombro ao quadril, com fivela
+    cu = mat('couro', (.055, .020, .010), (.16, .065, .028), 7, .45, 0, .3, edge=(.38, .20, .10)); pts = []
+    for t in np.linspace(0, 1, 12): x = .285 - .72 * t; z = -.875 - .92 * t; pts.append((x, fr(x, max(z, -1.98)) - .042 if z < -.93 else -.10 - .25 * t * 4, z))
+    for i in range(len(pts) - 1): pass
+    a = np.array(pts); c = bezier_fita(a, .046, .011, cu); q = a[4]; e = a[5] - a[3]; ang = math.atan2(e[0], e[2])
+    for w, h in (((.135, .014, .014), .045), ((.135, .014, .014), -.045)): cubo(tuple(q + np.array((math.sin(ang) * h, -.022, math.cos(ang) * h))), w, M_.latao, .005, (0, ang, 0))
+    for s in (-1, 1): cubo(tuple(q + np.array((math.cos(ang) * .064 * s, -.022, -math.sin(ang) * .064 * s))), (.014, .014, .10), M_.latao, .005, (0, ang, 0))
+    # a garrafa, no quadril: tampa de copo e corpo esmaltado
+    g = grupo_garrafa(M_)
+def bezier_fita(a, meia, esp, m):
+    """Tira chata que acompanha os pontos (alça)."""
+    t = np.gradient(a, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); n = np.array([0, -1., 0]) - t * (t @ np.array([0, -1., 0]))[:, None]; n /= np.linalg.norm(n, axis=1, keepdims=True); l = np.cross(t, n); vs = np.concatenate([a + l * meia + n * esp, a - l * meia + n * esp, a - l * meia - n * esp, a + l * meia - n * esp]); N = len(a); fs = [(i + N * k, i + 1 + N * k, i + 1 + N * ((k + 1) % 4), i + N * ((k + 1) % 4)) for i in range(N - 1) for k in range(4)]
+    me = bpy.data.meshes.new('fita'); me.from_pydata(vs.tolist(), [], fs); o = bpy.data.objects.new('fita', me); bpy.context.scene.collection.objects.link(o); s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 2; b = o.modifiers.new('b', 'BEVEL'); b.width = .004; return _fim(o, m, 0)
+def grupo_garrafa(M_):
+    x, y, z = -.60, -.20, -1.62; cil((x, y, z), .125, .62, mat('esmalte', (.02, .11, .10), (.04, .19, .165), 5, .25, 0, .06, edge=(.45, .42, .34), coat=.5)); cil((x, y, z + .335), .112, .05, M_.cromo); cil((x, y, z + .425), .098, .15, mat('copo', (.52, .47, .36), (.68, .62, .50), 5, .35, 0, .05, edge=(.3, .2, .12)), r2=.088)
+def nico_adereco(E, R, sup):
+    c = (.055, .022, .010); c2 = (.30, .125, .050); o = capacete(NICO, c, testa=.30, folga=.022); cabelo_fios(o, 11000, .125, c, c2, filtro=lambda p, n: (p[:, 2] < .40) * (p[:, 2] > np.where(np.abs(p[:, 1] - .05) < .16, .09, -.22)), dire=(0, .5, -1), cai=.7, tufo=.60, espalha=.30, curva=.55, pent=lambda q: np.stack([np.sign(q[:, 0]) * .8, .3 + 0 * q[:, 0], 0 * q[:, 0]], 1))
+    rg = np.random.default_rng(6); n = 520; x = rg.uniform(-.26, .20, n); gx = np.linspace(-.26, .20, 15); gy = np.array([sup(a, .33) for a in gx]); r = np.stack([x, np.interp(x, gx, gy) - .018, .375 + rg.uniform(-.02, .04, n)], 1); fios(r, np.stack([x * 1.6 + .5, np.full(n, -.65), np.full(n, -.45)], 1), .135, mat_fio('fr', c, c2), cai=.7, espalha=.16, tufo=.65, raio=.004, curva=.5)
+    b = (.115, .125, .130); K = dict(rx=-.02, ry=.16); C0 = (.02, .06, .43)
+    def f(p): # oito gomos fofos, larga, caída para um lado, com aba curta
+        q = gira(p, C0, **K); a = np.arctan2(q[0], q[1]); r = np.sqrt(q[0] ** 2 + q[1] ** 2); d = elip(q, (.05, .05, .13), (.665, .645, .250)); d = d + .020 * np.exp(-(np.sin(a * 4) / .16) ** 2) * suave(r, .04, .2) - .010 * np.abs(np.sin(a * 4)); d = d + .010 * np.sin(q[0] * 9 + 1.5) * np.sin(q[1] * 8) * suave(-q[2], -.25, -.05); d = np.maximum(d, -(q[2] + .045)); d = uni(d, np.maximum(np.abs(q[2] + .035) - .050, np.sqrt((q[0] / .450) ** 2 + (q[1] / .495) ** 2) * .47 - .47), .05)
+        ab = np.maximum(np.maximum(np.abs(q[2] + .055 + .70 * np.maximum(0, -q[1] - .40) ** 1.35 + .32 * q[0] ** 2) - .016, np.sqrt((q[0] / 1.02) ** 2 + (q[1] + .34) ** 2) - .345), q[1] + .32); d = uni(d, ab, .02); return uni(d, esfera(q, (.05, .05, .385), .042), .02)
+    malha(f, ((-.80, .84), (-.84, .84), (.14, .98)), .0110, tecido('boina', trama=26, bump=.5), lambda v: (lambda q: pinta(len(v[0]), b, (.5 * (ruido(v, 9) * .5 + .5), (.065, .070, .076)), (.75 * (np.abs(np.sin((q[0] + .15 * q[2]) * 26)) < .13), (.33, .30, .23)), (.6 * (np.abs(np.sin(np.arctan2(q[0], q[1]) * 4)) < .05) * (q[2] > .0), (.035, .038, .042))))(gira(v, C0, **K)))
+
 FICHA = {'iris': (IRIS, IRIS_E, iris_corpo, iris_adereco), 'dalva': (DALVA, DALVA_E, dalva_corpo, dalva_adereco), 'otacilio': (OTACILIO, OTACILIO_E, otacilio_corpo, otacilio_adereco), 'teodoro': (TEODORO, TEODORO_E, teodoro_corpo, teodoro_adereco), 'bento': (BENTO, BENTO_E, bento_corpo, bento_adereco), 'ademar': (ADEMAR, ADEMAR_E, ademar_corpo, ademar_adereco),
-    'celina': (CELINA, CELINA_E, celina_corpo, celina_adereco), 'anselmo': (ANSELMO, ANSELMO_E, anselmo_corpo, anselmo_adereco), 'caetano': (CAETANO, CAETANO_E, caetano_corpo, caetano_adereco), 'celeste': (CELESTE, CELESTE_E, celeste_corpo, celeste_adereco), 'zulmira': (ZULMIRA_P, ZULMIRA_E, zulmira_corpo, zulmira_adereco)}
+    'celina': (CELINA, CELINA_E, celina_corpo, celina_adereco), 'anselmo': (ANSELMO, ANSELMO_E, anselmo_corpo, anselmo_adereco), 'caetano': (CAETANO, CAETANO_E, caetano_corpo, caetano_adereco), 'celeste': (CELESTE, CELESTE_E, celeste_corpo, celeste_adereco), 'zulmira': (ZULMIRA_P, ZULMIRA_E, zulmira_corpo, zulmira_adereco),
+    'vicente': (VICENTE, VICENTE_E, vicente_corpo, vicente_adereco), 'ruth': (RUTH, RUTH_E, ruth_corpo, ruth_adereco), 'nico': (NICO, NICO_E, nico_corpo, nico_adereco)}
 EXPR = ('neutro', 'simpatico', 'desconfiado', 'contrariado')
 GIRO_C, GIRO_R = .34, .26   # corpo e rosto virados de leve para o objeto
 
 def palco():
     S = bpy.context.scene
+    S.render.threads_mode = "FIXED"; S.render.threads = 2
     luz('AREA', (2.3, -4.0, 1.7), 135, (1, .74, .50), 1.3, (0, 0, -.1))      # lampião do balcão: mostra o rosto
     luz('AREA', (-3.2, -3.4, .4), 48, (.42, .74, .86), 2.2, (0, 0, -.2))     # noite, do outro lado
     luz('AREA', (.3, -3.0, -2.6), 20, (1, .58, .32), 2.0, (0, 0, -.2))       # rebatida da madeira
@@ -339,6 +455,7 @@ def fazer(n, so=None, junto=False):
         E = {**NEUTRO, **Es[e]}; nc, nr, g, P = montar(n, E); cfg()
         if junto: render(f'prova_{n}_{e}'); continue
         if e == 'neutro': esconder(nr, False); render(f'pes_{n}_corpo'); esconder(nr, True); info['piv'] = ret(g, [(0, .06, -.50)], 0)[:2]
+        if '--corpo' in sys.argv: return
         esconder(nc, False); render(f'pes_{n}_{e}'); P = {**PADRAO, **P}; ex, ez, r, m = P['ex'], P['ez'], P['re'], P['mw']
         ro = ret(g, [(s * (ex + r), P['ey'] - r, ez + k * r * 1.15) for s in (-1, 1) for k in (-1, 1)], .018); E2 = {**E, 'ps': -12, 'pi': -14, 'tilt': E['tilt'] * .35}; nc, nr, g, _ = montar(n, E2); cfg(); esconder(nc, False); borda(ro); render(f'pes_{n}_{e}_pisca')
         rb = ret(g, [(s * m * 1.5, -.45, P['mz'] + k) for s in (-1, 1) for k in (-.17, .09)], .012); E3 = {**E, 'op': .62 if E['op'] < .1 else .10, 'dentes': 1, 'mw': E['mw'] * (.92 if E['op'] < .1 else .88), 'sm': E['sm'] * .75}; nc, nr, g, _ = montar(n, E3); cfg(); esconder(nc, False); borda(rb); render(f'pes_{n}_{e}_fala'); info[e] = {'olhos': ro, 'boca': rb}
