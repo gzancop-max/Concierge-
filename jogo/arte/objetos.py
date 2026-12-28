@@ -269,13 +269,17 @@ def alianca(P, v):
     novo = v == 'nova'; ouro = mat('ouro', (.75, .42, .09), (1, .68, .22), 5, .22 if novo else .30, 1, .05, edge=(1, .9, .6)); R, H = .74, .36; z0 = .72
     torno([(R - .07, -H / 2), (R - .02, -H / 2 - .012), (R, -H / 2 + .03), (R + .012, 0), (R, H / 2 - .03), (R - .02, H / 2 + .012), (R - .07, H / 2), (R - .075, 0), (R - .07, -H / 2)], ouro, (0, -.05, z0), 128)
     g = P.escuro if novo else mat('gasta', (.13, .06, .015), (.30, .16, .05), 14, .6, .3, 0)
+    brilho = mat('corte', (1, .80, .38), (1, .93, .66), 6, .16, 1, .02, edge=(1, 1, .9)) if novo else None    # metal recém-cortado em volta da letra
     for c, a in zip('T . E . L .'.split(' '), (-.62, -.44, -.12, .06, .38, .56)):
-        c = c; a2 = a * 1.0; txt(c, ((R + .013) * math.sin(a2), -.05 - (R + .013) * math.cos(a2), z0), .30, g, 'texto', rot=(PI / 2, 0, a2), ext=.004 if novo else .001)
+        def poe(ds, dz, r, m, ext): txt(c, ((R + r) * math.sin(a + ds), -.05 - (R + r) * math.cos(a + ds), z0 + dz), .30, m, 'texto', rot=(PI / 2, 0, a + ds), ext=ext)
+        if novo:
+            for ds, dz in ((-.016, 0), (.016, 0), (0, -.012), (0, .012)): poe(ds, dz, .011, brilho, .002)
+        poe(0, 0, .015 if novo else .013, g, .003 if novo else .001)
     random.seed(5); cl = mat('cl', (.3, .15, .04), (1, .85, .5), 20, .3, 1, 0)
-    for k in range(90 if novo else 40):
-        a = random.uniform(-1.3, 1.3); z = random.uniform(-.14, .14); d = random.uniform(.03, .16); s = random.uniform(-.10, .10)
-        if novo and abs(z) < .10 and -.75 < a < .7 and random.random() < .8: continue
-        risco([((R + .011) * math.sin(a + d * t), -.05 - (R + .011) * math.cos(a + d * t), z0 + z + s * t) for t in (0, .5, 1)], .0035, cl)
+    for k in range(26 if novo else 60):      # os riscos ficam no metal; na gravação nova, nenhum passa por cima da letra
+        a = random.uniform(-1.3, 1.0); z = random.uniform(-.13, .13); d = random.uniform(.03, .16); s = random.uniform(-.10, .10); fim = max(-.14, min(.14, z + s))
+        if novo and a + d > -.80 and a < .74: continue
+        risco([((R + .011) * math.sin(a + d * t), -.05 - (R + .011) * math.cos(a + d * t), z0 + z + (fim - z) * t) for t in (0, .5, 1)], .0035, cl)
     return {'gravacao': (0, -.05 - R, z0)}
 
 def santo(P, v):

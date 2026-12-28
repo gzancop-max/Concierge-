@@ -120,7 +120,7 @@ function retrato(w: number, h: number, t: number): Disp {
       { x: w * 0.868, y: cy },
     ],
     tamCarimbo,
-    rotulo: { tam: grande ? 14.5 : 13, y: topo - 3, larg: w * (w < 380 ? 0.215 : 0.235) },
+    rotulo: { tam: grande ? 18.5 : 13, y: topo - 3, larg: w * (w < 380 ? 0.215 : 0.235) },
     carrinho: { x: w / 2, y: Y(985), w: w * 0.97 },
     relogio: { x: X(760), y: Y(517), r: 42 * e, solto: false },
     placa: null,
@@ -140,7 +140,7 @@ function retrato(w: number, h: number, t: number): Disp {
       ],
     },
     conta: [emcima, embaixo],
-    abrir: { x: w / 2, y: barra + (grande ? 100 : 84), w: Math.min(w * 0.94, 420) },
+    abrir: baixo ? { x: w * 0.335, y: barra + 8, w: w * 0.64 } : { x: w / 2, y: barra + (grande ? 6 : 70), w: Math.min(w * 0.96, 420) },
     pular: escada(estante).pular,
     lista: { x: w - 66, y: Math.min(alto + 2, base - Math.min(tam * 0.86, 138) - 50), w: 60, h: 46 }, // na parede, fora da estante: as fichas da oferta não a tapam
   };
@@ -191,7 +191,7 @@ function deitado(w: number, h: number, t: number): Disp {
       { x: w - lw * 0.27, y: cy },
     ],
     tamCarimbo: 72,
-    rotulo: { tam: grande ? 18 : 15, y: h - 2, larg: lw * 0.46 },
+    rotulo: { tam: grande ? 21 : 15, y: h - 2, larg: lw * 0.46 },
     carrinho: { x: livre / 2 + 4, y: h - 38, w: livre * 0.98 },
     relogio: { x: livre - 25, y: barra + 31, r: 21, solto: true },
     placa: { x: Math.min(falaX + 4, X(1030) - livre * 0.4 - 6), y: barra + 6, w: livre * 0.4, h: 0 },

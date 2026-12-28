@@ -617,10 +617,12 @@ export class Papel {
       b.style.setProperty('--g', [-1.4, 1.1, -0.6][i % 3] + 'deg');
       const f = b.firstElementChild as HTMLElement,
         p = it.marca && PONTOS[it.img]?.pontos[it.marca.ponto],
-        z = 4.6;
-      if (p)
-        f.style.background = `#17383a url(${arte(it.img)}) ${(((p[0] * z - 0.5) / (z - 1)) * 100).toFixed(1)}% ${(((p[1] * z - 0.5) / (z - 1)) * 100).toFixed(1)}% / ${z * 100}%`;
-      else f.style.background = `url(${arte('etiqueta')}) center / 86% no-repeat #17383a`;
+        z = it.img.startsWith('alianca') ? 2.05 : 4.6; // a gravação dá a volta na aliança: precisa caber inteira
+      if (p) {
+        const alt = (f.clientWidth || 1) / (f.clientHeight || 1), // a ficha é mais larga que alta
+          zy = z * alt;
+        f.style.background = `#17383a url(${arte(it.img)}) ${(((p[0] * z - 0.5) / (z - 1)) * 100).toFixed(1)}% ${(((p[1] * zy - 0.5) / (zy - 1)) * 100).toFixed(1)}% / ${z * 100}%`;
+      } else f.style.background = `url(${arte('etiqueta')}) center / 86% no-repeat #17383a`;
     });
     this.cadernoCabe();
   }
@@ -631,6 +633,11 @@ export class Papel {
   acoes(bs: { txt: string; fn: () => void; pulsa?: boolean }[]) {
     this.ac.innerHTML = '';
     for (const b of bs) botao('latao' + (b.pulsa ? ' pulsa' : ''), b.txt, b.fn, this.ac).dataset.f = 'acao-' + b.txt;
+    this.ac.classList.remove('aperta');
+    const ficha = this.cad.querySelector('.recorte')?.getBoundingClientRect(),
+      a = this.ac.getBoundingClientRect();
+    const parede = this.d.modo === 'deitado' ? (ficha?.left ?? Infinity) : this.d.modo === 'retrato' ? this.d.etiqueta.x - this.d.etiqueta.w / 2 : Infinity; // as fichas, deitado; a etiqueta, em pé
+    if (a.right > parede - 2) this.ac.classList.add('aperta');
   }
   pechincha(
     p: { oferta: number; paciencia: number; preco: number; fechou: number | null },

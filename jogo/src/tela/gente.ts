@@ -10,6 +10,10 @@ export type Pose = 'repouso' | 'aberta' | 'aponta';
 const L = 880,
   H = 1120;
 const PEITO = 880; // altura do peito no quadro da pessoa (o queixo fica perto de 740)
+/** Profundidade das mãos no tampo e atrás do balcão, e quanto elas encurtam ao recuar. */
+const NAFRENTE = 7.6,
+  ATRAS = 6.9,
+  CURTA = 0.55;
 export class Gente {
   c: Phaser.GameObjects.Container;
   cab: Phaser.GameObjects.Container;
@@ -25,6 +29,8 @@ export class Gente {
   /** a pose pedida, que pode ainda estar a caminho */ private quer: Pose = 'repouso';
   /** pousadas no balcão (ou pousando): girar o aparelho não pode fazê-las sumir */ private postas = false;
   private quina = 0;
+  /** a pose que está desenhada */ private tem: Pose = 'repouso';
+  /** menos movimento */ calmo = false;
   private vulto: Phaser.GameObjects.Image;
   q = '';
   private piv = [0, 0];
@@ -43,7 +49,7 @@ export class Gente {
     this.cab = cena.add.container(0, 0, [this.rosto, this.boca, this.olhos]);
     this.vulto = im().setOrigin(0.5, 1).setVisible(false);
     this.c = cena.add.container(0, 0, [this.corpo, this.cab, this.vulto]).setDepth(z).setVisible(false);
-    this.maos = cena.add.image(0, 0, 'brilho').setDepth(7.6).setVisible(false).setAlpha(0);
+    this.maos = cena.add.image(0, 0, 'brilho').setDepth(NAFRENTE).setVisible(false).setAlpha(0);
   }
   private poe(im: Phaser.GameObjects.Image, k: string, ox: number, oy: number) {
     const f = A[this.q].q[k];
@@ -81,31 +87,62 @@ export class Gente {
     this.repousa(0);
     this.quina = quina;
     this.cena.tweens.killTweensOf(this.maos);
-    this.maos.setPosition(x, quina).setScale(k);
+    this.maos.setPosition(x, quina).setScale(k).setDepth(NAFRENTE);
     this.maos.setAlpha(this.postas ? 1 : 0);
     this.poeMao(this.quer);
   }
-  /** Troca a pose das mãos: elas saem do balcão num impulso, trocam no alto e pousam. Nunca há duas nem meia mão. */
+  /** As mãos escorregam para trás até sair do tampo e descem escondidas pelo balcão. */
+  private recua(ms: number, fim: () => void) {
+    const m = this.maos,
+      T = this.cena.tweens,
+      k = this.c.scaleX,
+      f = M[this.q]?.[this.tem];
+    T.killTweensOf(m);
+    if (!f || !m.visible) return fim();
+    const desce = () => {
+      m.setDepth(ATRAS);
+      T.add({ targets: m, y: this.quina + f[5] * k * CURTA + 4, duration: ms * 0.7, onComplete: fim });
+    };
+    if (m.depth === ATRAS) return desce();
+    T.add({ targets: m, y: this.quina - (f[3] - f[5]) * k * CURTA, scaleY: k * CURTA, duration: ms, ease: 'Sine.in', onComplete: desce });
+  }
+  /** O contrário: sobem de trás do balcão e pousam no tampo. */
+  private avanca(ms: number) {
+    this.poeMao(this.quer);
+    const m = this.maos,
+      T = this.cena.tweens,
+      k = this.c.scaleX,
+      f = M[this.q]?.[this.tem];
+    if (!f) return;
+    m.setDepth(ATRAS)
+      .setAlpha(1)
+      .setScale(k, k * CURTA)
+      .setPosition(this.c.x, this.quina + f[5] * k * CURTA + 4);
+    T.add({
+      targets: m,
+      y: this.quina - (f[3] - f[5]) * k * CURTA,
+      duration: ms * 0.7,
+      onComplete: () => {
+        m.setDepth(NAFRENTE);
+        T.add({ targets: m, y: this.quina, scaleY: k, duration: ms, ease: 'Sine.out' });
+      },
+    });
+  }
+  /** Troca a pose das mãos com elas fora de vista. Nunca há duas nem meia mão, nem pose que muda de um quadro para o outro. */
   mao(p: Pose, ms = 0) {
     this.voltaMao = ms / 1000;
     if (p === this.quer) return;
     this.quer = p;
+    const m = this.maos;
+    if (!this.postas || !m.visible) return this.poeMao(p);
+    if (this.calmo) return this.esmaece(() => this.poeMao(this.quer));
+    this.recua(95, () => this.avanca(120));
+  }
+  private esmaece(no: () => void) {
     const m = this.maos,
-      T = this.cena.tweens,
-      y = this.quina,
-      alto = 11 * this.c.scaleX;
-    if (!this.postas || !m.visible || m.alpha < 1) return this.poeMao(p);
+      T = this.cena.tweens;
     T.killTweensOf(m);
-    T.add({
-      targets: m,
-      y: y - alto,
-      duration: 75,
-      ease: 'Sine.out',
-      onComplete: () => {
-        this.poeMao(this.quer);
-        T.add({ targets: m, y, duration: 150, ease: 'Sine.in' });
-      },
-    });
+    T.add({ targets: m, alpha: 0, duration: 120, onComplete: () => (no(), T.add({ targets: m, alpha: 1, duration: 160 })) });
   }
   /** No escuro só se vê um vulto, igual para todo mundo: nem chapéu, nem mãos. */
   sombra(v: boolean) {
@@ -123,32 +160,28 @@ export class Gente {
     }
     const t = this.cena.textures.get(k),
       f = M[this.q][p];
+    this.tem = p;
     if (!t.has(p)) t.add(p, 0, f[0], f[1], f[2], f[3]);
     this.maos.setTexture(k, p).setOrigin(f[4] / f[2], f[5] / f[3]);
   }
-  /** As mãos pousam no balcão quando o corpo chega e se erguem dele, junto com o corpo, na saída. */
-  poeMaos(v: boolean, ms = 190) {
+  /** As mãos sobem de trás do balcão e pousam quando o corpo chega; na saída, voltam para trás dele. */
+  poeMaos(v: boolean, ms = 130) {
     const T = this.cena.tweens,
-      m = this.maos,
-      k = this.c.scaleX,
-      y = this.quina,
-      alto = 34 * k;
-    T.killTweensOf(m);
+      m = this.maos;
     this.postas = v;
     if (v) {
+      T.killTweensOf(m);
       this.voltaMao = 0;
       this.quer = 'repouso';
       this.poeMao('repouso');
-      m.setVisible(!this.vulto.visible && this.cena.textures.exists('mao_' + this.q))
-        .setAlpha(0)
-        .setPosition(this.c.x, y - alto)
-        .setScale(k);
-      T.add({ targets: m, alpha: 1, duration: ms * 0.45 });
-      T.add({ targets: m, y, duration: ms, ease: 'Sine.in' });
-    } else {
-      T.add({ targets: m, y: y - alto, duration: ms, ease: 'Sine.out' });
-      T.add({ targets: m, alpha: 0, delay: ms * 0.45, duration: ms * 0.55 });
-    }
+      m.setVisible(!this.vulto.visible && this.cena.textures.exists('mao_' + this.q));
+      if (!this.calmo) return this.avanca(ms);
+      m.setPosition(this.c.x, this.quina).setScale(this.c.scaleX).setDepth(NAFRENTE).setAlpha(0);
+      T.add({ targets: m, alpha: 1, duration: 200 });
+    } else if (this.calmo) {
+      T.killTweensOf(m);
+      T.add({ targets: m, alpha: 0, duration: 200 });
+    } else this.recua(ms * 0.8, () => m.setAlpha(0));
   }
   /** Escurece quem está atrás, esperando a vez. */
   cor(c: number) {
@@ -191,6 +224,7 @@ export class Gente {
     this.cab.setPosition(this.piv[0] - L / 2, this.piv[1] - H - 5 * Math.sin(s * 1.7)).setAngle(1.1 * Math.sin(s * 0.73));
   }
   update(s: number, dt: number, calmo: boolean) {
+    this.calmo = calmo;
     if (!this.c.visible || !this.q) return;
     if (this.boa > 0 && (this.boa -= dt) <= 0) this.cala();
     if (this.voltaMao > 0 && (this.voltaMao -= dt) <= 0) this.mao('repouso');

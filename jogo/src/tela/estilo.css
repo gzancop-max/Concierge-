@@ -585,6 +585,8 @@ input:focus-visible,
   font-size: 1.24rem;
   font-size: 20px;
 }
+.deitado .acoes.aperta { gap: 3px; }
+.deitado .acoes.aperta .latao { padding-inline: 0.34em; font-size: 15px; }
 .deitado .acoes.sobe {
   transform: translateY(-52px);
 }
@@ -1691,4 +1693,19 @@ input:focus-visible,
   .deitado .acoes.sobe {
     transform: translateY(-74px);
   }
+}
+/* com texto maior, em pé: a placa e o aviso cabem acima do relógio da parede */
+.grande .retrato .abrir .placa {
+  padding: 0.3em 1em 0.36em;
+}
+.grande .retrato .abrir p {
+  font-size: 20px;
+  line-height: 1.02;
+}
+.retrato .acoes.aperta {
+  gap: 3px;
+}
+.retrato .acoes.aperta .latao {
+  padding-inline: 0.36em;
+  font-size: 17px;
 }

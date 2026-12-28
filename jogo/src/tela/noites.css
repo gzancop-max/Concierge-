@@ -21,7 +21,8 @@
 @media (orientation: landscape) { .cena-final .titulo { align-self: flex-end; } .epilogo .cena-final { width: 100%; } }
 @media (orientation: landscape) { .mesa .cena-final .titulo { font-size: 2.3rem; } }
 .folha .regra { font-weight: 700; border-left: 4px solid #a3241c; padding-left: .6em; margin-top: .5em; }
-.retrato .abrir p { max-width: calc(100% - 150px); margin-inline: auto; }
+.retrato .abrir p { max-width: min(100%, 230px); margin-inline: auto; }
+@media (max-height: 719px) { .retrato .abrir .placa { white-space: nowrap; font-size: 1em; padding: .4em .9em .46em; } .retrato .abrir p { font-size: 16px; } }
 /* finais: a folha comprida começa sempre do topo */
 .epilogo { justify-content: flex-start; } .epilogo .parte { margin: auto; flex: none; }
 /* a cena fica livre: em pé, em cima do texto; deitado, ao lado dele */

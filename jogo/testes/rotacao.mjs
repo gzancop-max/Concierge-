@@ -121,6 +121,8 @@ for (const [nome, [estado, vai]] of Object.entries(MOMENTOS)) {
           soltas: [...s.pecas.values()].filter(x => x.c.visible && (x.c.x < 0 || x.c.x > innerWidth || x.c.y > innerHeight)).length,
         };
       });
+      // um gesto em andamento termina antes da medida
+      await p.waitForFunction(() => { const s = window.__jogo.scene.getScene('balcao'); return !s.tweens.isTweening(s.gente.maos); }, null, { timeout: 2500 }).catch(() => mal.push(f + ': mãos sem parar'));
       const g = await balcao(p, () => {
         const s = window.__jogo.scene.getScene('balcao'), ruim = [];
         if (s.ocupado || s.e.fase !== 'balcao') return ruim;
