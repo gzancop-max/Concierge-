@@ -9,10 +9,10 @@ COMO POSICIONAR (maos-arte.json: {pessoa: {pose: [x, y, w, h, ancoraX, ancoraY]}
    no mundo: trocar de pose não exige mexer na posição.
  - Ponha a âncora em x = meio do corpo (440 do quadro) e y = quina de trás do balcão na tela. Desenhe DEPOIS do balcão (as mãos ficam
    em cima do tampo; o que está acima da âncora cobre o corpo, o que está abaixo fica sobre a madeira).
- - Medido em 1920 x 1200 (escala .71 do quadro, corpo em x 456, base 905): a quina de trás está em y ~812, isto é, ~989 do quadro. Na sala
-   vertical (salav) ela está em y ~810 da imagem da sala.
- - A sombra de contato já vem no desenho (preto com alfa). repouso = as duas mãos; aberta e aponta = uma mão só, no lugar das duas.
- - aberta: mão do lado direito da imagem. aponta: braço que cruza por cima do balcão, indicador para a direita da imagem."""
+ - Quem posiciona é src/tela/gente.ts (vestir): a quina de trás cai em ~895 do quadro do corpo, isto é, y 812 da sala deitada e 810 da sala em pé;
+   os ombros passam só uns 100 px acima dela, por isso o braço de aberta desce de lado e dobra em cima do tampo.
+ - A sombra de contato já vem no desenho (preto com alfa). repouso e aberta = as duas mãos; aponta = uma mão só, no lugar das duas.
+ - aberta: a mão da esquerda da imagem repousa como em repouso; a da direita vem do ombro, com o cotovelo no balcão e a palma para cima. aponta: braço que cruza por cima do balcão, indicador para a direita da imagem."""
 import sys
 import personagens as PG
 from personagens import *
@@ -133,7 +133,7 @@ def esculpe(M, c, m, idade=0, unha=None, palma=None, luva=False, manchas=0, sujo
         for u_ in U: q = u_[1]; h = u_[5] * (1.5 + lon); malha(lambda p, u_=u_: lamina(p, u_), tuple((k - h, k + h) for k in q), .0036 if RAPIDO else .0022, mu, lambda v, u_=u_: cu(v, u_))
     return o
 
-def manga(pts, rs, m, cor, abre=.022, dobras=1, boca=0, passo=.0085, sem=0, plano=True, chata=.86):
+def manga(pts, rs, m, cor, abre=.022, dobras=1, boca=0, passo=.0085, sem=0, plano=True, boca_r=2.2):
     """Tubo de pano ao longo de pts (o primeiro ponto é a boca). cor(s, a, v): s = distância da boca, a = ângulo em volta."""
     pts = [np.array(p, float) for p in pts]; c = [tuple(q) for q in np.array(bezN(pts, 26))]; A = np.array(c); seg = np.linalg.norm(np.diff(A, axis=0), axis=1); S_ = np.concatenate([[0], np.cumsum(seg)]); R_ = np.interp(S_ / S_[-1], np.linspace(0, 1, len(rs)), rs); e0 = nrm(A[1] - A[0]); from scipy.spatial import cKDTree
     fino = np.array([np.interp(np.linspace(0, S_[-1], 400), S_, A[:, i]) for i in range(3)]).T; tr = cKDTree(fino)
@@ -142,7 +142,7 @@ def manga(pts, rs, m, cor, abre=.022, dobras=1, boca=0, passo=.0085, sem=0, plan
         d = None
         for i in range(len(c) - 1):
             e = caps(p, c[i], c[i + 1], R_[i], R_[i + 1]); d = e if d is None else np.minimum(d, e)
-        h = sum((p[i] - A[0][i]) * e0[i] for i in range(3)); perto = np.sqrt(sum((p[i] - A[0][i]) ** 2 for i in range(3))) < R_[0] * 2.2
+        h = sum((p[i] - A[0][i]) * e0[i] for i in range(3)); perto = np.sqrt(sum((p[i] - A[0][i]) ** 2 for i in range(3))) < R_[0] * boca_r
         rg = np.random.default_rng(3 + sem)
         for k in range(int(6 * dobras)): # vincos atravessados, mais juntos perto da boca e do cotovelo
             i = int(np.clip((k + .7) / 6 * 24 + rg.uniform(-1, 1), 2, 24)); t_ = nrm(A[min(i + 1, 25)] - A[i - 1]); w = nrm(np.cross(t_, Vt(0, 0, 1))); n = np.cross(w, t_); a0 = rg.uniform(-1.3, 1.0); arco = [A[i] + t_ * (rg.uniform(-.02, .02) + .05 * math.sin(3 * x)) + (w * math.sin(a0 + x) + n * math.cos(a0 + x)) * R_[i] * 1.01 for x in np.linspace(-.6, .8, 6)]; d = tira(d, fio(p, arco, .011), .045)
@@ -212,7 +212,7 @@ bolinhas = bolas((.55, .50, .40), .098, .025)
 # ---------- ficha: L = comprimento; g = grossura; r = raio da boca da manga; recuo = quanto a manga recua do punho; camisa = punho à mostra
 BR = (.60, .55, .46)
 FM = {
-    'dalva': dict(L=.70, g=1.0, r=.140, pano=pano((.62, .59, .52), tiras=[(.075, .083, (.40, .37, .32))]), recuo=.13, extra=ex_dalva, larg=.52),
+    'dalva': dict(L=.70, g=1.0, r=.140, pano=pano((.62, .59, .52), tiras=[(.075, .083, (.40, .37, .32))]), recuo=.13, capa=(.018, .055, .115), extra=ex_dalva, larg=.52),
     'otacilio': dict(L=.76, g=.92, r=.140, esguia=1.06, idade=1, manchas=1, pano=pano((.050, .052, .058)), camisa=(.42, .39, .33), extra=ex_otacilio, larg=.52),
     'teodoro': dict(L=.74, g=.92, r=.138, esguia=1.05, pano=pano((.42, .25, .06), xadrez(30, (.16, .075, .02), (.44, .06, .03))), fino=.75, camisa=(.62, .56, .46), extra=ex_teodoro, larg=.56),
     'iris': dict(L=.70, g=.90, r=.140, esguia=1.08, luva=(.150, .010, .030), pano=pano((.13, .012, .055)), extra=ex_iris, larg=.52),
@@ -228,28 +228,40 @@ FM = {
     'nico': dict(L=.58, g=1.02, idade=-.35, r=.135, esguia=1.0, unha=dict(suja=1), pano=pano((.50, .46, .37), lambda v, b: np.where((np.sin(v[0] * 62) > .45)[:, None], np.array((.09, .17, .26), F), b)), recuo=.22, fino=.7, boca=.030, larg=.46),
 }
 
-def braco(n, M, cot, meio=None, unica=False):
-    """Mão + manga até o cotovelo (cot), passando por meio."""
+def braco(n, M, cot, meio=None, ombro=None):
+    """Mão + manga até o cotovelo (cot), passando por meio. Com ombro, a manga dobra no cotovelo e segue até ele."""
     f = FM[n]; P = {**PADRAO, **(FICHA[n][0] if n in FICHA else {})}; L = M.L; c = f.get('luva') or P['pele']
     m = mat_cor('pele', .60, .10, grao=.05, bump=.10, escala=42) if not f.get('luva') else mat_cor('luva', .72, .0, bump=.22, escala=55, sheen=.12, grao=.10)
     esculpe(M, c, m, f.get('idade', 0), f.get('unha'), luva=bool(f.get('luva')), manchas=f.get('manchas', 0), sujo=f.get('sujo'), passo=.0075 if RAPIDO else .0062)
-    r = f['r']; rec = f.get('recuo', .02); b0 = M.W - M.d * rec * L; pts = [b0, b0 - M.d * .16] + ([meio] if meio is not None else []) + [cot]; ps = .012 if RAPIDO else .0078
-    if f.get('camisa'): cp = f['camisa']; manga([M.W + M.d * (.055 - rec) * L, b0 - M.d * .10], [r * .86, r * .88], tecido('punho', trama=80, bump=.12), pano(cp), .016, 0, passo=ps * .8)
-    o = manga(pts, [r, r * 1.06, r * 1.16, r * 1.22], f['tec']() if 'tec' in f else tecido('manga', trama=f.get('trama', 46)), f['pano'], f.get('abre', .022), f.get('dobras', 1), f.get('boca', 0), ps * f.get('fino', 1), sem=int(M.lado))
-    if f.get('paete'): lantejoulas(o[0], 2600, f['paete'], filtro=lambda c, n: ((c - b0) @ -M.d > .012) * (c[:, 2] > -.10) * 1.0)
+    r = f['r']; rec = f.get('recuo', .02); b0 = M.W - M.d * rec * L; pts = [b0, b0 - M.d * .16] + ([meio] if meio is not None else []) + [cot]; rs = [r, r * 1.06, r * 1.16, r * 1.22]; ps = .012 if RAPIDO else .0078
+    if ombro is not None: ant = nrm(b0 - M.d * .10 - cot); sob = nrm(ombro - cot); pts = [b0, b0 - M.d * .10, cot + ant * .12, cot, cot + sob * .13, ombro]; rs = [r, r * 1.03, r * 1.08, r * 1.12, r * 1.12, r * 1.18]
+    if f.get('camisa'): cp = f['camisa']; manga([M.W + M.d * (.055 - rec) * L, b0 - M.d * (.10 if ombro is None else .05)], [r * .86, r * .88], tecido('punho', trama=80, bump=.12), pano(cp), .016, 0, passo=ps * .8)
+    mt = f['tec']() if 'tec' in f else tecido('manga', trama=f.get('trama', 46))
+    if ombro is not None:
+        some_ombro(mt, ombro)
+        if f.get('capa'): manga([cot + ant * .17, cot + ant * .09, cot, cot + sob * .13, ombro], [r * 1.42, r * 1.40, r * 1.38, r * 1.36, r * 1.36], some_ombro(tecido('capam', trama=40), ombro), pano(f['capa']), .03, .6, passo=ps, sem=2, boca_r=1.3)
+    o = manga(pts, rs, mt, f['pano'], f.get('abre', .022), f.get('dobras', 1), f.get('boca', 0), ps * f.get('fino', 1), sem=int(M.lado), boca_r=2.2 if ombro is None else 1.22 if f.get('boca') else 1.12)
+    if f.get('paete'): lantejoulas(o[0], 2600 if ombro is None else 5200, f['paete'], filtro=lambda c, n: (((c - b0) @ -M.d > .012) | (np.linalg.norm(c - b0, axis=1) > r * 1.5)) * (c[:, 2] > -.10) * 1.0)
     if f.get('extra'): f['extra'](M, b0, r)
+
+def some_ombro(m, o, r0=.10, r1=.27):
+    """A manga some aos poucos perto do ombro (o), porque o ombro mesmo está na imagem do corpo."""
+    n, l = m.node_tree.nodes, m.node_tree.links; sai = next(k for k in n if k.type == 'OUTPUT_MATERIAL'); de = sai.inputs[0].links[0].from_socket
+    g = n.new('ShaderNodeNewGeometry'); d = n.new('ShaderNodeVectorMath'); d.operation = 'DISTANCE'; d.inputs[1].default_value = tuple(o); mr = n.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs['From Min'].default_value = r0; mr.inputs['From Max'].default_value = r1
+    t = n.new('ShaderNodeBsdfTransparent'); x = n.new('ShaderNodeMixShader'); l.new(g.outputs['Position'], d.inputs[0]); l.new(d.outputs['Value'], mr.inputs[0]); l.new(mr.outputs[0], x.inputs[0]); l.new(t.outputs[0], x.inputs[1]); l.new(de, x.inputs[2]); l.new(x.outputs[0], sai.inputs[0]); return m
 
 def maos(n, pose):
     limpar(); f = FM[n]; L, g = f['L'], f.get('g', 1); S = bpy.context.scene; PG.palco()
     c = S.camera; c.rotation_euler = (PI / 2 - INC, 0, 0); c.data.sensor_fit = 'HORIZONTAL'; c.data.sensor_width = 100 * QW / PX / 11; alvo = Vector((0, BORDA - .15, .10)); c.location = alvo + Vector((0, -11 * math.cos(INC), 11 * math.sin(INC)))
     larg = f.get('larg', .56); kw = dict(L=L, gross=g, esguia=f.get('esguia', 1), abre=f.get('abre_d', 1))
-    if pose == 'repouso':
-        for s in (-1, 1):
-            d = Vt(-s * math.sin(G(14)), -math.cos(G(14)), .10); M_ = Mao((s * larg * .80, BORDA - .03, .16), d, Vt(s * .10, .1, 1), pose, lado=s, **kw).desce(.0)
-            braco(n, M_, Vt(s * (larg + .09), .14, -.62), Vt(s * (larg * .90 + .03), BORDA + .17, -.02))
-    elif pose == 'aberta':
-        d = Vt(.30, -1, -.30); M_ = Mao((.24, BORDA - .06, .17), d, Vt(.10, .30, -1), pose, lado=1, **kw).desce(.0, None); M_ = M_.desce(quanto=.02)
-        braco(n, M_, Vt(larg + .06, .16, -.62), Vt(.27, BORDA + .20, .04))
+    def repousa(s):
+        d = Vt(-s * math.sin(G(14)), -math.cos(G(14)), .10); M_ = Mao((s * larg * .80, BORDA - .03, .16), d, Vt(s * .10, .1, 1), 'repouso', lado=s, **kw).desce(.0)
+        braco(n, M_, Vt(s * (larg + .09), .14, -.62), Vt(s * (larg * .90 + .03), BORDA + .17, -.02))
+    ombro = None
+    if pose == 'repouso': repousa(-1); repousa(1)
+    elif pose == 'aberta':       # a esquerda dela fica no balcão, igual ao repouso; a outra vem do ombro, dobra no cotovelo e abre a palma
+        repousa(-1); ox = larg + .02; ombro, cot = Vt(ox, BORDA + .20, .02), Vt(ox + .36, BORDA - .05, .15)
+        d = Vt(-.16, -1, -.40); M_ = Mao((ox - .05, BORDA - .34, .34), d, Vt(.10, .50, -1), pose, lado=1, **kw); braco(n, M_, cot, ombro=ombro)
     else:
         d = Vt(1, -.30, .06); M_ = Mao((-.04 - .10 * (L > .73), BORDA - .24, .20), d, Vt(-.20, -.72, .66), pose, lado=-1, **kw).desce(.0)
         braco(n, M_, Vt(-larg - .10, .14, -.62), Vt(-larg * .92, BORDA + .04, .07))
@@ -257,7 +269,8 @@ def maos(n, pose):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, BORDA - 2, -1), scale=(12, 4, 2)); t = bpy.context.object; t.is_shadow_catcher = True; t.data.materials.append(liso('tampo', (.22, .08, .04), .5))
     config(QW, QH, 16 if RAPIDO else 64, .55); S.render.threads_mode = 'FIXED'; S.render.threads = 2; S.render.resolution_percentage = 60 if RAPIDO else 100
     from bpy_extras.object_utils import world_to_camera_view as wc
-    bpy.context.view_layer.update(); q = wc(S, c, Vector((0, BORDA, 0))); render(f'mao_{n}_{pose}'); return [q.x * QW, (1 - q.y) * QH]
+    bpy.context.view_layer.update(); q = wc(S, c, Vector((0, BORDA, 0))); render(f'mao_{n}_{pose}')
+    return [q.x * QW, (1 - q.y) * QH]
 if __name__ == '__main__':
     so = [a[5:].split(',') for a in sys.argv if a.startswith('--so=')]
     for n in [a for a in sys.argv[1:] if not a.startswith('--')] or FM:

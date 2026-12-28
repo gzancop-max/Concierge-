@@ -103,6 +103,15 @@ def _sala(camada, retrato):
     else: camera((2.05, -7.6, 2.55), (.42, .4, 1.22), 35); w, h = 1920, 1200
     q(w, h, 72 if camada != 'fundo' else 96, alfa=camada != 'fundo', exp=.4); render(('salav_' if retrato else 'salah_') + camada)
 
+# quem vai em cada janela: (vagão, janela) -> (silhueta de passageiros.json, lado para onde olha)
+LUGARES = {(0, 0): ('chapeu', 1), (0, 2): ('turbante', 1), (0, 4): ('lendo', 1), (0, 5): ('crianca', 1), (0, 6): ('perfil', -1), (1, 0): ('crianca', -1), (1, 1): ('perfil', 1), (1, 4): ('chapeu', -1), (1, 6): ('lendo', -1)}
+def passageiro(nome, lado, loc):
+    """Silhueta recortada, atrás do caixilho e na frente da luz da janela."""
+    c = bpy.data.curves.new('pas', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'; c.extrude = .0012
+    for pts in json.load(open(os.path.join(AQUI, 'passageiros.json')))[nome]:
+        s = c.splines.new('POLY'); s.points.add(len(pts) - 1); s.use_cyclic_u = True
+        for p, (x, z) in zip(s.points, pts): p.co = (x * .72 * lado, z * .68, 0, 1)
+    o = bpy.data.objects.new('pas', c); o.location = loc; o.rotation_euler = (PI / 2, 0, 0); bpy.context.scene.collection.objects.link(o); c.materials.append(mat('pas', (.010, .005, .004), (.022, .011, .008), 8, .9, 0, 0)); return o
 def trem_corpo(P):
     cor = mat('cor', (.16, .015, .018), (.30, .035, .035), 2, .22, 0, .05, edge=(.5, .2, .14), coat=.5); cre = mat('cre', (.5, .38, .22), (.68, .55, .36), 3, .3, 0, .05, edge=(.8, .65, .45)); tet = mat('tet', (.02, .03, .03), (.05, .06, .06), 4, .5, .2, .2)
     for c in range(2):
@@ -112,7 +121,7 @@ def trem_corpo(P):
             x = x0 + 1.55 + k * 1.15
             if k == 3: cubo((x, -.71, 2.0), (.72, .05, 2.15), cor, .05); cubo((x, -.74, 2.62), (.44, .03, .62), luzm((1, .60, .24), 5), .02); cubo((x + .26, -.76, 1.95), (.05, .06, .28), P.latao, .01); continue
             cubo((x, -.70, 2.56), (.84, .05, .80), P.madeira, .03); cubo((x, -.72, 2.56), (.72, .04, .68), luzm((1, .62, .27), 4.5), .02); cubo((x, -.745, 2.56), (.72, .02, .03), P.madeira, 0)
-            if (k + c * 3) % 3 != 1: esf((x + .08, -.75, 2.50), .13, P.escuro, (1, .1, 1.15)); esf((x + .08, -.75, 2.24), .24, P.escuro, (1, .08, .55))
+            if (c, k) in LUGARES: passageiro(*LUGARES[c, k], (x, -.7425, 2.56))
         txt('NOTURNO', (x0 + 3.0, -.74, 1.45), .36, P.latao, 'placa'); txt('PEDRA FUNDA', (x0 + 7.15, -.74, 1.45), .30, P.latao, 'placa')
         for w in (1.3, 2.5, 7.5, 8.7): cil((x0 + w, -.55, .42), .42, .12, P.preto, (PI / 2, 0, 0), .02); toro((x0 + w, -.62, .42), .36, .03, P.cromo, (PI / 2, 0, 0)); cil((x0 + w, -.63, .42), .10, .08, P.cromo, (PI / 2, 0, 0))
         cubo((x0 + 10, 0, 1.6), (.4, .8, 1.6), P.preto, .05)
