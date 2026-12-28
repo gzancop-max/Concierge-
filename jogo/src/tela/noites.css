@@ -16,3 +16,5 @@
 .epilogo .parte:has(.cena-final) { min-height: 100%; box-sizing: border-box; width: 100%; } .epilogo .cena-final { flex: 1; max-width: 62rem; } .cena-final .titulo { margin-bottom: auto; } .cena-final p { max-width: 58rem; margin: .32em 0; } .cena-final .titulo + p { padding-top: 8vh; }
 .epilogo:has(.cena-final) { background-position: 0 0, 22% 30%, 0 0 !important; }
 .deitado .cena-final .titulo { font-size: 1.5rem; }
+.epilogo { --cena: var(--cena-h); } @media (orientation: portrait) { .epilogo { --cena: var(--cena-v); } }
+.cena-final { position: relative; } .cena-final p { background: #04090ce0; padding: .15em .7em; border-radius: 4px; } .cena-final .titulo + p { padding-top: .15em; margin-top: 8vh; }

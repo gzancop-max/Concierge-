@@ -55,6 +55,12 @@ export class Gente {
       r = this.rosto;
     return { x: this.c.x + (this.piv[0] - L / 2 + r.x) * k, y: this.c.y + (this.piv[1] - H + r.y) * k, w: r.width * k, h: r.height * k };
   }
+  /** Escala e altura de alguém num lugar da cena. */
+  medir(q: string, topo: number, peito: number) {
+    const alto = this.alto(q) < 90 ? 90 : 150,
+      k = (((peito - topo) / (PEITO - alto)) * PESSOAS[q].altura) / 1.03;
+    return { k, y: peito + (H - PEITO) * k };
+  }
   /** Do chapéu (topo) ao peito, na linha em que o balcão corta (peito). Quem usa pluma alta encolhe só um pouco. */
   vestir(q: string, x: number, topo: number, peito: number, quina = peito) {
     if (this.q !== q) {
@@ -66,16 +72,33 @@ export class Gente {
       this.humor(PESSOAS[q].humor);
       this.ja(this.base);
     }
-    const alto = this.alto(q) < 90 ? 90 : 150,
-      k = (((peito - topo) / (PEITO - alto)) * PESSOAS[q].altura) / 1.03;
-    this.c.setScale(k).setPosition(x, peito + (H - PEITO) * k);
+    const { k, y } = this.medir(q, topo, peito);
+    this.c.setScale(k).setPosition(x, y);
     this.repousa(0);
+    this.cena.tweens.killTweensOf(this.maos);
     this.maos.setPosition(x, quina).setScale(k);
-    this.mao(this.pose);
+    this.poeMao(this.pose);
   }
-  /** Troca a pose das mãos. Com `ms`, elas voltam ao repouso sozinhas. */
+  /** Troca a pose das mãos: elas recolhem para a beira do balcão e se abrem de novo. Com `ms`, voltam ao repouso sozinhas. */
   mao(p: Pose, ms = 0) {
     this.voltaMao = ms / 1000;
+    if (p === this.pose) return;
+    if (!this.maos.visible || !this.maos.alpha) return this.poeMao(p);
+    const T = this.cena.tweens,
+      k = this.c.scaleX;
+    T.killTweensOf(this.maos);
+    T.add({
+      targets: this.maos,
+      scaleY: k * 0.12,
+      duration: 75,
+      ease: 'Sine.in',
+      onComplete: () => {
+        this.poeMao(p);
+        T.add({ targets: this.maos, scaleY: k, duration: 170, ease: 'Back.out' });
+      },
+    });
+  }
+  private poeMao(p: Pose) {
     const k = 'mao_' + this.q;
     if (!M[this.q] || !this.cena.textures.exists(k)) {
       this.maos.setVisible(false);
@@ -87,13 +110,20 @@ export class Gente {
     this.pose = p;
     this.maos.setTexture(k, p).setOrigin(f[4] / f[2], f[5] / f[3]);
   }
-  /** As mãos chegam ao balcão depois do corpo e saem antes dele. */
-  poeMaos(v: boolean, ms = 180) {
+  /** As mãos sobem ao balcão quando o corpo chega e recolhem antes de ele sair. */
+  poeMaos(v: boolean, ms = 190) {
+    const T = this.cena.tweens,
+      k = this.c.scaleX;
+    T.killTweensOf(this.maos);
     if (v) {
-      this.mao('repouso');
-      this.maos.setVisible(this.cena.textures.exists('mao_' + this.q)).setAlpha(0);
-    }
-    this.cena.tweens.add({ targets: this.maos, alpha: v ? 1 : 0, duration: ms });
+      this.voltaMao = 0;
+      this.poeMao('repouso');
+      this.maos
+        .setVisible(this.cena.textures.exists('mao_' + this.q))
+        .setAlpha(1)
+        .setScale(k, k * 0.05);
+      T.add({ targets: this.maos, scaleY: k, duration: ms, ease: 'Back.out' });
+    } else T.add({ targets: this.maos, scaleY: k * 0.05, duration: ms * 0.6, ease: 'Sine.in', onComplete: () => this.maos.setAlpha(0) });
   }
   /** Escurece quem está atrás, esperando a vez. */
   cor(c: number) {

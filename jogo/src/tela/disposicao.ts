@@ -126,7 +126,7 @@ function retrato(w: number, h: number, t: number): Disp {
     placa: null,
     lampada: { x: X(966), y: Y(340) },
     trem: { y: Y(760), alt: 330 * e, ang: 1.8 },
-    lupa: { x: w * 0.12, y: base - 22, r: w * 0.155 },
+    lupa: { x: w * 0.09, y: base + 2, r: w * 0.155 },
     fala: { x: 6, y: falaY, w: w - 12, h: falaH, rabo: 'baixo' },
     caderno: { x: 6, y: topo - 62, w: w * 0.485, h: 58 },
     acoes: { x: 6, y: base + 8 },
@@ -141,7 +141,8 @@ function retrato(w: number, h: number, t: number): Disp {
     },
     conta: [emcima, embaixo],
     abrir: { x: w / 2, y: barra + (grande ? 100 : 84), w: Math.min(w * 0.94, 420) },
-    ...escada(estante),
+    pular: escada(estante).pular,
+    lista: { x: w - 66, y: Math.min(alto + 2, base - Math.min(tam * 0.86, 138) - 50), w: 60, h: 46 }, // na parede, fora da estante: as fichas da oferta não a tapam
   };
 }
 
@@ -195,7 +196,7 @@ function deitado(w: number, h: number, t: number): Disp {
     placa: { x: Math.min(falaX + 4, X(1030) - livre * 0.4 - 6), y: barra + 6, w: livre * 0.4, h: 0 },
     lampada: { x: X(1175), y: Y(222) },
     trem: { y: Y(742), alt: 330 * e, ang: 2.4 },
-    lupa: { x: 52, y: base - 14, r: 58 },
+    lupa: { x: 34, y: base + 6, r: 58 },
     fala: { x: falaX, y: falaY, w: livre - falaX - 52, h: falaH, rabo: 'esquerda' },
     caderno: { x: 8, y: h - 58, w: livre - 14, h: 52 },
     acoes: { x: 8, y: h - 55 },

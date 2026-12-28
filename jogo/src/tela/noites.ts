@@ -24,6 +24,7 @@ function papelSolto(p: Papel, nome: string, cls: string, html: string): Promise<
     som.papel(); const t = p.tela('penumbra solto', nome), f = el('div', 'folha ' + cls, html, t);
     let feito = false; const fim = () => { if (feito) return; feito = true; som.papel(); p.fechaTela(t); r(); };
     botao('placa', 'Fechar', fim, el('div', 'botoes', '', f)).dataset.f = 'guardar'; t.onclick = x => { if (x.target === t) fim(); };
+    const esc = (k: KeyboardEvent) => { if (k.key === 'Escape') { k.stopImmediatePropagation(); fim(); } if (feito) removeEventListener('keydown', esc, true); }; addEventListener('keydown', esc, true);
   });
 }
 

@@ -1015,9 +1015,10 @@ export class Papel {
   }
   fim(e: Estado, aoMudar?: (parte: number) => void): Promise<void> {
     som.final(e.fatos.final ?? 'fica');
-    const img = new URL(arte(`final_${e.fatos.final ?? 'fica'}_${innerHeight > innerWidth ? 'v' : 'h'}`), document.baseURI).href; // numa variável de CSS, o caminho relativo partiria da folha de estilo
+// numa variável de CSS, o caminho relativo partiria da folha de estilo. As duas formas vão juntas: girar o aparelho troca a cena
+    const img = (f: string) => `url(${new URL(arte(`final_${e.fatos.final ?? 'fica'}_${f}`), document.baseURI).href})`;
     return epilogo(this, e, p => {
-      if (!p) document.querySelector<HTMLElement>('.epilogo')!.style.setProperty('--cena', `url(${img})`);
+      if (!p) for (const f of ['h', 'v']) document.querySelector<HTMLElement>('.epilogo')!.style.setProperty('--cena-' + f, img(f));
       aoMudar?.(p);
     });
   }
