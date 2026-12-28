@@ -32,6 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
 - **Artigo do TCC: 4 perguntas** | Artigo pronto em português e inglês. Levar a ele uma por vez: revista, reenvio oficial com nova análise, aviso aos dois CEPs, dados de antes | A partir de 28/12
+- **Projeto Online: 7 perguntas clínicas de sim ou não** | Em `docs/PERGUNTAS.md` do projeto. A do pensamento de morte é a mais séria: conversar à parte, com alternativas | Quando ele tiver 5 minutos
 - **Dados do hospital no histórico do GitHub (TCC)** | As duas bases de 02/12 saíram do repositório em 03/12, mas o commit 15faadd ainda as guarda. Repositório privado; sem nome, CPF ou prontuário, mas uma linha por atendimento. Em 03/12 ele escolheu a "opção A" (tirar da pasta, sem reescrever o histórico). O agente não tem mais cópia no container: achar a cópia original antes de propor apagar. Preparar o plano de remoção (cópia, reescrita, pedido ao GitHub) para o ok dele | Até 29/12
 - **Tabela do GitHub** | Montar com o que recomendo juntar na versão principal | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
