@@ -16,7 +16,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
-- **Fatura do cartão C6** | O e-mail de 24/12 avisa que ela vence em 01/01, que é feriado. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Lembrar em 28/12
+- **Fatura do cartão C6** | O e-mail de 24/12 avisa que ela vence em 01/01, que é feriado. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Vence 01/01; lembrado em 28/12
+- **Sua empresa: aviso de débito da Prefeitura de São Paulo** | E-mail de 12/09: comunicado do Cadin sobre débito do Simples. Pode ser o ISS de agosto de 2023, de R$ 5,23, que a Contabilizei reemitiu com vencimento em 30/10 (?). Não achei comprovante. Conferir na plataforma da Contabilizei se foi pago e se o nome da empresa saiu do Cadin | Janeiro
 
 ## Suas: decisões que podem esperar
 - **T&E: apagar as cópias dos laudos** | Os 36 foram conferidos e as cópias continuam na conversa do Secretário. Recomendo apagar: são dados de saúde e dá para baixar de novo no site do laboratório | Sim ou não
@@ -36,7 +37,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Projeto Online: 7 perguntas clínicas de sim ou não** | Em `docs/PERGUNTAS.md` do projeto. A 4 mudou em 28/12: ele garante ligar até o fim do dia útil seguinte, com substituto, para quem responder que pensou em morte? Contraria a regra dele de não ter contato ao vivo. Alternativas em `docs/RISCO-SUICIDIO.md`; conversar à parte | Quando ele tiver 5 minutos
 - **Dados do hospital no histórico do GitHub (TCC)** | As duas bases de 02/12 saíram do repositório em 03/12, mas o commit 15faadd ainda as guarda. Repositório privado; sem nome, CPF ou prontuário, mas uma linha por atendimento. Em 03/12 ele escolheu a "opção A" (tirar da pasta, sem reescrever o histórico). O agente não tem mais cópia no container: achar a cópia original antes de propor apagar. Preparar o plano de remoção (cópia, reescrita, pedido ao GitHub) para o ok dele | Até 29/12
 - **CRM em posts antigos do Instagram** | Posts de saúde de 03/12 (hérnia), dois de 08/12 (canetas e vesícula) e 10/12 (residência) não têm CRM na legenda; os de 12/12 em diante têm. Conferir com o gestor se está na imagem ou no vídeo; se faltar, pedir o ok dele para editar. Junto: trocar #cirurgiageral por #cirurgia nos posts de 03/12, 10/12 e 12/11 | Até 30/12
-- **Projeto Online: fatos para a conta** | Procurar nos documentos: data do CRM, cidade do CNPJ e se está no Simples. Só perguntar o que faltar | Até 30/12
 - **Tabela do GitHub** | Montar com o que recomendo juntar na versão principal | Até 30/12
 - **IA reserva, se o Claude cair** | Pesquisar e deixar uma nota | Janeiro
 - **Artigo do TCC** | Plano, lista de dados e correção prontos. Revista sugerida: Einstein, sem taxa. Levar a você, para decidir com o Prof. Edson | Levar em 24/12
@@ -67,6 +67,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
+- 28/12 | Projeto Online: achei nos e-mails a cidade do CNPJ (São Paulo), a opção pelo Simples e o CRM do começo de 2023; repassei ao agente. O registro da empresa no Cremesp foi pedido em 14/03/2023 e suspenso por falta de uma declaração
 - 23/12 | Vídeo da vesícula: ele aprovou a versão 3; depois o Editor refez a anatomia, e a versão 5 está em produção
 - 23/12 | Projeto Online: primeira versão de teste pronta, segundo o Arquiteto (38 testes)
 - 23/12 | TCC: ORCID do Prof. Edson e o seu (de 2022) encontrados; banca preenchida; 100 páginas conferidas
