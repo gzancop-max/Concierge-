@@ -14,8 +14,8 @@ for (const nome of Object.keys(TAM)) {
 for (const [nome, ponto, lento] of [['em-pe', 'dalva1', 1], ['em-pe', 'disputa4', 1], ['em-pe', 'disputa4', 4], ['mesa', 'disputa4', 4]]) {
   const p = await pagina(b, nome, { partida: ate(ponto, 1, e => { if (e.noite > 2) { e.caixa = Math.max(e.caixa, 160); e.confianca = Math.max(e.confianca, 60); } }) }), cdp = await p.context().newCDPSession(p); await continua(p); await p.waitForTimeout(1500);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: lento });
-  // só o trabalho de código (lógica + montagem do quadro); o desenho aqui é por programa, não por placa de vídeo
-  const r = await p.evaluate(() => new Promise(ok => { const j = window.__jogo, t = [], passo = j.step.bind(j); let n = 0; const s = j.scene.getScene('balcao'), u = s.sys.sceneUpdate; s.sys.sceneUpdate = function (...a) { const i = performance.now(); u.apply(this, a); t.push(performance.now() - i); if (++n > 90) { s.sys.sceneUpdate = u; t.sort((a, b) => a - b); ok({ media: t.reduce((a, b) => a + b) / t.length, p95: t[(t.length * .95) | 0] }); } }; setTimeout(() => ok({ media: t.reduce((a, b) => a + b, 0) / (t.length || 1), n: t.length }), 25000); }));
+  // só o trabalho de código (do começo do passo ao fim da montagem do quadro); o desenho aqui é por programa, não por placa de vídeo
+  const r = await p.evaluate(() => new Promise(ok => { const j = window.__jogo, t = []; let i = 0; const ini = () => (i = performance.now()), fim = () => { if (i) t.push(performance.now() - i); if (t.length > 90) acaba(); }; const acaba = () => { j.events.off('prestep', ini); j.events.off('postrender', fim); t.sort((a, b) => a - b); ok({ media: +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(2), p95: +t[(t.length * .95) | 0].toFixed(2), quadros: t.length }); }; j.events.on('prestep', ini); j.events.on('postrender', fim); setTimeout(acaba, 25000); }));
   console.log(nome, ponto, `processador ${lento}x mais lento:`, JSON.stringify(r)); await p.context().close();
 }
 await b.close();

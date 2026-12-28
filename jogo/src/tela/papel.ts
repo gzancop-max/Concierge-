@@ -1008,7 +1008,7 @@ export class Papel {
   }
   fim(e: Estado, aoMudar?: (parte: number) => void): Promise<void> {
     som.final(e.fatos.final ?? 'fica');
-    const img = arte(`final_${e.fatos.final ?? 'fica'}_${innerHeight > innerWidth ? 'v' : 'h'}`);
+    const img = new URL(arte(`final_${e.fatos.final ?? 'fica'}_${innerHeight > innerWidth ? 'v' : 'h'}`), document.baseURI).href; // numa variável de CSS, o caminho relativo partiria da folha de estilo
     return epilogo(this, e, p => {
       if (!p) document.querySelector<HTMLElement>('.epilogo')!.style.setProperty('--cena', `url(${img})`);
       aoMudar?.(p);
