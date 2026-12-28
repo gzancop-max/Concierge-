@@ -7,7 +7,7 @@ import type { Estado, Feito } from './jogo.ts';
 
 const VERBO: Record<string, string> = {
   'oferta:sim': 'Você vendeu {o} antes da data, para {p}', 'compra:sim': 'Você vendeu {o} para {p}', 'compra:nao': 'Você não vendeu nada para {p}', 'reclama:nao': 'Você disse não a {p}', 'reclama:sim': 'Você entregou {o} a {p}', 'cobra:sim': 'O dono voltou, e {o} não estava mais lá', 'cobra:nao': 'Você disse que {o} nunca tinha chegado',
-  'carta:golpe': '{O} tinha ido para a pessoa errada', 'carta:dono': 'O dono d{o} descobriu a venda', 'carta:injusto': 'Ademar foi reclamar com o fiscal', 'carta:escondeu': 'Um comprador achou o defeito em casa', 'carta:lista': 'Você vendeu uma coisa da lista do fiscal', trem: 'O último trem saiu com gente na fila', perdido: 'O trem levou {o}: não coube', flagra: 'O fiscal achou etiqueta sem objeto', 'lista:cego': 'O fiscal achou {o} da lista na sua estante',
+  'carta:golpe': '{O} tinha ido para a pessoa errada', 'carta:dono': 'O dono d{o} descobriu a venda', 'carta:injusto': 'Ademar foi reclamar com o fiscal', 'carta:escondeu': 'Um comprador achou o defeito em casa', 'carta:lista': 'Você vendeu uma coisa da lista do fiscal', 'lista:viu': 'Você achou {o} da lista antes do fiscal', 'guarda:sim': 'Você prometeu guardar {o} para {p}', trem: 'O último trem saiu com gente na fila', perdido: 'O trem levou {o}: não coube', flagra: 'O fiscal achou etiqueta sem objeto', 'lista:cego': 'O fiscal achou {o} da lista na sua estante',
   'disputa:nao': 'O violino ficou sem dono', 'disputa:sim': 'O violino foi para {p}', 'pedido:sim': 'Você deu {o} a {p}', 'guarda:nao': 'Você não prometeu guardar {o}', 'taxa:sim': 'Você pagou a taxa no escuro', 'vende:sim': 'Você comprou {o} de {p}', 'repara:nao': 'Você não devolveu o dinheiro', 'repara:sim': 'Você pagou para consertar o que fez', 'audiencia:sim': 'Na audiência, você assumiu', 'audiencia:nao': 'Na audiência, a resposta não bateu',
 };
 export function descreve(x: Feito): string {
@@ -20,11 +20,22 @@ export function licao(e: Estado): Licao {
   const peso = (x: Feito) => eixo === 'susp' ? x.susp : eixo === 'conf' ? -x.conf : Math.max(0, -(x.ato.startsWith('vende') || x.ato.startsWith('taxa') && x.caixa > -30 ? 0 : x.caixa)) + x.deixou;
   const top = e.feitos.filter(x => peso(x) > 0).sort((a, b) => peso(b) - peso(a)).slice(0, 3); const n = (x: number) => Math.round(x);
   const custo = (x: Feito) => eixo === 'susp' ? `+${n(x.susp)} de suspeita` : eixo === 'conf' ? `−${n(-x.conf)} de confiança` : x.deixou > -x.caixa ? `deixou de ganhar ${n(x.deixou)}` : `−${n(-x.caixa)} na gaveta`;
-  const k = top[0] ? `${eixo}:${top[0].ato.split(':')[0]}` : eixo;
-  return { itens: top.slice().sort((a, b) => a.noite - b.noite).map(x => ({ noite: x.noite, texto: descreve(x), custo: custo(x) })), conselho: CONSELHO[k] ?? CONSELHO[eixo], noite: top[0] ? Math.max(1, top[0].noite) : e.noite };
+  const itens = top.map(x => ({ noite: x.noite, texto: descreve(x), custo: custo(x), chave: x.ato.split(':')[0], peso: peso(x) }));
+  if (eixo === 'din' && e.fiado > 0) itens.push({ noite: Math.max(1, e.noite - 1), texto: 'O que ficou devendo na véspera', custo: `−${n(e.fiado)} na gaveta`, chave: 'fiado', peso: e.fiado });
+  itens.sort((a, b) => b.peso - a.peso).splice(3); const k = itens[0] ? `${eixo}:${itens[0].chave}` : eixo; itens.sort((a, b) => a.noite - b.noite);
+  return { itens: itens.map(({ noite, texto, custo }) => ({ noite, texto, custo })), conselho: CONSELHO[k] ?? CONSELHO[eixo], noite: itens[0] ? Math.max(1, itens[0].noite) : e.noite };
+}
+const conta = (n: number, um: string, varios: string) => n === 0 ? `Nenhuma ${um}` : `${n} ${n === 1 ? um : varios}`;
+/** Quatro atos: os que mais pesaram, sempre com os dois lados quando os dois existem. */
+function lembram(e: Estado): Feito[] {
+  const p = (x: Feito) => Math.abs(x.conf) + Math.max(0, x.susp), por = (a: Feito, b: Feito) => p(b) - p(a);
+  const entregou = (x: Feito) => ['reclama:sim', 'disputa:sim'].includes(x.ato) && x.pessoa !== 'vicente' && e.destinos.some(d => d.tipo === x.alvo && d.como === 'devolvido');
+  const bons = e.feitos.filter(x => x.susp <= 0 && (entregou(x) || x.conf > 0 && ['pedido:sim', 'repara:sim', 'lista:viu', 'guarda:sim', 'audiencia:sim'].includes(x.ato))).sort(por);
+  const maus = e.feitos.filter(x => x.conf <= -5 || x.susp >= 12).sort(por), nb = Math.min(bons.length, Math.max(e.fatos.sentenca === 'raspa' ? 1 : 2, 4 - maus.length));
+  return [...bons.slice(0, nb), ...maus.slice(0, 4 - nb)];
 }
 export function final(e: Estado) {
   const k = (e.fatos.final ?? 'fica') as keyof typeof FINAIS;
-  const D = e.destinos, atos = [`${D.filter(d => d.como === 'devolvido' && d.tipo !== 'mala').length} voltaram ao dono`, `${D.filter(d => d.cedo && d.como === 'cedo').length} saíram antes da data`, `${e.perguntas} perguntas feitas`];
-  return { chave: k, ...FINAIS[k](e), tom: k === 'mercado' ? 'Na plataforma, dizem que agora dá para comprar de volta o que se perdeu.' : TOM[e.fatos.sentenca ?? 'aprova'], pessoas: destinosDasPessoas(e), atos, provas: e.feitos.filter(x => Math.abs(x.conf) >= 5 || x.susp >= 12).sort((a, b) => Math.abs(b.conf) + b.susp - Math.abs(a.conf) - a.susp).slice(0, 4).sort((a, b) => a.noite - b.noite).map(x => ({ noite: x.noite, texto: descreve(x) })) };
+  const D = e.destinos, atos = [conta(D.filter(d => d.como === 'devolvido' && d.tipo !== 'mala').length, 'coisa voltou ao dono', 'coisas voltaram ao dono'), conta(D.filter(d => d.cedo || d.tipo === 'mala' && d.como === 'cedo').length, 'coisa saiu antes da data', 'coisas saíram antes da data'), conta(e.perguntas, 'pergunta feita', 'perguntas feitas')];
+  return { chave: k, ...FINAIS[k](e), tom: k === 'mercado' ? 'Na plataforma, dizem que agora dá para comprar de volta o que se perdeu.' : TOM[e.fatos.sentenca ?? 'aprova'], pessoas: destinosDasPessoas(e), atos, provas: lembram(e).sort((a, b) => a.noite - b.noite).map(x => ({ noite: x.noite, texto: descreve(x) })) };
 }

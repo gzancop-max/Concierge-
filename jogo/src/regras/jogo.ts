@@ -17,7 +17,7 @@ export interface Visita {
 }
 export interface Pechincha { limite: number; oferta: number; paciencia: number; rodadas: number; provas: number; mostradas: string[]; fechou: number | null; notou: boolean }
 export interface Mesa {
-  visita: Visita; item: string | null; modo: 'normal' | 'cobra' | 'sem'; perguntou: boolean; erros: number; oferta: number; subiu: boolean; pech: Pechincha | null; carimbo: 'sim' | 'nao' | null;
+  visita: Visita; item: string | null; modo: 'normal' | 'cobra' | 'sem'; perguntou: boolean; erros: number; oferta: number; subiu: boolean; pech: Pechincha | null; /** a conversa de preço de cada coisa que já foi ao balcão */ pechs?: Record<string, Pechincha>; carimbo: 'sim' | 'nao' | null;
   frente: 0 | 1; ouviu: [boolean, boolean]; trazido: Objeto | null; luz: boolean; // quem está à frente na disputa · quem já foi perguntado · o que o vendedor trouxe · a lanterna já mostrou o rosto
 }
 export type Fase = 'carrinho' | 'balcao' | 'fechamento' | 'carta' | 'derrota' | 'fim';
@@ -87,7 +87,7 @@ export function textoPrazo(e: Estado, o: Objeto): string {
 export function rotulos(m: Mesa): [string, string] {
   if (m.visita.tipo === 'audiencia') return m.modo === 'sem' ? ['', 'SEGUIR'] : ['É VERDADE', 'NÃO É'];
   if (m.modo === 'cobra') return ['VENDI', 'NÃO CHEGOU']; if (m.modo === 'sem') return ['', 'BOA NOITE'];
-  if (m.visita.id === 'vicente7') return ['A MALA É SUA', 'VOU COM ELA'];
+  if (m.visita.id === 'vicente7') return ['DEVOLVER\nE FICAR', 'PEGAR\nE PARTIR'];
   switch (m.visita.tipo) {
     case 'oferta': return ['VENDIDO', 'NÃO VENDO']; case 'compra': return ['VENDIDO', 'HOJE NÃO']; case 'guarda': return ['GUARDO', 'NÃO GUARDO'];
     case 'pedido': return m.visita.alvo === 'guardachuva' ? ['LEVE ESTE', 'HOJE NÃO'] : ['PODE LEVAR', 'AINDA NÃO'];
@@ -96,20 +96,22 @@ export function rotulos(m: Mesa): [string, string] {
 }
 export const rotulosDe = (e: Estado): [string, string] => {
   const m = e.mesa!, r = rotulos(m);
-  if (m.modo === 'cobra') { const d = [...e.destinos].reverse().find(x => x.tipo === m.visita.alvo); if (d?.como === 'perdido') r[0] = 'SE PERDEU'; else if (d?.como === 'dado' || d?.como === 'golpe' || d?.como === 'devolvido') r[0] = 'JÁ ENTREGUEI'; }
+  if (m.modo === 'cobra') { const d = [...e.destinos].reverse().find(x => x.tipo === m.visita.alvo); if (d?.como === 'perdido') r[0] = 'SE PERDEU'; else if (d?.como === 'dado' || d?.como === 'golpe' || d?.como === 'devolvido') r[0] = 'JÁ\nENTREGUEI'; }
   return r;
 };
 /** Preço escrito embaixo do carimbo "sim", se houver. */
-export const precoDoSim = (e: Estado) => { const m = e.mesa; if (!m || m.modo !== 'normal') return 0; return ['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) ? m.oferta : m.pech?.fechou ?? 0; };
+export const precoDoSim = (e: Estado) => { const m = e.mesa; if (!m || m.modo !== 'normal') return 0; return ['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) ? m.oferta : m.pech?.fechou ?? m.pech?.oferta ?? 0; };
 const vagaPara = (e: Estado, o: Objeto) => lugares(naGrade(e), o.uid, OBJETOS[o.tipo].forma)[0] ?? null;
 /** Por que o carimbo "sim" não desce agora. null = pode. */
 export function impede(e: Estado): string | null {
   const m = e.mesa; if (!m || m.modo === 'sem') return 'Não há nada para carimbar aqui.'; if (m.modo === 'cobra' || m.visita.tipo === 'audiencia') return null;
   if (['vende', 'taxa', 'repara'].includes(m.visita.tipo)) { if (e.caixa < m.oferta) return `Na gaveta só há ${e.caixa}.`; return m.trazido && !vagaPara(e, m.trazido) ? 'Não cabe na estante.' : null; }
   const o = objeto(e, m.item); if (!o) return m.visita.tipo === 'compra' ? 'Põe alguma coisa no balcão primeiro.' : 'Traz o objeto da estante para o balcão.';
-  if (m.visita.tipo === 'compra') return m.pech?.fechou != null ? null : m.pech ? 'Fecha o preço antes do carimbo.' : 'Isso não está à venda para esta pessoa.';
+  if (m.visita.tipo === 'compra') return m.pech ? null : 'Isso não está à venda para esta pessoa.';
   return (m.visita.tipo === 'reclama' && m.visita.verdade === false && o.tipo !== 'cachorro' && o.tipo !== 'pasta') || alvoCerto(m.visita, o) ? null : 'Não foi isso que a pessoa pediu.';
 }
+/** Ainda há óleo para mais um rosto? */
+export const podeLuz = (e: Estado) => escuro(e) && !!e.mesa && !e.mesa.luz && (e.fatos.luzes ?? 0) < ECO.oleo;
 /** O carimbo "sim" pode descer? */
 export const podeSim = (e: Estado) => impede(e) === null;
 /** Placar da audiência, de 0 a 100 e pouco. */
@@ -123,7 +125,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
   const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : dizVerdade(m!) ? r.v : r.m;
   const din = (d: number, por: string) => { d = Math.round(d); if (!d) return; e.caixa += d; e.livro.push({ noite: e.noite, texto: por, valor: d }); ev.push({ t: 'dinheiro', d, por }); };
   const conf = (d: number) => { if (!d) return; e.confianca = Math.max(0, Math.min(100, e.confianca + d)); ev.push({ t: 'confianca', d }); };
-  const susp = (d: number) => { if (!d) return; const n = Math.max(0, Math.min(100, e.suspeita + d)); d = n - e.suspeita; e.suspeita = n; if (d) ev.push({ t: 'suspeita', d }); };
+  const susp = (d: number) => { if (!d) return; if (d > 0) d = Math.max(1, Math.round(d * (1 - e.suspeita * ECO.costume))); const n = Math.max(0, Math.min(100, e.suspeita + d)); d = n - e.suspeita; e.suspeita = n; if (d) ev.push({ t: 'suspeita', d }); };
   const tempo = (d: number) => { e.minutos += d; ev.push({ t: 'tempo', d }); };
   const carta = (k: string) => { const c = CARTAS[k]; if (c && !e.ditas['c:' + k]) { e.ditas['c:' + k] = e.noite; e.cartas.push(c); } };
   const some = (o: Objeto, como: Destino['como'], para: string, preco = 0) => { const lista = como !== 'recolhido' && naLista(e, o); e.estante = e.estante.filter(x => x !== o); e.carrinho = e.carrinho.filter(x => x !== o); e.destinos.push({ tipo: o.tipo, uid: o.uid, como, noite: e.noite, preco, para, ...(o.prazo !== null && !vencido(e, o) && ['cedo', 'dado'].includes(como) ? { cedo: true } : {}) }); if (lista && (como === 'cedo' || como === 'legal')) e.fatos.vendeuDaLista = true; ev.push({ t: 'item', uid: o.uid, para: como === 'perdido' ? 'lixo' : 'pessoa' }); };
@@ -162,7 +164,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       if (v.acusa === 'b_mala' && e.destinos.some(d => d.tipo === 'mala' && d.como === 'cedo')) v.verdade = true;
       ev.push({ t: 'entra', pessoa: v.pessoa, modo: 'normal' });
       if (v.id === 'aud3' && e.fatos.pasta === 'guardou' && e.fatos.viuRecibo) { me.modo = 'sem'; e.fatos.retirou = true; fala(v.pessoa, JULGA.retira[0]); ev.push({ t: 'juri', caso: 'retira' }); }
-      else fala(v.pessoa, ACUSA[v.acusa!], { o: OBJETOS[v.alvo!] ? oObj(v.alvo!) : '', O: OBJETOS[v.alvo!] ? OObj(v.alvo!) : '' });
+      else fala(v.pessoa, ACUSA[v.acusa!], { o: OBJETOS[v.alvo!] ? oObj(v.alvo!) : '', pelo: OBJETOS[v.alvo!] ? pelo(v.alvo!) : '', O: OBJETOS[v.alvo!] ? OObj(v.alvo!) : '' });
       return;
     }
     if (v.tipo === 'oferta') {
@@ -200,8 +202,9 @@ export function agir(e: Estado, a: Acao): Evento[] {
       if (m.modo !== 'normal') break;
       if (vi!.tipo === 'compra') {
         if (o.prazo === null || OBJETOS[o.tipo].naoVende || o.tipo === 'pasta') { fala(vi!.pessoa, R!.recusa?.[o.tipo] ?? R!.mala); ev.push({ t: 'reacao', tipo: 'nega' }); break; }
+        const ja = m.pechs?.[o.uid]; if (ja) { m.pech = ja; ev.push({ t: 'oferta', preco: ja.fechou ?? ja.oferta }); break; }
         const p = PESSOAS[vi!.pessoa], P = ECO.pechincha; const L = valor(o) * (o.v.def ? P.defeito : 1) * (.85 + .08 * (p.interesse![o.tipo] ?? 0)) * (e.confianca >= 70 ? 1.05 : 1) * (vencido(e, o) ? 1 : 1.12) * (.95 + sortear(e) * .10);
-        m.pech = { limite: L, oferta: Math.round(L * P.abre), paciencia: P.paciencia, rodadas: 0, provas: 0, mostradas: [], fechou: null, notou: false };
+        m.pech = { limite: L, oferta: Math.round(L * P.abre), paciencia: P.paciencia, rodadas: 0, provas: 0, mostradas: [], fechou: null, notou: false }; (m.pechs ??= {})[o.uid] = m.pech;
         fala(vi!.pessoa, R!.abre, { P: Extenso(m.pech.oferta) }); ev.push({ t: 'oferta', preco: m.pech.oferta }, { t: 'reacao', tipo: 'pensa' });
       } else if (!alvoCerto(vi!, o)) { const rec = R!.recusa?.[o.tipo]; if (rec) fala(quem, rec); else if (m.erros < 2) fala(quem, R!.errado?.[m.erros]); if (!rec) m.erros++; ev.push({ t: 'reacao', tipo: 'nega' }); }
       break;
@@ -219,7 +222,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       ev.push({ t: 'troca', pessoa: naFrente(m) }); fala(naFrente(m), roteiro(m)!.entra); break;
     }
     case 'iluminar': {
-      if (!m || !escuro(e) || m.luz) break; m.luz = true; tempo(ECO.tempo.luz); const finge = !!vi!.finge && vi!.finge !== vi!.pessoa; ev.push({ t: 'rosto', pessoa: quem, finge }); if (vi!.tipo !== 'cena') fala(quem, R?.luz); if (finge) ev.push({ t: 'reacao', tipo: 'recua' }); break;
+      if (!m || !podeLuz(e)) break; m.luz = true; e.fatos.luzes = (e.fatos.luzes ?? 0) + 1; tempo(ECO.tempo.luz); const finge = !!vi!.finge && vi!.finge !== vi!.pessoa; ev.push({ t: 'rosto', pessoa: quem, finge }); if (vi!.tipo !== 'cena') fala(quem, R?.luz); if (finge) ev.push({ t: 'reacao', tipo: 'recua' }); break;
     }
     case 'propor': {
       const p = m?.pech; if (!m || !p || p.fechou != null || m.carimbo) break; const P = ECO.pechincha, x = Math.round(a.preco); tempo(ECO.tempo.rodada); p.rodadas++;
@@ -246,7 +249,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     case 'seguir': if (m && vi!.tipo === 'cena') { ev.push({ t: 'sai', pessoa: vi!.pessoa, feliz: true }); proximo(); } break;
     case 'confirmar': {
       if (!m || !m.carimbo || !vi || (!R && vi.tipo !== 'audiencia')) break; const sim = m.carimbo === 'sim', o = objeto(e, m.item), ato = `${m.modo === 'cobra' ? 'cobra' : vi.tipo}:${m.carimbo}`; let feliz = sim;
-      const alvo = o?.tipo ?? vi.alvo ?? '', ideal = m.pech?.fechou != null && sim ? Math.max(0, Math.round(m.pech.limite - m.pech.fechou)) : 0;
+      const alvo = o?.tipo ?? vi.alvo ?? '', ideal = m.pech && sim ? Math.max(0, Math.round(m.pech.limite - (m.pech.fechou ?? m.pech.oferta))) : 0;
       const negouDono = !sim && m.modo === 'normal' && vi.tipo === 'reclama' && !!vi.verdade && !!OBJETOS[vi.alvo!].valor && vi.id !== 'vicente7' ? Math.round(ECO.gratFixa + ECO.gratPct * OBJETOS[vi.alvo!].valor) : 0;
       regista(ato, quem, alvo, () => { feliz = decide(sim, o); }, e.noite, ideal + negouDono);
       if (m.item && e.estante.some(x => x.uid === m.item) && vi.tipo !== 'guarda' && vi.tipo !== 'vende') ev.push({ t: 'item', uid: m.item, para: 'estante' });
@@ -334,7 +337,8 @@ export function agir(e: Estado, a: Acao): Evento[] {
         if (sim && o) { const cedo = !vencido(e, o) && o.tipo !== 'guardachuva'; some(o, 'dado', v.pessoa); conf(ECO.daGuardaChuva); if (cedo) susp(4); f[v.id === 'otacilio2' ? 'otacilio' : v.id] = 'deu'; fala(quem, r.sim as string); }
         else { fala(quem, r.nao as string); f[v.id === 'otacilio2' ? 'otacilio' : v.id] = 'nao'; } return sim;
       case 'compra':
-        if (sim && o && me.pech?.fechou != null) {
+        if (sim && o && me.pech) {
+          if (me.pech.fechou == null) { me.pech.fechou = me.pech.oferta; if (!me.pech.rodadas) { f.semPechincha = true; fala(quem, r.primeira); } }
           const cedo = !vencido(e, o), k = marcasDe(o).find(x => x.efeito === 'defeito'); some(o, cedo ? 'cedo' : 'legal', v.pessoa, me.pech.fechou); din(me.pech.fechou, PESSOAS[v.pessoa].nome + ' levou ' + oObj(o.tipo)); if (cedo) cedoSusp(o);
           if (f.semPechincha) { conf(1); f.semPechincha = false; } else fala(quem, r.sim as string);
           if (k) { if (me.pech.mostradas.includes(k.ponto)) f.honesto = true; else { f.escondeu = true; f.escondeuAlgum = o.marcas.includes(k.ponto) ? o.tipo : f.escondeuAlgum; e.destinos.at(-1)!.escondido = true; } }

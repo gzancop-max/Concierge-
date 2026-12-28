@@ -1,10 +1,10 @@
 // A ação guiada: olha o estado e diz qual é o próximo gesto. Um alvo por vez; some quando a pessoa acerta.
-import { objeto, falta, vencido, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, escuro, taxaBase, extra, podePendurar, juros } from '../regras/jogo.ts';
+import { objeto, falta, vencido, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, podeLuz, caucao, taxaBase, extra, podePendurar, juros } from '../regras/jogo.ts';
 import { OBJETOS, oObj } from '../dados/objetos.ts';
 import { ECO } from '../dados/economia.ts';
 import { girar, lugares, type Lugar } from '../regras/estante.ts';
 import type { Disp, Ponto, Ret } from './disposicao.ts';
-import { GUIA, type Conta, type Gesto } from './papel.ts';
+import { GUIA, hora, type Conta, type Gesto } from './papel.ts';
 
 export interface Passo {
   id: string;
@@ -137,7 +137,8 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
     ja = (id: string, frase: string, sel = ''): Passo => ({ id, frase, depois: 1.6, gesto: sel ? toca(meio(v.botao(sel))) : undefined });
   if (vi.tipo === 'audiencia' && vi.id === 'aud1' && m.modo === 'normal') return ja('audiencia', ZULMIRA.audiencia7);
   if (m.modo !== 'normal') return null;
-  if (escuro(e) && !m.luz && vi.tipo !== 'cena') return ja('lanterna', ZULMIRA.escuro6, e.vez < 2 ? '.acoes [data-f="acao-Lanterna"]' : '');
+  if (podeLuz(e) && vi.tipo !== 'cena' && !e.vez) return ja('lanterna', ZULMIRA.escuro6);
+  if (e.noite === 2 && vi.id === 'otacilio2') return ja('trem', `Hoje tem último trem, às ${hora(ECO.limite[2])}. Quem ficar na fila vai embora.`);
   if (vi.tipo === 'disputa' && !m.ouviu[1] && !m.ouviu[0]) return m.item ? ja('dois', ZULMIRA.dois4) : null;
   if (vi.tipo === 'disputa' && m.ouviu[0] && m.ouviu[1]) return travou('dois2', ZULMIRA.dois4b);
   if (vi.id === 'ademar5') return ja('lista', ZULMIRA.lista5, m.trazido?.marcas.length ? '' : '.canto.lista');
@@ -152,11 +153,15 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
 /** O que muda com o sim e com o não, antes de decidir. Só o que a pessoa pode saber na hora. */
 export function contaDaOferta(e: Estado): Conta | null {
   const m = e.mesa;
+  if (m?.visita.id === 'vicente7' && m.modo === 'normal' && !m.carimbo) {
+    const [a, b] = rotulosDe(e);
+    return { frase: '', sim: { rot: a.replace('\n', ' '), linhas: ['o tio viaja com a mala', 'você fica com o balcão'] }, nao: { rot: b.replace('\n', ' '), linhas: ['você viaja com a mala', 'o tio fica no balcão'] } };
+  }
   if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
   const [sim, nao] = rotulosDe(e),
     f = falta(e),
     faz = (a: string[], b: string[], frase = ''): Conta => ({ frase, sim: { rot: sim, linhas: a }, nao: { rot: nao, linhas: b } });
-  if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu: vende quando quiser'], [f ? `ainda faltam ${f} hoje` : 'a gaveta fica como está']);
+  if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu na hora, se não estiver na lista do fiscal'], [f ? `ainda faltam ${f} hoje` : 'a gaveta fica como está']);
   if (m.visita.tipo === 'taxa') return faz([`−${m.oferta} agora`, 'e hoje não há taxa, se for o fiscal'], [`a taxa de ${taxaBase(e)} fica para o fim da noite`]);
   if (m.visita.tipo === 'repara')
     return faz(
@@ -170,10 +175,14 @@ export function contaDaOferta(e: Estado): Conta | null {
     s = mala ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor);
   const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga a conta de hoje' : ''}`];
   if (cedo) vende.push(`suspeita sobe ${s}`, mala ? 'o tio vem buscar hoje' : 'o dono pode vir cobrar');
+  if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
+    const c = caucao({ ...e, suspeita: Math.min(100, e.suspeita + s) }) - caucao(e);
+    if (c > 0) vende.push(`a caução sobe ${c}`);
+  }
   else vende.push('já venceu: é seu');
   if (o.prometido) vende.push('você prometeu guardar');
   const guarda = f
-    ? [`faltam ${f} para hoje`, extra(e) ? 'hoje não dá para pendurar' : podePendurar(e) ? (juros(e) === 1 ? 'dá para pendurar, sem juros' : `dá para pendurar: vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
+    ? [`faltam ${f} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para ficar devendo até amanhã, sem juros' : `dá para ficar devendo: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
     : ['a conta de hoje já está paga', 'a coisa espera o dono'];
   return faz(vende, guarda, e.noite === 1 ? (m.subiu ? GUIA.insiste : GUIA.decidir) : '');
 }

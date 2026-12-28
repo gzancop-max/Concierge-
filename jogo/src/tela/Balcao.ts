@@ -9,6 +9,7 @@ import {
   naGrade,
   rotulosDe,
   podeSim,
+  podeLuz,
   vencido,
   alvoCerto,
   textoPrazo,
@@ -103,6 +104,7 @@ export class Balcao extends Phaser.Scene {
   private semDicas = false;
   private feitas = new Set<string>();
   private parado = 0;
+  /** o que a pessoa pediu ao chegar */ private pedido = '';
   private passo: { id: string; t: number } = { id: '', t: 0 };
   private pl: ReturnType<typeof plano> | undefined;
   private proxTrem = 9;
@@ -968,11 +970,19 @@ export class Balcao extends Phaser.Scene {
       else this.naoVale(PORQUE.naoCabe);
       return;
     }
-    if (e.fase === 'balcao' && !e.mesa?.item) {
-      if (Math.hypot(x - d.lupa.x, y - d.lupa.y) < d.lupa.r) return this.naoVale(PORQUE.lupaVazia);
+    if (e.fase === 'balcao') {
+      if (!e.mesa?.item && Math.hypot(x - d.lupa.x, y - d.lupa.y) < d.lupa.r) return this.naoVale(PORQUE.lupaVazia);
       const c = this.gente.cabeca;
-      if (this.pessoa && x > c.x && x < c.x + c.w && y > c.y && y < d.cliente.peito) return this.p.porque(PORQUE.pessoa);
+      if (this.pessoa && x > c.x && x < c.x + c.w && y > c.y && y < d.cliente.peito) {
+        const t = e.mesa?.visita.tipo ?? '';
+        som.tique();
+        this.gente.expr('desconfiado', 1200);
+        return this.p.porque(['vende', 'taxa', 'repara', 'audiencia'].includes(t) ? PORQUE.decide : t === 'compra' ? PORQUE.compraRosto : e.mesa?.item ? PORQUE.pessoaCom : PORQUE.pessoa);
+      }
     }
+    // o resto do cenário não faz nada, mas responde ao dedo
+    som.tique();
+    this.g.po.emitParticleAt(x, y, 5);
     this.escolhe(null);
   }
   private naoVale(txt: string) {
@@ -1040,6 +1050,7 @@ export class Balcao extends Phaser.Scene {
       else {
         this.escolhe(o.uid);
         som.pegar(OBJETOS[o.tipo].material);
+        if (e.noite > 1) this.p.porque(o.prazo === null ? 'Sem prazo: não se vende.' : vencido(e, o) ? 'Está livre: pode vender.' : `${cap(textoPrazo(e, o))}. Até lá, é do dono.`, 2200);
       }
       return;
     }
@@ -1240,7 +1251,7 @@ export class Balcao extends Phaser.Scene {
       if (rot)
         r.push({
           f: 'carimbo-' + i,
-          rotulo: `Carimbo ${rot}: segure Espaço`,
+          rotulo: `Carimbo ${rot.replace('\n', ' ')}: segure Espaço`,
           r: { x: d.carimbo[i].x - k * 0.58, y: d.carimbo[i].y - k * 0.5, w: k * 1.16, h: d.rotulo.y - d.carimbo[i].y + k * 0.5 },
           desce: () => this.apertaCarimbo(i),
           sobe: () => this.soltaCarimbo(),
@@ -1351,7 +1362,9 @@ export class Balcao extends Phaser.Scene {
     if (!m || m.carimbo || m.item === uid || m.visita.tipo === 'cena') return;
     if (m.trazido) return this.naoVale(PORQUE.vendedor);
     if (['taxa', 'repara', 'audiencia'].includes(m.visita.tipo)) return this.naoVale(m.visita.tipo === 'audiencia' ? PORQUE.audiencia : PORQUE.soDinheiro);
-    const ant = m.item ? this.pecas.get(m.item) : null,
+    const dizia = this.p.textoDaFala,
+      errou = m.erros > 0,
+      ant = m.item ? this.pecas.get(m.item) : null,
       o = this.obj(uid);
     this.vista = 0;
     this.teclado.quer = 'objeto';
@@ -1362,6 +1375,10 @@ export class Balcao extends Phaser.Scene {
       if (ant) this.assentar(ant, true);
       this.preco = 0;
     });
+    // o balão não pode continuar negando o que agora está certo, nem falar o preço de outra coisa
+    if (this.e.mesa !== m || m.item !== uid || m.modo !== 'normal' || this.p.textoDaFala !== dizia) return;
+    if (m.visita.tipo === 'compra') this.p.calar();
+    else if (errou && alvoCerto(m.visita, o)) this.pedido ? await this.p.fala(naFrente(m), this.pedido, false) : this.p.calar();
   }
   private vistaAtual() {
     const o = objeto(this.e, this.e.mesa?.item ?? null);
@@ -1482,7 +1499,10 @@ export class Balcao extends Phaser.Scene {
       L.t = L.ini = performance.now();
       L.ate = L.t + 2600;
       this.moveLente(x, y, false);
-    } else this.repousaLupa();
+    } else {
+      if (Math.hypot(x - L.x0, y - L.y0) > 20 && !L.alvo && this.e.mesa?.item) this.p.porque(PORQUE.nadaAqui);
+      this.repousaLupa();
+    }
   }
   private lupaDeTeclas() {
     const o = this.d.objeto;
@@ -1573,7 +1593,7 @@ export class Balcao extends Phaser.Scene {
     const m = this.e.mesa,
       o = m && objeto(this.e, m.item);
     if (!m || !o || this.ocupado || m.carimbo) return;
-    if (id === 'etiqueta' && this.passo.id === 'comparar') {
+    if (id === 'etiqueta' && m.perguntou && m.visita.id === 'teodoro1') {
       this.feitas.add('comparou');
       return;
     }
@@ -1610,7 +1630,7 @@ export class Balcao extends Phaser.Scene {
     if (m.visita.tipo === 'oferta') this.feitas.add('quisVender');
     this.tweens.add({ targets: [c.c, c.t], x: '+=4', duration: 45, yoyo: true, repeat: 2, onComplete: () => this.poeMesa() });
     this.naoVale(
-      ['vende', 'taxa', 'repara'].includes(m.visita.tipo) ? (impede(this.e) ?? '') : !m.item ? (compra ? PORQUE.semMercadoria : PORQUE.semObjeto) : compra ? PORQUE.semPreco : PORQUE.naoPediram,
+      ['vende', 'taxa', 'repara'].includes(m.visita.tipo) ? (impede(this.e) ?? '') : !m.item ? (compra ? PORQUE.semMercadoria : PORQUE.semObjeto) : compra ? (impede(this.e) ?? '') : PORQUE.naoPediram,
     );
   }
   private async carimbou(i: number) {
@@ -1769,6 +1789,7 @@ export class Balcao extends Phaser.Scene {
           await this.entrar(x.pessoa, x.modo === 'cobra' ? 'contrariado' : x.modo === 'sem' ? 'desconfiado' : undefined);
           break;
         case 'fala':
+          if (['entra', 'troca'].includes(ev[i - 1]?.t)) this.pedido = x.texto;
           if (x.quem === 'anselmo' && this.pessoa !== 'anselmo') await this.entrar('anselmo');
           if (x.quem === this.pessoa) {
             this.gente.expr(this.caraDaFala(ev, i), 5200);
@@ -2181,7 +2202,7 @@ export class Balcao extends Phaser.Scene {
       e = this.e,
       m = e.mesa!,
       bs: { txt: string; fn: () => void; pulsa?: boolean }[] = [];
-    if (this.apagada && !m.luz) bs.push({ txt: 'Lanterna', pulsa: true, fn: () => this.executar({ t: 'iluminar' }) });
+    if (podeLuz(e)) bs.push({ txt: 'Lanterna', pulsa: true, fn: () => this.executar({ t: 'iluminar' }) });
     if (m.visita.tipo === 'disputa' && m.modo === 'normal')
       bs.push({
         txt: 'Ouvir ' + PESSOAS[m.frente ? m.visita.pessoa : m.visita.rival!].nome.split(' ')[0],
@@ -2224,7 +2245,7 @@ export class Balcao extends Phaser.Scene {
     }));
     this.ultimaPista = '';
     if (!compra && certo && !m.trazido) it.push({ marca: null, img: '', rot: 'Etiqueta', id: 'etiqueta', off: m.perguntou });
-    const titulo = !it.length || !certo ? '' : compra ? 'Mostrar:' : m.perguntou ? 'Já perguntou' : 'Pergunte sobre:';
+    const titulo = !it.length || !certo ? '' : compra ? 'Mostrar:' : m.perguntou ? 'Uma pergunta por pessoa' : 'Pergunte sobre um:';
     this.p.recortes(titulo, it, r =>
       !compra
         ? this.pergunta(r.id)
@@ -2290,7 +2311,7 @@ export class Balcao extends Phaser.Scene {
       await this.revelaMala();
       salvar.guardarPendente(null);
     }
-    await this.p.cartas(e, 'De manhã, por baixo da porta', 'Abrir outra noite');
+    await this.p.cartas(e, 'De manhã, por baixo da porta', `Começar a ${e.noite}ª noite`);
     agir(e, { t: 'levantar' });
     salvar.guardar(e);
     salvar.guardarNoite(e);

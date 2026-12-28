@@ -30,7 +30,7 @@ export const GUIA = {
   devolver: 'Bateu. Segura o carimbo DEVOLVIDO.',
   comparar: 'Confere a resposta com a etiqueta.',
   negar: 'Não bateu. Segura o NEGADO.',
-  decidir: 'Essa é sua. Segura um dos carimbos.',
+  decidir: 'Agora você decide. Segura um dos carimbos.',
   insiste: 'Subiu o preço. Segura um carimbo.',
 };
 /** Por que um toque não valeu. Nunca fica em silêncio. */
@@ -39,15 +39,14 @@ export const PORQUE = {
   semObjeto: 'Primeiro põe o objeto no balcão.',
   semMercadoria: 'Põe alguma coisa no balcão primeiro.',
   naoPediram: 'Não foi isso que pediram.',
-  semPreco: 'Fecha o preço antes do carimbo.',
-  jaPerguntou: 'Você já fez a sua pergunta.',
+  jaPerguntou: 'Uma pergunta por pessoa. Agora confere e carimba.',
   comprador: 'Quem compra não responde. Mostra os recortes.',
   perguntaErrada: 'Isso não é dele. Não sabe responder.',
   semPergunta: 'Agora não adianta perguntar. Escolhe um carimbo.',
   jaMostrou: 'Isso você já mostrou.',
   precoFechado: 'O preço já está fechado.',
   lupaVazia: 'A lupa precisa de algo no balcão.',
-  nadaAqui: 'Nada aqui. Tenta outro ponto.',
+  nadaAqui: 'Nada aqui. Passa a lupa em outro ponto.',
   naoCabe: 'Aí não cabe. Gira ou muda.',
   escada: 'Aí é a escada. Nada cabe.',
   escolhaPeca: 'Toca primeiro no que quer guardar.',
@@ -55,6 +54,9 @@ export const PORQUE = {
   naoTira: 'Agora fica: o carrinho já foi embora.',
   tremPrimeiro: 'Escolhe um trem antes de apagar a luz.',
   pessoa: 'Procura na estante o que pediram.',
+  pessoaCom: 'Olha com a lupa, faz a pergunta e carimba.',
+  compraRosto: 'O rosto mostra se o preço agradou.',
+  decide: 'Falta a sua resposta: segura um carimbo.',
   vendedor: 'Agora você é quem compra. Olha o que trouxeram.',
   soDinheiro: 'Aqui não é objeto, é dinheiro. Escolhe um carimbo.',
   audiencia: 'O fiscal quer resposta, não objeto. O livro ajuda.',
@@ -308,9 +310,7 @@ export class Papel {
           ? `Às ${hora(lim)} sai o último trem: quem ainda estiver na fila vai embora sem ser atendido.`
           : 'Hoje não há pressa: atender e perguntar gastam minutos, mas o trem espera.',
       caixa: `Há ${v.caixa} na gaveta; no fim da noite sai daqui a taxa de ${dev}.`,
-      falta: f
-        ? `A taxa desta noite é ${dev}: faltam ${f}, que entram com gratificações ou vendas.`
-        : `A taxa desta noite é ${dev}, e a gaveta já cobre.`,
+      falta: `${extra(e) || e.fiado ? `São ${[`${taxaBase(e)} de taxa`, e.fiado ? `${e.fiado} de ontem` : '', extra(e) ? `${extra(e)} ${e.noite === ECO.noites ? 'de caução' : 'da dívida do tio'}` : ''].filter(Boolean).join(' + ')}: ${dev}.` : `A taxa desta noite é ${dev}.`} ${f ? `Faltam ${f}, que entram com gratificações ou vendas.` : 'A gaveta já cobre.'}${e.noite === ECO.noites ? ' Confiança baixa a caução; suspeita aumenta.' : ''}`,
       divida,
       conf: `Confiança ${v.conf} de 100: cai quando alguém sai sem o que é seu; no zero, acabou.`,
       susp: `Suspeita ${v.susp} de 100: sobe quando você vende antes do prazo; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
@@ -638,7 +638,8 @@ export class Papel {
       ma.setAttribute('aria-label', 'Subir o preço');
       me.dataset.f = 'preco-';
       ma.dataset.f = 'preco+';
-      botao('latao', p.preco <= p.oferta ? `Aceitar ${p.oferta}` : 'Pedir', p.preco <= p.oferta ? aceitar : propor, w).dataset.f = 'pedir';
+      const pede = p.preco > p.oferta;
+      botao('latao', pede ? 'Pedir' : 'Aceitar', pede ? propor : aceitar, w).dataset.f = 'pedir';
     }
     if (this.d.modo === 'mesa') {
       this.cad.insertBefore(w, this.cad.firstChild);
@@ -832,7 +833,10 @@ export class Papel {
         g = el('div', 'fecha', '', t),
         ult = e.noite === ECO.noites,
         grande = extra(e) > 0,
-        k = ganchos(e);
+        k = ganchos(e),
+        deve = Math.max(0, taxa(e) - e.caixa),
+        perdida = deve > 0 && !podePendurar(e);
+      if (perdida) k.trens = []; // a noite não fecha: não há amanhã para escolher
       el('div', 'folha', this.livroCaixa(e), g);
       const d = el('div', 'ganchos', '', g),
         ga = (tit: string, txt: string, img: string, c = '') => {
@@ -843,9 +847,11 @@ export class Papel {
             d,
           );
         };
-      let sel = !k.trens.length || !!e.trem[e.noite + 1];
+      let sel = perdida || !k.trens.length || !!e.trem[e.noite + 1];
       let ts: HTMLElement | null = null;
-      if (!ult) {
+      if (e.noite === 1 && deve && !e.destinos.some(x => x.como === 'cedo' || x.como === 'golpe'))
+        ga('NA PLATAFORMA', `Zulmira: “Ninguém levou o que não era seu. Os ${deve} ficam para amanhã, sem juros.”`, 'ret_zulmira', 'gente');
+      if (!ult && !perdida) {
         if (k.vence) {
           const q = k.vence.prazo! - e.noite;
           ga(
@@ -877,6 +883,7 @@ export class Papel {
                 b.setAttribute('aria-pressed', 'true');
                 escolhe(x.id);
                 sel = true;
+                d.querySelector('.falta-trem')?.remove();
                 ok.classList.remove('espera');
                 som.papel();
               },
@@ -886,7 +893,7 @@ export class Papel {
             return b;
           });
         }
-      } else {
+      } else if (ult) {
         const pend = e.estante.filter(o => o.prometido);
         ga(
           'NA ESTANTE',
@@ -904,7 +911,7 @@ export class Papel {
       }
       const ok = botao(
         'placa' + (sel ? '' : ' espera'),
-        grande ? 'Receber o fiscal' : 'Pagar e apagar a luz',
+        grande ? 'Receber o fiscal' : deve && podePendurar(e) ? `Ficar devendo ${deve} e apagar a luz` : perdida ? 'Receber o fiscal' : 'Pagar e apagar a luz',
         () => {
           if (sel) {
             this.fechaTela(t);
@@ -1033,7 +1040,7 @@ export const vencidoTxt = (e: Estado, o: Objeto) =>
   o.comprado != null
     ? 'comprado'
     : o.prazo === null
-    ? '—'
+    ? 'não vender'
     : vencido(e, o)
       ? 'livre'
       : o.prazo === e.noite

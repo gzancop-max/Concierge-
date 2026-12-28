@@ -5,7 +5,7 @@ export const ECO = {
   taxa: (n: number) => 25 + 3 * n,
   parcela: 49,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => conf >= 75 ? 40 : conf >= 60 ? 56 : 100, caucaoSuspeita: 2, descontoPasta: 20,
+  caucao: (conf: number) => Math.round(Math.max(40, Math.min(100, 40 + (78 - conf) * 2.6))), caucaoSuspeita: 2, descontoPasta: 20,
   gratFixa: 10, gratPct: 0.12,
   entregaErrada: { conf: -7, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
@@ -16,13 +16,14 @@ export const ECO = {
   suspeitaPorNoite: -2, suspeitaDepois: -6, fiscalMin: 15, multa: (s: number) => Math.round(55 + 1.5 * s), multaConf: -10, restoMulta: .6, interdicao: 92,
   advertencia: { parte: .1, conf: -8, volta: 20 }, // a primeira vez que passa do limite
   fiado: 1.3, fiados: 2,    // juros do que fica pendurado · quantas noites dá para pendurar até a dívida (depois dela, mais uma)
-  tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 },
+  tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 }, oleo: 1, // luzes que a lanterna dá na 6ª noite
   limite: [0, 999, 48, 66, 72, 84, 66, 999], perdeTrem: -2,
   pechincha: { abre: 0.65, paciencia: 3, prova: 0.08, defeito: 0.8, nota: 0.35, contou: 2, escondeu: -3 },
   iris: { iris1: 45, 'iris3:broche': 115, iris5: 90, iris7: 220 } as Record<string, number>, irisSobe: { 'iris3:broche': 140, iris5: 115, iris7: 280 } as Record<string, number>,
   // coisa oferecida ao balcão: [pede, baixa]
   vende: { ademar5: [46, 38], caetano5: [52, 42] } as Record<string, [number, number]>,
   lista: { premio: 18, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
+  costume: 0,                // quanto mais suspeita já existe, menos cada passo novo acrescenta
   malaSusp: 36,              // vender a mala do tio à Íris, na 7ª noite
   taxaAdiantada: 10, vela: 12,
   redime: { parte: .6, conf: 8, susp: -18 }, defeito: { parte: .5, conf: 6, naoConf: -7 },

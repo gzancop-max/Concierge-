@@ -30,12 +30,12 @@ export function jogar(semente: number, estilo: Estilo, cada?: (e: Estado) => voi
     if (e.fase === 'carrinho') { arruma(); continue; }
     if (e.fase === 'fechamento') { const T = TRENS[e.noite + 1]; if (T) faz({ t: 'trem', id: T[s() < .5 ? 0 : 1].id }); faz({ t: 'dormir' }); continue; }
     const m = e.mesa!, v = m.visita; if (v.tipo === 'cena') { faz({ t: 'seguir' }); continue; }
-    if (escuro(e) && s() < (cuidado ? .92 : .4)) faz({ t: 'iluminar' });
+    if (escuro(e) && s() < (cuidado ? (v.tipo === 'taxa' ? 1 : v.tipo === 'reclama' ? .35 : 0) : .4)) faz({ t: 'iluminar' });
     if (v.tipo === 'audiencia') { const lembra = estilo === 'aleatorio' ? .5 : cuidado ? .92 : .75; const sabe = s() < lembra; carimba(m.modo === 'sem' ? 'nao' : (sabe === !!v.verdade) ? (estilo === 'sujo' && s() < .4 ? 'nao' : 'sim') : 'nao'); continue; }
     if (m.modo === 'sem') { carimba('nao'); continue; }
     if (m.modo === 'cobra') { carimba(estilo === 'sujo' ? (s() < .5 ? 'sim' : 'nao') : s() < .8 ? 'sim' : 'nao'); continue; }
     if (v.id === 'vicente7') { faz({ t: 'trazer', uid: 'mala' }); carimba(s() < .5 ? 'sim' : 'nao'); continue; }
-    if (v.tipo === 'taxa') { carimba(m.luz ? (v.verdade ? 'sim' : 'nao') : s() < .5 ? 'sim' : 'nao'); continue; }
+    if (v.tipo === 'taxa') { carimba(m.luz ? (v.verdade ? 'sim' : 'nao') : !cuidado && s() < .5 ? 'sim' : 'nao'); continue; }
     if (v.tipo === 'repara') { carimba(cuidado ? (e.caixa > m.oferta ? 'sim' : 'nao') : s() < .4 ? 'sim' : 'nao'); continue; }
     if (v.tipo === 'vende') {
       if (cuidado) for (const k of marcasDe(m.trazido!)) faz({ t: 'achar', marca: k.ponto }); const suja = naLista(e, m.trazido!) && cuidado && s() < acerto; faz({ t: 'carimbar', qual: 'nao' }); if (e.mesa?.carimbo) faz({ t: 'desfazer' });

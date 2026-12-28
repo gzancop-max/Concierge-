@@ -181,7 +181,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
 export const ACUSA: Record<string, string> = {
   cedo: '{O} saiu daqui antes da data da etiqueta. É verdade?', cedo2: 'E {o}? Também saiu antes da hora?',
   golpe: '{O} foi parar na mão de quem não era dono. É verdade?', golpe2: 'Consta que {o} também foi com a pessoa errada. É verdade?',
-  escondeu: 'Um comprador levou coisa com defeito, e você sabia e não avisou. É verdade?', mentiu: 'Perguntaram por {o} e você disse que nunca chegou. Tinha chegado. É verdade?',
+  escondeu: 'Um comprador levou coisa com defeito, e você sabia e não avisou. É verdade?', mentiu: 'Perguntaram {pelo} e você disse que nunca chegou. Tinha chegado. É verdade?',
   pastaVendida: 'A minha pasta foi vendida. Pergunto por perguntar. É verdade?', pastaGuardada: 'A minha pasta está aí, embaixo do balcão. É verdade?',
   cao: 'O cachorro foi dado antes do prazo. É verdade?', casaco: 'O casaco foi dado antes do prazo. É verdade?', recusou: 'Alguém pediu {o}, que era seu de direito, e ouviu não. É verdade?',
   b_mala: 'Dizem na fila que a mala do seu tio já foi vendida. É verdade?', b_radio: 'Dizem que o rádio foi parar no Mercado. É verdade?', b_dalva: 'Dizem que você ficou com o guarda-chuva da enfermeira. É verdade?',

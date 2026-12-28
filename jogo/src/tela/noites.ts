@@ -23,7 +23,7 @@ function papelSolto(p: Papel, nome: string, cls: string, html: string): Promise<
   return new Promise(r => {
     som.papel(); const t = p.tela('penumbra solto', nome), f = el('div', 'folha ' + cls, html, t);
     let feito = false; const fim = () => { if (feito) return; feito = true; som.papel(); p.fechaTela(t); r(); };
-    botao('placa', 'Guardar', fim, el('div', 'botoes', '', f)).dataset.f = 'guardar'; t.onclick = x => { if (x.target === t) fim(); };
+    botao('placa', 'Fechar', fim, el('div', 'botoes', '', f)).dataset.f = 'guardar'; t.onclick = x => { if (x.target === t) fim(); };
   });
 }
 
@@ -33,7 +33,7 @@ export function folhaDaLista(p: Papel, e: Estado) {
 }
 
 const FOI: Record<string, (para: string) => string> = {
-  devolvido: q => `entregue a ${q}`, golpe: q => `entregue a ${q}`, cedo: q => `vendido a ${q}, antes da data`, legal: q => `vendido a ${q}, já vencido`, perdido: () => 'não coube; o trem levou', dado: q => `dado a ${q}`, recolhido: () => 'recolhido pelo fiscal',
+  devolvido: q => `entregue a ${q}`, golpe: q => `entregue a ${q}`, cedo: q => `vendido a ${q}, antes da data`, legal: q => `vendido a ${q}, já vencido`, perdido: () => 'não coube; o trem levou', dado: q => `dado a ${q}`, recolhido: () => 'o fiscal levou',
 };
 /** O que o jogador anotou, noite a noite. Diz o que foi feito, nunca se estava certo. */
 export function livroDaAudiencia(p: Papel, e: Estado) {

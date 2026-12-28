@@ -16,7 +16,7 @@ export const ROTEIROS: Record<string, Roteiro> = {
   dalva1: {
     entra: 'Tenho seis minutos. Cinco, na verdade. Um guarda-chuva preto, cabo torto. Tem as minhas letras: D. M.',
     errado: ['Esse não é o meu. O meu tem uma plaquinha com letras.', 'Também não. Olha atrás do cabo, por favor.'],
-    pergunta: { etiqueta: 'Trem das sete, banco da janela. Eu dormi sentada.', letras: 'D. M., Dalva Moreira. Minha mãe gravava até meia.' },
+    pergunta: { etiqueta: 'Trem das sete, banco da janela. Eu dormi sentada.', letras: 'D. M., Dalva Moreira. Minha mãe gravava o nome em tudo, até em meia.' },
     sim: 'Obrigada. Hoje alguém chega seco em casa.', nao: 'É meu, e está chovendo. Tudo bem, eu corro.',
     cobra: 'Sumiu? Eu só tenho quatro minutos.', perdeu: 'Perder o que já estava perdido. Tem que ter talento.', vendi: 'Vendeu. Certo. Boa chuva para nós dois.', mentira: 'Não chegou. Está bem. Estou cansada demais para discutir.',
   },
@@ -144,7 +144,7 @@ export const ZULMIRA: Record<string, string> = {
   inspecionar: 'Vira o cabo. Passa a lupa.', carimbar: 'É dela? Segura o carimbo.', perguntar1: 'Toca na etiqueta. Pergunta para ele.', trazer: 'Puxa da estante para o balcão.',
   contas1: 'Taxa de hoje: vinte e oito. E na terceira noite vem a dívida do seu tio.', radio1: 'Essa etiqueta diz isso faz três semanas. Seu tio renovava toda noite.',
   mentira2: 'Moço que decora a resposta, eu desconfio.', prazo3: 'Vencido não tem dono. O resto tem.', pechincha3: 'O preço está na cara dele. Repara.', tarde: 'O último trem não demora. Anda.',
-  dois4: 'São dois. Ouve um, depois o outro.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Põe a luz na cara de quem fala.', audiencia7: 'Responde o que aconteceu. Só isso.', fama: 'A Irmã Celeste passou reto. Fama corre.',
+  dois4: 'São dois. Ouve um, depois o outro.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Óleo para um rosto só. Quem dá para conferir, pergunta.', audiencia7: 'Responde o que aconteceu. Só isso.', fama: 'A Irmã Celeste passou reto. Fama corre.',
 };
 export const FISCAL = {
   paga: 'Está certo. Conferi duas vezes, por educação.', falta: 'Não é nada pessoal. Se fosse, eu teria vindo sem a pasta.',
@@ -154,12 +154,12 @@ export const FISCAL = {
   louvor: 'A concessão é sua. Vou escrever “sem ressalvas”. Nunca escrevi isso.', aprova: 'A concessão é sua. Com ressalvas. Todo mundo tem.', raspa: 'A concessão é sua. Por pouco. Eu assino antes que eu mude de ideia.', devo: 'Abati vinte da caução. Agora não devo mais nada.',
 };
 export const TIO = {
-  inicio: `A chave é sua. A dívida também: na terceira noite cobram ${ECO.parcela}. Regra da casa: cada coisa fica guardada até a data da etiqueta. Depois, pode vender. Antes, não. Eu vendi antes uma vez só. Foi o bastante.`,
+  inicio: `A chave é sua. A dívida também: na terceira noite cobram R ${ECO.parcela}, fora a taxa de cada noite. Regra da casa: cada coisa fica guardada até a data da etiqueta. Depois, pode vender. Antes, não. Eu vendi antes uma vez só. Foi o bastante.`,
   noite2: 'Gaveta três emperra. Levanta e puxa. Hoje vai aparecer alguém que mente bem. Quem perdeu de verdade lembra de um defeito; quem inventa só lembra do preço.',
   noite3: 'Hoje cobram a dívida. O que já venceu é seu, pode vender. O resto não é. Você vai fazer a conta, eu sei. Eu também fiz.',
   noite4: 'Você pagou. A audiência é na sétima noite. Hoje duas pessoas vão pedir a mesma coisa, e as duas conhecem o defeito. Quem conserta também conhece. Quem perdeu sabe onde perdeu.',
   noite5: 'Hoje vão querer vender para você. O que você compra é seu na hora, sem prazo. Só não compre o que está na lista do fiscal.',
-  noite6: 'Vem temporal, e vai faltar luz. No escuro, todo mundo tem a voz de alguém. Põe a lanterna na cara antes de entregar qualquer coisa.',
+  noite6: 'Vem temporal, e vai faltar luz. No escuro, todo mundo tem a voz de alguém. O óleo da lanterna dá para um rosto só. Escolhe bem em quem gastar: os outros, você confere perguntando.',
   noite7: 'Hoje quem responde é você. Não diga o que fica bonito: diga o que aconteceu. Eu vou estar na plataforma.',
 };
 export const CARTAS: Record<string, [string, string]> = {
