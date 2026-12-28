@@ -1,41 +1,294 @@
 // Onde fica cada coisa, para cada formato de tela. Medidas em px de CSS.
+// Nada aqui sabe em que noite estamos: serve para quantas noites houver.
 import { COLS, LINS } from '../regras/estante.ts';
-export interface Ret { x: number; y: number; w: number; h: number }
+
+export interface Ret {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+export interface Ponto {
+  x: number;
+  y: number;
+}
 export interface Disp {
-  modo: 'mesa' | 'deitado' | 'retrato'; w: number; h: number; u: number;
+  modo: 'mesa' | 'deitado' | 'retrato';
+  w: number;
+  h: number;
+  u: number;
+  /** Tamanho do texto pedido nas opções (1 a 1,5). */
+  t: number;
+  /** espelho: desenha a parede outra vez, virada, à direita, quando o desenho não cobre a tela. */
   sala: { pre: 'h' | 'v'; x: number; y: number; e: number };
   estante: { x: number; y: number; cel: number; moldura: Ret };
-  objeto: { x: number; base: number; tam: number }; etiqueta: { x: number; y: number; w: number };
-  cliente: { x: number; base: number; alt: number }; // alt e base do quadro inteiro da pessoa; o queixo fica a 66% da altura
-  carimbo: { x: number; y: number }[]; tamCarimbo: number;
-  carrinho: { x: number; y: number; w: number }; relogio: { x: number; y: number; r: number }; lampada: { x: number; y: number };
-  trem: { y: number; alt: number; ang: number }; lupa: { x: number; y: number; r: number };
-  fala: Ret; caderno: Ret; acoes: { x: number; y: number; dir: 'linha' | 'coluna' }; barra: number;
+  objeto: { x: number; base: number; tam: number };
+  etiqueta: { x: number; y: number; w: number; h: number };
+  /** topo = onde fica o alto do chapéu; peito = onde o balcão corta a pessoa. */
+  cliente: { x: number; topo: number; peito: number };
+  /** Onde as mãos pousam no balcão (para quando os personagens tiverem mãos). */
+  maos: [Ponto, Ponto];
+  carimbo: [Ponto, Ponto];
+  tamCarimbo: number;
+  rotulo: { tam: number; y: number; larg: number };
+  carrinho: { x: number; y: number; w: number };
+  /** solto: o relógio do cenário não cabe no quadro, então um igual vai pendurado aqui. */
+  relogio: { x: number; y: number; r: number; solto: boolean };
+  placa: Ret | null;
+  lampada: Ponto;
+  trem: { y: number; alt: number; ang: number };
+  lupa: { x: number; y: number; r: number };
+  /** Lugar máximo do balão. rabo: de que lado sai a ponta que aponta para quem fala. */
+  fala: Ret & { rabo: 'baixo' | 'esquerda' };
+  caderno: Ret;
+  acoes: Ponto;
+  preco: { x: number; y: number; w: number };
+  /** Lugares possíveis para Zulmira e para a conta da oferta; usa-se o que menos tapa. */
+  dica: { carrinho: Ret; balcao: Ret[] };
+  conta: Ret[];
+  abrir: { x: number; y: number; w: number };
+  /** Cantos sempre livres da estante (a escada): botões de "Pular dicas" e, no futuro, "Lista". */
+  pular: Ret;
+  lista: Ret;
+  barra: number;
 }
-export function dispor(w: number, h: number): Disp {
-  const modo: Disp['modo'] = w / h < .85 ? 'retrato' : h < 560 ? 'deitado' : 'mesa'; const m = .30; // moldura da estante, em casas
-  const est = (x: number, y: number, cel: number) => ({ x, y, cel, moldura: { x: x - cel * m, y: y - cel * m, w: cel * (COLS + 2 * m), h: cel * (LINS + 2 * m) } });
-  if (modo === 'retrato') {
-    const barra = 46; let cel = Math.min((w - 10) / (COLS + 2 * m), h * .066); const alt = cel * (LINS + 2 * m), ey = h - alt - 6 + cel * m, topo = h - alt - 6;
-    const e = Math.max(w / 830, (topo - barra + 60) / 1240); const x = w / 2 - 520 * e, y = Math.min(barra + 5 - 190 * e, topo - 1130 * e);
-    const X = (v: number) => x + v * e, Y = (v: number) => y + v * e; const tam = Math.min(w * .42, (Y(900) - barra) * .48), pt = barra + (y < barra - 200 * e ? 34 : 56), pa = (Y(810) - pt) / .68;
-    return { modo, w, h, u: Math.min(1, w / 390), sala: { pre: 'v', x, y, e }, estante: est((w - cel * COLS) / 2, ey, cel), objeto: { x: w * .675, base: Y(905), tam }, etiqueta: { x: w - 43, y: Y(905) - tam * .84, w: 82 },
-      cliente: { x: w * .275, base: pt + pa, alt: pa }, carimbo: [{ x: w * .63, y: topo - 62 }, { x: w * .855, y: topo - 62 }], tamCarimbo: Math.min(86, w * .215),
-      carrinho: { x: w / 2, y: Y(985), w: w * .97 }, relogio: { x: X(760), y: Y(517), r: 42 * e }, lampada: { x: X(966), y: Y(340) }, trem: { y: Y(760), alt: 330 * e, ang: 1.8 }, lupa: { x: w * .15, y: topo - 152, r: w * .16 },
-      fala: { x: 6, y: Y(280), w: w - 12, h: 80 }, caderno: { x: 6, y: topo - 72, w: w * .50, h: 68 }, acoes: { x: 8, y: topo - 122, dir: 'linha' }, barra };
+
+const MOLDURA = 0.3; // moldura da estante, em casas
+
+const fazEstante = (x: number, y: number, cel: number) => ({
+  x,
+  y,
+  cel,
+  moldura: { x: x - cel * MOLDURA, y: y - cel * MOLDURA, w: cel * (COLS + 2 * MOLDURA), h: cel * (LINS + 2 * MOLDURA) },
+});
+
+/** A escada tapa o canto de cima à direita: três casas na 1ª linha, duas na 2ª. */
+const escada = (E: Disp['estante']) => ({
+  pular: { x: E.x + E.cel * 3 + 3, y: E.y - 1, w: E.cel * 3 - 6, h: Math.max(44, E.cel - 6) },
+  lista: { x: E.x + E.cel * 4 + 3, y: E.y + E.cel + 1, w: E.cel * 2 - 6, h: Math.max(44, E.cel - 6) },
+});
+
+export function dispor(w: number, h: number, t = 1): Disp {
+  if (w / h < 0.85) return retrato(w, h, t);
+  return h < 560 ? deitado(w, h, t) : mesa(w, h, t);
+}
+
+function retrato(w: number, h: number, t: number): Disp {
+  const grande = t > 1.2,
+    barra = grande ? 92 : 48;
+  const cel = Math.max(40, Math.min((w - 10) / (COLS + 2 * MOLDURA), h * (grande ? 0.054 : 0.0595)));
+  const alt = cel * (LINS + 2 * MOLDURA),
+    topo = h - alt - 6;
+  const estante = fazEstante((w - cel * COLS) / 2, topo + cel * MOLDURA, cel);
+  const base = topo - (grande ? 158 : 132),
+    falaH = grande ? 116 : 78;
+  // a sala desce até o objeto pousar logo acima dos carimbos
+  const e = Math.max(w / 830, (topo - barra + 20) / 1240, 0.43),
+    y = base - 905 * e,
+    x = Math.max(w - 1000 * e, Math.min(0, 26 - 227 * e));
+  const X = (v: number) => x + v * e,
+    Y = (v: number) => y + v * e;
+  const falaY = barra + 13,
+    alto = falaY + falaH + 16,
+    tam = Math.min(w * 0.42, base - alto - 26);
+  const m = estante.moldura,
+    xCli = Math.max(X(227) + w * 0.2, w * 0.28),
+    larEti = Math.min(82, w * 0.21),
+    tamCarimbo = grande ? 72 : Math.min(84, w * 0.215),
+    cy = topo - (grande ? 53 : 62);
+  const embaixo = { x: 6, y: m.y + m.h - 96, w: w - 12, h: 92 },
+    emcima = { x: 6, y: topo + 3, w: w - 12, h: 92 };
+  return {
+    modo: 'retrato',
+    w,
+    h,
+    u: Math.min(1, w / 390),
+    t,
+    barra,
+    sala: { pre: 'v', x, y, e },
+    estante,
+    objeto: { x: w * 0.655, base, tam },
+    etiqueta: { x: w - larEti / 2 - 3, y: base - Math.min(tam * 0.86, 138), w: larEti, h: larEti * 1.86 },
+    cliente: { x: xCli, topo: alto, peito: Y(815) },
+    maos: [
+      { x: xCli - w * 0.13, y: Y(822) },
+      { x: xCli + w * 0.1, y: Y(832) },
+    ],
+    carimbo: [
+      { x: w * 0.628, y: cy },
+      { x: w * 0.868, y: cy },
+    ],
+    tamCarimbo,
+    rotulo: { tam: grande ? 14.5 : 13, y: topo - 3, larg: w * 0.235 },
+    carrinho: { x: w / 2, y: Y(985), w: w * 0.97 },
+    relogio: { x: X(760), y: Y(517), r: 42 * e, solto: false },
+    placa: null,
+    lampada: { x: X(966), y: Y(340) },
+    trem: { y: Y(760), alt: 330 * e, ang: 1.8 },
+    lupa: { x: w * 0.12, y: base - 22, r: w * 0.155 },
+    fala: { x: 6, y: falaY, w: w - 12, h: falaH, rabo: 'baixo' },
+    caderno: { x: 6, y: topo - 62, w: w * 0.485, h: 58 },
+    acoes: { x: 6, y: base + 8 },
+    preco: { x: 6, y: topo + 3, w: w - 12 },
+    dica: {
+      carrinho: { x: 6, y: barra + 8, w: w - 12, h: 64 },
+      balcao: [
+        { x: 6, y: topo + 4, w: estante.x + cel * 3 - 10, h: 72 },
+        { x: 6, y: m.y + m.h - 72, w: w - 12, h: 66 },
+        { x: 6, y: base + 14, w: w * 0.5, h: 100 },
+      ],
+    },
+    conta: [emcima, embaixo],
+    abrir: { x: w / 2, y: barra + (grande ? 100 : 84), w: Math.min(w * 0.94, 420) },
+    ...escada(estante),
+  };
+}
+
+function deitado(w: number, h: number, t: number): Disp {
+  const grande = t > 1.2,
+    barra = grande ? 52 : 46;
+  const cel = Math.min((h - barra - 6 - 82) / (LINS + 2 * MOLDURA), w * 0.068),
+    lw = cel * (COLS + 2 * MOLDURA);
+  const estante = fazEstante(w - lw - 6 + cel * MOLDURA, barra + 4 + cel * MOLDURA, cel),
+    m = estante.moldura,
+    livre = w - lw - 8;
+  const base = h - 72,
+    e = Math.max((w + 116) / 1920, (h - base + 4) / 295, 0.42),
+    y = base - 905 * e,
+    x = Math.max(w - 1920 * e, 10 - 320 * e);
+  const X = (v: number) => x + v * e,
+    Y = (v: number) => y + v * e;
+  const falaX = livre * 0.425,
+    falaH = grande ? 126 : 92,
+    falaY = barra + 13,
+    topo = barra + 14;
+  const tam = Math.min(livre * 0.34, base - (falaY + falaH) - 6),
+    xCli = livre * 0.235,
+    larEti = Math.min(86, livre * 0.165),
+    embaixo = m.y + m.h,
+    cy = h - 42;
+  return {
+    modo: 'deitado',
+    w,
+    h,
+    u: 0.92,
+    t,
+    barra,
+    sala: { pre: 'h', x, y, e },
+    estante,
+    objeto: { x: livre * 0.605, base, tam },
+    etiqueta: { x: livre - larEti / 2 - 1, y: base - 148, w: larEti, h: larEti * 1.72 },
+    cliente: { x: xCli, topo, peito: Y(806) },
+    maos: [
+      { x: xCli - 52, y: Y(812) },
+      { x: xCli + 40, y: Y(822) },
+    ],
+    carimbo: [
+      { x: w - lw * 0.73, y: cy },
+      { x: w - lw * 0.27, y: cy },
+    ],
+    tamCarimbo: 72,
+    rotulo: { tam: grande ? 18 : 15, y: h - 2, larg: lw * 0.46 },
+    carrinho: { x: livre / 2 + 4, y: h - 38, w: livre * 0.98 },
+    relogio: { x: livre - 25, y: barra + 31, r: 21, solto: true },
+    placa: { x: Math.min(falaX + 4, X(1030) - livre * 0.4 - 6), y: barra + 6, w: livre * 0.4, h: 0 },
+    lampada: { x: X(1175), y: Y(222) },
+    trem: { y: Y(742), alt: 330 * e, ang: 2.4 },
+    lupa: { x: 52, y: base - 14, r: 58 },
+    fala: { x: falaX, y: falaY, w: livre - falaX - 52, h: falaH, rabo: 'esquerda' },
+    caderno: { x: 8, y: h - 58, w: livre - 14, h: 52 },
+    acoes: { x: 8, y: h - 55 },
+    preco: { x: 8, y: h - 56, w: livre * 0.6 },
+    dica: {
+      carrinho: { x: 8, y: barra + 6, w: livre * 0.62, h: 60 },
+      balcao: [
+        { x: m.x + 4, y: embaixo - 62, w: m.w - 8, h: 60 },
+        { x: 8, y: h - 64, w: livre * 0.62, h: 58 },
+        { x: m.x + 4, y: m.y + 4, w: cel * 3.2, h: 78 },
+      ],
+    },
+    conta: [
+      { x: m.x, y: embaixo - 84, w: m.w, h: 88 },
+      { x: m.x, y: m.y, w: m.w, h: 88 },
+    ],
+    abrir: { x: livre / 2 + 4, y: barra + (grande ? 86 : 70), w: Math.min(livre * 0.9, 420) },
+    ...escada(estante),
+  };
+}
+
+function mesa(w: number, h: number, t: number): Disp {
+  const u = Math.max(1, Math.min(1.35, h / 900)),
+    barra = Math.round(62 * u * Math.min(1.36, t));
+  const cel = Math.min((h * 0.6 - (barra - 62)) / (LINS + 2 * MOLDURA), (w * 0.41) / (COLS + 2 * MOLDURA)),
+    lw = cel * (COLS + 2 * MOLDURA);
+  const e = Math.max(w / 1920, h / 1200),
+    x = 0,
+    y = Math.min(barra, h - 1200 * e + h * 0.072);
+  const X = (v: number) => x + v * e,
+    Y = (v: number) => y + v * e;
+  const estante = fazEstante(w - lw - w * 0.018 + cel * MOLDURA, barra + 12 + cel * MOLDURA, cel),
+    m = estante.moldura,
+    livre = w - lw - w * 0.02;
+  const base = Y(890),
+    tam = Math.min(h * 0.325, livre * 0.39),
+    ox = X(470) + 205 * e + tam / 2,
+    larEti = Math.max(150, h * 0.178),
+    embaixo = m.y + m.h;
+  const colE = estante.x + lw * 0.3,
+    colD = estante.x + lw * 0.74,
+    faixa: Ret = { x: m.x + larEti * 0.8, y: embaixo + 8, w: m.w - larEti * 0.8, h: h * 0.155 };
+  return {
+    modo: 'mesa',
+    w,
+    h,
+    u,
+    t,
+    barra,
+    sala: { pre: 'h', x, y, e },
+    estante,
+    objeto: { x: ox, base, tam },
+    etiqueta: { x: ox + tam * 0.5 + larEti * 0.43, y: Math.max(base - tam * 0.42, embaixo + 14), w: larEti, h: larEti * 1.52 },
+    cliente: { x: X(456), topo: Y(347), peito: Y(803) },
+    maos: [
+      { x: X(350), y: Y(815) },
+      { x: X(560), y: Y(828) },
+    ],
+    carimbo: [
+      { x: colE, y: h - h * 0.108 },
+      { x: colD, y: h - h * 0.108 },
+    ],
+    tamCarimbo: h * 0.165,
+    rotulo: { tam: 19 * u * Math.min(1.35, t), y: h - 12, larg: lw * 0.42 },
+    carrinho: { x: X(640), y: Y(985), w: Math.min(livre * 0.92, 1040 * e) },
+    relogio: { x: X(680), y: Y(282), r: 57 * e, solto: false },
+    placa: null,
+    lampada: { x: X(1175), y: Y(222) },
+    trem: { y: Y(742), alt: 330 * e, ang: 2.4 },
+    lupa: { x: X(285), y: Y(950), r: h * 0.105 },
+    fala: { x: X(765), y: Y(142), w: Math.min(livre - X(765), 480 * Math.min(1.2, t)), h: base - tam - Y(142) - 8, rabo: 'esquerda' },
+    caderno: { x: X(40), y: h - 92, w: livre - X(40), h: 80 },
+    acoes: { x: X(480), y: h - 150 - (t > 1.2 ? 14 : 0) },
+    preco: { x: X(40), y: h - 96, w: 0 },
+    dica: { carrinho: faixa, balcao: [faixa, { x: m.x + 6, y: embaixo - 96, w: m.w - 12, h: 90 }] },
+    conta: [faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
+    abrir: { x: X(640), y: h - 122 - (t > 1.2 ? 30 : 0), w: Math.min(livre * 0.9, 460 * t) },
+    ...escada(estante),
+  };
+}
+
+/** Quanto de `a` está coberto por `b`, em px². */
+const sobra = (a: Ret, b: Ret) =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+/** Dos lugares possíveis, o primeiro que não tapa nada do que importa; se todos tapam, o que tapa menos. */
+export function menosTapa(lugares: Ret[], importa: Ret[]): Ret {
+  let melhor = lugares[0],
+    menor = Infinity;
+  for (const l of lugares) {
+    const s = importa.reduce((a, r) => a + sobra(l, r), 0);
+    if (s < menor - 1) {
+      menor = s;
+      melhor = l;
+    }
   }
-  if (modo === 'deitado') {
-    const barra = 34; const cel = Math.min((h - barra - 78) / (LINS + 2 * m), w * .068); const lw = cel * (COLS + 2 * m), ex = w - lw - 6 + cel * m, ey = barra + 5 + cel * m; const livre = w - lw - 8;
-    const e = Math.max(w / 1690, .45), x = Math.max(w - 1920 * e, Math.min(0, livre * .5 - 690 * e)), y = h - 1110 * e; const X = (v: number) => x + v * e, Y = (v: number) => y + v * e; const base = Y(905), tam = Math.min(livre * .36, base - barra - 72), pt = barra + 4, pa = (Y(800) - pt) / .67;
-    return { modo, w, h, u: .92, sala: { pre: 'h', x, y, e }, estante: est(ex, ey, cel), objeto: { x: livre * .605, base, tam }, etiqueta: { x: livre - 40, y: base - tam * .72, w: 80 },
-      cliente: { x: livre * .265, base: pt + pa, alt: pa }, carimbo: [{ x: w - lw * .72, y: h - 42 }, { x: w - lw * .26, y: h - 42 }], tamCarimbo: 72,
-      carrinho: { x: livre / 2 + 4, y: h - 38, w: livre * .98 }, relogio: { x: X(680), y: Y(282), r: 57 * e }, lampada: { x: X(1175), y: Y(222) }, trem: { y: Y(742), alt: 330 * e, ang: 2.4 }, lupa: { x: livre * .66, y: h - 80, r: 60 },
-      fala: { x: livre * .42, y: barra + 8, w: livre * .575, h: 62 }, caderno: { x: 8, y: h - 52, w: livre - 14, h: 46 }, acoes: { x: 8, y: h - 100, dir: 'linha' }, barra };
-  }
-  const barra = 52; const cel = Math.min((h * .60) / (LINS + 2 * m), (w * .41) / (COLS + 2 * m)); const lw = cel * (COLS + 2 * m); const e = Math.max(w / 1920, h / 1200), x = 0, y = Math.min(barra + 6 - 16 * e, h - 1200 * e + h * .053); const X = (v: number) => x + v * e, Y = (v: number) => y + v * e;
-  const ex = w - lw - w * .018 + cel * m, ey = barra + 14 + cel * m, livre = w - lw - w * .02; const base = Y(890), tam = Math.min(h * .335, livre * .40), ox = X(470) + 205 * e + tam / 2, pa = 795 * e;
-  return { modo, w, h, u: Math.max(1, Math.min(1.35, h / 900)), sala: { pre: 'h', x, y, e }, estante: est(ex, ey, cel), objeto: { x: ox, base, tam }, etiqueta: { x: ox + tam * .5 + 66, y: base - tam * .42, w: Math.max(112, h * .135) },
-    cliente: { x: X(456), base: Y(905), alt: pa }, carimbo: [{ x: ex + lw * .27, y: Y(985) }, { x: ex + lw * .66, y: Y(1000) }], tamCarimbo: h * .165,
-    carrinho: { x: X(640), y: Y(985), w: Math.min(livre * .92, 1040 * e) }, relogio: { x: X(680), y: Y(282), r: 57 * e }, lampada: { x: X(1175), y: Y(222) }, trem: { y: Y(742), alt: 330 * e, ang: 2.4 }, lupa: { x: X(300), y: Y(975), r: h * .105 },
-    fala: { x: X(762), y: Y(150), w: Math.min(livre - X(762), 460), h: 120 }, caderno: { x: X(70), y: h - 92, w: livre - X(90), h: 78 }, acoes: { x: X(480), y: h - 150, dir: 'linha' }, barra };
+  return melhor;
 }
