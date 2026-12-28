@@ -275,7 +275,7 @@ function mesa(w: number, h: number, t: number): Disp {
     acoes: { x: X(480), y: h - 150 - (t > 1.2 ? 14 : 0) },
     preco: { x: X(40), y: h - 96, w: 0 },
     dica: { carrinho: faixa, balcao: [faixa, { x: m.x + 6, y: embaixo - 96, w: m.w - 12, h: 90 }] },
-    conta: [...(t > 1.2 ? [{ x: m.x, y: embaixo - 30, w: m.w, h: h * 0.155 + 38 }] : []), faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
+    conta: [...(t > 1.2 ? [{ x: m.x, y: embaixo - 30, w: m.w, h: h * 0.155 + 38 }, { ...faixa, y: embaixo - 30, h: h * 0.155 + 38 }] : []), faixa, { x: m.x, y: embaixo - 160, w: m.w, h: 156 }],
     abrir: { x: m.x + m.w / 2, y: Math.min(embaixo + h * 0.175, h - 118), w: m.w * 0.96 }, // nesta hora os carimbos ainda não estão ali
     ...escada(estante),
   };

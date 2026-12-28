@@ -2726,7 +2726,9 @@ export class Balcao extends Phaser.Scene {
       return null;
     }
     const it = this.pecaDoPedido(),
-      r = menosTapa(this.d.conta, [...(it ? [it] : []), ...(consulta(this.e) ? [this.d.lista as Ret, this.d.lista as Ret, this.d.lista as Ret] : [])]);
+      E = this.d.etiqueta,
+      eti = this.g.eti.visible && this.d.modo === 'mesa' ? [{ x: E.x - E.w / 2, y: E.y, w: E.w, h: E.h }] : [],
+      r = menosTapa(this.d.conta, [...(it ? [it] : []), ...eti, ...(consulta(this.e) ? [this.d.lista as Ret, this.d.lista as Ret, this.d.lista as Ret] : [])]);
     this.p.conta(c, r);
     return r;
   }
