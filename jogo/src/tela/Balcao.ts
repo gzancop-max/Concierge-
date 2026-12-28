@@ -820,12 +820,12 @@ export class Balcao extends Phaser.Scene {
     p.etxt
       .setText(t)
       .setFontSize(s)
-      .setColor(t === 'livre' ? '#174a2a' : t === 'hoje' ? '#9c1f14' : '#2a1a10');
+      .setColor(t === 'livre' ? '#174a2a' : t === 'hoje' ? '#7c0f08' : '#2a1a10');
     const w = p.etxt.width + 9,
       h = s * 1.28;
     g.clear();
     g.fillStyle(0, 0.4).fillRoundedRect(-w / 2 + 1.5, -h / 2 + 2, w, h, 3);
-    g.fillStyle(t === 'livre' ? 0xcfe3b0 : 0xeed9ab).fillRoundedRect(-w / 2, -h / 2, w, h, 3);
+    g.fillStyle(t === 'livre' ? 0xdcf0be : 0xfbeac2).fillRoundedRect(-w / 2, -h / 2, w, h, 3);
     g.fillStyle(o.prometido ? 0x9c1f14 : 0x7a5b3c).fillCircle(-w / 2 + 3, -h / 2 + 3, 1.6);
     const lx = Math.max(0, f[f.length - 1].indexOf('1'));
     p.eti.setPosition((-f[0].length / 2 + lx + 0.5) * cel, (f.length / 2) * cel - h * 0.62).setAngle(-3); // canto de baixo de uma casa realmente ocupada
@@ -1432,7 +1432,7 @@ export class Balcao extends Phaser.Scene {
       [g.et2, o.origem, mesa ? 18.5 : 12],
       [g.et3, o.prometido ? 'Prometido a Celina' : (o.bilhete ?? ''), mesa ? 24 : 15],
     ];
-    g.et1.setColor(vencido(this.e, o) ? '#14492a' : o.prazo === this.e.noite ? '#8a1206' : '#7a1717');
+    g.et1.setColor(vencido(this.e, o) ? '#0d3a20' : o.prazo === this.e.noite ? '#740c04' : '#651010');
     const y0 = h * 0.27,
       cabeEm = h * (this.d.modo === 'deitado' ? 0.58 : 0.69);
     let k = mesa ? this.d.u * Math.min(1.25, this.d.t) : Math.min(1.35, this.d.t);
@@ -2184,7 +2184,7 @@ export class Balcao extends Phaser.Scene {
     if (this.apagada && !m.luz) bs.push({ txt: 'Lanterna', pulsa: true, fn: () => this.executar({ t: 'iluminar' }) });
     if (m.visita.tipo === 'disputa' && m.modo === 'normal')
       bs.push({
-        txt: 'Ouvir ' + PESSOAS[m.frente ? m.visita.pessoa : m.visita.rival!].nome,
+        txt: 'Ouvir ' + PESSOAS[m.frente ? m.visita.pessoa : m.visita.rival!].nome.split(' ')[0],
         pulsa: m.perguntou && !m.ouviu[m.frente ? 0 : 1],
         fn: () => {
           this.repousaLupa();
@@ -2196,7 +2196,7 @@ export class Balcao extends Phaser.Scene {
       at.vs.forEach((v, i) => {
         if (i !== n) bs.push({ txt: v.nome === 'frente' && at.v.nome === 'aberto' ? 'Fechar' : nomes[v.nome], fn: () => void this.virar(i) });
       });
-      if (!m.trazido)
+      if (!m.trazido && bs.length < 3 && !(m.visita.tipo === 'disputa' && alvoCerto(m.visita, at.o)))
         bs.push({
           txt: 'Guardar',
           fn: () => {
