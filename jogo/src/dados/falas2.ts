@@ -113,7 +113,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sim: 'Ele vai olhar para a janela até clarear. Obrigada.', nao: 'No escuro eu não discuto. Volto tateando.',
   },
   teodoro6: {
-    entra: 'É a… Dalva. Do hospital. Uns óculos, por caridade. Tenho pressa de enfermeira.', luz: 'Boa noite. Eu faço a Dalva bem melhor com a luz apagada.',
+    entra: 'É a Dalva, do hospital. Uns óculos, por caridade. Tenho pressa de enfermeira.', luz: 'Boa noite. Eu faço a Dalva bem melhor com a luz apagada.',
     errado: ['A Dalva não usa isso. Eu também não.', 'Óculos, por favor. Eu estou sem os meus.'],
     pergunta: { etiqueta: 'Vim de ambulância, não de trem nenhum.', lente: 'Riscou na cirurgia. Uma cirurgia de óculos.', haste: 'A haste está perfeita. Como tudo que é meu. Dela.' },
     sim: 'A Dalva agradece. Seja ela quem for.', nao: 'Está bem. Essa voz me custou um mês de ensaio.',

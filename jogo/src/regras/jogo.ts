@@ -111,6 +111,8 @@ export function impede(e: Estado): string | null {
   return (m.visita.tipo === 'reclama' && m.visita.verdade === false && o.tipo !== 'cachorro' && o.tipo !== 'pasta') || alvoCerto(m.visita, o) ? null : 'Não foi isso que a pessoa pediu.';
 }
 /** Ainda há óleo para mais um rosto? */
+/** A estação paga por golpe evitado, mas só a quem está com a ficha limpa. */
+export const premia = (e: Estado) => e.suspeita < ECO.fichaLimpa;
 export const podeLuz = (e: Estado) => escuro(e) && !!e.mesa && !e.mesa.luz && (e.fatos.luzes ?? 0) < ECO.oleo;
 /** O carimbo "sim" pode descer? */
 export const podeSim = (e: Estado) => impede(e) === null;
@@ -315,7 +317,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
         if (v.verdade) {
           if (v.id === 'anselmo5') { f.pasta = 'guardou'; susp(10); return false; }
           conf(ECO.donoRecusado); f.recusouDono ??= v.alvo; f.recusouQuem ??= v.pessoa; if (v.id === 'dalva1') f.dalva = 'nao'; if (v.id === 'ademar2') f.relogio = 'injusto'; if (v.id === 'dalva4') f.boneca = 'nao'; if (v.id === 'nico5') f.nico = 'injusto'; if (e.noite === 6) f.voz = 'nao';
-        } else { conf(ECO.golpistaRecusado); if (v.id === 'ademar2') f.relogio = 'mentiroso'; if (v.id === 'nico5') f.nico = 'mentira'; }
+        } else { conf(ECO.golpistaRecusado); if (premia(e)) din(ECO.golpe, 'Golpe evitado'); if (v.id === 'ademar2') f.relogio = 'mentiroso'; if (v.id === 'nico5') f.nico = 'mentira'; }
         return false;
       }
       case 'disputa': {

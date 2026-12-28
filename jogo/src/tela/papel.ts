@@ -18,13 +18,13 @@ export const PONTOS = marcas as unknown as Pts;
 export const GUIA = {
   arrastar: 'Arrasta {o} para a estante.',
   girar: 'Deitada não cabe. Toca em Girar.',
-  girarOutro: 'Assim não cabe. Toca em Girar.',
+  girarOutro: 'Gira esta, para caber tudo.',
   mudar: 'Travou. Muda {o} de lugar.',
   abrir: 'Tudo guardado. Abre o balcão.',
   trazer: 'Puxa {o} para o balcão.',
   trocar: 'Não é esse. Traz o outro.',
   virar: 'As letras ficam atrás. Toca em Virar.',
-  lupa: 'Passa a lupa no cabo.',
+  lupa: 'Passa a lupa na plaquinha do cabo.',
   perguntar: 'Achou! Toca no recorte para perguntar.',
   etiqueta: 'Agora pergunta da etiqueta dela.',
   devolver: 'Bateu. Segura o carimbo DEVOLVIDO.',
@@ -60,6 +60,7 @@ export const PORQUE = {
   vendedor: 'Agora você é quem compra. Olha o que trouxeram.',
   soDinheiro: 'Aqui não é objeto, é dinheiro. Escolhe um carimbo.',
   audiencia: 'O fiscal quer resposta, não objeto. O livro ajuda.',
+  cena: 'Agora não. Escuta até o fim.',
   teclas: 'Setas escolhem, Enter pega, R gira, Espaço carimba.',
 };
 
@@ -273,7 +274,7 @@ export class Papel {
     texto(
       'falta',
       curto ? `Precisa: ${dev}` : `Para fechar a noite: ${dev}`,
-      f ? 'faltam ' + f : v.caixa > dev ? (curto ? 'sobra ' : 'sobram ') + (v.caixa - dev) : 'na conta',
+      f ? (f === 1 ? 'falta ' : 'faltam ') + f : v.caixa > dev ? (curto ? 'sobra ' : 'sobram ') + (v.caixa - dev) : 'na conta',
     );
     I.falta.classList.toggle('ok', !f);
     const c = contaGrande(e);
@@ -309,11 +310,11 @@ export class Papel {
         lim < 900
           ? `Às ${hora(lim)} sai o último trem: quem ainda estiver na fila vai embora sem ser atendido.`
           : 'Hoje não há pressa: atender e perguntar gastam minutos, mas o trem espera.',
-      caixa: `Há ${v.caixa} na gaveta; no fim da noite sai daqui a taxa de ${dev}.`,
-      falta: `${extra(e) || e.fiado ? `São ${[`${taxaBase(e)} de taxa`, e.fiado ? `${e.fiado} de ontem` : '', extra(e) ? `${extra(e)} ${e.noite === ECO.noites ? 'de caução' : 'da dívida do tio'}` : ''].filter(Boolean).join(' + ')}: ${dev}.` : `A taxa desta noite é ${dev}.`} ${f ? `Faltam ${f}, que entram com gratificações ou vendas.` : 'A gaveta já cobre.'}${e.noite === ECO.noites ? ' Confiança baixa a caução; suspeita aumenta.' : ''}`,
+      caixa: `Há ${v.caixa} na gaveta; no fim da noite saem ${dev}, somando tudo o que se deve hoje.`,
+      falta: `${extra(e) || e.fiado ? `São ${[`${taxaBase(e)} de taxa`, e.fiado ? `${e.fiado} de ontem` : '', extra(e) ? `${extra(e)} ${e.noite === ECO.noites ? 'de caução' : 'da dívida do tio'}` : ''].filter(Boolean).join(' + ')}: ${dev}.` : `A taxa desta noite é ${dev}.`} ${f ? `${f === 1 ? 'Falta' : 'Faltam'} ${f}, que entram com gratificações ou vendas.` : 'A gaveta já cobre.'}${e.noite === ECO.noites ? ' Confiança baixa a caução; suspeita aumenta.' : ''}`,
       divida,
       conf: `Confiança ${v.conf} de 100: cai quando alguém sai sem o que é seu; no zero, acabou.`,
-      susp: `Suspeita ${v.susp} de 100: sobe quando você vende antes do prazo; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
+      susp: `Suspeita ${v.susp} de 100: sobe se você vende antes do prazo, mente ao dono ou deixa passar coisa da lista do fiscal; em ${ECO.interdicao}, ${e.fatos.advertido ? 'interditam o balcão' : 'o fiscal multa e avisa; na segunda vez, interdita'}.`,
     };
     // no celular em pé a dívida não cabe na faixa: vai junto com a taxa
     if (k === 'falta' && e.noite < ECO.noites && this.d.modo === 'retrato') frase.falta += ' ' + divida;
@@ -964,7 +965,7 @@ export class Papel {
         c = el('div', 'cartas', `<h2>${titulo}</h2>`, t);
       c.dataset.n = String(Math.min(4, e.cartas.length));
       e.cartas.forEach(([de, tx], i) => {
-        const f = el('div', 'folha ' + (de === 'Tio Vicente' ? 'tio' : ''), `<p>${tx}</p><p class="ass">${de}</p>`, c);
+        const f = el('div', 'folha ' + (de === 'Tio Vicente' ? 'tio' : ''), `${tx.split('|').map((x, j) => `<p${j ? ' class="regra"' : ''}>${x}</p>`).join('')}<p class="ass">${de}</p>`, c);
         f.style.setProperty('--g', [-1.6, 1.4, -0.8, 2, -2.1][i % 5] + 'deg');
         f.style.setProperty('--d', i * 0.13 + 's');
       });
@@ -988,7 +989,7 @@ export class Papel {
         f = el(
           'div',
           'folha',
-          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x))}</b></p>`,
+          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x)).replace('Faltaram 1 ', 'Faltou 1 ')}</b></p>`,
           t,
         ),
         nasceu = blocoDaLicao(e, f);

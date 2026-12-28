@@ -6,6 +6,8 @@ import { girar, lugares, type Lugar } from '../regras/estante.ts';
 import type { Disp, Ponto, Ret } from './disposicao.ts';
 import { GUIA, hora, type Conta, type Gesto } from './papel.ts';
 
+/** "falta 1", "faltam 9". */
+export const faltam = (n: number) => `${n === 1 ? 'falta' : 'faltam'} ${n}`;
 export interface Passo {
   id: string;
   frase: string;
@@ -146,7 +148,9 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.id === 'ademar5') return ja('lista', ZULMIRA.lista5, m.trazido?.marcas.length ? '' : '.canto.lista');
   if (['vende', 'taxa', 'repara'].includes(vi.tipo)) return null;
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);
+  if (vi.id === 'teodoro3' && m.item && !m.perguntou) return { ...travou('alianca', ZULMIRA.alianca3), depois: 3 };
   if (vi.id === 'caetano3' && !m.item) return travou('prazo', ZULMIRA.prazo3);
+  if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null && !m.pech.rodadas) return ja('pede', ZULMIRA.pede3, '.preco [data-f="preco+"]');
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null) return travou('pechincha', ZULMIRA.pechincha3);
   if (!m.item && vi.tipo !== 'cena' && vi.tipo !== 'oferta') return travou('trazer', ZULMIRA.trazer);
   return e.minutos > (ECO.limite[e.noite] ?? 999) * 0.8 ? travou('tarde', ZULMIRA.tarde) : null;
@@ -163,7 +167,7 @@ export function contaDaOferta(e: Estado): Conta | null {
   const [sim, nao] = rotulosDe(e),
     f = falta(e),
     faz = (a: string[], b: string[], frase = ''): Conta => ({ frase, sim: { rot: sim, linhas: a }, nao: { rot: nao, linhas: b } });
-  if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu na hora, se não estiver na lista do fiscal'], [f ? `ainda faltam ${f} hoje` : 'a gaveta fica como está']);
+  if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu na hora, se não estiver na lista do fiscal'], [f ? `ainda ${faltam(f)} hoje` : 'a gaveta fica como está']);
   if (m.visita.tipo === 'taxa') return faz([`−${m.oferta} agora`, 'e hoje não há taxa, se for o fiscal'], [`a taxa de ${taxaBase(e)} fica para o fim da noite`]);
   if (m.visita.tipo === 'repara')
     return faz(
@@ -184,7 +188,7 @@ export function contaDaOferta(e: Estado): Conta | null {
   }
   if (o.prometido) vende.push('você prometeu guardar');
   const guarda = f
-    ? [`faltam ${f} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para dever até amanhã, sem juros' : `dá para dever: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
+    ? [`${faltam(f)} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para dever até amanhã, sem juros' : `dá para dever: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
     : ['a conta de hoje já está paga', 'a coisa espera o dono'];
   return faz(vende, guarda, e.noite === 1 ? (m.subiu ? GUIA.insiste : GUIA.decidir) : '');
 }

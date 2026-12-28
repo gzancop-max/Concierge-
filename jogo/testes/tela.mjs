@@ -258,7 +258,7 @@ async function joga(nome) {
       continue;
     }
     await uma('chega_' + v.id);
-    if (s.noite === 6 && !s.luz && estilo !== 'ruim') {
+    if (s.noite === 6 && !s.luz && estilo !== 'ruim' && (await p.$('[data-f="acao-Lanterna"]'))) {
       await clica('[data-f="acao-Lanterna"]');
       await p.waitForTimeout(500);
       await uma('luz_' + v.id);

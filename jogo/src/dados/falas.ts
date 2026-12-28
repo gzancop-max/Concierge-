@@ -104,7 +104,7 @@ export const ROTEIROS: Record<string, Roteiro> = {
     entra: 'Perdi uma aliança. Essa é minha mesmo. Olha que situação.',
     errado: ['Hoje não. Hoje eu só quero o que é meu.', 'Em outra noite eu diria que sim.'],
     pergunta: {
-      etiqueta: { v: 'Tirei na pia para lavar a mão. Lavei a mão e fui embora.', m: 'Escapou do dedo pela janela do trem. Voou.' },
+      etiqueta: { v: 'Tirei na pia para lavar a mão. Lavei a mão e fui embora.', m: 'Na pia do banheiro. Está escrito aí, eu li daqui.' },
       gravacao: { v: 'T. e L. Teodoro e Lourdes. Nove anos. Já está quase apagado, como eu.', m: 'C. e T. Ela fazia questão de vir primeiro.' },
       gravacao_nova: { v: '', m: 'T. e L., Teodoro e Lourdes. Vinte anos de uso, todo santo dia.' },
     },
@@ -143,7 +143,7 @@ export const ZULMIRA: Record<string, string> = {
   carrinho1: 'Chegou coisa. Arrasta para a estante.', gira1: 'Mala, só de pé. Toca nela.', cheio: 'O que não couber, o trem leva.',
   inspecionar: 'Vira o cabo. Passa a lupa.', carimbar: 'É dela? Segura o carimbo.', perguntar1: 'Toca na etiqueta. Pergunta para ele.', trazer: 'Puxa da estante para o balcão.',
   contas1: 'Taxa de hoje: vinte e oito. E na terceira noite vem a dívida do seu tio.', radio1: 'Essa etiqueta diz isso faz três semanas. Seu tio renovava toda noite.',
-  mentira2: 'Moço que decora a resposta, eu desconfio.', prazo3: 'Vencido não tem dono. O resto tem.', pechincha3: 'O preço está na cara dele. Repara.', tarde: 'O último trem não demora. Anda.',
+  mentira2: 'Moço que decora a resposta, eu desconfio.', prazo3: 'Vencido não tem dono. O resto tem.', alianca3: 'Etiqueta qualquer um lê. Pergunta do que só a lupa mostra.', pede3: 'Sobe no + e pede. Se exagerar, ele cansa.', pechincha3: 'O preço está na cara dele. Repara.', tarde: 'O último trem não demora. Anda.',
   dois4: 'São dois. Ouve um, depois o outro.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Óleo para um rosto só. Quem dá para conferir, pergunta.', audiencia7: 'Responde o que aconteceu. Só isso.', fama: 'A Irmã Celeste passou reto. Fama corre.',
 };
 export const FISCAL = {
@@ -154,13 +154,13 @@ export const FISCAL = {
   louvor: 'A concessão é sua. Vou escrever “sem ressalvas”. Nunca escrevi isso.', aprova: 'A concessão é sua. Com ressalvas. Todo mundo tem.', raspa: 'A concessão é sua. Por pouco. Eu assino antes que eu mude de ideia.', devo: 'Abati vinte da caução. Agora não devo mais nada.',
 };
 export const TIO = {
-  inicio: `A chave é sua. A dívida também: na terceira noite cobram R ${ECO.parcela}, fora a taxa de cada noite. Regra da casa: cada coisa fica guardada até a data da etiqueta. Depois, pode vender. Antes, não. Eu vendi antes uma vez só. Foi o bastante.`,
-  noite2: 'Gaveta três emperra. Levanta e puxa. Hoje vai aparecer alguém que mente bem. Quem perdeu de verdade lembra de um defeito; quem inventa só lembra do preço.',
-  noite3: 'Hoje cobram a dívida. O que já venceu é seu, pode vender. O resto não é. Você vai fazer a conta, eu sei. Eu também fiz.',
-  noite4: 'Você pagou. A audiência é na sétima noite. Hoje duas pessoas vão pedir a mesma coisa, e as duas conhecem o defeito. Quem conserta também conhece. Quem perdeu sabe onde perdeu.',
-  noite5: 'Hoje vão querer vender para você. O que você compra é seu na hora, sem prazo. Só não compre o que está na lista do fiscal.',
-  noite6: 'Vem temporal, e vai faltar luz. No escuro, todo mundo tem a voz de alguém. O óleo da lanterna dá para um rosto só. Escolhe bem em quem gastar: os outros, você confere perguntando.',
-  noite7: 'Hoje quem responde é você. Não diga o que fica bonito: diga o que aconteceu. Eu vou estar na plataforma.',
+  inicio: `A chave é sua. A dívida também. Eu vendi antes da data uma vez só. Foi o bastante.|Cada coisa fica guardada até a data da etiqueta; só depois é sua para vender. No fim da terceira noite cobram R ${ECO.parcela}, fora a taxa de cada noite.`,
+  noite2: `Gaveta três emperra. Levanta e puxa.|Hoje vem quem mente: quem perdeu de verdade lembra do defeito, quem inventa não. Com a suspeita baixa, cada golpe recusado rende R ${ECO.golpe}.`,
+  noite3: 'Você vai fazer a conta, eu sei. Eu também fiz.|Hoje cobram a dívida. O que já venceu é seu: vende, e pode pechinchar.',
+  noite4: 'Você pagou. A audiência é na sétima noite.|Hoje duas pessoas vão pedir a mesma coisa, e as duas conhecem o defeito. Ouve as duas antes de decidir.',
+  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre o que está na lista do fiscal.',
+  noite6: 'Vem temporal. No escuro, todo mundo tem a voz de alguém.|O óleo da lanterna só dá para ver um rosto. Os outros, você confere perguntando.',
+  noite7: 'Eu vou estar na plataforma.|Hoje quem responde é você. Não diga o que fica bonito: diga o que aconteceu.',
 };
 export const CARTAS: Record<string, [string, string]> = {
   advertencia: ['Anselmo Prata, fiscal', 'Passei cedo e deixei a multa na gaveta. Fica avisado. Da próxima vez eu trago a fita.'],

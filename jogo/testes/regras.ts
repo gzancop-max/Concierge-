@@ -4,7 +4,7 @@ import { novaCampanha, agir, naGrade, objeto } from '../src/regras/jogo.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 import { ROTEIROS, CARTAS, TIO, FISCAL, ZULMIRA } from '../src/dados/falas.ts';
 import { ACUSA, JULGA, LISTA } from '../src/dados/falas2.ts';
-import { final, licao } from '../src/regras/final.ts';
+import { final, licao, descreve } from '../src/regras/final.ts';
 import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
 // 1. nenhuma frase escrita duas vezes
@@ -15,7 +15,7 @@ const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'gananc
 for (const est of estilos) for (let i = 1; i <= 400; i++) {
   let bom = true; const { e, falas } = jogar(i, est, x => { if (x.caixa < 0 || !Number.isInteger(x.caixa) || x.confianca < 0 || x.confianca > 100) bom = false; const u = [...x.estante, ...x.carrinho].map(o => o.uid); if (new Set(u).size !== u.length) bom = false; });
   if (!bom) t(`estado inválido ${est} ${i}`, false); if (new Set(falas).size !== falas.length) t(`fala repetida ${est} ${i}`, false); if (falas.some(f => f.includes('{') || f.includes('?.') || f.includes('undefined'))) t(`fala com buraco ${est} ${i}`, false); if (e.fase !== 'fim' && e.fase !== 'derrota') t(`não terminou ${est} ${i}`, false);
-  const fecho = e.fase === 'fim' ? final(e) : licao(e), txt = JSON.stringify(fecho); if (/undefined|NaN|\{\w+\}/.test(txt)) t(`final com buraco ${est} ${i}: ${txt.slice(0, 200)}`, false); if (e.fase === 'fim') finais[e.fatos.final] = (finais[e.fatos.final] ?? 0) + 1;
+  if (e.feitos.some(x => descreve(x) === 'Aconteceu')) t(`ato sem nome: ${e.feitos.find(x => descreve(x) === 'Aconteceu')!.ato}`, false); const fecho = e.fase === 'fim' ? final(e) : licao(e), txt = JSON.stringify(fecho); if (/undefined|NaN|\{\w+\}/.test(txt)) t(`final com buraco ${est} ${i}: ${txt.slice(0, 200)}`, false); if (e.fase === 'fim') finais[e.fatos.final] = (finais[e.fatos.final] ?? 0) + 1;
 }
 t('campanhas', true); t('os três finais acontecem: ' + JSON.stringify(finais), ['fica', 'viaja', 'mercado'].every(k => finais[k] > 0));
 // 3. mesma semente, mesma história; salvar e recarregar não muda nada

@@ -1371,7 +1371,8 @@ export class Balcao extends Phaser.Scene {
   // ================================================================ objeto no balcão, lupa, perguntas
   private async trazer(uid: string) {
     const m = this.e.mesa;
-    if (!m || m.carimbo || m.item === uid || m.visita.tipo === 'cena') return;
+    if (m?.visita.tipo === 'cena') return this.naoVale(PORQUE.cena);
+    if (!m || m.carimbo || m.item === uid) return;
     if (m.trazido) return this.naoVale(PORQUE.vendedor);
     if (['taxa', 'repara', 'audiencia'].includes(m.visita.tipo)) return this.naoVale(m.visita.tipo === 'audiencia' ? PORQUE.audiencia : PORQUE.soDinheiro);
     const dizia = this.p.textoDaFala,
@@ -1567,10 +1568,12 @@ export class Balcao extends Phaser.Scene {
     const t = this.d.objeto.tam,
       nx = (x - o.x) / t + 0.5,
       ny = (cy - o.y) / t + 1;
-    let al = '';
+    let al = '',
+      perto = Math.max(0.15, ((R * 0.62) / ZOOM / t) * 1.6);
     for (const m of Object.keys(a.v.vista.marcas)) {
-      const p = PONTOS[a.v.vista.img].pontos[m];
-      if (p && Math.hypot(p[0] - nx, p[1] - ny) < Math.max(0.1, ((R * 0.62) / ZOOM / t) * 1.6)) al = m;
+      const p = PONTOS[a.v.vista.img].pontos[m],
+        dist = p ? Math.hypot(p[0] - nx, p[1] - ny) : 9;
+      if (dist < perto) [al, perto] = [m, dist]; // a marca mais próxima do vidro
     }
     if (al !== L.alvo) {
       L.alvo = al;
@@ -2530,6 +2533,13 @@ export class Balcao extends Phaser.Scene {
     if (alvo?.x2 != null) importa.push({ x: alvo.x2 - 30, y: alvo.y2! - 30, w: 60, h: 60 });
     const it = e.mesa ? this.pecaDoPedido() : null;
     if (it) importa.push(it);
+    // a frase nunca fica em cima de um botão: vale por dois
+    if (mostra)
+      for (const b of document.querySelectorAll('.acoes button,.canto,.preco,.recorte,.fala')) {
+        const q = b.getBoundingClientRect(),
+          r = { x: q.left, y: q.top, w: q.width, h: q.height };
+        if (q.width) importa.push(r, r);
+      }
     p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : menosTapa(this.d.dica.balcao, importa));
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
   }
