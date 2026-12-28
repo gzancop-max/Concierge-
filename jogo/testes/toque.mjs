@@ -160,5 +160,19 @@ for (const [t, partida] of [
   diz(r.ms < 4500, `${t}: de carimbar a poder agir, tocando para pular, ${r.ms} ms (${r.toques} toques)`);
   await p.context().close();
 }
+// 5. o Desfazer desfaz no botão inteiro, com dedo de verdade (apertar não pode tirar o botão de baixo do dedo)
+for (const parte of [0.08, 0.3, 0.5, 0.7, 0.92]) {
+  p = await abre(ate('teodoro1'));
+  await J(p, () => void window.__jogo.scene.getScene('balcao').carimbou(1));
+  await p.waitForSelector('.desfaz');
+  const r = await p.locator('.desfaz').boundingBox();
+  await p.mouse.move(r.x + r.width * parte, r.y + r.height / 2);
+  await p.mouse.down();
+  await p.waitForTimeout(90);
+  await p.mouse.up();
+  await p.waitForTimeout(250);
+  diz(await J(p, () => { const m = window.__jogo.scene.getScene('balcao').e.mesa; return m?.visita.id === 'teodoro1' && !m.carimbo; }), `Desfazer tocado a ${parte * 100}% da largura desfaz`);
+  await p.context().close();
+}
 await b.close();
 process.exit(ruins ? 1 : 0);

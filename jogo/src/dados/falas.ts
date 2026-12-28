@@ -219,7 +219,7 @@ export const DERROTAS: Record<string, { titulo: string; texto: string; porque: s
   taxa: { titulo: 'A gaveta não fechou a conta', texto: 'Anselmo Prata baixa a porta de aço sem fazer barulho. Ele pede desculpas pelo barulho mesmo assim.', porque: 'Faltaram {x} para a taxa, e não há mais fiado.' },
   parcela: { titulo: 'A dívida mudou de mãos', texto: 'O balcão amanhece com outro nome na placa. Zulmira guarda a sua chave no bolso do avental.', porque: 'Faltaram {x} para pagar a taxa e a dívida do seu tio.' },
   caucao: { titulo: 'A última conta', texto: 'Anselmo Prata fecha a pasta devagar. Ele conferiu três vezes, torcendo para errar.', porque: 'Faltaram {x} para a taxa e a caução da concessão.' },
-  audiencia: { titulo: 'A concessão não foi renovada', texto: 'A fila ouve a sentença em silêncio. Alguém tira o chapéu. Ninguém olha para você.', porque: 'Pesaram contra você: pouca confiança, muita suspeita e respostas que não bateram.' },
+  audiencia: { titulo: 'A concessão não foi renovada', texto: 'A fila ouve a sentença em silêncio. Alguém tira o chapéu. Ninguém olha para você.', porque: 'A sentença soma confiança, suspeita e o que você respondeu. A soma não bastou.' },
   confianca: { titulo: 'Ninguém mais pergunta por nada', texto: 'As pessoas perdem as coisas e seguem viagem. Ninguém confia no balcão.', porque: 'A confiança chegou a zero: gente demais saiu daqui sem o que era seu.' },
   interdicao: { titulo: 'Interditado', texto: 'Uma fita, um carimbo, uma assinatura bonita. O fiscal enfim terminou a ameaça.', porque: 'A suspeita passou do limite: vendas antes do prazo e respostas que não batiam.' },
 };

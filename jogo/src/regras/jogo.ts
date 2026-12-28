@@ -28,6 +28,8 @@ export interface Estado {
   versao: 2; semente: number; rng: number; noite: number; fase: Fase; caixa: number; confianca: number; suspeita: number; fiado: number; fiou: number;
   minutos: number; carrinho: Objeto[]; estante: Objeto[]; fila: Visita[]; vez: number; mesa: Mesa | null; destinos: Destino[]; fatos: Record<string, any>; feitos: Feito[];
   cartas: [string, string][]; ditas: Record<string, number>; trem: Record<number, string>; livro: { noite: number; texto: string; valor: number }[]; derrota: { causa: string; x: number } | null; perguntas: number;
+  /** Do atendimento de agora: a primeira e a última fala de cada pessoa. Serve para reler e para voltar à partida. */
+  falas?: Record<string, [string, string]>;
 }
 export type Acao =
   | { t: 'guardar'; uid: string; lugar: Lugar } | { t: 'tirar'; uid: string } | { t: 'abrir' }
@@ -37,7 +39,7 @@ export type Acao =
   | { t: 'livro' } | { t: 'ouvir'; quem: 0 | 1 } | { t: 'iluminar' }
   | { t: 'trem'; id: string } | { t: 'dormir' } | { t: 'levantar' };
 export type Evento =
-  | { t: 'entra'; pessoa: string; modo: string } | { t: 'fala'; quem: string; texto: string } | { t: 'reacao'; tipo: 'sorri' | 'pensa' | 'aperta' | 'recua' | 'nega' }
+  | { t: 'entra'; pessoa: string; modo: string } | { t: 'fala'; quem: string; texto: string; releitura?: boolean } | { t: 'reacao'; tipo: 'sorri' | 'pensa' | 'aperta' | 'recua' | 'nega' }
   | { t: 'dinheiro'; d: number; por: string } | { t: 'confianca'; d: number } | { t: 'suspeita'; d: number } | { t: 'item'; uid: string; para: 'pessoa' | 'estante' | 'balcao' | 'lixo' }
   | { t: 'aviso' } | { t: 'neutra' } | { t: 'sai'; pessoa: string; feliz: boolean } | { t: 'pista'; marca: string } | { t: 'fila'; perdidos: number } | { t: 'fase'; fase: Fase } | { t: 'tempo'; d: number } | { t: 'oferta'; preco: number } | { t: 'troca'; pessoa: string } | { t: 'rosto'; pessoa: string; finge: boolean } | { t: 'juri'; caso: 'admite' | 'desmente' | 'mente' | 'assume' | 'retira' };
 
@@ -125,7 +127,7 @@ export const sentenca = (e: Estado) => e.confianca + ECO.sentenca.honra * (e.fat
 export function agir(e: Estado, a: Acao): Evento[] {
   const ev: Evento[] = [];
   const m = e.mesa, vi = m?.visita, R = m ? roteiro(m) : null, quem = m ? naFrente(m) : '';
-  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? (k === 'p' ? v.P?.toLowerCase() : undefined) ?? '?'); if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
+  const fala = (quem: string, texto: string | undefined, v: Record<string, string> = {}) => { if (!texto) return; const s = texto.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? (k === 'p' ? v.P?.toLowerCase() : undefined) ?? '?'); if (e.mesa && ROTEIROS[e.mesa.visita.id]) (e.falas ??= {})[quem] = [e.falas?.[quem]?.[0] ?? s, s]; if (e.ditas[s]) return; e.ditas[s] = e.noite; ev.push({ t: 'fala', quem, texto: s }); };
   const verso = (r: Resp | undefined) => typeof r === 'string' || !r ? (r as string) : dizVerdade(m!) ? r.v : r.m;
   const din = (d: number, por: string) => { d = Math.round(d); if (!d) return; e.caixa += d; e.livro.push({ noite: e.noite, texto: por, valor: d }); ev.push({ t: 'dinheiro', d, por }); };
   const conf = (d: number) => { if (!d) return; e.confianca = Math.max(0, Math.min(100, e.confianca + d)); ev.push({ t: 'confianca', d }); };
@@ -161,7 +163,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     chega();
   };
   const chega = () => {
-    const v = e.fila[e.vez], r = ROTEIROS[v.id]; const me: Mesa = e.mesa = { visita: v, item: null, modo: 'normal', perguntou: false, erros: 0, oferta: 0, subiu: false, pech: null, carimbo: null, frente: 0, ouviu: [false, false], trazido: null, luz: false };
+    e.falas = {}; const v = e.fila[e.vez], r = ROTEIROS[v.id]; const me: Mesa = e.mesa = { visita: v, item: null, modo: 'normal', perguntou: false, erros: 0, oferta: 0, subiu: false, pech: null, carimbo: null, frente: 0, ouviu: [false, false], trazido: null, luz: false };
     if (v.id !== 'otacilio1') tempo(ECO.tempo.atender);
     const vars: Record<string, string> = {};
     if (v.tipo === 'audiencia') {
@@ -203,7 +205,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     }
     // ----- atendimento
     case 'trazer': {
-      const o = objeto(e, a.uid); if (!m || !o || m.carimbo || m.item === a.uid || m.trazido || ['cena', 'taxa', 'repara', 'audiencia'].includes(vi!.tipo)) break; m.item = o.uid; m.pech = null; ev.push({ t: 'item', uid: o.uid, para: 'balcao' });
+      const o = objeto(e, a.uid); if (!m || !o || m.carimbo || m.item === a.uid || m.trazido || ['cena', 'taxa', 'repara', 'audiencia'].includes(vi!.tipo)) break; m.item = o.uid; m.pech = null; ev.push({ t: 'item', uid: o.uid, para: 'balcao' }); if (vi!.tipo !== 'compra' && alvoCerto(vi!, o) && e.falas?.[quem]) e.falas[quem][1] = e.falas[quem][0]; // 'esse não é o meu' já não vale
       if (m.modo !== 'normal') break;
       if (vi!.tipo === 'compra') {
         if (o.prazo === null || OBJETOS[o.tipo].naoVende || o.tipo === 'pasta') { fala(vi!.pessoa, R!.recusa?.[o.tipo] ?? R!.mala); ev.push({ t: 'reacao', tipo: 'nega' }); break; }
@@ -225,7 +227,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     case 'livro': if (vi?.tipo === 'audiencia' && !e.fatos.livroEm) e.fatos.livroEm = vi.id; break;
     case 'ouvir': {
       if (!m || vi!.tipo !== 'disputa' || m.modo !== 'normal' || m.carimbo || m.frente === a.quem) break; m.frente = a.quem; m.perguntou = m.ouviu[a.quem]; m.erros = 0;
-      ev.push({ t: 'troca', pessoa: naFrente(m) }); fala(naFrente(m), roteiro(m)!.entra); break;
+      ev.push({ t: 'troca', pessoa: naFrente(m) }); { const q = naFrente(m), dita = e.falas?.[q]?.[1]; if (dita) ev.push({ t: 'fala', quem: q, texto: dita, releitura: true }); else fala(q, roteiro(m)!.entra); } break; // quem já falou repete a última fala, para comparar
     }
     case 'iluminar': {
       if (!m || !podeLuz(e)) break; m.luz = true; e.fatos.luzes = (e.fatos.luzes ?? 0) + 1; tempo(ECO.tempo.luz); const finge = !!vi!.finge && vi!.finge !== vi!.pessoa; ev.push({ t: 'rosto', pessoa: quem, finge }); if (vi!.tipo !== 'cena') fala(quem, R?.luz); if (finge) ev.push({ t: 'reacao', tipo: 'recua' }); break;

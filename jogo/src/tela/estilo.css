@@ -675,7 +675,7 @@ input:focus-visible,
 .desfaz {
   position: absolute;
   z-index: 3;
-  transform: translate(-50%, 0);
+  translate: -50% 0; /* não usar transform aqui: o do botão apertado o substitui, e o botão foge do dedo */
   overflow: hidden;
 }
 .desfaz::after {

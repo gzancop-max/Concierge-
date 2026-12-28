@@ -2,10 +2,10 @@
 export const ECO = {
   noites: 7, noiteDivida: 3,
   caixa: 10, confianca: 50, suspeita: 0,
-  taxa: (n: number) => 21 + 3 * n,
-  parcela: 76,               // dívida do tio, cobrada na 3ª noite
+  taxa: (n: number) => (n > 3 ? 23 : 21) + 3 * n,
+  parcela: 73,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => Math.round(Math.max(38, Math.min(95, 38 + (68 - conf) * .9))), caucaoSuspeita: 3, descontoPasta: 20,
+  caucao: (conf: number) => Math.round(Math.max(32, Math.min(89, 32 + (68 - conf) * .9))), caucaoSuspeita: 3, descontoPasta: 20,
   golpe: 2, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
   gratFixa: 6, gratPct: 0.11,
   entregaErrada: { conf: -5, pct: 0.25 },
@@ -23,7 +23,7 @@ export const ECO = {
   iris: { iris1: 45, 'iris3:broche': 90, iris5: 55, iris7: 138 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 70, iris7: 172 } as Record<string, number>,
   // coisa oferecida ao balcão: [pede, baixa]
   vende: { ademar5: [46, 38], caetano5: [52, 42] } as Record<string, [number, number]>,
-  lista: { premio: 12, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
+  lista: { premio: 6, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -4 },
   costume: .007,                // quanto mais suspeita já existe, menos cada passo novo acrescenta
   malaSusp: 22,              // vender a mala do tio à Íris, na 7ª noite
   taxaAdiantada: 10, vela: 12,

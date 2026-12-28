@@ -10,7 +10,7 @@ export const ESTILOS: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 
 export function jogar(semente: number, estilo: Estilo, cada?: (e: Estado) => void) {
   const e = novaCampanha(semente); let r = semente * 7919 + 13; const s = () => { r = (Math.imul(r, 1664525) + 1013904223) | 0; return (r >>> 0) / 4294967296; };
   const falas: string[] = [], h = { vendasCedo: 0, falta1: 0, perdeu: 0, caixa: [] as number[], min: Array(9).fill(0) as number[] };
-  const faz = (a: Acao) => { const n = e.noite, ev = agir(e, a); for (const x of ev) { if (x.t === 'fala') falas.push(x.texto); if (x.t === 'fila') h.perdeu += x.perdidos; } if (e.noite === n) h.min[n] = Math.max(h.min[n], e.minutos); cada?.(e); return ev; };
+  const faz = (a: Acao) => { const n = e.noite, ev = agir(e, a); for (const x of ev) { if (x.t === 'fala' && !x.releitura) falas.push(x.texto); if (x.t === 'fila') h.perdeu += x.perdidos; } if (e.noite === n) h.min[n] = Math.max(h.min[n], e.minutos); cada?.(e); return ev; };
   const V = (o: Objeto) => o.tipo === 'cachorro' ? 90 : OBJETOS[o.tipo].valor;
   const cuidado = ['cuidadoso', 'misto', 'umavez', 'esperto', 'perfeito'].includes(estilo), acerto = estilo === 'perfeito' ? 1 : cuidado ? .9 : estilo === 'afobado' ? .5 : estilo === 'ganancioso' ? .85 : .62;
   const vendeTudo = estilo === 'ganancioso' || estilo === 'sujo'; const forma = (o: Objeto) => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma });

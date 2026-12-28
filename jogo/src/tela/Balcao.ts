@@ -749,10 +749,7 @@ export class Balcao extends Phaser.Scene {
     await this.entrar(quem);
     this.poeOutro();
     if (e.mesa!.item) this.mostraObjeto(true);
-    const ult = Object.keys(e.ditas)
-      .filter(k => !k.startsWith('c:'))
-      .at(-1);
-    this.p.fala(quem, ult ?? ROTEIROS[v.id]?.entra ?? '', false, this.vozNoEscuro || undefined);
+    this.p.fala(quem, e.falas?.[quem]?.[1] ?? ROTEIROS[v.id]?.entra ?? '', false, this.vozNoEscuro || undefined);
     this.ocupado = false;
     this.sincronizar();
   }

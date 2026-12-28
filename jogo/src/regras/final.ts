@@ -28,9 +28,17 @@ export function licao(e: Estado): Licao {
     if (v.length) { const t = v.map(x => `${OBJETOS[x.alvo].artigo} ${OBJETOS[x.alvo].nome}`).join(' e '); i.texto = `Multa: ${t} ${v.length > 1 ? 'saíram' : 'saiu'} antes da data`; i.noite = Math.min(...v.map(x => x.noite)); }
   }
   if (eixo === 'din' && e.fiado > 0) itens.push({ noite: Math.max(1, e.noite - 1), texto: 'O que ficou devendo na véspera', custo: `−${n(e.fiado)} na gaveta`, chave: 'fiado', peso: e.fiado });
-  itens.sort((a, b) => b.peso - a.peso).splice(3); const k = itens[0] ? `${eixo}:${itens[0].chave}` : eixo; itens.sort((a, b) => a.noite - b.noite);
-  const limpo = (c === 'parcela' || c === 'taxa') && !e.destinos.some(d => d.como === 'cedo') && !e.feitos.some(x => x.ato === 'carta:golpe' || x.ato === 'carta:injusto' || x.ato === 'cobra:nao' || x.ato === 'flagra' || x.ato === 'reclama:nao' && x.deixou > 0);
-  return { itens: itens.map(({ noite, texto, custo }) => ({ noite, texto, custo })), conselho: limpo ? CONSELHO['din:limpo'] : CONSELHO[k] ?? CONSELHO[eixo], noite: limpo ? e.noite : itens[0] ? Math.max(1, itens[0].noite) : e.noite };
+  // o que venceu e ficou na estante com comprador na fila é dinheiro que não entrou
+  if (eixo === 'din') {
+    const vendidos = e.destinos.filter(d => d.noite === e.noite && d.como === 'legal').length, compradores = e.fila.filter(v => v.tipo === 'compra').length;
+    const livres = e.estante.filter(o => o.prazo !== null && o.prazo < e.noite && !OBJETOS[o.tipo].naoVende && o.tipo !== 'pasta').sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor).slice(0, Math.max(0, compradores - vendidos));
+    const vale = Math.round(livres.reduce((s, o) => s + OBJETOS[o.tipo].valor * .8, 0));
+    if (vale) itens.push({ noite: e.noite, texto: `Ficou na estante, já vencido: ${livres.map(o => `${OBJETOS[o.tipo].artigo} ${OBJETOS[o.tipo].nome}`).join(' e ')}`, custo: `rendia perto de ${vale}`, chave: 'sobra', peso: vale });
+  }
+  itens.sort((a, b) => b.peso - a.peso).splice(3); while (itens.length > 1 && itens.at(-1)!.peso < itens[0].peso * .12) itens.pop(); // miudeza não explica derrota
+  const maior = itens[0], k = maior ? `${eixo}:${maior.chave}` : eixo; itens.sort((a, b) => a.noite - b.noite);
+  const limpo = maior?.chave !== 'sobra' && (c === 'parcela' || c === 'taxa') && !e.destinos.some(d => d.como === 'cedo') && !e.feitos.some(x => x.ato === 'carta:golpe' || x.ato === 'carta:injusto' || x.ato === 'cobra:nao' || x.ato === 'flagra' || x.ato === 'reclama:nao' && x.deixou > 0);
+  return { itens: itens.map(({ noite, texto, custo }) => ({ noite, texto, custo })), conselho: limpo ? CONSELHO['din:limpo'] : CONSELHO[k] ?? CONSELHO[eixo], noite: limpo ? e.noite : maior ? Math.max(1, maior.noite) : e.noite };
 }
 const conta = (n: number, um: string, varios: string) => n === 0 ? `Nenhuma ${um}` : `${n} ${n === 1 ? um : varios}`;
 /** Quatro atos: os que mais pesaram, sempre com os dois lados quando os dois existem. */
