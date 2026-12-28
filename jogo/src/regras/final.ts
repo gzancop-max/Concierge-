@@ -24,7 +24,7 @@ export function licao(e: Estado): Licao {
   const itens = top.map(x => ({ noite: x.noite, texto: descreve(x), custo: custo(x), chave: x.ato.split(':')[0], peso: peso(x) }));
   if (eixo === 'din' && e.fiado > 0) itens.push({ noite: Math.max(1, e.noite - 1), texto: 'O que ficou devendo na véspera', custo: `−${n(e.fiado)} na gaveta`, chave: 'fiado', peso: e.fiado });
   itens.sort((a, b) => b.peso - a.peso).splice(3); const k = itens[0] ? `${eixo}:${itens[0].chave}` : eixo; itens.sort((a, b) => a.noite - b.noite);
-  const limpo = c === 'parcela' && !e.destinos.some(d => d.como === 'cedo') && !e.feitos.some(x => x.ato === 'carta:golpe' || x.ato === 'carta:injusto' || x.ato === 'reclama:nao' && x.deixou > 0 || x.ato === 'compra:nao' && x.deixou > 0);
+  const limpo = c === 'parcela' && !e.destinos.some(d => d.como === 'cedo') && !e.feitos.some(x => x.ato === 'carta:golpe' || x.ato === 'perdido' || x.ato === 'carta:injusto' || x.ato === 'reclama:nao' && x.deixou > 0 || x.ato === 'compra:nao' && x.deixou > 0);
   return { itens: itens.map(({ noite, texto, custo }) => ({ noite, texto, custo })), conselho: limpo ? CONSELHO['din:limpo'] : CONSELHO[k] ?? CONSELHO[eixo], noite: limpo ? e.noite : itens[0] ? Math.max(1, itens[0].noite) : e.noite };
 }
 const conta = (n: number, um: string, varios: string) => n === 0 ? `Nenhuma ${um}` : `${n} ${n === 1 ? um : varios}`;

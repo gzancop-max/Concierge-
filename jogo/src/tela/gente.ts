@@ -23,6 +23,8 @@ export class Gente {
   maos: Phaser.GameObjects.Image;
   private pose: Pose = 'repouso';
   private voltaMao = 0;
+  /** a pose que está saindo, por baixo da nova */ private velha: Phaser.GameObjects.Image;
+  private quina = 0;
   q = '';
   private piv = [0, 0];
   private pisca = 2;
@@ -40,6 +42,7 @@ export class Gente {
     this.cab = cena.add.container(0, 0, [this.rosto, this.boca, this.olhos]);
     this.c = cena.add.container(0, 0, [this.corpo, this.cab]).setDepth(z).setVisible(false);
     this.maos = cena.add.image(0, 0, 'brilho').setDepth(7.6).setVisible(false).setAlpha(0);
+    this.velha = cena.add.image(0, 0, 'brilho').setVisible(false);
   }
   private poe(im: Phaser.GameObjects.Image, k: string, ox: number, oy: number) {
     const f = A[this.q].q[k];
@@ -75,28 +78,31 @@ export class Gente {
     const { k, y } = this.medir(q, topo, peito);
     this.c.setScale(k).setPosition(x, y);
     this.repousa(0);
-    this.cena.tweens.killTweensOf(this.maos);
+    this.quina = quina;
+    this.cena.tweens.killTweensOf([this.maos, this.velha]);
+    this.velha.setVisible(false);
     this.maos.setPosition(x, quina).setScale(k);
+    if (this.maos.alpha < 1 && this.maos.visible) this.maos.setAlpha(this.maos.alpha > 0.5 ? 1 : 0);
     this.poeMao(this.pose);
   }
-  /** Troca a pose das mãos: elas recolhem para a beira do balcão e se abrem de novo. Com `ms`, voltam ao repouso sozinhas. */
+  /** Troca a pose das mãos: a nova aparece por cima da antiga, que só então sai. Com `ms`, voltam ao repouso sozinhas. */
   mao(p: Pose, ms = 0) {
     this.voltaMao = ms / 1000;
     if (p === this.pose) return;
-    if (!this.maos.visible || !this.maos.alpha) return this.poeMao(p);
+    const m = this.maos,
+      visivel = m.visible && m.alpha === 1;
+    if (!visivel) return this.poeMao(p);
     const T = this.cena.tweens,
-      k = this.c.scaleX;
-    T.killTweensOf(this.maos);
-    T.add({
-      targets: this.maos,
-      scaleY: k * 0.12,
-      duration: 75,
-      ease: 'Sine.in',
-      onComplete: () => {
-        this.poeMao(p);
-        T.add({ targets: this.maos, scaleY: k, duration: 170, ease: 'Back.out' });
-      },
-    });
+      v = this.velha;
+    T.killTweensOf(v);
+    v.setTexture(m.texture.key, m.frame.name).setOrigin(m.originX, m.originY).setPosition(m.x, m.y).setScale(m.scaleX, m.scaleY).setTint(m.tintTopLeft).setDepth(m.depth - 0.01).setAlpha(1).setVisible(true);
+    this.poeMao(p);
+    const y = m.y;
+    m.setAlpha(0.999);
+    // um impulso curto dos pulsos leva de um gesto ao outro
+    T.add({ targets: m, y: { from: y - 7 * this.c.scaleX, to: y }, duration: 190, ease: 'Sine.out', onComplete: () => m.setY(y) });
+    T.add({ targets: m, alpha: { from: 0, to: 1 }, duration: 80 });
+    T.add({ targets: v, alpha: 0, delay: 70, duration: 90, onComplete: () => v.setVisible(false) });
   }
   private poeMao(p: Pose) {
     const k = 'mao_' + this.q;
@@ -110,20 +116,28 @@ export class Gente {
     this.pose = p;
     this.maos.setTexture(k, p).setOrigin(f[4] / f[2], f[5] / f[3]);
   }
-  /** As mãos sobem ao balcão quando o corpo chega e recolhem antes de ele sair. */
+  /** As mãos pousam no balcão quando o corpo chega e se erguem dele, junto com o corpo, na saída. */
   poeMaos(v: boolean, ms = 190) {
     const T = this.cena.tweens,
-      k = this.c.scaleX;
-    T.killTweensOf(this.maos);
+      m = this.maos,
+      k = this.c.scaleX,
+      y = this.quina,
+      alto = 34 * k;
+    T.killTweensOf([m, this.velha]);
+    this.velha.setVisible(false);
     if (v) {
       this.voltaMao = 0;
       this.poeMao('repouso');
-      this.maos
-        .setVisible(this.cena.textures.exists('mao_' + this.q))
-        .setAlpha(1)
-        .setScale(k, k * 0.05);
-      T.add({ targets: this.maos, scaleY: k, duration: ms, ease: 'Back.out' });
-    } else T.add({ targets: this.maos, scaleY: k * 0.05, duration: ms * 0.6, ease: 'Sine.in', onComplete: () => this.maos.setAlpha(0) });
+      m.setVisible(this.cena.textures.exists('mao_' + this.q))
+        .setAlpha(0)
+        .setPosition(this.c.x, y - alto)
+        .setScale(k);
+      T.add({ targets: m, alpha: 1, duration: ms * 0.45 });
+      T.add({ targets: m, y, duration: ms, ease: 'Sine.in' });
+    } else {
+      T.add({ targets: m, y: y - alto, duration: ms, ease: 'Sine.out' });
+      T.add({ targets: m, alpha: 0, delay: ms * 0.45, duration: ms * 0.55 });
+    }
   }
   /** Escurece quem está atrás, esperando a vez. */
   cor(c: number) {

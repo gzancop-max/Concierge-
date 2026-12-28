@@ -62,12 +62,15 @@ class Som {
     this.efeitos = g(0, lim); this.ar = g(1, this.efeitos); this.musica = g(0, lim); this.abafa = g(1, this.musica); const cv = c.createConvolver(); cv.normalize = false; cv.buffer = ecoDe(c); this.eco = g(.2, cv); cv.connect(this.abafa);
     this.volumes(this.vol.som, this.vol.musica); c.resume?.().catch(() => {}); this.carrega(); this.relogio = window.setInterval(() => this.passo(), 180);
   }
+  podeMusica = () => {};
+  private vez = new Promise<void>(r => (this.podeMusica = r));
   private async carrega() {
     const c = this.ctx!, abre = async (nome: string) => { for (let k = 0; k < 3; k++) { const b = await this.baixa(nome); if (b) try { return await c.decodeAudioData(b.slice(0)); } catch { return null; } await new Promise(r => setTimeout(r, 2500 * (k + 1))); } return null; }, le = async (nome: string) => { for (let k = 0; k < 3; k++) { const b = await this.baixa(nome); if (b) try { return JSON.parse(new TextDecoder().decode(b)); } catch { return null; } await new Promise(r => setTimeout(r, 2500 * (k + 1))); } return null; };
     this.mapa = await le('mapa.json'); const m = this.mapa; if (!m) return;
     const f = await abre('efeitos.mp3'); if (f) { this.dfx = desvio(f, m.marca); this.fx = f; this.pronto.efeitos = true; for (const [k, t, g, p] of this.fila) if (c.currentTime - t < .4) this.som(k, g, 0, p); } this.fila = []; delete this.baixou['efeitos.mp3'];
     if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return; // economia de dados ligada: só os efeitos
     const a = await abre('ambiente.mp3'); if (a) { const d = desvio(a, m.marca), t = c.currentTime + .05; for (const k of AR) { const [ini, , laco] = m.ambiente[k], v = c.createGain(); v.gain.value = 0; v.connect(this.ar); this.camadas[k] = v; for (const lado of k === 'zumbido' ? [0] : [-.7, .7]) { const s = c.createBufferSource(); s.buffer = a; s.loop = true; s.loopStart = ini + d + m.folga * .5; s.loopEnd = s.loopStart + laco; if (lado && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = lado; s.connect(p).connect(v); } else s.connect(v); s.start(t, s.loopStart + (lado > 0 ? laco * .43 : 0)); } } this.pronto.ambiente = true; this.clima(3); } delete this.baixou['ambiente.mp3'];
+    await Promise.race([this.vez, new Promise(r => setTimeout(r, 9000))]); // a música espera a vez: primeiro, tudo o que se joga
     this.partitura = await le('partitura.json'); if (!this.partitura) return; this.notas = await abre('banda.mp3'); delete this.baixou['banda.mp3']; this.pronto.musica = !!this.notas; this.passo();
   }
   volumes(s: number, m: number) { this.vol = { som: s, musica: m }; if (!this.ctx) return; const t = this.ctx.currentTime; this.efeitos.gain.setTargetAtTime(s, t, .03); this.musica.gain.setTargetAtTime(m, t, .03); if (document.hidden) return; if (s + m <= 0) this.ctx.suspend().catch(() => {}); else if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); } // tudo mudo: o áudio dorme e não gasta bateria

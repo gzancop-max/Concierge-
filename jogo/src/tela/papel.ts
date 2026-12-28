@@ -518,7 +518,9 @@ export class Papel {
       a.style.setProperty('--p', String(suave((p - 0.15) / 0.5)));
     }
     m.style.opacity = String(op);
-    m.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+    m.style.transformOrigin = '0 0';
+    const vira = y > innerHeight - (this.d.modo === 'mesa' ? 84 : 66); // perto da borda de baixo, a mão aponta de cima
+    m.style.transform = `translate(${x}px, ${y - (vira ? 16 : 0)}px) scale(${k}, ${vira ? -k : k})`;
     a.hidden = !anel;
     a.className = 'anel ' + g.tipo;
     a.style.opacity = String(anel);

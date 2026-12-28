@@ -70,6 +70,8 @@ export const podePendurar = (e: Estado) => e.noite !== ECO.noiteDivida && e.noit
 /** Juros da vez: a primeira noite de quem não vendeu nada antes da hora sai sem juros. */
 export const juros = (e: Estado) => e.noite === 1 && !e.destinos.some(d => d.como === 'cedo') ? 1 : ECO.fiado;
 export const falta = (e: Estado) => Math.max(0, taxa(e) - e.caixa);
+/** Falta dinheiro e não há mais fiado: a noite acaba em derrota, sem trem para escolher. */
+export const semSaida = (e: Estado) => falta(e) > 0 && !podePendurar(e);
 export const alvoCerto = (vi: Visita, o: Objeto) => vi.alvo === o.tipo && (!vi.letra || vi.letra === o.v.letra);
 /** Quem está falando agora. */
 export const naFrente = (m: Mesa) => m.frente ? m.visita.rival! : m.visita.pessoa;
@@ -260,7 +262,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
     // ----- fim da noite
     case 'trem': if (e.fase === 'fechamento' && TRENS[e.noite + 1]?.some(t => t.id === a.id)) e.trem[e.noite + 1] = a.id; break;
     case 'dormir': {
-      if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1])) break; const f = e.fatos, ultima = e.noite === ECO.noites, divida = e.noite === ECO.noiteDivida;
+      if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1] && !semSaida(e))) break; const f = e.fatos, ultima = e.noite === ECO.noites, divida = e.noite === ECO.noiteDivida;
       if (divida && !f.fiscal) {
         f.fiscal = true;
         if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); regista('flagra', 'anselmo', '', () => { const M = ECO.multa(e.suspeita), paga = Math.min(e.caixa >= taxa(e) ? e.caixa - taxa(e) : e.caixa, M); f.restoMulta = Math.round((M - paga) * ECO.restoMulta); din(-paga, 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
