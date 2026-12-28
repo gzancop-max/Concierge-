@@ -9,6 +9,8 @@ COMO POSICIONAR (maos-arte.json: {pessoa: {pose: [x, y, w, h, ancoraX, ancoraY]}
    no mundo: trocar de pose não exige mexer na posição.
  - Ponha a âncora em x = meio do corpo (440 do quadro) e y = quina de trás do balcão na tela. Desenhe DEPOIS do balcão (as mãos ficam
    em cima do tampo; o que está acima da âncora cobre o corpo, o que está abaixo fica sobre a madeira).
+ - Medido em 1920 x 1200 (escala .71 do quadro, corpo em x 456, base 905): a quina de trás está em y ~812, isto é, ~989 do quadro. Na sala
+   vertical (salav) ela está em y ~810 da imagem da sala.
  - A sombra de contato já vem no desenho (preto com alfa). repouso = as duas mãos; aberta e aponta = uma mão só, no lugar das duas.
  - aberta: mão do lado direito da imagem. aponta: braço que cruza por cima do balcão, indicador para a direita da imagem."""
 import sys

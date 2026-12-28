@@ -47,6 +47,8 @@ def corpos(nomes):
         fo = Image.open(P + f'pes_{n}.webp').convert('RGBA'); q = dados[n]['q']; im = Image.open(R + f'pes_{n}_corpo.png').convert('RGBA'); b = caixa(im); w, h = b[2] - b[0], b[3] - b[1]; x, y, w0, h0 = q['corpo'][:4]
         assert w <= w0 + 3 and h <= h0 + 3, (n, 'corpo maior que o lugar na folha', w, h, w0, h0)
         fo.paste((0, 0, 0, 0), (x, y, x + w0, y + h0)); fo.paste(im.crop(b), (x, y)); salva(fo, 'pes_' + n, 88); q['corpo'] = [x, y, w, h, b[0], b[1]]
+        o, bo = q['neutro_pisca'], q['neutro_fala']; oy, by = o[5], bo[5] + bo[3]; cx = o[4] + o[2] / 2; cy = oy * .45 + by * .55; L = (by - oy) * 1.15; c = q['simpatico' if n in ('zulmira', 'celina') else 'neutro']   # retrato com a roupa nova
+        t = im.copy(); t.alpha_composite(fo.crop((c[0], c[1], c[0] + c[2], c[1] + c[3])), (c[4], c[5])); salva(t.crop((round(cx - L), round(cy - L * 1.12), round(cx + L), round(cy + L * .88))).resize((256, 256), Image.LANCZOS), 'ret_' + n, 86)
     json.dump(dados, open(J, 'w'), separators=(',', ':')); print('corpos', *nomes)
 # ---------- mãos: uma folha por pessoa com as três poses (ver o topo de maos.py para posicionar) ----------
 def maos():
