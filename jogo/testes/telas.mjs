@@ -2,6 +2,7 @@
 // Uso: node testes/telas.mjs [em-pe|deitado|mesa|todos] [normal|grande] [tela,...]
 import { writeFileSync } from 'fs';
 import { TAM, FOTOS, navegador, pagina, continua, ate, traz, confere, letras } from './comum.mjs';
+import { acha } from './noites.mjs';
 
 const [qual = 'todos', modo = 'normal', so = ''] = process.argv.slice(2);
 const grande = modo === 'grande',
@@ -110,18 +111,19 @@ const TELAS = {
     },
     () => [1, 2, 3].map(n => ate('carrinho' + n)),
   ],
-  fim: [
-    () => {
-      const e = ate('carrinho3');
-      e.fase = 'fim';
-      e.noite = 4;
-      return e;
-    },
-    async p => {
-      await continua(p);
-      await p.waitForSelector('.derrota');
-    },
-  ],
+  // noites 4 a 7
+  disputa: [() => traz(acha('disputa4'), true), continua],
+  lista: [() => acha('ademar5'), async p => { await continua(p); await p.click('.canto.lista'); await p.waitForSelector('.lista-fiscal'); }],
+  vende: [() => acha('ademar5'), continua],
+  iris_pasta: [() => acha('iris5'), continua],
+  voz: [() => acha('voz6'), continua],
+  taxa: [() => acha('fiscal6'), continua],
+  audiencia: [() => acha('aud1'), continua],
+  tio: [() => traz(acha('vicente7'), true), continua],
+  fechamento7: [() => acha('fechamento7'), async p => { await continua(p); await p.waitForSelector('.fecha'); }],
+  fim: [() => acha('fim'), async p => { await continua(p); await p.waitForSelector('.epilogo'); await p.waitForTimeout(6500); }],
+  fim2: [() => acha('fim'), async p => { await continua(p); await p.click('[data-f="seguir-final"]'); await p.waitForTimeout(1500); }],
+  fim3: [() => acha('fim'), async p => { await continua(p); await p.click('[data-f="seguir-final"]'); await p.waitForTimeout(500); await p.click('[data-f="seguir-final"]'); }],
 };
 
 const b = await navegador();

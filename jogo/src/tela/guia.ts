@@ -174,17 +174,17 @@ export function contaDaOferta(e: Estado): Conta | null {
   if (!o) return null;
   const mala = o.tipo === 'mala',
     cedo = !vencido(e, o),
-    s = mala ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor);
-  const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga a conta de hoje' : ''}`];
+    s = Math.min(100 - e.suspeita, Math.max(1, Math.round((mala ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor)) * (1 - e.suspeita * ECO.costume))));
+  const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga hoje' : ''}`];
   if (cedo) vende.push(`suspeita sobe ${s}`, mala ? 'o tio vem buscar hoje' : 'o dono pode vir cobrar');
+  else vende.push('já venceu: é seu');
   if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
     const c = caucao({ ...e, suspeita: Math.min(100, e.suspeita + s) }) - caucao(e);
     if (c > 0) vende.push(`a caução sobe ${c}`);
   }
-  else vende.push('já venceu: é seu');
   if (o.prometido) vende.push('você prometeu guardar');
   const guarda = f
-    ? [`faltam ${f} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para ficar devendo até amanhã, sem juros' : `dá para ficar devendo: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
+    ? [`faltam ${f} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para dever até amanhã, sem juros' : `dá para dever: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
     : ['a conta de hoje já está paga', 'a coisa espera o dono'];
   return faz(vende, guarda, e.noite === 1 ? (m.subiu ? GUIA.insiste : GUIA.decidir) : '');
 }
