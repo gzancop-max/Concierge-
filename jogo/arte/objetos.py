@@ -127,12 +127,12 @@ def relogio(P, v):
         y = .135; ini, ano = ('A. P.', '1931') if v == 'verso-ap' else ('J. B.', '1928'); esc = mat('grav', (.035, .015, .005), (.07, .03, .01), 5, .7, 0, 0)
         for R in (.80, .755): toro((0, y, 0), R, .008, esc, r90)
         for k in range(48): a = k * PI / 24; cubo((.7775 * math.cos(a), y, .7775 * math.sin(a)), (.05, .006, .010), esc, 0, (0, -a + .7, 0))
-        txt(ini, (0, y + .004, .14), .56, esc, 'texto', True); txt(ano, (0, y + .004, -.36), .33, esc, 'texto', True)
-        tubo([(-.42, y, -.12), (-.1, y, -.16), (.1, y, -.10), (.42, y, -.14)], .011, esc)
+        txt(ini, (0, y + .004, .30), .52, esc, 'texto', True); txt(ano, (0, y + .004, -.10), .42, esc, 'texto', True)
+        tubo([(-.42, y, -.40), (-.1, y, -.44), (.1, y, -.38), (.42, y, -.42)], .011, esc)
         for k in range(26):
             x, z, a = random.uniform(-.65, .65), random.uniform(-.65, .65), random.uniform(0, PI); l = random.uniform(.05, .2)
             if x * x + z * z < .42: risco([(x, y + .001, z), (x + l * math.cos(a), y + .001, z + l * math.sin(a))], .0028, P.latao_velho)
-        return {'gravacao': (0, y, .0)}
+        return {'gravacao': (0, y, .10)}
     mos = mat('mos', (.66, .56, .40), (.86, .78, .62), 3, .35, 0, .03, manchas=[((.45, -.14, -.45), .22, (.42, .28, .13), .2)] if v == 'frente' else None)
     y = -.14; cil((0, y + .01, 0), .87, .02, mos, r90, .002)
     for k, n in enumerate(('XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI')):

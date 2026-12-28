@@ -34,4 +34,11 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
 // 8. audiência: a forma da pergunta e a testemunha não entregam a resposta; o livro só abre uma vez
 { const c: Record<string, [number, number]> = {}; let livro = true; for (const est of ['cuidadoso', 'misto', 'esperto'] as Estilo[]) for (let i = 1; i <= 500; i++) { let vi = ''; jogar(i, est, x => { const v = x.mesa?.visita; if (v?.tipo !== 'audiencia' || v.id === vi) return; vi = v.id; (c[v.acusa! + ' de ' + v.testemunha] ??= [0, 0])[v.verdade ? 0 : 1]++; const y = structuredClone(x); agir(y, { t: 'livro' }); const era = y.fatos.livroEm; agir(y, { t: 'livro' }); if (!era || y.fatos.livroEm !== era) livro = false; }); }
   for (const k of ['cedo', 'cedo2', 'golpe', 'golpe2']) { const f = Object.keys(c).filter(x => x.startsWith(k + ' de ')); t(`${k}: uma testemunha só (${f})`, f.length === 1); const [v, m] = c[f[0]]; t(`${k}: verdade e mentira (${v}/${m})`, Math.min(v, m) / (v + m) > .2); } t('livro abre uma vez', livro); console.log('  audiência:', JSON.stringify(c)); }
+// 9. a derrota aponta a causa certa
+{ let antes = 0, limpo = 0, semSusp = 0, fiscal = 0; for (const est of estilos) for (let i = 1; i <= 1500; i++) { const { e } = jogar(i, est); if (e.fase !== 'derrota') continue; const l = licao(e), txt = l.itens.map(x => x.texto).join('|'), adv = e.feitos.find(x => x.ato === 'advertencia');
+  if (e.derrota!.causa === 'interdicao' && adv && l.itens.some(x => x.noite < adv.noite)) antes++;
+  if (l.conselho.startsWith('Você não errou') && (e.feitos.some(x => x.susp > 0) || e.destinos.some(d => d.como === 'golpe' || d.como === 'cedo'))) limpo++;
+  if (e.derrota!.causa === 'caucao' && e.suspeita * 3 >= 40 && !txt.includes('Suspeita em')) semSusp++;
+  if (e.fatos.taxaPaga && txt.includes('taxa no escuro')) fiscal++; }
+  t(`interdição não cita o que a advertência já zerou (${antes})`, !antes); t(`"não errou" só para quem não errou (${limpo})`, !limpo); t(`caução cita a suspeita (${semSusp})`, !semSusp); t(`fiscal verdadeiro não é culpa (${fiscal})`, !fiscal); }
 console.log(`${ok} conferências certas, ${erros.length} erros`); process.exit(erros.length ? 1 : 0);

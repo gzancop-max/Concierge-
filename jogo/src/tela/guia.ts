@@ -187,7 +187,7 @@ export function contaDaOferta(e: Estado): Conta | null {
     cedo = !vencido(e, o),
     s = suspeitaDaVenda(e, o);
   const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga hoje' : ''}`];
-  if (cedo) vende.push(`suspeita sobe ${s}`, mala ? 'o tio vem buscar hoje' : 'o dono pode vir cobrar');
+  if (cedo) vende.push(`suspeita sobe ${s}`, e.suspeita + s >= ECO.interdicao ? (e.fatos.advertido ? 'o fiscal lacra o balcão' : 'o fiscal multa e avisa') : mala ? 'o tio vem buscar hoje' : e.noite < 2 || ['radio', 'guardachuva', 'broche', 'pasta'].includes(o.tipo) ? 'o dono pode vir cobrar' : 'o dono vem cobrar');
   else vende.push('já venceu: é seu');
   if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
     const cai = (ECO.noites - e.noite) * -ECO.suspeitaDepois, // a suspeita ainda desce um pouco por noite até a caução

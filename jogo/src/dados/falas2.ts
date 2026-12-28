@@ -132,7 +132,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
   },
   anselmo6: {
     entra: 'Anselmo Prata. Se adiantar a taxa agora, abato dez. Não gosto de subir escada no escuro.', luz: 'Sou eu mesmo. Molhado, mas dentro do regulamento.', pergunta: {},
-    sim: 'Recebido. Vinte e nove, conferidos no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
+    sim: 'Recebido. Conferi moeda por moeda, no tato.', nao: 'Prudente. Eu também não abriria. Volto no fechamento.',
   },
   ademar6: {
     entra: 'Inspeção! Aqui é o fiscal Prata. A taxa, adiantada. Dez a menos que no fim da noite.', luz: 'Opa. O fiscal vem logo atrás de mim. Bem atrás.', pergunta: {},

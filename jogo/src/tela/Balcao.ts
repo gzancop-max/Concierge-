@@ -1046,8 +1046,10 @@ export class Balcao extends Phaser.Scene {
         return this.p.porque(['vende', 'taxa', 'repara', 'audiencia'].includes(t) ? PORQUE.decide : t === 'compra' ? PORQUE.compraRosto : e.mesa?.item ? PORQUE.pessoaCom : PORQUE.pessoa);
       }
     }
-    // o resto do cenário não faz nada, mas responde ao dedo
+    // o resto do cenário não faz nada, mas responde ao dedo e diz isso
     som.tique();
+    const O = d.objeto;
+    if (e.fase === 'balcao') this.p.porque(!e.mesa?.item && !this.apagada && Math.abs(x - O.x) < O.tam * 0.6 && Math.abs(y - O.base) < O.tam * 0.4 ? PORQUE.tapete : PORQUE.cenario, 2200);
     this.g.po.emitParticleAt(x, y, 5);
     this.escolhe(null);
   }
@@ -1269,23 +1271,17 @@ export class Balcao extends Phaser.Scene {
     }
     for (let k = 1; k < 4; k++) {
       const giro = (o.lugar.giro + k) % 4;
-      for (const [dl, dc] of [
-        [0, 0],
-        [0, -1],
-        [-1, 0],
-        [0, 1],
-        [1, 0],
-        [-1, -1],
-        [-2, 0],
-        [0, -2],
-      ]) {
-        const l = { l: o.lugar.l + dl, c: o.lugar.c + dc, giro };
-        if (cabe(naGrade(this.e), o.uid, OBJETOS[o.tipo].forma, l)) {
-          agir(this.e, { t: 'guardar', uid: o.uid, lugar: l });
-          som.girar();
-          this.reassentar(p);
-          return;
-        }
+      // no mesmo lugar, se der; senão, na casa livre mais perto: girar só falha quando não cabe em parte nenhuma
+      const l0 = o.lugar,
+        perto = Array.from({ length: LINS * COLS }, (_, i) => ({ l: Math.floor(i / COLS), c: i % COLS, giro })).sort(
+          (a, b) => Math.hypot(a.l - l0.l, a.c - l0.c) - Math.hypot(b.l - l0.l, b.c - l0.c),
+        ),
+        l = perto.find(q => cabe(naGrade(this.e), o.uid, OBJETOS[o.tipo].forma, q));
+      if (l) {
+        agir(this.e, { t: 'guardar', uid: o.uid, lugar: l });
+        som.girar();
+        this.reassentar(p);
+        return;
       }
     }
     this.naoVale(PORQUE.naoCabe);

@@ -58,6 +58,9 @@ export const PORQUE = {
   lupaComo: 'Arraste a lupa até o objeto, ou toque nele.',
   nadaAqui: 'Nada aqui. Passa a lupa em outro ponto.',
   naoCabe: 'Aí não cabe. Gira ou muda.',
+  cartoes: 'É o que cada carimbo faz. Segura um deles.',
+  tapete: 'Aqui fica o que você trouxer da estante.',
+  cenario: 'Isso é da estação. O que você usa está na estante e no balcão.',
   escada: 'Aí é a escada. Nada cabe.',
   escolhaPeca: 'Toca primeiro no que quer guardar.',
   nadaNaCasa: 'Casa vazia. Toca no que quer trazer.',
@@ -196,7 +199,8 @@ export class Papel {
     this.barra = el('div', 'barra');
     this.cad = el('div', 'caderno');
     this.ac = el('div', 'acoes');
-    this.conta_ = el('div', 'conta-oferta');
+    this.conta_ = el('div', 'conta-oferta clica');
+    this.conta_.onclick = () => this.porque(PORQUE.cartoes);
     this.zul = el('div', 'zul', '<i></i><span></span>');
     this.btLista = botao('canto lista', 'Lista', () => {});
     this.btPular = botao('canto pular', 'Pular dicas', () => this.aoPular());
@@ -619,7 +623,7 @@ export class Papel {
       b.style.setProperty('--g', [-1.4, 1.1, -0.6][i % 3] + 'deg');
       const f = b.firstElementChild as HTMLElement,
         p = it.marca && PONTOS[it.img]?.pontos[it.marca.ponto],
-        z = it.img.startsWith('alianca') ? 2.05 : 4.6; // a gravação dá a volta na aliança: precisa caber inteira
+        z = it.img.startsWith('alianca') ? 2.05 : it.img.startsWith('relogio_verso') ? 2.2 : 4.6; // a gravação precisa caber inteira: a volta da aliança, as letras e o ano do relógio
       if (p) {
         const alt = (f.clientWidth || 1) / (f.clientHeight || 1), // a ficha é mais larga que alta
           zy = z * alt;
