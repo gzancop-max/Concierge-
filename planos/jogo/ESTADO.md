@@ -1,6 +1,6 @@
-# Estado do jogo (29/12/2026, décima segunda etapa)
+# Estado do jogo (29/12/2026, décima terceira etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: onze rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: doze rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -8,7 +8,7 @@
 |---|---|
 | `novato.mjs todos` | segue só o que a tela manda na 1ª noite |
 | `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse; `bem 94` vence, os outros costumam perder |
-| `noites.mjs [formato] [pontos] [-g]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto |
+| `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
 | `cantos.mjs [formato]` | letra grande, toque apressado, abrir com carga, pouso sem salto, lupa e recarga na audiência |
 | `derrota.mjs [formato\|todos]` | fecha cada uma das 7 noites sem dinheiro e chega à derrota |
@@ -28,13 +28,13 @@
 | Robô (40.000 partidas) | Vence | Critério |
 |---|---|---|
 | aleatório | 0% | até 3%: passa |
-| cuidadoso | 53% | 50 a 70%: passa |
+| cuidadoso | 52,5% | 50 a 70%: passa |
 | misto | 71% | até 75%: passa |
-| ganancioso (vende tudo) | 10,4% | 10 a 35%: passa raspando |
+| ganancioso (vende tudo) | 10,2% | 10 a 35%: passa raspando |
 | esperto (vende até a suspeita apertar) | 63% | até 75%: passa |
-| perfeito (nunca erra) | 74% | até 75%: passa, no limite |
+| perfeito (nunca erra) | 74,9% | até 75%: passa, no limite |
 
-Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo tudo certo, 63%; ignorando as regras das noites 4 a 7, 18%; dizendo sim a tudo, 2%. Quem lê tudo, acha o que está na lista do fiscal e ainda vende duas coisas para Íris vence perto de 80% (medido por um avaliador).
+Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo tudo certo, 66%; ignorando as regras das noites 4 a 7, 17%; dizendo sim a tudo, 2%. Quem lê tudo, acha o que está na lista do fiscal e ainda vende duas coisas para Íris vence perto de 80% (medido por um avaliador).
 
 - A margem do sorteio é de cerca de 0,25 ponto. O critério não foi mudado para caber.
 - **Derrotas:** o afobado tem 59% das derrotas na 3ª noite e o misto, 52% na 7ª (limite: 60%).
@@ -50,7 +50,7 @@ Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo t
 - **Robô mede conta, não gosto.** O perfeito, o ganancioso e o afobado passam com pouca folga; gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Décima segunda avaliação, com avaliadores novos: Tensão e justiça e Arte (7,5 cada) e o item "só teclado" (6,5), já corrigidos mas não reavaliados.
+1. Décima terceira avaliação, com avaliadores novos: Tensão e justiça, Arte e Acessibilidade (7 cada), já corrigidos mas não reavaliados.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).
