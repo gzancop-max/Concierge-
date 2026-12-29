@@ -1,13 +1,13 @@
 // A ação guiada: olha o estado e diz qual é o próximo gesto. Um alvo por vez; some quando a pessoa acerta.
-import { objeto, falta, vencido, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, podeLuz, sabeDaLista, caucao, taxa, taxaBase, extra, podePendurar, juros } from '../regras/jogo.ts';
+import { objeto, naGrade, encaixar, ZULMIRA, rotulosDe, type Estado, type Objeto, podeLuz } from '../regras/jogo.ts';
 import { OBJETOS, oObj } from '../dados/objetos.ts';
 import { ECO } from '../dados/economia.ts';
 import { girar, lugares, type Lugar } from '../regras/estante.ts';
 import type { Disp, Ponto, Ret } from './disposicao.ts';
-import { GUIA, hora, type Conta, type Gesto } from './papel.ts';
+import { contaDaOferta as conta, type Conta } from '../regras/conta.ts';
+import { GUIA, hora, type Gesto } from './papel.ts';
 
-/** "falta 1", "faltam 9". */
-export const faltam = (n: number) => `${n === 1 ? 'falta' : 'faltam'} ${n}`;
+export { faltam, suspeitaDaVenda } from '../regras/conta.ts';
 export interface Passo {
   id: string;
   frase: string;
@@ -178,63 +178,8 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   return e.noite === 4 && e.minutos > (ECO.limite[e.noite] ?? 999) * 0.8 ? travou('tarde', ZULMIRA.tarde) : null;
 }
 
-/** Quanto a suspeita sobe de verdade: quem já está marcado sobe menos. */
-const sobe = (e: Estado, d: number) => Math.min(100 - Math.round(e.suspeita), Math.max(1, Math.round(d * (1 - e.suspeita * ECO.costume))));
-/** O que muda com o sim e com o não, antes de decidir. Só o que a pessoa pode saber na hora. */
-/** Quanto a suspeita sobe se `o` for vendido agora, antes da data. */
-export const suspeitaDaVenda = (e: Estado, o: Objeto) =>
-  Math.min(100 - e.suspeita, Math.max(1, Math.round((o.tipo === 'mala' ? ECO.malaSusp : Math.round(ECO.vendaCedo.suspeita + ECO.vendaCedo.porValor * OBJETOS[o.tipo].valor)) * (1 - e.suspeita * ECO.costume))));
+/** A conta do cartão, com a frase do guia no lugar da chave. */
 export function contaDaOferta(e: Estado): Conta | null {
-  const m = e.mesa;
-  if (m?.visita.id === 'vicente7' && m.modo === 'normal' && !m.carimbo) {
-    const [a, b] = rotulosDe(e);
-    return { frase: '', sim: { rot: a.replace('\n', ' '), linhas: ['o tio viaja com a mala', 'você fica com o balcão'] }, nao: { rot: b.replace('\n', ' '), linhas: ['você viaja com a mala', 'o tio fica no balcão'] } };
-  }
-  if (m?.visita.tipo === 'pedido' && m.modo === 'normal' && !m.carimbo) {
-    const o = e.estante.find(x => x.tipo === m.visita.alvo);
-    if (!o || vencido(e, o) || o.tipo === 'guardachuva') return null;
-    const [a, b] = rotulosDe(e);
-    return { frase: '', sim: { rot: a, linhas: [`confiança +${ECO.daGuardaChuva}`, `suspeita +${sobe(e, 4)}: ainda tem data`, 'o dono pode vir cobrar'] }, nao: { rot: b, linhas: ['a coisa espera o dono'] } };
-  }
-  if (m?.modo === 'cobra' && !m.carimbo) {
-    const [a, b] = rotulosDe(e), fiscal = m.visita.id === 'anselmo5', tio = m.visita.id === 'vicente7', C = ECO.donoCobra, d = e.destinos.findLast(x => x.tipo === m.visita.alvo), perdido = d?.como === 'perdido';
-    const paga = Math.min(e.caixa, Math.round((OBJETOS[m.visita.alvo!]?.valor ?? 0) * C.indeniza * (perdido ? 0.5 : 1)));
-    const cai = tio ? 0 : perdido || d?.como === 'dado' ? -C.perdeu : fiscal ? 4 : -C.vendi;
-    const duvida = m.visita.id === 'ademar2' || m.visita.id === 'teodoro3' ? ['isso, se for mesmo o dono'] : [];
-    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : e.caixa > 0 ? 'nada sai da gaveta' : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : [duvida.length ? 'e, se for o dono, a mentira pode voltar na audiência' : 'e a mentira pode voltar na audiência'])] } };
-  }
-  if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
-  const [sim, nao] = rotulosDe(e),
-    f = falta(e),
-    faz = (a: string[], b: string[], frase = ''): Conta => ({ frase, sim: { rot: sim, linhas: a }, nao: { rot: nao, linhas: b } });
-  if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu na hora, se não estiver na lista do fiscal'], [f ? `ainda ${faltam(f)} hoje` : 'a gaveta fica como está']);
-  if (m.visita.tipo === 'taxa') return faz([`−${m.oferta} agora`, 'sem taxa hoje, se for o fiscal'], [`a taxa de ${taxaBase(e)} fica para o fim da noite`]);
-  if (m.visita.tipo === 'repara')
-    return faz(
-      [`−${m.oferta} na gaveta`, 'confiança sobe', ...(m.visita.id === 'zulmira6' ? ['suspeita cai'] : [])],
-      m.visita.id === 'zulmira6' ? ['fica como está', 'a venda ainda pesa na audiência'] : ['confiança cai'],
-    );
-  const o = e.estante.find(x => x.tipo === m.visita.alvo);
-  if (!o) return null;
-  const mala = o.tipo === 'mala',
-    cedo = !vencido(e, o),
-    s = suspeitaDaVenda(e, o);
-  const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga hoje' : ''}`];
-  if (cedo) vende.push(`suspeita sobe ${s}`, e.suspeita + s >= ECO.interdicao ? (e.fatos.advertido ? 'o fiscal lacra o balcão' : 'o fiscal multa e avisa') : mala ? 'o tio vem buscar hoje' : o.tipo === 'pasta' ? 'o dono pode vir cobrar' : e.noite < 2 || ['radio', 'guardachuva', 'broche'].includes(o.tipo) ? `o dono pode cobrar até ${Math.round(OBJETOS[o.tipo].valor * ECO.donoCobra.indeniza)}` : e.noite === ECO.noiteDivida ? 'o dono vai reclamar' : `amanhã o dono cobra ${Math.round(OBJETOS[o.tipo].valor * ECO.vendaCedo.dono)}`);
-  else vende.push('já venceu: é seu');
-  if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
-    const cai = (ECO.noites - e.noite) * -ECO.suspeitaDepois, // a suspeita ainda desce um pouco por noite até a caução
-      em7 = (x: number) => caucao({ ...e, suspeita: Math.max(0, Math.min(100, x) - cai) }),
-      c = em7(e.suspeita + s) - em7(e.suspeita);
-    if (c > 0) vende.push(`a caução sobe ${c}`);
-  }
-  if (!cedo && sabeDaLista(e, o)) vende.push(sabeDaLista(e, o) === 'sim' ? 'está na lista do fiscal' : 'confira a lista do fiscal');
-  if (cedo && e.noite === ECO.noiteDivida && !e.fatos.fiscal && e.suspeita + s >= ECO.fiscalMin) vende.push(`multa possível hoje: ${ECO.multa(Math.min(100, e.suspeita + s))}`);
-  if (o.prometido) vende.push('você prometeu guardar');
-  const dividaTio = e.noite < ECO.noiteDivida,
-    porVir = extra(e) ? 0 : (dividaTio ? ECO.parcela : caucao(e)) - (e.caixa - taxa(e));
-  const guarda = f
-    ? [`${faltam(f)} para hoje`, extra(e) ? 'hoje não dá para ficar devendo' : podePendurar(e) ? (juros(e) === 1 ? 'dá para dever até amanhã, sem juros' : `dá para dever: amanhã vira ${Math.round(f * juros(e))}`) : 'e não há mais fiado']
-    : ['hoje já está pago', ...(porVir > 0 ? [`${faltam(porVir)} para a ${dividaTio ? 'dívida' : 'caução'}`] : []), 'a coisa espera o dono'];
-  return faz(vende, guarda, e.noite === 1 ? (m.subiu ? GUIA.insiste : GUIA.decidir) : '');
+  const c = conta(e);
+  return c && { ...c, frase: c.frase ? GUIA[c.frase as 'insiste' | 'decidir'] : '' };
 }

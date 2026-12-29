@@ -47,7 +47,7 @@ export function destinosDasPessoas(e: Estado): [string, string][] {
 /** Conselho da derrota: por causa e pelo ato que mais pesou. */
 export const CONSELHO: Record<string, string> = {
   'susp:oferta': 'Vender antes da data rende na hora e pesa na suspeita: quanto mais cara a coisa, mais pesa. Uma vez dá para aguentar. Duas seguidas, quase nunca.',
-  'susp:mala': 'A mala rende na hora, e quase tudo volta na caução, por causa da suspeita. Antes de carimbar, veja no cartão quanto a caução sobe.',
+  'din:cheio': 'Não cabia tudo, e o mais barato já tinha ficado de fora. O trem escolhido na véspera decide o que vem: um deles costuma caber melhor na estante que você tem.',
   'susp:cobra': 'Quando o dono cobra, dizer que não chegou aumenta muito a suspeita. Assumir custa confiança e dinheiro, mas não chama o fiscal.',
   'susp:lista': 'Coisa da lista do fiscal: passe a lupa antes de comprar. Se já está na estante, ache a marca, e ele paga em vez de multar.',
   'susp:audiencia': 'Na audiência, responda o que aconteceu. Abra o livro se não lembrar.', 'susp:compra': 'Vender a um comprador antes da data também conta como venda proibida. Olhe a etiqueta: só o que está livre é seu.', 'susp': 'A suspeita cai um pouco a cada noite. Depois de um passo arriscado, espere uma noite.',

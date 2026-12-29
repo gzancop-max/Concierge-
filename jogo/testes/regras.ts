@@ -1,12 +1,13 @@
 // Conferências das regras, sem tela. npm run testar-regras
 import { jogar, type Estilo } from './robos.ts';
 import { leitor, JOGADAS } from './leitor.ts';
-import { novaCampanha, agir, naGrade, objeto } from '../src/regras/jogo.ts';
+import { novaCampanha, agir, naGrade, objeto, falta } from '../src/regras/jogo.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 import { ROTEIROS, CARTAS, TIO, FISCAL, ZULMIRA } from '../src/dados/falas.ts';
 import { ACUSA, JULGA, LISTA } from '../src/dados/falas2.ts';
+import { contaDaOferta } from '../src/regras/conta.ts';
 import { ECO } from '../src/dados/economia.ts';
-import { final, licao, descreve } from '../src/regras/final.ts';
+import { final, licao, descreve, valeu } from '../src/regras/final.ts';
 import marcas from '../src/dados/marcas.json' with { type: 'json' };
 import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
@@ -48,9 +49,18 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
   for (const d of e.destinos) { const nome = OBJETOS[d.tipo].nome, cita = l.itens.filter(x => x.texto.includes(nome) && x.texto.includes('o dono voltou')); if (l.itens.filter(x => x.texto.includes('levou') && x.texto.includes(nome + ':')).length && cita.length) dobrado++; if (d === e.destinos.findLast(q => q.tipo === d.tipo) && cita.some(x => x.noite !== d.noite)) noiteErrada++; }
   const M = -(e.feitos.find(x => x.ato === 'flagra')?.caixa ?? 0); if (['parcela', 'taxa'].includes(e.derrota!.causa) && e.noite <= 4 && M >= e.derrota!.x && !/multa/i.test(txt)) multaCalada++;
   if (e.derrota!.causa === 'audiencia') { const alta = e.feitos.slice(e.feitos.indexOf(adv!) + 1).filter(x => x.susp > 0).sort((a, b) => b.susp - a.susp)[0]; if (alta && alta.susp * ECO.sentenca.susp > 12 && !l.itens.some(x => x.noite === alta.noite)) suspCalada++; if (l.itens.some(x => !x.custo.endsWith('na sentença'))) suspCalada++; }
-  { const p = e.feitos.filter(x => x.ato === 'perdido'), v = p.reduce((s, x) => s + x.deixou, 0); if (p.length > 1 && v >= 90 && ['parcela', 'taxa'].includes(e.derrota!.causa) && !txt.includes(`${p.length} coisas`)) trem++; }
+  { const p = [...valeu(e).values()].filter(x => x > 0), v = p.reduce((s, x) => s + x, 0); if (p.length > 1 && v >= 90 && ['parcela', 'taxa'].includes(e.derrota!.causa) && !txt.includes(`${p.length} coisas`)) trem++; }
   if (e.fatos.taxaPaga && txt.includes('taxa no escuro')) fiscal++; }
   t(`recompensa da lista que decidiu aparece (${listaCalada})`, !listaCalada); t(`caução culpa a audiência quando foi ela (${atoVelho})`, !atoVelho); t(`interdição não cita o que a advertência já zerou (${antes})`, !antes); t(`"não errou" só para quem não errou (${limpo})`, !limpo); t(`caução cita a suspeita (${semSusp})`, !semSusp); t(`conselho corresponde ao ato (${falso})`, !falso); t(`perda citada uma vez (${dobrado})`, !dobrado); t(`cobrança cita a noite em que a coisa saiu (${noiteErrada})`, !noiteErrada); t(`multa que decidiu a derrota aparece (${multaCalada})`, !multaCalada); t(`audiência cita a suspeita que pesou (${suspCalada})`, !suspCalada); t(`coisas do carrinho somadas (${trem})`, !trem); t(`fiscal verdadeiro não é culpa (${fiscal})`, !fiscal); }
+// 9b. o cartão da oferta promete o que acontece: "paga hoje", quanto ainda falta, a multa do aviso e a alta da caução
+{ let vistas = 0, erradas = 0, culpada = 0; for (const est of ['misto', 'esperto', 'ganancioso', 'umavez'] as Estilo[]) for (let i = 1; i <= 1200; i++) { let vi = ''; const { e: fim } = jogar(i, est, x => {
+    const m = x.mesa; if (m?.visita.tipo !== 'oferta' || !m.item || m.carimbo || vi === x.noite + m.visita.id + m.oferta) return; vi = x.noite + m.visita.id + m.oferta; const c = contaDaOferta(x); if (!c) return; vistas++;
+    const txt = c.sim.linhas.join('|'), d = structuredClone(x); agir(d, { t: 'carimbar', qual: 'sim' }); agir(d, { t: 'confirmar' }); if (d.fase === 'derrota') { if (!/lacra|paga|avisa/.test(txt)) erradas++; return; }
+    const f0 = falta(x), f1 = falta(d); if (txt.includes('paga hoje') && f1 > 0) erradas++; if (f0 > 0 && f1 <= 0 && !txt.includes('paga hoje')) erradas++;
+    const ainda = txt.match(/mesmo assim, faltam? (\d+)/); if (x.noite === 7 && f1 > 0 !== !!ainda || ainda && Math.abs(+ainda[1] - f1) > 1) erradas++;
+    const mu = txt.match(/avisa e multa (\d+)/); if (mu && Math.abs(x.caixa + m.oferta - d.caixa - +mu[1]) > 1) erradas++; });
+    if (fim.derrota?.causa === 'caucao' && /mala rende|vendeu a mala/i.test(licao(fim).conselho + licao(fim).itens.map(x => x.texto).join())) culpada++; }
+  t(`cartão da oferta diz a verdade (${erradas} de ${vistas})`, !erradas && vistas > 1000); t(`derrota não culpa a venda da mala quando ela ajudou (${culpada})`, !culpada); }
 // 10. dizer sim a tudo sem ler, ou ignorar as regras das noites 4 a 7, não pode ganhar o jogo
 { const N = 1500, vence = (op: object) => { let v = 0; for (let i = 0; i < N; i++) if (leitor(700000 + i, op).fase === 'fim') v++; return Math.round(100 * v / N); };
   const bem = vence(JOGADAS.bem), ignora = vence(JOGADAS.ignora47), sim = vence(JOGADAS.simATudo); console.log(`  jogando bem ${bem}%, ignorando as noites 4 a 7 ${ignora}%, sim a tudo ${sim}%`);

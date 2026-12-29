@@ -3,6 +3,7 @@ import './estilo.css';
 import { taxa, taxaBase, falta, ganchos, vencido, contaGrande, extra, caucao, podePendurar, juros, type Estado, type Objeto } from '../regras/jogo.ts';
 import { blocoDaLicao, epilogo } from './noites.ts';
 import { contaDaSentenca } from '../regras/final.ts';
+import type { Conta } from '../regras/conta.ts';
 import { OBJETOS, oObj, type Marca } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
 import { DERROTAS } from '../dados/falas.ts';
@@ -160,11 +161,6 @@ export interface Gesto {
   x2?: number;
   y2?: number;
   /** a mão fica acima do ponto, sem tapar o botão */ cima?: boolean;
-}
-export interface Conta {
-  frase: string;
-  sim: { rot: string; linhas: string[] };
-  nao: { rot: string; linhas: string[] };
 }
 export type Destino = { t: 'noite'; n: number } | { t: 'nova' };
 
@@ -1141,8 +1137,8 @@ export class Papel {
         const folga = noites.findLast(n => n.noite <= boa && !n.fiado && n.caixa >= [0, 0, 0, 40, 20, 30, 50, 70][n.noite])?.noite ?? noites[0].noite;
         noites.forEach(n => {
           const b = botao(
-            'bilh' + (n.noite === boa ? ' sel' : ''),
-            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde mais pesou · ' : n.noite === folga ? 'Recomeço com mais folga · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
+            'bilh' + (n.noite === folga ? ' sel' : ''),
+            `<b>${n.noite}ª noite</b><span>${n.noite === folga ? 'Melhor recomeço · ' : n.noite === boa ? 'Onde mais pesou · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
             () => v({ t: 'noite', n: n.noite }),
             g,
           );

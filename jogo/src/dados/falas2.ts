@@ -68,7 +68,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
       coleira: { v: 'Sereno! Porque ele só late depois que o dia clareia.', m: 'O nome? É… Trovão. Mas ele atende por qualquer um.' },
       orelha: { v: 'A pontinha branca é tinta. Fui eu, pintando a carroça.', m: 'Que pontinha? Ah, essa. Nasceu com ele. Ou depois.' },
     },
-    sim: { v: 'Sereno, seu cabeçudo! Eu te procurei na linha inteira.', m: 'Sério? Quer dizer: claro. Vem, Tro… vem, você.' }, nao: { v: 'Mas ele me conhece! Olha o rabo dele!', m: 'Tá bom. Ele ia comer o meu lucro mesmo.' },
+    sim: { v: 'Sereno, seu cabeçudo! Eu te procurei na linha inteira. Fica com o troco do café.', m: 'Sério? Quer dizer: claro. Vem, Tro… vem, você.' }, nao: { v: 'Mas ele me conhece! Olha o rabo dele!', m: 'Tá bom. Ele ia comer o meu lucro mesmo.' },
     cobra: 'Me disseram que tinha um cachorro aqui, num cesto. Cadê?', vendi: 'Deu? Cachorro não é guarda-chuva.', perdeu: 'O trem levou? Qual trem? Para que lado?', mentira: 'Tem pelo no seu balcão. Caramelo.',
   },
   ademar5: {
@@ -151,7 +151,7 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     entra: 'Ninguém veio, não foi? Eu estou aqui. Ele também.', luz: 'Pode clarear. Eu já não me assusto.',
     errado: ['Não quero nada que não respire.', 'O cachorro. Se ele ainda quiser.'],
     pergunta: { etiqueta: 'Venceu ontem. Contei as horas no relógio grande.', coleira: 'Sereno. Eu já chamo ele de longe.', orelha: 'No escuro, é só a pontinha branca que eu vejo.' },
-    sim: 'Vamos, rapaz. Eu levo a lanterna, você leva o resto.', nao: 'Então ele dorme aqui e eu durmo no banco. Dá para um ouvir o outro.',
+    sim: 'Vamos, rapaz. Isto é pela ração. Eu levo a lanterna, você leva o resto.', nao: 'Então ele dorme aqui e eu durmo no banco. Dá para um ouvir o outro.',
     variantes: { comele: 'Ele ronca. Eu não sabia que ronco fazia tanta falta.', menino: 'O menino passou com o cachorro. Ele me reconheceu. O cachorro.', nada: 'Assim, no escuro, todo guarda-chuva é preto. Boa noite.' },
   },
   // ---------------------------------------------------------------- NOITE 7: audiência
