@@ -723,6 +723,16 @@ export class Papel {
     if (nota) el('p', '', nota, a);
     poe(a, { x: d.x, y: d.y, w: d.w });
   }
+  /** Troca o botão de abrir por uma pergunta. Devolve falso se ela já estava feita: aí é para abrir. */
+  confirmaAbrir(txt: string, nota: string) {
+    const a = this.abre!;
+    if (a.dataset.certeza) return false;
+    a.dataset.certeza = '1';
+    a.querySelector('.placa')!.textContent = txt;
+    a.querySelector('p')!.textContent = nota;
+    som.naoCabe();
+    return true;
+  }
   desfazer(ms: number, fn: () => void, x: number, y: number) {
     this.semDesfazer();
     const b = (this.desf = botao('latao desfaz', 'Desfazer', fn));
@@ -1063,7 +1073,7 @@ export class Papel {
         noites.forEach(n => {
           const b = botao(
             'bilh' + (n.noite === boa ? ' sel' : ''),
-            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde começou a pesar · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
+            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde mais pesou · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
             () => v({ t: 'noite', n: n.noite }),
             g,
           );

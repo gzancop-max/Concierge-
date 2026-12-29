@@ -28,6 +28,13 @@ for (const f of process.argv[2] ? [process.argv[2]] : Object.keys(TAM)) {
     if (n === 5) await p.screenshot({ path: `${FOTOS}cantos-${f}-${texto}.png` });
     diz(f, `carrinho ${n} a ${texto * 100}%`, !mal.length, mal.join(' ')); await p.context().close();
   }
+  // 3b. abrir com coisa no carrinho pede um segundo toque; guardar uma peça desfaz a pergunta; tocar no cenário explica
+  { const p = await pagina(b, f, { partida: ate('carrinho2'), opcoes: ops(1), semDicas: true }); await continua(p); await p.waitForTimeout(900); const rot = () => p.locator('.abrir .placa').textContent(), fase = () => ex(p, 's.e.fase');
+    const v = await ex(p, '({x:s.d.w*.03,y:s.d.barra+(s.d.h-s.d.barra)*.42})'); await toca(p, v.x, v.y); await p.waitForTimeout(900); const exp = await p.evaluate(() => document.querySelector('.zul.motivo:not([hidden])')?.textContent ?? '');
+    await p.click('.abrir .placa'); await p.waitForTimeout(300); const um = [await fase(), await rot()]; await p.screenshot({ path: `${FOTOS}cantos-${f}-deixar.png` });
+    await ex(p, "(()=>{const o=s.e.carrinho.find(o=>s.solucao(o.uid)),l=s.solucao(o.uid)[o.uid];s.guardar(s.pecas.get(o.uid),l)})()"); await p.waitForTimeout(700); const volta = await rot();
+    await p.click('.abrir .placa'); await p.waitForTimeout(200); await p.click('.abrir .placa'); await p.waitForTimeout(600); const fim = await fase();
+    diz(f, 'abrir com carga', um[0] === 'carrinho' && um[1].startsWith('Deixar') && volta === 'Abrir o balcão' && fim === 'balcao' && !!exp, JSON.stringify([exp, um, volta, fim])); await p.context().close(); }
   // 4. tocar num recorte com a lupa parada: ela volta para o lugar, sem "Nada aqui"
   { const p = await pagina(b, f, { partida: traz(ate('ademar2'), true), opcoes: ops(1), semDicas: true }); await continua(p); await p.waitForTimeout(1200);
     const o = await ex(p, '({x:s.d.objeto.x,y:s.d.objeto.base-s.d.objeto.tam*.5})'); await toca(p, o.x, o.y); await p.waitForTimeout(300); const on = await ex(p, 's.lente.on'); const c = await p.locator('.recorte').first().boundingBox(); await toca(p, c.x + c.width / 2, c.y + c.height / 2); await p.waitForTimeout(350);

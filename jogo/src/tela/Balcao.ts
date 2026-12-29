@@ -978,6 +978,7 @@ export class Balcao extends Phaser.Scene {
       return;
     }
     if (this.pausado) return;
+    if ((ptr.event?.target as Element | null)?.closest?.('.fala')) return; // o balão fica por cima do objeto: tocar nele não chama a lupa
     if (this.arr) {
       this.giraArrasto();
       return;
@@ -1050,6 +1051,7 @@ export class Balcao extends Phaser.Scene {
     som.tique();
     const O = d.objeto;
     if (e.fase === 'balcao') this.p.porque(!e.mesa?.item && !this.apagada && Math.abs(x - O.x) < O.tam * 0.6 && Math.abs(y - O.base) < O.tam * 0.4 ? PORQUE.tapete : PORQUE.cenario, 2200);
+    else if (!this.sel) this.p.porque(PORQUE.escolhaPeca, 2200); // com peça escolhida, tocar fora é soltá-la
     this.g.po.emitParticleAt(x, y, 5);
     this.escolhe(null);
   }
@@ -2473,6 +2475,8 @@ export class Balcao extends Phaser.Scene {
       n ? (n === 1 ? 'O que ficar no carrinho, o trem leva.' : `${n} coisas no carrinho. O trem leva o que sobrar.`) : '',
       () => {
         if (this.ocupado) return;
+        // o que fica no carrinho não volta: pede um segundo toque
+        if (n && p.confirmaAbrir(n === 1 ? 'Deixar 1 coisa?' : `Deixar ${n} coisas?`, 'O trem leva e não volta. Toca de novo para abrir.')) return;
         p.abrir(null);
         this.executar({ t: 'abrir' });
       },

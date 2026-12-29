@@ -14,6 +14,7 @@ export const VERBO: Record<string, string> = {
 export function descreve(x: Feito): string {
   const o = OBJETOS[x.alvo], nome = o ? `${o.artigo} ${o.nome}` : 'aquilo'; const s = (x.alvo === 'mala' && x.ato === 'oferta:sim' ? 'Você vendeu a mala do tio para {p}' : x.ato === 'compra:sim' && x.susp > 0 ? VERBO['oferta:sim'] : VERBO[x.ato] ?? 'Aconteceu') .replace('d{o}', 'd' + nome).replace('{o}', nome).replace('{O}', nome[0].toUpperCase() + nome.slice(1)).replace('{p}', PESSOAS[x.pessoa]?.nome ?? 'alguém'); return s;
 }
+const lista = (x: string[]) => x.length > 1 ? `${x.slice(0, -1).join(', ')} e ${x.at(-1)}` : x[0];
 export interface Licao { itens: { noite: number; texto: string; custo: string }[]; conselho: string; noite: number }
 /** Os atos que mais pesaram na causa da derrota, com o custo de cada um, e um conselho só. */
 export function licao(e: Estado): Licao {
@@ -21,11 +22,23 @@ export function licao(e: Estado): Licao {
   const peso = (x: Feito) => eixo === 'susp' ? x.susp : eixo === 'conf' ? -x.conf : Math.max(0, -(x.ato.startsWith('vende') || x.ato === 'taxa:sim' && e.fatos.taxaPaga ? 0 : x.caixa)) + x.deixou;
   // a advertência recomeça a conta da suspeita: o que veio antes dela não lacrou o balcão
   const corte = eixo === 'susp' ? e.feitos.findIndex(x => x.ato === 'advertencia') + 1 : 0, feitos = e.feitos.slice(corte);
-  const top = feitos.filter(x => peso(x) > 0).sort((a, b) => peso(b) - peso(a)).slice(0, 3); const n = (x: number) => Math.round(x);
+  // venda antes da data: o que rendeu e o que multa, dono e devolução levaram depois são uma conta só, na noite da venda
+  const cedo = e.destinos.filter(d => d.como === 'cedo'), de = (x: Feito) => cedo.filter(d => x.ato === 'flagra' ? d.noite <= x.noite : d.tipo === x.alvo);
+  const levou = eixo === 'din' ? e.feitos.filter(x => x.caixa < 0 && ['flagra', 'carta:dono', 'cobra:sim', 'repara:sim'].includes(x.ato) && de(x).length) : [];
+  const vendas = cedo.filter(d => levou.some(x => de(x).includes(d))), rendeu = vendas.reduce((s, d) => s + d.preco, 0), saiu = -levou.reduce((s, x) => s + x.caixa, 0);
+  const n = (x: number) => Math.round(x);
   const custo = (x: Feito) => eixo === 'susp' ? `+${n(x.susp)} de suspeita` : eixo === 'conf' ? `−${n(-x.conf)} de confiança` : x.deixou > -x.caixa ? `deixou de ganhar ${n(x.deixou)}` : `−${n(-x.caixa)} na gaveta`;
-  const itens = top.map(x => ({ noite: x.noite, texto: descreve(x), custo: custo(x), chave: x.ato.split(':')[0], ato: x.ato, peso: peso(x) }));
-  // o que o trem levou não foi venda: o conselho é outro
-  for (const [i, x] of itens.entries()) if (x.chave === 'cobra' && e.destinos.some(d => d.como === 'perdido' && d.tipo === top[i].alvo)) x.ato = 'cobra:perdido';
+  // o dono só cobra depois: o ato foi a noite em que a coisa saiu, e cada saída tem o seu conselho
+  const origem = (x: Feito) => {
+    const d = x.ato === 'cobra:sim' ? e.destinos.findLast(d => d.tipo === x.alvo) : undefined, o = OBJETOS[x.alvo]; if (!d) return { noite: x.noite, texto: descreve(x), ato: x.ato };
+    return { noite: d.noite, ato: d.como === 'perdido' || d.como === 'dado' ? 'cobra:' + d.como : x.ato, texto: `${d.como === 'perdido' ? 'O trem levou' : d.como === 'dado' ? 'Você deu' : 'Você vendeu'} ${o.artigo} ${o.nome}, e o dono voltou ${d.noite === x.noite ? 'na mesma noite' : `na ${x.noite}ª noite`}` };
+  };
+  const cobrados = new Set(e.feitos.filter(x => x.ato === 'cobra:sim').map(x => x.alvo)); // a coisa que o trem levou e o dono cobrou aparece uma vez só
+  const itens = feitos.filter(x => peso(x) > 0 && !levou.includes(x) && !(x.ato === 'perdido' && cobrados.has(x.alvo))).sort((a, b) => peso(b) - peso(a)).slice(0, 3).map(x => ({ ...origem(x), custo: custo(x), chave: x.ato.split(':')[0], peso: peso(x) }));
+  if (saiu > rendeu) {
+    const t = lista(vendas.map(d => `${OBJETOS[d.tipo].artigo} ${OBJETOS[d.tipo].nome}`)), quem = lista([...new Set(levou.map(x => x.ato === 'flagra' ? 'a multa' : x.ato === 'repara:sim' ? 'a devolução' : 'o dono'))]);
+    itens.push({ noite: Math.min(...vendas.map(d => d.noite)), texto: `Você vendeu ${t} antes da data, por ${rendeu}. Depois, ${quem} ${quem.includes(' e ') ? 'levaram' : 'levou'} ${saiu}`, custo: `−${saiu - rendeu} no fim`, chave: 'cedo', ato: 'cedo', peso: saiu - rendeu });
+  }
   // a multa é o sintoma; o ato foi a venda antes da data
   for (const i of itens) if (i.chave === 'flagra') {
     const v = e.feitos.filter(x => ['oferta:sim', 'compra:sim'].includes(x.ato) && x.susp > 0 && x.noite <= i.noite).sort((a, b) => b.susp - a.susp).slice(0, 2);
@@ -41,15 +54,15 @@ export function licao(e: Estado): Licao {
   }
   // na 7ª noite, suspeita e confiança viram dinheiro: entram na caução
   if (c === 'caucao') {
-    const pior = (f: (x: Feito) => number) => e.feitos.filter(x => f(x) > 0).sort((a, b) => f(b) - f(a))[0];
+    const pior = (f: (x: Feito) => number) => e.feitos.slice(e.feitos.findIndex(x => x.ato === 'advertencia') + 1).filter(x => f(x) > 0).sort((a, b) => f(b) - f(a))[0];
     const pesa = (nome: string, valor: number, x: Feito | undefined, chave: string) => {
-      if (valor > 0) itens.push({ noite: x?.noite ?? e.noite, texto: x ? `${nome}. ${descreve(x)}` : nome, custo: `+${valor} na caução`, chave, ato: chave, peso: valor });
+      if (valor > 0) itens.push({ noite: x ? origem(x).noite : e.noite, texto: x ? `${nome}. ${origem(x).texto}` : nome, custo: `+${valor} na caução`, chave, ato: x && !(chave === 'susp' && ['oferta', 'compra', 'repara'].includes(x.ato.split(':')[0])) ? `@${chave}:${origem(x).ato}` : chave, peso: valor });
     };
     pesa(`Suspeita em ${n(e.suspeita)}`, n(e.suspeita * ECO.caucaoSuspeita), pior(x => (x.ato === 'flagra' ? 0 : x.susp)), 'susp');
     pesa(`Confiança em ${n(e.confianca)}`, ECO.caucao(e.confianca) - ECO.caucao(100), pior(x => -x.conf), 'conf');
   }
   itens.sort((a, b) => b.peso - a.peso).splice(3); while (itens.length > 1 && itens.at(-1)!.peso < itens[0].peso * .12) itens.pop(); // miudeza não explica derrota
-  const maior = itens[0], dica = maior && (CONSELHO[`${eixo}:${maior.ato}`] ?? CONSELHO[`${eixo}:${maior.chave}`]) || CONSELHO[eixo]; itens.sort((a, b) => a.noite - b.noite);
+  const maior = itens[0], ato = maior?.ato.startsWith('@') ? maior.ato.slice(1) : '', dica = maior && (CONSELHO[ato] ?? CONSELHO[ato.split(':').slice(0, 2).join(':')] ?? CONSELHO[`${eixo}:${maior.ato}`] ?? CONSELHO[`${eixo}:${maior.chave}`]) || CONSELHO[eixo]; itens.sort((a, b) => a.noite - b.noite);
   const limpo = maior?.chave !== 'sobra' && !e.feitos.some(x => x.susp > 0) && (c === 'parcela' || c === 'taxa') && !e.destinos.some(d => d.como === 'cedo' || d.como === 'golpe' || d.como === 'perdido') && !e.feitos.some(x => x.ato === 'carta:golpe' || x.ato === 'carta:injusto' || x.ato === 'cobra:nao' || x.ato === 'flagra' || x.ato === 'reclama:nao' && x.deixou > 0);
   return { itens: itens.map(({ noite, texto, custo }) => ({ noite, texto, custo })), conselho: limpo ? CONSELHO['din:limpo'] : dica, noite: limpo ? e.noite : maior ? Math.max(1, maior.noite) : e.noite };
 }
