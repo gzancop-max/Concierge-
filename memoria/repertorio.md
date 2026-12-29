@@ -60,3 +60,10 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 - **"10 Ways to Improve Game Feel", Design Diary** (`qCj9CZoAvFY`; transcrição e 20 comentários)
   - Toda ação do jogador precisa de resposta visível. Dos comentários: efeito demais atrapalha a leitura, som deve variar a cada repetição, e tremor de tela precisa poder ser desligado.
   - **Para o Jogo:** guardar "variar o som repetido" e "resposta a cada toque" para depois da 4ª avaliação. Hoje já recebeu uma recomendação (12 termos).
+
+## 2026-12-29 (16h20)
+- **"User Testing with Older Adults", NN/g** (`09zwGWCLoLQ`; transcrição inteira)
+  - Tarefa por escrito, ritmo da pessoa, lembrar que o teste não é dela, perguntar antes que recurso ela usa (óculos, letra grande), local perto dela. O roteiro do Projeto Online já tem quase tudo. **Para juntar quando ele aprovar o teste:** óculos à mão e mais de 30 minutos para o idoso.
+- **"What I Learned Launching My Demo", Andrzej Gieralt** (`IkcnHNAGQA8`; transcrição e comentários; patrocinado por curso)
+  - A demo precisa ter cara de produto final; lançar cedo e fraca queima a chance. Antes dela, teste fechado com poucos jogadores. Melhorar sem fim um jogo que ninguém testou é custo afundado.
+  - **Mudou:** no Jogo, depois do marco de 30/12 e de eu jogar, o próximo passo é gente de verdade jogando, não mais avaliação interna.
