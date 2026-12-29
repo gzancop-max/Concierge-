@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) |
-|---|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) |
+|---|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -173,3 +173,26 @@ Só os quatro grupos abaixo de 8 foram reavaliados. **Clareza e Acessibilidade p
 - A sorte da 3ª noite pesa também sobre quem joga honesto.
 - Deitado, a 150%, o rótulo cobre parte do desenho do carimbo; o texto continua legível.
 - No carrinho, a etiqueta cobre parte das coisas pequenas.
+
+## O que a 9ª rodada achou e o que foi feito
+Reavaliados: Animação, Tensão e justiça, e o item "nada importante tapado" (A2), que teve 7. As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| Vender coisa vencida que está na lista do fiscal dizia "sem culpa" e depois punia | a etiqueta e o painel de preço avisam antes |
+| A multa do fiscal quase não aparecia, e a derrota não a citava | fala própria, linha na derrota e aviso na véspera |
+| A derrota na audiência escondia a suspeita | mostra a conta: confiança, respostas, suspeita e quanto precisava |
+| O que o trem levou do carrinho sumia da conta | entra somado, com o quanto deixou de render |
+| Cobrança do dono, mentira ao tio e entrega antes da data sem os dois lados | o cartão mostra os números antes da escolha |
+| Na 5ª noite, não comprar nada não custava nada | preços de compra menores: recusar tudo agora deixa de ganhar |
+| Ao vir para o balcão, o objeto passava do tampo e voltava por baixo | arco por cima e um pulinho de 6 px |
+| Trocar, guardar, girar e usar a lupa davam saltos de um quadro | tudo voa ou gira em vários quadros; remedido com os roteiros de quem avaliou, nos três formatos |
+| Na entrega, as mãos ficavam paradas e o objeto afundava sozinho | descem junto com o objeto |
+| A barra de preço, em pé, tapava a primeira fileira da estante | vai para a fileira em que tapa menos |
+| "Guardar" tapava a etiqueta (computador, 150%) e o cabo do carimbo (em pé) | os botões apertam e param antes |
+| Com letra grande, a lista da derrota virava coluna de uma palavra | noite e custo em cima, texto embaixo |
+| Deitado, quem disputa parecia criança | maior |
+
+**Continua valendo:**
+- "Onde mais pesou" às vezes aponta uma noite que já estava perdida antes.
+- Em pé, com oferta na mesa, a barra de preço ainda pode tapar parte da última fileira.
+- As rodas do carrinho não giram, e as pessoas saem deslizando, sem se virar.

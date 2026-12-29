@@ -3,11 +3,11 @@ export const ECO = {
   noites: 7, noiteDivida: 3,
   caixa: 10, confianca: 50, suspeita: 0,
   taxa: (n: number) => (n > 3 ? 23 : 21) + 3 * n,
-  parcela: 76,               // dívida do tio, cobrada na 3ª noite
+  parcela: 73,               // dívida do tio, cobrada na 3ª noite
   // caução da concessão, cobrada na 7ª: quem tem confiança paga menos
-  caucao: (conf: number) => Math.round(Math.max(31, Math.min(88, 31 + (68 - conf) * .9))), caucaoSuspeita: 2, descontoPasta: 20,
+  caucao: (conf: number) => Math.round(Math.max(34, Math.min(91, 34 + (68 - conf) * .9))), caucaoSuspeita: 2, descontoPasta: 20,
   golpe: 1, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
-  gratFixa: 6, gratPct: 0.12,
+  gratFixa: 6, gratPct: 0.115,
   entregaErrada: { conf: -5, pct: 0.25 },
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor

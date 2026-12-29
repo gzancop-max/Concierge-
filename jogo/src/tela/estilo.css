@@ -779,10 +779,17 @@ input:focus-visible,
   font-size: 1.25em;
 }
 .grande .retrato .preco {
-  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 6px;
+}
+.grande .retrato .preco .val {
+  min-width: 2.3em;
+}
+.grande .retrato .preco .latao {
+  padding-inline: 0.5em;
 }
 .grande .retrato .preco .ofe {
-  font-size: 0.84em;
+  font-size: 0.74em;
 }
 .grande .deitado .preco .ofe {
   font-size: 15px;
@@ -1740,3 +1747,6 @@ input:focus-visible,
 .zul.estreita i {
   display: none;
 }
+/* três botões no computador: apertam para não tapar a etiqueta */
+.mesa .acoes.aperta { gap: 4px; }
+.mesa .acoes.aperta .latao { padding-inline: 0.55em; }

@@ -8,7 +8,7 @@ import { PESSOAS } from '../dados/pessoas.ts';
 import { DERROTAS } from '../dados/falas.ts';
 import { ECO } from '../dados/economia.ts';
 import marcas from '../dados/marcas.json';
-import type { Disp, Ret } from './disposicao.ts';
+import { menosTapa, type Disp, type Ret } from './disposicao.ts';
 import { som } from './som.ts';
 import { salvar, type Opcoes } from './salvar.ts';
 
@@ -669,16 +669,19 @@ export class Papel {
     this.ac.innerHTML = '';
     for (const b of bs) botao('latao' + (b.pulsa ? ' pulsa' : ''), b.txt, b.fn, this.ac).dataset.f = 'acao-' + b.txt;
     this.ac.classList.remove('aperta');
+    this.ac.style.left = this.d.acoes.x + 'px';
     const ficha = this.cad.querySelector('.recorte')?.getBoundingClientRect(),
       a = this.ac.getBoundingClientRect();
-    const parede = this.d.modo === 'deitado' ? (ficha?.left ?? Infinity) : this.d.modo === 'retrato' ? this.d.etiqueta.x - this.d.etiqueta.w / 2 : Infinity; // as fichas, deitado; a etiqueta, em pé
+    const parede = this.d.modo === 'deitado' ? (ficha?.left ?? Infinity) : this.d.modo === 'retrato' ? Math.min(this.d.etiqueta.x - this.d.etiqueta.w / 2, this.d.carimbo[0].x - this.d.tamCarimbo * 0.24) : this.d.etiqueta.x - this.d.etiqueta.w / 2; // as fichas, deitado; a etiqueta, em pé
     if (a.right > parede - 2) this.ac.classList.add('aperta');
+    if (this.d.modo === 'mesa') this.ac.style.left = this.d.acoes.x - Math.max(0, this.ac.getBoundingClientRect().right - parede + 6) + 'px';
   }
   pechincha(
     p: { oferta: number; paciencia: number; preco: number; fechou: number | null; susp: number; lista?: string },
     muda: (d: number) => void,
     propor: () => void,
     aceitar: () => void,
+    pecas: Ret[] = [],
   ) {
     const w = el('div', 'preco'),
       cedo = p.susp ? `<b class="cedo" title="Ainda não venceu">suspeita +${p.susp}</b>` : p.lista ? `<b class="cedo" title="Lista do fiscal">${p.lista}</b>` : '';
@@ -708,7 +711,14 @@ export class Papel {
       this.cadernoCabe();
     } else {
       poe(w, { x: this.d.preco.x, y: this.d.preco.y });
-      if (this.d.modo === 'retrato') w.style.width = this.d.preco.w + 'px';
+      if (this.d.modo === 'retrato') {
+        // em pé, a barra passa por cima da estante: fica na fileira em que tapa menos coisa
+        w.style.width = this.d.preco.w + 'px';
+        const h = w.offsetHeight,
+          E = this.d.estante,
+          { x, y, w: larg } = this.d.preco;
+        w.style.top = menosTapa([y, ...[1, 2, 3, 4].map(k => E.y + E.cel * k - 4), this.d.h - h - 4].filter(t => t + h < this.d.h).map(t => ({ x, y: t, w: larg, h })), pecas).y + 'px';
+      }
     }
     if (this.d.modo === 'deitado') {
       w.style.top = Math.min(this.d.preco.y, this.d.h - w.offsetHeight - 3) + 'px';

@@ -49,3 +49,4 @@
 
 /* no computador a placa do final fica por cima da placa da estação, e não pela metade dela */
 @media (min-width: 1000px) and (min-height: 600px) { body:not(.grande) .epilogo .cena-final .titulo { margin-top: 5.5vh; } }
+.retrato .acoes.aperta [data-f="acao-Lanterna"] { padding-left: .5em !important; } .retrato .acoes.aperta [data-f="acao-Lanterna"]::before { display: none; }

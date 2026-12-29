@@ -207,7 +207,7 @@ export const CARTAS: Record<string, [string, string]> = {
 };
 export const TRENS: Record<number, { id: string; nome: string; linha: string; traz: string }[]> = {
   2: [{ id: 'salinas', nome: 'Noturno de Salinas', linha: 'Gente de posses, coisa cara.', traz: 'camera' }, { id: 'serra', nome: 'Misto da Serra', linha: 'Músicos e feirantes. Volume grande.', traz: 'acordeao' }],
-  3: [{ id: 'litoral', nome: 'Expresso do Litoral', linha: 'Leilão de igreja. Bom para o restaurador.', traz: 'santo' }, { id: 'carga', nome: 'Cargueiro da Serra', linha: 'Tralha de cozinha. Bom para o abrigo.', traz: 'filtro' }],
+  3: [{ id: 'litoral', nome: 'Expresso do Litoral', linha: 'Leilão de igreja: vale mais. Bom para o restaurador.', traz: 'santo' }, { id: 'carga', nome: 'Cargueiro da Serra', linha: 'Tralha de cozinha: rende pouco. Bom para o abrigo.', traz: 'filtro' }],
 };
 export const TRENS2 = {
   4: [{ id: 'romaria', nome: 'Trem da Romaria', linha: 'Gente simples, noite de geada. Traz agasalho.', traz: 'casaco' }, { id: 'teatro', nome: 'Noturno do Teatro', linha: 'Artistas saindo às pressas. Coisa que vale.', traz: 'camera' }],

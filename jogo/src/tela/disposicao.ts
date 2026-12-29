@@ -268,7 +268,7 @@ function mesa(w: number, h: number, t: number): Disp {
     placa: null,
     lampada: { x: X(1175), y: Y(222) },
     trem: { y: Y(742), alt: 330 * e, ang: 2.4 },
-    lupa: { x: X(285), y: Y(950), r: h * 0.105 },
+    lupa: { x: X(285), y: Y(950), r: h * 0.115 },
     // com letra grande o balão passa por cima da pessoa, onde há largura; senão a letra teria de encolher
     fala: t > 1.2 ? { x: X(330), y: barra + 22, w: livre - X(330) - 6, h: Y(347) - barra - 34, rabo: 'baixo' } : { x: X(765), y: Y(142), w: Math.min(livre - X(765), 480), h: base - tam - Y(142) - 8, rabo: 'esquerda' },
     caderno: { x: X(40), y: h - 92, w: Math.min(livre, t > 1.2 ? ox + tam * 0.5 - larEti * 0.07 - 6 : livre) - X(40), h: 80 },
