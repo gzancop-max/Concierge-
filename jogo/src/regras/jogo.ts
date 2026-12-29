@@ -271,7 +271,7 @@ export function agir(e: Estado, a: Acao): Evento[] {
       if (e.fase !== 'fechamento' || (TRENS[e.noite + 1] && !e.trem[e.noite + 1] && !semSaida(e))) break; const f = e.fatos, ultima = e.noite === ECO.noites, divida = e.noite === ECO.noiteDivida;
       if (divida && !f.fiscal) {
         f.fiscal = true;
-        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); regista('flagra', 'anselmo', '', () => { const M = ECO.multa(e.suspeita), paga = Math.min(e.caixa >= taxa(e) ? e.caixa - taxa(e) : e.caixa, M); f.restoMulta = Math.round((M - paga) * ECO.restoMulta); din(-paga, 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
+        if (e.suspeita >= ECO.fiscalMin && sortear(e) * 100 < e.suspeita) { f.flagra = true; fala('anselmo', FISCAL.flagra); f.multaSusp = e.suspeita; fala('anselmo', FISCAL.multa, { s: String(e.suspeita), m: String(ECO.multa(e.suspeita)) }); regista('flagra', 'anselmo', '', () => { const M = ECO.multa(e.suspeita), paga = Math.min(e.caixa >= taxa(e) ? e.caixa - taxa(e) : e.caixa, M); f.restoMulta = Math.round((M - paga) * ECO.restoMulta); din(-paga, 'Multa do fiscal'); conf(ECO.multaConf); }); if (e.confianca <= 0) { perde('confianca'); break; } }
         else fala('anselmo', FISCAL.limpo);
       }
       if (e.noite === 5 || e.noite === 6) recolheLista();
@@ -427,4 +427,4 @@ export function ganchos(e: Estado) {
   return { vence, volta, trens: TRENS[e.noite + 1] ?? [] };
 }
 export { encaixar, ZULMIRA };
-export { lista, naLista } from './noites.ts';
+export { lista, naLista, sabeDaLista } from './noites.ts';

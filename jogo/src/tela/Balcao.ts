@@ -1,6 +1,7 @@
 // O balcão: monta a cena, recebe o dedo, o mouse e o teclado, e mostra o que as regras respondem.
 import Phaser from 'phaser';
 import {
+  sabeDaLista,
   agir,
   novaCampanha,
   objeto,
@@ -1712,7 +1713,8 @@ export class Balcao extends Phaser.Scene {
     som.papel();
     if (m.perguntou && m.visita.id === 'teodoro1') this.feitas.add('comparou');
     const d = o.prazo == null ? null : o.prazo - this.e.noite;
-    this.p.porque(o.comprado != null ? PORQUE.etiquetaSua : d == null || m.trazido ? PORQUE.etiquetaSem : d < 0 ? PORQUE.etiquetaLivre : d === 0 ? PORQUE.etiquetaHoje : PORQUE.etiquetaPresa);
+    const l = m.trazido ? null : sabeDaLista(this.e, o);
+    this.p.porque(l === 'sim' ? PORQUE.etiquetaLista : l && (d ?? 0) < 0 ? PORQUE.etiquetaTalvez : o.comprado != null ? PORQUE.etiquetaSua : d == null || m.trazido ? PORQUE.etiquetaSem : d < 0 ? PORQUE.etiquetaLivre : d === 0 ? PORQUE.etiquetaHoje : PORQUE.etiquetaPresa);
   }
   private async pergunta(id: string) {
     const m = this.e.mesa,
@@ -2604,7 +2606,7 @@ export class Balcao extends Phaser.Scene {
     if (!this.preco) this.preco = Math.round(Math.max(q.oferta, valor * 0.95));
     this.preco = Math.max(this.preco, q.oferta);
     this.p.pechincha(
-      { ...q, preco: this.preco, susp: vencido(this.e, o) ? 0 : suspeitaDaVenda(this.e, o) },
+      { ...q, preco: this.preco, susp: vencido(this.e, o) ? 0 : suspeitaDaVenda(this.e, o), lista: { sim: 'está na lista do fiscal', talvez: 'confira a lista', nao: undefined }[sabeDaLista(this.e, o) ?? 'nao'] },
       k => {
         this.preco = Math.max(q.oferta, this.preco + k * Math.max(1, Math.round(valor * 0.04)));
         som.tique();

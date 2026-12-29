@@ -148,7 +148,7 @@ export const ZULMIRA: Record<string, string> = {
 };
 export const FISCAL = {
   paga: 'Está certo. Conferi duas vezes, por educação.', falta: 'Não é nada pessoal. Se fosse, eu teria vindo sem a pasta.',
-  flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', advertencia: 'Isto é um aviso, com multa. Aviso eu só dou um. O segundo vem com fita e lacre.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Com juros, que papel também custa.', fiado2: 'De novo. Eu anoto, com letra maior. Amanhã eu não anoto mais.', fiado0: 'Falta dinheiro, mas não falta coisa na estante. Eu anoto. Sem juros, desta vez.', fiado4: 'Página nova, dívida nova. Esta eu anoto a lápis.',
+  flagra: 'Tem mais etiqueta do que objeto aqui. Pode contar, eu espero.', multa: 'Suspeita em {s}: a multa é de {m}. Está escrito, com letra boa.', advertencia: 'Isto é um aviso, com multa. Aviso eu só dou um. O segundo vem com fita e lacre.', limpo: 'Vinte ganchos, vinte etiquetas. Quase fiquei decepcionado.', fiado: 'Falta dinheiro na gaveta. Eu anoto. Com juros, que papel também custa.', fiado2: 'De novo. Eu anoto, com letra maior. Amanhã eu não anoto mais.', fiado0: 'Falta dinheiro, mas não falta coisa na estante. Eu anoto. Sem juros, desta vez.', fiado4: 'Página nova, dívida nova. Esta eu anoto a lápis.',
   resto: 'A dívida eu levo hoje. O resto da multa fica anotado para amanhã.',
   listaViu5: 'Este é da lista, e você separou. Aqui está a recompensa.', listaCego5: '{O} está na lista. Estava na sua estante. Você não viu, ou não quis ver?', listaComprou: '{O} é da lista, e você pagou por isso. Eu levo. O dinheiro, peça a quem vendeu.', listaViu6: 'Mais um da lista. Você está fazendo o meu serviço.', listaCego6: '{O}, da lista, aqui de novo. Eu levo, e levo nota.',
   louvor: 'A concessão é sua. Vou escrever “sem ressalvas”. Nunca escrevi isso.', aprova: 'A concessão é sua. Com ressalvas. Todo mundo tem.', raspa: 'A concessão é sua. Por pouco. Eu assino antes que eu mude de ideia.', devo: 'Abati vinte da caução. Agora não devo mais nada.',
@@ -158,7 +158,7 @@ export const TIO = {
   noite2: `Gaveta três emperra. Levanta e puxa.|Hoje vem quem mente: quem perdeu de verdade lembra do defeito, quem inventa não.`,
   noite3: 'Hoje cobram a dívida. Você vai fazer a conta, eu sei. Eu também fiz.|O que já venceu é seu: se alguém quiser comprar, dá para pechinchar.',
   noite4: 'Você pagou. Na sétima noite tem audiência, e uma caução para ficar com o balcão.|Hoje tem último trem: quem ainda estiver na fila quando ele sair vai embora. A hora está lá no alto.',
-  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre o que está na lista do fiscal: é roubado, ele leva e não paga.',
+  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre nem venda o que está na lista do fiscal: é roubado, e ele descobre.',
   noite6: 'Vem temporal. No escuro, todo mundo tem a voz de alguém.|No escuro só se vê um vulto, e o óleo dá para um rosto. Os outros, você confere perguntando.',
   noite7: 'Eu vou estar na plataforma.|Hoje quem responde é você, e nem tudo o que ele pergunta aconteceu. Puxa pela memória: o livro só se abre uma vez.',
 };
@@ -219,7 +219,7 @@ export const DERROTAS: Record<string, { titulo: string; texto: string; porque: s
   taxa: { titulo: 'A gaveta não fechou a conta', texto: 'Anselmo Prata baixa a porta de aço sem fazer barulho. Ele pede desculpas pelo barulho mesmo assim.', porque: 'Faltaram {x} para a taxa, e não há mais fiado.' },
   parcela: { titulo: 'A dívida mudou de mãos', texto: 'O balcão amanhece com outro nome na placa. Zulmira guarda a sua chave no bolso do avental.', porque: 'Faltaram {x} para pagar a taxa e a dívida do seu tio.' },
   caucao: { titulo: 'A última conta', texto: 'Anselmo Prata fecha a pasta devagar. Ele conferiu três vezes, torcendo para errar.', porque: 'Faltaram {x} para a taxa e a caução da concessão.' },
-  audiencia: { titulo: 'A concessão não foi renovada', texto: 'A fila ouve a sentença em silêncio. Alguém tira o chapéu. Ninguém olha para você.', porque: 'A sentença soma confiança, suspeita e o que você respondeu. A soma não bastou.' },
+  audiencia: { titulo: 'A concessão não foi renovada', texto: 'A fila ouve a sentença em silêncio. Alguém tira o chapéu. Ninguém olha para você.', porque: '{conta}' },
   confianca: { titulo: 'Ninguém mais pergunta por nada', texto: 'As pessoas perdem as coisas e seguem viagem. Ninguém confia no balcão.', porque: 'A confiança chegou a zero: gente demais saiu daqui sem o que era seu.' },
   interdicao: { titulo: 'Interditado', texto: 'Uma fita, um carimbo, uma assinatura bonita. O fiscal enfim terminou a ameaça.', porque: 'A suspeita passou do limite: vendas antes do prazo e respostas que não batiam.' },
 };

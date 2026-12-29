@@ -49,7 +49,7 @@ export function livroDaAudiencia(p: Papel, e: Estado) {
 
 /** Na derrota: os atos que mais pesaram, quanto custaram, e um conselho só. */
 export function blocoDaLicao(e: Estado, f: HTMLElement): number {
-  const l = licao(e); if (l.itens.length) el('div', 'licao', `<p class="sub"><b>O que pesou</b></p>${l.itens.map(i => `<div class="conta"><span><small>${i.noite}ª noite</small>${i.texto}</span><b>${i.custo}</b></div>`).join('')}`, f);
+  const l = licao(e); if (l.itens.length) el('div', 'licao', `<p class="sub"><b>O que pesou</b></p>${l.itens.map(i => `<div class="conta"><p><small>${i.noite}ª noite</small><b>${i.custo}</b></p><span>${i.texto}</span></div>`).join('')}`, f);
   if (l.conselho) el('p', 'conselho', `<i></i><span>${l.conselho}</span>`, f); return l.noite;
 }
 

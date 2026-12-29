@@ -4,13 +4,14 @@ import { novaCampanha, agir, naGrade, objeto } from '../src/regras/jogo.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 import { ROTEIROS, CARTAS, TIO, FISCAL, ZULMIRA } from '../src/dados/falas.ts';
 import { ACUSA, JULGA, LISTA } from '../src/dados/falas2.ts';
+import { ECO } from '../src/dados/economia.ts';
 import { final, licao, descreve } from '../src/regras/final.ts';
 import marcas from '../src/dados/marcas.json' with { type: 'json' };
 import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
 let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
 // 1. nenhuma frase escrita duas vezes
 const frases: string[] = []; const varre = (x: unknown) => { if (typeof x === 'string') { if (x.length > 3) frases.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(varre); };
-varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); varre(ACUSA); varre(JULGA); varre(ZULMIRA); varre(LISTA); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|p\}|pelo\}|o\}|O\}|x\})/.test(f)));
+varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); varre(ACUSA); varre(JULGA); varre(ZULMIRA); varre(LISTA); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|p\}|pelo\}|o\}|O\}|x\}|s\}|m\}|conta\})/.test(f)));
 // 2. campanhas: nada repetido, nada quebrado, estado sempre salvável
 const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'ganancioso', 'sujo', 'esperto', 'perfeito']; const finais: Record<string, number> = {};
 for (const est of estilos) for (let i = 1; i <= 400; i++) {
@@ -35,13 +36,16 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
 { const c: Record<string, [number, number]> = {}; let livro = true; for (const est of ['cuidadoso', 'misto', 'esperto'] as Estilo[]) for (let i = 1; i <= 500; i++) { let vi = ''; jogar(i, est, x => { const v = x.mesa?.visita; if (v?.tipo !== 'audiencia' || v.id === vi) return; vi = v.id; (c[v.acusa! + ' de ' + v.testemunha] ??= [0, 0])[v.verdade ? 0 : 1]++; const y = structuredClone(x); agir(y, { t: 'livro' }); const era = y.fatos.livroEm; agir(y, { t: 'livro' }); if (!era || y.fatos.livroEm !== era) livro = false; }); }
   for (const k of ['cedo', 'cedo2', 'golpe', 'golpe2']) { const f = Object.keys(c).filter(x => x.startsWith(k + ' de ')); t(`${k}: uma testemunha só (${f})`, f.length === 1); const [v, m] = c[f[0]]; t(`${k}: verdade e mentira (${v}/${m})`, Math.min(v, m) / (v + m) > .2); } t('livro abre uma vez', livro); console.log('  audiência:', JSON.stringify(c)); }
 // 9. a derrota aponta a causa certa
-{ let antes = 0, limpo = 0, semSusp = 0, fiscal = 0, falso = 0, dobrado = 0, noiteErrada = 0; for (const est of estilos) for (let i = 1; i <= 1500; i++) { const { e } = jogar(i, est); if (e.fase !== 'derrota') continue; const l = licao(e), txt = l.itens.map(x => x.texto).join('|'), adv = e.feitos.find(x => x.ato === 'advertencia');
+{ let antes = 0, limpo = 0, semSusp = 0, fiscal = 0, falso = 0, dobrado = 0, noiteErrada = 0, multaCalada = 0, suspCalada = 0, trem = 0; for (const est of estilos) for (let i = 1; i <= 1500; i++) { const { e } = jogar(i, est); if (e.fase !== 'derrota') continue; const l = licao(e), txt = l.itens.map(x => x.texto).join('|'), adv = e.feitos.find(x => x.ato === 'advertencia');
   if (e.derrota!.causa === 'interdicao' && adv && l.itens.some(x => x.noite < adv.noite)) antes++;
   if (l.conselho.startsWith('Você não errou') && (e.feitos.some(x => x.susp > 0) || e.destinos.some(d => d.como === 'golpe' || d.como === 'cedo'))) limpo++;
-  if (e.derrota!.causa === 'caucao' && e.suspeita * 3 >= 40 && !txt.includes('Suspeita em')) semSusp++;
+  if (e.derrota!.causa === 'caucao' && e.suspeita * 2 >= 50 && !txt.includes('Suspeita em')) semSusp++;
   if (l.conselho.includes('do que rendeu') && !l.itens.some(x => x.custo.endsWith('no fim'))) falso++;
   if (est === 'cuidadoso' && !e.destinos.some(d => d.como === 'cedo') && l.conselho.includes('antes da data sai mais caro')) falso++;
   for (const d of e.destinos) { const nome = OBJETOS[d.tipo].nome, cita = l.itens.filter(x => x.texto.includes(nome) && x.texto.includes('o dono voltou')); if (l.itens.filter(x => x.texto.includes('levou') && x.texto.includes(nome + ':')).length && cita.length) dobrado++; if (d === e.destinos.findLast(q => q.tipo === d.tipo) && cita.some(x => x.noite !== d.noite)) noiteErrada++; }
+  const M = -(e.feitos.find(x => x.ato === 'flagra')?.caixa ?? 0); if (['parcela', 'taxa'].includes(e.derrota!.causa) && e.noite <= 4 && M >= e.derrota!.x && !/multa/i.test(txt)) multaCalada++;
+  if (e.derrota!.causa === 'audiencia') { const alta = e.feitos.slice(e.feitos.indexOf(adv!) + 1).filter(x => x.susp > 0).sort((a, b) => b.susp - a.susp)[0]; if (alta && alta.susp * ECO.sentenca.susp > 12 && !l.itens.some(x => x.noite === alta.noite)) suspCalada++; if (l.itens.some(x => !x.custo.endsWith('na sentença'))) suspCalada++; }
+  { const p = e.feitos.filter(x => x.ato === 'perdido'), v = p.reduce((s, x) => s + x.deixou, 0); if (p.length > 1 && v >= 90 && ['parcela', 'taxa'].includes(e.derrota!.causa) && !txt.includes(`${p.length} coisas`)) trem++; }
   if (e.fatos.taxaPaga && txt.includes('taxa no escuro')) fiscal++; }
-  t(`interdição não cita o que a advertência já zerou (${antes})`, !antes); t(`"não errou" só para quem não errou (${limpo})`, !limpo); t(`caução cita a suspeita (${semSusp})`, !semSusp); t(`conselho corresponde ao ato (${falso})`, !falso); t(`perda citada uma vez (${dobrado})`, !dobrado); t(`cobrança cita a noite em que a coisa saiu (${noiteErrada})`, !noiteErrada); t(`fiscal verdadeiro não é culpa (${fiscal})`, !fiscal); }
+  t(`interdição não cita o que a advertência já zerou (${antes})`, !antes); t(`"não errou" só para quem não errou (${limpo})`, !limpo); t(`caução cita a suspeita (${semSusp})`, !semSusp); t(`conselho corresponde ao ato (${falso})`, !falso); t(`perda citada uma vez (${dobrado})`, !dobrado); t(`cobrança cita a noite em que a coisa saiu (${noiteErrada})`, !noiteErrada); t(`multa que decidiu a derrota aparece (${multaCalada})`, !multaCalada); t(`audiência cita a suspeita que pesou (${suspCalada})`, !suspCalada); t(`coisas do carrinho somadas (${trem})`, !trem); t(`fiscal verdadeiro não é culpa (${fiscal})`, !fiscal); }
 console.log(`${ok} conferências certas, ${erros.length} erros`); process.exit(erros.length ? 1 : 0);

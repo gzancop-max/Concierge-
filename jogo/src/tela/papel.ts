@@ -2,6 +2,7 @@
 import './estilo.css';
 import { taxa, taxaBase, falta, ganchos, vencido, contaGrande, extra, caucao, podePendurar, juros, type Estado, type Objeto } from '../regras/jogo.ts';
 import { blocoDaLicao, epilogo } from './noites.ts';
+import { contaDaSentenca } from '../regras/final.ts';
 import { OBJETOS, oObj, type Marca } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
 import { DERROTAS } from '../dados/falas.ts';
@@ -48,6 +49,8 @@ export const PORQUE = {
   etiquetaPresa: 'Até esta data, ainda é do dono. Depois, é seu para vender.',
   etiquetaHoje: 'Vence hoje: amanhã é seu para vender. Hoje ainda não.',
   etiquetaLivre: 'Venceu: é seu, pode vender sem culpa.',
+  etiquetaLista: 'Está na lista do fiscal: vender pesa na suspeita. Ache a marca, e ele paga.',
+  etiquetaTalvez: 'Venceu, mas parece com um da lista do fiscal. Confere a marca antes de vender.',
   etiquetaSua: 'Você comprou: é seu, pode vender.',
   etiquetaSem: 'Esta não tem prazo. Aqui se lê de onde a coisa veio.',
   neutra: 'Isso não muda o preço. Mostra defeito, ou o que prova que é bom.',
@@ -672,13 +675,13 @@ export class Papel {
     if (a.right > parede - 2) this.ac.classList.add('aperta');
   }
   pechincha(
-    p: { oferta: number; paciencia: number; preco: number; fechou: number | null; susp: number },
+    p: { oferta: number; paciencia: number; preco: number; fechou: number | null; susp: number; lista?: string },
     muda: (d: number) => void,
     propor: () => void,
     aceitar: () => void,
   ) {
     const w = el('div', 'preco'),
-      cedo = p.susp ? `<b class="cedo" title="Ainda não venceu">suspeita +${p.susp}</b>` : '';
+      cedo = p.susp ? `<b class="cedo" title="Ainda não venceu">suspeita +${p.susp}</b>` : p.lista ? `<b class="cedo" title="Lista do fiscal">${p.lista}</b>` : '';
     if (p.fechou != null) {
       w.innerHTML = `<span class="ofe">Fechado por</span><span class="val">R ${p.fechou}</span><span class="ofe">${cedo || 'segure o carimbo'}</span>`;
     } else {
@@ -919,6 +922,13 @@ export class Papel {
         };
       let sel = perdida || !k.trens.length || !!e.trem[e.noite + 1];
       let ts: HTMLElement | null = null;
+      if (e.noite === ECO.noiteDivida && !e.fatos.fiscal)
+        ga(
+          'O FISCAL CONFERE HOJE',
+          e.suspeita >= ECO.fiscalMin ? `Suspeita em ${Math.round(e.suspeita)}: ele pode multar em ${ECO.multa(e.suspeita)}. Quanto mais suspeita, maior a chance.` : `Suspeita abaixo de ${ECO.fiscalMin}: não há multa.`,
+          'ret_anselmo',
+          'gente',
+        );
       if (e.noite === 1 && deve && !e.destinos.some(x => x.como === 'cedo' || x.como === 'golpe'))
         ga('NA PLATAFORMA', `Zulmira: “Ninguém levou o que não era seu. Os ${deve} ficam para amanhã, sem juros.”`, 'ret_zulmira', 'gente');
       if (!ult && !perdida) {
@@ -1058,7 +1068,7 @@ export class Papel {
         f = el(
           'div',
           'folha',
-          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x)).replace('Faltaram 1 ', 'Faltou 1 ')}</b></p>`,
+          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x)).replace('{conta}', () => contaDaSentenca(e)).replace('Faltaram 1 ', 'Faltou 1 ')}</b></p>`,
           t,
         ),
         nasceu = blocoDaLicao(e, f);

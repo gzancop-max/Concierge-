@@ -105,4 +105,10 @@ export function lista(e: Estado): { tipo: string; letra?: string; real?: boolean
   if (e.noite < 5 || e.noite > 6) return []; const outra = e.fatos.letra === 'ap' ? 'jb' : 'ap';
   return [{ tipo: 'relogio', letra: e.fatos.relogioRoubado ? outra : e.fatos.letra }, { tipo: 'santo', real: true }, { tipo: 'camera' }];
 }
+/** O que quem joga já pode saber sobre a coisa e a lista: a câmera se reconhece; relógio e santo, só pela marca. */
+export function sabeDaLista(e: Estado, o: Objeto): 'sim' | 'talvez' | null {
+  if (!lista(e).some(l => l.tipo === o.tipo)) return null;
+  if (o.tipo === 'camera' || o.marcas.includes(OBJETOS[o.tipo].prova!)) return naLista(e, o) ? 'sim' : null;
+  return 'talvez';
+}
 export const naLista = (e: Estado, o: Objeto) => lista(e).some(l => l.tipo === o.tipo && (!l.letra || l.letra === o.v.letra) && (!l.real || !o.v.def));

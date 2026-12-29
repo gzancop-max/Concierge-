@@ -195,4 +195,4 @@ export const JULGA: Record<'admite' | 'desmente' | 'mente' | 'assume' | 'retira'
   assume: ['Não foi isso que aconteceu. Por que assumir?', 'Quem assume tudo também está mentindo.', 'Nem eu acredito nessa.'],
   retira: ['A próxima pergunta… era sobre recibos. Eu retiro. Nós dois sabemos por quê.'],
 };
-export const LISTA = { titulo: 'Procura-se', pe: 'Já estava na sua estante? Ache a marca com a lupa: eu recolho e pago. O que você comprar, eu recolho e não pago.', relogio: (l: string) => `Relógio de bolso. Atrás: ${l === 'ap' ? 'A. P., 1931' : 'J. B., 1928'}.`, santo: 'Santo de madeira. Cupim verdadeiro, nas costas.', camera: 'Câmera com plaquinha de R. Moura.' };
+export const LISTA = { titulo: 'Procura-se', pe: 'Já estava na sua estante? Ache a marca com a lupa: eu recolho e pago. Não compre nem venda: o que você comprar eu recolho e não pago, o que você vender pesa na suspeita.', relogio: (l: string) => `Relógio de bolso. Atrás: ${l === 'ap' ? 'A. P., 1931' : 'J. B., 1928'}.`, santo: 'Santo de madeira. Cupim verdadeiro, nas costas.', camera: 'Câmera com plaquinha de R. Moura.' };
