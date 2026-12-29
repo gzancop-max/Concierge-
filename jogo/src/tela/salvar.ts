@@ -67,6 +67,9 @@ export const salvar = {
   guardarPendente: (p: Pendente) => por('pendente', p),
   semDicas: () => !!ler<boolean>('semdicas'),
   guardarSemDicas: (v: boolean) => por('semdicas', v || null),
+  /** Pulou só o passo a passo da 1ª noite: as frases das outras continuam. */
+  pulouAPrimeira: () => !!ler<boolean>('pulou1'),
+  guardarPulou: (v: boolean) => por('pulou1', v || null),
 
   opcoes: (): Opcoes => ({ som: 0.8, musica: 0.5, texto: 1, calmo: calmoDoAparelho(), ...ler<Partial<Opcoes>>('opcoes') }),
   guardarOpcoes: (o: Opcoes) => por('opcoes', o),

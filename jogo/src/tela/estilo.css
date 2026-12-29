@@ -570,6 +570,10 @@ input:focus-visible,
     0 4px 8px #000a;
   text-shadow: 0 1px 0 #ffe9b8aa;
 }
+button.apertado {
+  filter: brightness(0.88);
+}
+.latao.apertado,
 .latao:active {
   transform: translateY(2px);
   filter: brightness(0.92);
@@ -651,6 +655,7 @@ input:focus-visible,
 .placa:hover {
   filter: drop-shadow(0 6px 8px #000b) brightness(1.25);
 }
+.placa.apertado,
 .placa:active {
   transform: scale(0.97);
 }
@@ -973,10 +978,10 @@ input:focus-visible,
   height: 22px;
 }
 .grande .retrato .conta-oferta {
-  font-size: 20px;
+  font-size: 21.5px;
 }
 .grande .deitado .conta-oferta {
-  font-size: 18px;
+  font-size: 19.5px;
 }
 
 /* ---------- telas cheias */
@@ -1751,3 +1756,6 @@ input:focus-visible,
 /* três botões no computador: apertam para não tapar a etiqueta */
 .mesa .acoes.aperta { gap: 4px; }
 .mesa .acoes.aperta .latao { padding-inline: 0.55em; }
+.grande .deitado .conta-oferta p {
+  font-size: 17px;
+}

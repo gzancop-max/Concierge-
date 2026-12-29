@@ -158,7 +158,7 @@ export const TIO = {
   noite2: `Gaveta três emperra. Levanta e puxa.|Hoje vem quem mente: quem perdeu de verdade lembra do defeito, quem inventa não.`,
   noite3: 'Hoje cobram a dívida. Você vai fazer a conta, eu sei. Eu também fiz.|O que já venceu é seu: se alguém quiser comprar, dá para pechinchar.',
   noite4: 'Você pagou. Na sétima noite tem audiência, e uma caução para ficar com o balcão.|Hoje tem último trem: quem ainda estiver na fila quando ele sair vai embora. A hora está lá no alto.',
-  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não compre nem venda o que está na lista do fiscal: é roubado, e ele descobre.',
+  noite5: 'Comprar é apostar que alguém vai querer.|Hoje vão querer vender para você, e o que você compra é seu na hora. Só não vale o que está na lista do fiscal.',
   noite6: 'Vem temporal. No escuro, todo mundo tem a voz de alguém.|No escuro só se vê um vulto, e o óleo dá para um rosto. Os outros, você confere perguntando.',
   noite7: 'Eu vou estar na plataforma.|Hoje quem responde é você, e nem tudo o que ele pergunta aconteceu. Puxa pela memória: o livro só se abre uma vez.',
 };

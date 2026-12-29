@@ -121,7 +121,7 @@ export const podeLuz = (e: Estado) => escuro(e) && !!e.mesa && !e.mesa.luz && (e
 /** O carimbo "sim" pode descer? */
 export const podeSim = (e: Estado) => impede(e) === null;
 /** Placar da audiência, de 0 a 100 e pouco. */
-export const sentenca = (e: Estado) => e.confianca + ECO.sentenca.honra * (e.fatos.honra ?? 0) - ECO.sentenca.susp * e.suspeita;
+export const sentenca = (e: Estado) => Math.round(e.confianca) + ECO.sentenca.honra * (e.fatos.honra ?? 0) - Math.round(ECO.sentenca.susp * e.suspeita); // a mesma conta que a derrota mostra
 
 // ---------- motor ----------
 export function agir(e: Estado, a: Acao): Evento[] {
@@ -373,12 +373,14 @@ export function agir(e: Estado, a: Acao): Evento[] {
     for (const o of e.estante.filter(x => naLista(e, x))) {
       const comprou = o.comprado != null, viu = !comprou && o.marcas.includes(OBJETOS[o.tipo].prova!), O = OBJETOS[o.tipo], nome = `${O.artigo.toUpperCase()} ${O.nome}`; regista(viu ? 'lista:viu' : 'lista:cego', 'anselmo', o.tipo, () => {
         fala('anselmo', comprou ? FISCAL.listaComprou : FISCAL[`lista${viu ? 'Viu' : 'Cego'}${n}`], { O: nome }); some(o, 'recolhido', 'anselmo'); if (viu) { din(ECO.lista.premio, 'Recompensa: ' + OBJETOS[o.tipo].nome); conf(ECO.lista.viuConf); susp(ECO.lista.viuSusp); } else susp(ECO.lista.cegoSusp);
-      });
+      }, e.noite, viu || comprou ? 0 : ECO.lista.premio);
     }
   }
   /** A coisa foi para a pessoa errada: o dono cobra uma parte, a confiança cai e o fiscal anota. */
+  /** O que o dono de verdade teria deixado. */
+  function gratDe(t: string) { return Math.round(ECO.gratFixa + ECO.gratPct * OBJETOS[t].valor); }
   function errou(t: string, c: number) {
-    conf(c); susp(ECO.entregaErrada.susp); const q = Math.round(Math.min(e.caixa, OBJETOS[t].valor * ECO.entregaErrada.pct)); if (!q) return;
+    const escura = e.fatos.voz === 'golpe' && e.noite === 6; conf(c); susp(escura ? ECO.vozErrada.susp : ECO.entregaErrada.susp); const q = Math.round(Math.min(e.caixa, OBJETOS[t].valor * (escura ? ECO.vozErrada.pct : ECO.entregaErrada.pct))); if (!q) return;
     din(-q, 'Conta: ' + OBJETOS[t].nome + ', entregue errado'); const u = e.cartas.at(-1); if (u) e.cartas[e.cartas.length - 1] = [u[0], `${u[1]} (Saíram ${q} da gaveta, para o dono.)`];
   }
   function amanhece() {
@@ -387,22 +389,22 @@ export function agir(e: Estado, a: Acao): Evento[] {
     if (n === 1) { if (f.malaVolta) carta('mala_teodoro'); carta(vendido('radio') ? 'radio_vendido' : 'radio_guardado'); carta(f.dalva === 'nao' ? 'dalva_nao' : 'dalva_sim'); }
     if (n === 2) {
       if (f.prometi) carta('celina_espera');
-      if (f.relogio === 'golpe') { carta('relogio_golpe'); regista('carta:golpe', 'ademar', 'relogio', () => errou('relogio', ECO.entregaErrada.conf)); }
+      if (f.relogio === 'golpe') { carta('relogio_golpe'); regista('carta:golpe', 'ademar', 'relogio', () => errou('relogio', ECO.entregaErrada.conf), n, gratDe('relogio')); }
       else if (f.relogio === 'injusto') { carta('relogio_injusto'); regista('carta:injusto', 'ademar', 'relogio', () => susp(6)); } else if (f.relogio) carta('relogio_' + f.relogio);
       if (f.otacilio) carta('otacilio_' + f.otacilio);
     }
-    if (n === 3) { if (f.aliancaGolpe) { carta('alianca_golpe'); regista('carta:golpe', 'teodoro', 'alianca', () => errou('alianca', ECO.entregaErrada.conf)); } if (f.celina === 'devolvido') carta('celina_devolvido'); else if (vendido('broche')) carta('celina_vendido'); else if (e.estante.some(o => o.tipo === 'broche')) carta(f.celinaTarde ? 'celina_tarde' : f.celinaVem ? 'celina_tarde' : 'celina_naoveio'); }
+    if (n === 3) { if (f.aliancaGolpe) { carta('alianca_golpe'); regista('carta:golpe', 'teodoro', 'alianca', () => errou('alianca', ECO.entregaErrada.conf), n, gratDe('alianca')); } if (f.celina === 'devolvido') carta('celina_devolvido'); else if (vendido('broche')) carta('celina_vendido'); else if (e.estante.some(o => o.tipo === 'broche')) carta(f.celinaTarde ? 'celina_tarde' : f.celinaVem ? 'celina_tarde' : 'celina_naoveio'); }
     if (n === 4) {
       if (f.celina === 'devolvido') carta('celina_devolvido');
-      if (f.violino === 'certo') carta('violino_' + f.violinoDe); else if (f.violino === 'errado') { carta('violino_sem' + f.violinoDe); regista('carta:golpe', f.violinoDe === 'ruth' ? 'caetano' : 'ruth', 'violino', () => errou('violino', ECO.entregaErrada.conf + 2)); } else if (f.violino) carta('violino_nenhum');
+      if (f.violino === 'certo') carta('violino_' + f.violinoDe); else if (f.violino === 'errado') { carta('violino_sem' + f.violinoDe); regista('carta:golpe', f.violinoDe === 'ruth' ? 'caetano' : 'ruth', 'violino', () => errou('violino', ECO.entregaErrada.conf + 2), n, gratDe('violino')); } else if (f.violino) carta('violino_nenhum');
       if (f.boneca) carta('boneca_' + f.boneca); if (f.otacilio4 === 'deu') carta('cao_dado'); if (f.celeste4 === 'nao') carta('casaco_nao');
     }
     if (n === 5) {
-      if (f.celeste4 === 'deu') carta('casaco_dado'); if (f.nico) { carta('nico_' + f.nico); if (f.nico === 'errado') regista('carta:golpe', 'nico', 'cachorro', () => errou('cachorro', ECO.entregaErrada.conf - 2)); }
+      if (f.celeste4 === 'deu') carta('casaco_dado'); if (f.nico) { carta('nico_' + f.nico); if (f.nico === 'errado') regista('carta:golpe', 'nico', 'cachorro', () => errou('cachorro', ECO.entregaErrada.conf - 2), n, gratDe('cachorro')); }
       if (f.pasta) carta('pasta_' + f.pasta);
     }
     if (n === 6) {
-      const x = e.trem[6] === 'baile' ? 'colar' : 'oculos'; if (f.voz) carta(`${x}_${f.voz}`); if (f.voz === 'golpe') regista('carta:golpe', x === 'colar' ? 'iris' : 'teodoro', x, () => errou(x, ECO.entregaErrada.conf - 4));
+      const x = e.trem[6] === 'baile' ? 'colar' : 'oculos'; if (f.voz) carta(`${x}_${f.voz}`); if (f.voz === 'golpe') regista('carta:golpe', x === 'colar' ? 'iris' : 'teodoro', x, () => errou(x, ECO.vozErrada.conf), n, gratDe(x));
       if (f.taxaGolpe) carta('taxa_golpe'); if (f.redimiu) carta(f.redimiu === 'sim' ? 'redimiu' : 'naoredimiu');
     }
     if (n >= 3 && f.escondeu) { carta('escondeu'); regista('carta:escondeu', '', f.escondeuAlgum ?? '', () => conf(ECO.pechincha.escondeu)); f.escondeu = false; } if (n >= 3 && f.honesto) carta('honesto');

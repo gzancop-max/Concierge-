@@ -21,6 +21,8 @@ export interface Vista {
   d: Disp;
   dedo: boolean;
   feitas: Set<string>;
+  /** peça escolhida com um toque */ sel: string | null;
+  /** joga pelo teclado */ teclas: boolean;
   nomeDaVista: string | null;
   emCima: number;
   pega: (uid: string) => { x: number; y: number; cx: number; cy: number; giro: number } | null;
@@ -85,6 +87,7 @@ function noCarrinho(v: Vista, p: ReturnType<typeof plano>): Passo | null {
   // a peça anda junto do dedo: o deslocamento é o que falta do centro dela até a casa
   const c = v.centro(o.tipo, l),
     z = { x: c.x + q.x - q.cx, y: c.y + q.y - q.cy + (v.dedo ? d.estante.cel * 0.55 : 0) };
+  if (v.sel === uid && !v.teclas) return { id: 'pousar-' + uid, frase: GUIA.pousar, gesto: toca(c) };
   return { id: 'arrastar-' + uid, frase: comO(p.muda ? GUIA.mudar : GUIA.arrastar, o.tipo), gesto: arrasta(q, z) };
 }
 
@@ -130,6 +133,13 @@ function aoAtender(v: Vista): Passo | null {
   return null;
 }
 
+/** Quem joga pelo teclado lê a tecla, não o gesto do dedo. */
+export function comTeclas(p: Passo): Passo {
+  const k = p.id.split('-')[0],
+    frase = { arrastar: 'Enter pega, setas levam, Enter solta.', girar: 'Assim não cabe. Aperta R para girar.', trazer: 'Setas até a coisa certa. Enter traz.', virar: 'As letras ficam atrás. Enter em Virar.', lupa: 'Enter na lupa. Setas levam até a plaquinha.', perguntar: 'Achou! Enter no recorte para perguntar.' }[k];
+  return { ...p, frase: frase ?? p.frase.replace(/Segura (o carimbo [^.]+|o [A-ZÃÇ]+|um carimbo|um dos carimbos)\./, 'Segura Espaço n$1.'), gesto: undefined };
+}
+
 /** 1ª noite: passo a passo. Nas outras, só uma frase, e só para quem travou. */
 export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | null {
   const { e } = v,
@@ -145,7 +155,12 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (podeLuz(e) && vi.tipo !== 'cena' && !e.vez) return ja('lanterna', ZULMIRA.escuro6);
   if (vi.tipo === 'disputa' && !m.ouviu[1] && !m.ouviu[0]) return m.item ? ja('dois', ZULMIRA.dois4) : null;
   if (vi.tipo === 'disputa' && m.ouviu[0] && m.ouviu[1]) return travou('dois2', ZULMIRA.dois4b);
-  if (vi.id === 'ademar5') return ja('lista', ZULMIRA.lista5, m.trazido?.marcas.length ? '' : '.canto.lista');
+  if (vi.id === 'ademar5') {
+    const r = m.trazido?.marcas.length ? null : v.botao('.canto.lista'),
+      p = ja('lista', ZULMIRA.lista5);
+    // deitado, por baixo do botão ficam as fichas da oferta: a mão vem de cima
+    return { ...p, gesto: r ? (v.d.modo === 'deitado' ? { tipo: 'toca', x: r.x + r.w * 0.5, y: r.y + 6, cima: true } : toca(canto(r))) : undefined };
+  }
   if (['vende', 'taxa', 'repara'].includes(vi.tipo)) return null;
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);
   if (vi.id === 'teodoro3' && m.item && !m.perguntou) return { ...travou('alianca', ZULMIRA.alianca3), depois: 3 };
@@ -153,11 +168,14 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null && !m.pech.rodadas) {
     // a mão fica acima do botão, com a ponta na borda de cima: não tapa o "+" nem o "Pedir"
     const r = v.botao('.preco [data-f="preco+"]');
-    return { ...ja('pede', ZULMIRA.pede3), gesto: r ? { tipo: 'toca', x: r.x + r.w * 0.5, y: r.y + 4, cima: true } : undefined };
+    if (!r) return ja('pede', ZULMIRA.pede3);
+    // em pé, a barra pode ficar logo abaixo dos carimbos: aí a mão vem de baixo, para não tapar o rótulo deles
+    const cima = v.d.modo !== 'retrato' || r.y - 70 > v.d.rotulo.y;
+    return { ...ja('pede', ZULMIRA.pede3), gesto: { tipo: 'toca', x: r.x + r.w * 0.5, y: cima ? r.y + 4 : r.y + r.h - 4, cima } };
   }
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null) return travou('pechincha', ZULMIRA.pechincha3);
   if (!m.item && vi.tipo !== 'cena' && vi.tipo !== 'oferta') return travou('trazer', ZULMIRA.trazer);
-  return e.minutos > (ECO.limite[e.noite] ?? 999) * 0.8 ? travou('tarde', ZULMIRA.tarde) : null;
+  return e.noite === 4 && e.minutos > (ECO.limite[e.noite] ?? 999) * 0.8 ? travou('tarde', ZULMIRA.tarde) : null;
 }
 
 /** Quanto a suspeita sobe de verdade: quem já está marcado sobe menos. */
@@ -183,7 +201,7 @@ export function contaDaOferta(e: Estado): Conta | null {
     const paga = Math.min(e.caixa, Math.round((OBJETOS[m.visita.alvo!]?.valor ?? 0) * C.indeniza * (perdido ? 0.5 : 1)));
     const cai = tio ? 0 : perdido || d?.como === 'dado' ? -C.perdeu : fiscal ? 4 : -C.vendi;
     const duvida = m.visita.id === 'ademar2' || m.visita.id === 'teodoro3' ? ['isso, se for mesmo o dono'] : [];
-    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : ['e a mentira pode voltar na audiência'])] } };
+    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : [duvida.length ? 'e, se for o dono, a mentira pode voltar na audiência' : 'e a mentira pode voltar na audiência'])] } };
   }
   if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
   const [sim, nao] = rotulosDe(e),

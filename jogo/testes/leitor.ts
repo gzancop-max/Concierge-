@@ -2,7 +2,7 @@
 import { novaCampanha, agir, marcasDe, naGrade, falta, vencido, alvoCerto, encaixar, dizVerdade, naLista, podeSim, podeLuz, caucao, type Estado } from '../src/regras/jogo.ts';
 import { OBJETOS } from '../src/dados/objetos.ts';
 import { TRENS } from '../src/dados/falas.ts';
-export const BASE = { violino:'certo', nico:'certo', n2:'certo', n3:'certo', vende5:'certo', luz:'voz', voz:'certo', taxa:'nunca', aud:'certo', pasta:'devolve', iris:[] as string[], irisAperto:false, pech:'formula', lupa:true, mala:'nao', caes:'espera', trem:-1, promete:true, repara:true, casaco:'nao', guarda2:'sempre', vendeLista:false, folga:0, reclama:null as any };
+export const BASE = { violino:'certo', nico:'certo', n2:'certo', n3:'certo', vende5:'certo', luz:'voz', voz:'certo', taxa:'nunca', aud:'certo', pasta:'devolve', iris:[] as string[], irisAperto:false, pech:'formula', lupa:true, mala:'nao', caes:'espera', trem:-1, promete:true, repara:true, casaco:'nao', guarda2:'sempre', vendeLista:false, folga:0, reclama:null as any, caca:false };
 export function leitor(sem:number, op:Partial<typeof BASE>={}, log?:(e:Estado,ev:any[],a:any)=>void){
   const O={...BASE,...op}; const e=novaCampanha(sem); let r=sem*31337+7; const s=()=>{r=(Math.imul(r,1664525)+1013904223)|0;return (r>>>0)/4294967296;};
   const faz=(a:any)=>{const ev=agir(e,a);log?.(e,ev,a);return ev;};
@@ -19,6 +19,7 @@ export function leitor(sem:number, op:Partial<typeof BASE>={}, log?:(e:Estado,ev
     if(e.fase==='fechamento'){const T=TRENS[e.noite+1];if(T)faz({t:'trem',id:T[O.trem>=0?O.trem:s()<.5?0:1].id});faz({t:'dormir'});continue;}
     const m=e.mesa!,v=m.visita; if(v.tipo==='cena'){faz({t:'seguir'});continue;}
     if(podeLuz(e)&&((O.luz==='voz'&&e.vez===0)||(O.luz==='taxa'&&v.tipo==='taxa')))faz({t:'iluminar'});
+    if(O.caca&&[5,6].includes(e.noite)&&m.modo==='normal'&&!m.trazido&&['reclama','pedido','oferta','compra'].includes(v.tipo))for(const o of [...e.estante])if(OBJETOS[o.tipo].prova&&!o.marcas.includes(OBJETOS[o.tipo].prova!)){faz({t:'trazer',uid:o.uid});faz({t:'achar',marca:OBJETOS[o.tipo].prova!});faz({t:'devolver'});}
     if(v.tipo==='audiencia'){car(m.modo==='sem'?'nao':dec(O.aud,!!v.verdade)?'sim':'nao');continue;}
     if(m.modo==='sem'){car('nao');continue;} if(m.modo==='cobra'){car('sim');continue;}
     if(v.id==='vicente7'){faz({t:'trazer',uid:'mala'});car('sim');continue;}

@@ -9,6 +9,7 @@ export const ECO = {
   golpe: 4, fichaLimpa: 10,      // recompensa por golpe evitado, só com suspeita abaixo disto
   gratFixa: 6, gratPct: 0.115,
   entregaErrada: { conf: -5, pct: 0.5, susp: 8, nenhum: -10 }, // coisa que foi para a pessoa errada: o dono cobra e o fiscal anota
+  vozErrada: { conf: -20, pct: 1, susp: 30 }, // na noite sem luz, entregar à voz errada
   donoAtendido: 2, golpistaRecusado: 1, donoRecusado: -5,
   // vender antes do prazo: suspeita = fixa + parte do valor; de manhã o dono cobra parte do valor
   vendaCedo: { fator: .4, suspeita: 7.5, porValor: .21, dono: .28, conf: -2 },
@@ -20,7 +21,7 @@ export const ECO = {
   tempo: { atender: 8, pergunta: 4, pista: 2, rodada: 4, luz: 2 }, oleo: 1, // luzes que a lanterna dá na 6ª noite
   limite: [0, 999, 999, 999, 54, 70, 40, 999], perdeTrem: -2,
   pechincha: { abre: [0.55, 0.78], paciencia: 3, prova: 0.08, defeito: 0.8, nota: 0.35, contou: 2, escondeu: -3 },
-  iris: { iris1: 45, 'iris3:broche': 90, iris5: 55, iris7: 75 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 70, iris7: 95 } as Record<string, number>,
+  iris: { iris1: 45, 'iris3:broche': 90, iris5: 56, iris7: 75 } as Record<string, number>, irisSobe: { 'iris3:broche': 110, iris5: 71, iris7: 95 } as Record<string, number>,
   // coisa oferecida ao balcão: [pede, baixa]
   vende: { ademar5: [24, 18], caetano5: [26, 20] } as Record<string, [number, number]>,
   lista: { premio: 22, viuConf: 3, viuSusp: -10, cegoSusp: 16, vendidoSusp: 14, vendidoConf: -8, devolve: 1 },

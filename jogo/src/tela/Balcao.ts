@@ -30,7 +30,7 @@ import { ROTEIROS, FISCAL } from '../dados/falas.ts';
 import { cabe, casas, girar, lugares, BLOQUEADAS, COLS, LINS, type Lugar } from '../regras/estante.ts';
 import { dispor, menosTapa, type Disp, type Ret } from './disposicao.ts';
 import { Papel, PONTOS, GUIA, PORQUE, cap, vencidoTxt, espera, pularEsperas, matarEsperas, temTela, type Recorte } from './papel.ts';
-import { proximoPasso, plano, suspeitaDaVenda, contaDaOferta, type Passo, type Vista } from './guia.ts';
+import { proximoPasso, comTeclas, plano, suspeitaDaVenda, contaDaOferta, type Passo, type Vista } from './guia.ts';
 import { Teclado, type Alvo } from './teclado.ts';
 import { som } from './som.ts';
 import { salvar } from './salvar.ts';
@@ -105,6 +105,12 @@ export class Balcao extends Phaser.Scene {
   /** o que está desenhado no balcão: depois do carimbo as regras já o levaram, mas ele segue na tela até a fala acabar */ private naTela: ReturnType<Balcao['vistaAtual']> = null;
   /** o objeto está indo para as mãos de alguém */ private entregando = false;
   private semDicas = false;
+  private pulou1 = false;
+  private ensinaTeclas = false;
+  /** Sem dica nenhuma agora: desligadas em Pausa, ou puladas na 1ª noite. */
+  private get caladas() {
+    return this.semDicas || (this.pulou1 && this.e?.noite === 1);
+  }
   private feitas = new Set<string>();
   private parado = 0;
   /** o que a pessoa pediu ao chegar */ private pedido = '';
@@ -324,11 +330,21 @@ export class Balcao extends Phaser.Scene {
     inp.on('wheel', () => this.giraArrasto());
     this.p.aoPausar = () => this.pausar();
     this.p.aoPular = () => {
-      this.semDicas = true;
-      salvar.guardarSemDicas(true);
+      this.pulou1 = true;
+      salvar.guardarPulou(true);
       this.p.pularDicas(false);
       this.p.dedo(null);
       if (this.jogando && !this.ocupado) this.sincronizar();
+    };
+    this.p.dicasLigadas = () => !this.caladas;
+    this.p.aoDicas = v => {
+      this.semDicas = !v;
+      salvar.guardarSemDicas(!v);
+      if (v) salvar.guardarPulou((this.pulou1 = false));
+    };
+    this.p.aoBalao = () => {
+      const m = this.e?.mesa;
+      if (this.jogando && !this.ocupado && m) this.p.porque(!m.item && ['reclama', 'compra', 'disputa', 'pedido'].includes(m.visita.tipo) && m.modo === 'normal' ? PORQUE.procura : PORQUE.falou, 2200, true);
     };
     this.p.aoMudarTexto = () => this.arrumar();
     this.teclado = new Teclado({
@@ -336,7 +352,7 @@ export class Balcao extends Phaser.Scene {
       tecla: k => this.tecla(k),
       livre: () => this.jogando && !this.ocupado && !this.pousa,
       primeira: () => {
-        if (this.jogando) this.p.porque(PORQUE.teclas, 5000);
+        this.ensinaTeclas = true; // espera a carta fechar e a noite começar
       },
     });
     const medir = () => (this.semMoedas(), this.arrumar()),
@@ -720,6 +736,7 @@ export class Balcao extends Phaser.Scene {
     salvar.guardarNoite(e);
     salvar.guardarPendente('inicio');
     salvar.guardarSemDicas(false);
+    salvar.guardarPulou(false);
     this.iniciar(e, true);
   }
   private async iniciar(e: Estado, nova: boolean) {
@@ -728,6 +745,7 @@ export class Balcao extends Phaser.Scene {
     this.pl = undefined;
     this.limpaPecas();
     this.semDicas = salvar.semDicas();
+    this.pulou1 = salvar.pulouAPrimeira();
     this.p.visto = { caixa: e.caixa, conf: e.confianca, susp: e.suspeita };
     this.jogando = true;
     this.ocupado = true;
@@ -1001,6 +1019,13 @@ export class Balcao extends Phaser.Scene {
         if (d < perto) {
           r = p;
           perto = d;
+        }
+      } else if (!this.sel && perto > 0) {
+        // na estante, a beira do desenho passa um pouco da casa: 8 px de folga
+        const fora = Math.min(...f.flatMap((lin, i) => [...lin].flatMap((q, j) => (q === '1' ? [Math.hypot(Math.max(0, Math.abs(x - p.c.x - (j + 0.5 - f[0].length / 2) * cel) - cel / 2), Math.max(0, Math.abs(y - p.c.y - (i + 0.5 - f.length / 2) * cel) - cel / 2))] : []))));
+        if (fora <= 8 && fora < perto) {
+          r = p;
+          perto = Math.max(0.01, fora);
         }
       }
     }
@@ -1404,6 +1429,11 @@ export class Balcao extends Phaser.Scene {
     if (this.ocupado) {
       if (k === 'z' || k === 'Backspace') {
         document.querySelector<HTMLElement>('.desfaz')?.click();
+        return true;
+      }
+      const desfaz = document.querySelector<HTMLElement>('.desfaz');
+      if (k === 'Tab' && desfaz && document.activeElement !== desfaz) {
+        desfaz.focus({ preventScroll: true }); // sem foco sozinho: o Enter de quem quer seguir desfaria o carimbo
         return true;
       }
       if (k !== 'Enter' && k !== ' ') return k !== 'Tab' && k !== 'Escape';
@@ -1817,7 +1847,11 @@ export class Balcao extends Phaser.Scene {
     if (m.perguntou && m.visita.id === 'teodoro1') this.feitas.add('comparou');
     const d = o.prazo == null ? null : o.prazo - this.e.noite;
     const l = m.trazido ? null : sabeDaLista(this.e, o);
-    this.p.porque(l === 'sim' ? PORQUE.etiquetaLista : l && (d ?? 0) < 0 ? PORQUE.etiquetaTalvez : o.comprado != null ? PORQUE.etiquetaSua : d == null || m.trazido ? PORQUE.etiquetaSem : d < 0 ? PORQUE.etiquetaLivre : d === 0 ? PORQUE.etiquetaHoje : PORQUE.etiquetaPresa);
+    this.p.porque(
+      m.visita.id === 'teodoro1' && m.perguntou && o.tipo === 'mala' ? PORQUE.etiquetaCompara : l === 'sim' ? PORQUE.etiquetaLista : l && (d ?? 0) < 0 ? PORQUE.etiquetaTalvez : o.comprado != null ? PORQUE.etiquetaSua : d == null || m.trazido ? PORQUE.etiquetaSem : d < 0 ? PORQUE.etiquetaLivre : d === 0 ? PORQUE.etiquetaHoje : PORQUE.etiquetaPresa,
+      2800,
+      true,
+    );
   }
   private async pergunta(id: string) {
     const m = this.e.mesa,
@@ -1920,7 +1954,7 @@ export class Balcao extends Phaser.Scene {
   }
   /** Dois segundos para se arrepender. Tocar em qualquer outro lugar confirma na hora. */
   private async prazoDeDesfazer(): Promise<boolean> {
-    const ms = this.p.ops.calmo ? 2900 : 2000,
+    const ms = this.teclado.ligado ? 5000 : 3000,
       d = this.d,
       x = d.modo === 'mesa' ? d.objeto.x : d.w * (d.modo === 'retrato' ? 0.25 : 0.3),
       y = d.modo === 'deitado' ? d.h - 54 : d.acoes.y;
@@ -2583,7 +2617,7 @@ export class Balcao extends Phaser.Scene {
     p.regua(e);
     this.poeRelogio();
     this.cantoDeConsulta();
-    p.pularDicas(e.noite === 1 && !this.semDicas && (e.fase === 'carrinho' || e.fase === 'balcao'));
+    p.pularDicas(e.noite === 1 && !this.caladas && (e.fase === 'carrinho' || e.fase === 'balcao'));
     if (e.fase === 'fechamento') {
       this.fechar();
       return;
@@ -2910,6 +2944,8 @@ export class Balcao extends Phaser.Scene {
       d: this.d,
       dedo: matchMedia('(pointer: coarse)').matches,
       feitas: this.feitas,
+      sel: this.sel,
+      teclas: this.teclado.ligado,
       nomeDaVista: a?.v.nome ?? null,
       emCima: this.d.lupa.r * 0.95,
       pega: u => this.pega(u),
@@ -2932,9 +2968,15 @@ export class Balcao extends Phaser.Scene {
     this.parado += dt;
     const v = this.olhar();
     let passo: Passo | null = null;
-    if (!mudo && !this.semDicas) {
+    p.teclas = this.teclado.ligado;
+    if (this.ensinaTeclas && !mudo) {
+      this.ensinaTeclas = false;
+      p.porque(PORQUE.teclas, 6000, true);
+    }
+    if (!mudo && !this.caladas) {
       if (e.fase === 'carrinho' && this.pl === undefined) this.pl = plano(e);
       passo = proximoPasso(v, this.pl ?? null);
+      if (passo && v.teclas) passo = comTeclas(passo);
     }
     if (passo && passo.id !== this.passo.id) this.passo = { id: passo.id, t: 0 };
     else if (passo) this.passo.t += dt;
@@ -2944,7 +2986,7 @@ export class Balcao extends Phaser.Scene {
     const mostra = passo && this.parado > (passo.depois ?? 0.7),
       alvo = passo?.gesto,
       conta = mudo || e.fase !== 'balcao' ? null : contaDaOferta(e);
-    if (conta && (this.semDicas || mostra)) conta.frase = ''; // uma frase por vez
+    if (conta && (this.caladas || mostra)) conta.frase = ''; // uma frase por vez
     this.mostraGirar(mudo);
     const rConta = this.poeConta(conta);
     const importa: Ret[] = rConta ? [rConta] : [];

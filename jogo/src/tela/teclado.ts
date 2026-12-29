@@ -26,6 +26,7 @@ export class Teclado {
   private al = new Map<string, Alvo>();
   private ult: { f: string; r: DOMRect } | null = null;
   private viu = false;
+  private segurou = false;
   private fim = new AbortController();
   private g: Ganchos;
   constructor(g: Ganchos) {
@@ -133,6 +134,10 @@ export class Teclado {
       this.viu = true;
       this.g.primeira();
     }
+    if (e.repeat && this.segurou && (k === ' ' || k === 'Enter')) {
+      e.preventDefault();
+      return;
+    }
     if (!cheia && !(e.repeat && !(k in SETAS)) && this.g.tecla(k)) {
       e.preventDefault();
       e.stopPropagation();
@@ -147,7 +152,10 @@ export class Teclado {
       alvo = this.al.get(a?.dataset?.f ?? '');
     if (alvo?.desce && (k === ' ' || k === 'Enter')) {
       e.preventDefault();
-      if (!e.repeat) alvo.desce();
+      if (!e.repeat) {
+        this.segurou = true;
+        alvo.desce();
+      }
       return;
     }
     const s = SETAS[k];
@@ -166,6 +174,9 @@ export class Teclado {
   }
   private sobe(e: KeyboardEvent) {
     if (e.key !== ' ' && e.key !== 'Enter') return;
+    // quem segurou Espaço no carimbo solta já com o foco em "Desfazer": isso não é um clique nele
+    if (this.segurou) e.preventDefault();
+    this.segurou = false;
     for (const a of this.al.values()) a.sobe?.();
     if (this.al.get((document.activeElement as HTMLElement)?.dataset?.f ?? '')?.desce) e.preventDefault();
   }

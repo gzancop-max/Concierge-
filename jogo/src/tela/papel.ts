@@ -18,6 +18,7 @@ export const PONTOS = marcas as unknown as Pts;
 /** O que Zulmira diz na 1ª noite: até oito palavras, sempre uma ação. {o} = o objeto. */
 export const GUIA = {
   arrastar: 'Arrasta {o} para a estante.',
+  pousar: 'Agora toca no lugar dela, na estante.',
   girar: 'Deitada não cabe. Toca em Girar.',
   girarMala: 'Assim sobra coisa de fora. Gira de novo.',
   acende: 'Está escuro. Toca no interruptor.',
@@ -66,6 +67,9 @@ export const PORQUE = {
   cenario: 'Isso é da estação. O que você usa está na estante e no balcão.',
   escada: 'Aí é a escada. Nada cabe.',
   escolhaPeca: 'Toca primeiro no que quer guardar.',
+  etiquetaCompara: 'Veio de Serra Velha. Foi isso que ele disse?',
+  falou: 'Já falou. Agora é com você.',
+  procura: 'Procura na estante o que pediram.',
   nadaNaCasa: 'Casa vazia. Toca no que quer trazer.',
   naoTira: 'Agora fica: o carrinho já foi embora.',
   tremPrimeiro: 'Escolhe um trem antes de apagar a luz.',
@@ -176,6 +180,10 @@ export class Papel {
   aoVoz = (_q: string) => {};
   aoPausar = () => {};
   aoPular = () => {};
+  /** Pausa: liga e desliga as dicas. */ aoDicas = (_v: boolean) => {};
+  dicasLigadas = () => true;
+  aoBalao = () => {};
+  teclas = false;
   aoMudarTexto = () => {};
   private barra: HTMLElement;
   private itens: Record<string, HTMLButtonElement> = {};
@@ -200,6 +208,15 @@ export class Papel {
 
   constructor() {
     for (const x of [...raiz.children]) if (!x.classList.contains('carrega')) x.remove();
+    // o botão afunda ao encostar do dedo, sem esperar que ele solte
+    let preso: Element | null = null;
+    const solta = () => (preso?.classList.remove('apertado'), (preso = null));
+    raiz.addEventListener('pointerdown', e => {
+      solta();
+      preso = (e.target as Element).closest?.('button') ?? null;
+      preso?.classList.add('apertado');
+    });
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave']) raiz.addEventListener(t, solta);
     this.barra = el('div', 'barra');
     this.cad = el('div', 'caderno');
     this.ac = el('div', 'acoes');
@@ -381,7 +398,7 @@ export class Papel {
     this.poeBalao(b);
     som.papel();
     b.onclick = () => {
-      this.avancar();
+      if (!this.avancar()) this.aoBalao();
     };
     this.seguir = null;
     this.digitacao = this.digita(b, ja, resto, quem, texto);
@@ -461,9 +478,12 @@ export class Papel {
   }
 
   // ================================================================ Zulmira: frase curta, dedo e motivos
-  porque(txt: string, ms = 2800) {
+  /** `neutro`: é uma explicação, não um erro. */
+  porque(txt: string, ms = 2800, neutro = false) {
+    this.neutro = neutro;
     this.motivo = { txt, ate: performance.now() + ms * this.ops.texto };
   }
+  private neutro = false;
   get explicando() {
     return performance.now() < this.motivo.ate;
   }
@@ -487,7 +507,7 @@ export class Papel {
       z.classList.add('nova');
     }
     z.hidden = false;
-    z.classList.toggle('motivo', this.explicando);
+    z.classList.toggle('motivo', this.explicando && !this.neutro);
     z.style.left = r.x + 'px';
     z.style.maxWidth = r.w + 'px';
     z.classList.toggle('estreita', r.w < 190);
@@ -631,14 +651,22 @@ export class Papel {
     if (nova && this.d.modo === 'mesa') this.encolhe(x, () => x.offsetHeight > r.h);
     const sobe = r.y + r.h - x.offsetHeight;
     const topo = ((this.d.modo === 'retrato' && r.y > this.d.h * 0.8) || (this.d.modo === 'deitado' && r.y > this.d.h * 0.4) ? sobe : r.y);
-    x.style.top = this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth) + 'px';
+    const cima = this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth);
+    x.style.top = cima + 'px';
+    // com a letra grande o papel cresce para cima e pode alcançar "Pular dicas": a frase passa a dividir a linha com ele
+    const f = x.querySelector('p');
+    if (!junto && f && !this.btPular.hidden && cima < P.y + P.h && cima + f.offsetHeight > P.y && r.x + f.offsetWidth > P.x - 4) {
+      x.style.setProperty('--frase', P.x - r.x - 6 + 'px');
+      x.style.top = Math.min(cima, this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth)) + 'px';
+    }
   }
 
   /** Diminui a letra só o bastante para caber (janela baixa ou texto maior no computador). */
   private encolhe(x: HTMLElement, sobra: () => boolean) {
     x.style.fontSize = '';
     let f = parseFloat(getComputedStyle(x).fontSize);
-    while (f > 12 && sobra()) x.style.fontSize = --f + 'px';
+    const chao = this.d.t > 1.2 && x.matches('.conta-oferta') ? f * 0.92 : 12; // quem pediu letra grande fica com ela: o papel é que cresce
+    while (f > chao && sobra()) x.style.fontSize = --f + 'px';
   }
 
   // ================================================================ recortes, ações e preço
@@ -761,7 +789,7 @@ export class Papel {
   }
   desfazer(ms: number, fn: () => void, x: number, y: number) {
     this.semDesfazer();
-    const b = (this.desf = botao('latao desfaz', 'Desfazer', fn));
+    const b = (this.desf = botao('latao desfaz', this.teclas ? 'Desfazer (Z)' : 'Desfazer', fn));
     b.dataset.f = 'desfazer';
     poe(b, { x, y });
     b.style.setProperty('--d', ms + 'ms');
@@ -880,6 +908,8 @@ export class Papel {
         '1,1.5,.1',
       );
       lin('Menos movimento', 'checkbox', o.calmo, x => (o.calmo = x));
+      if (emJogo) lin('Dicas', 'checkbox', this.dicasLigadas(), x => this.aoDicas(x));
+      if (matchMedia('(pointer: fine)').matches || this.teclas) el('p', 'ass', 'Teclado: setas escolhem, Enter pega e solta, R gira, segurar Espaço carimba, Z desfaz, Esc pausa.', f);
       const b = el('div', 'botoes', '', f),
         fim = () => {
           this.fechaTela(t);
@@ -1103,10 +1133,12 @@ export class Papel {
         el('p', 'sub', '<b>Voltar a qual noite?</b>', f);
         const g = el('div', 'noites', '', f);
         const boa = noites.some(n => n.noite === nasceu) ? nasceu : noites.at(-1)!.noite;
+        // de uma noite que já começa sem dinheiro quase não há saída: aponta também a última com folga
+        const folga = noites.findLast(n => n.noite <= boa && !n.fiado && n.caixa >= [0, 0, 0, 40, 20, 30, 50, 70][n.noite])?.noite ?? noites[0].noite;
         noites.forEach(n => {
           const b = botao(
             'bilh' + (n.noite === boa ? ' sel' : ''),
-            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde mais pesou · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
+            `<b>${n.noite}ª noite</b><span>${n.noite === boa ? 'Onde mais pesou · ' : n.noite === folga ? 'Recomeço com mais folga · ' : ''}Gaveta ${n.caixa} · confiança ${n.confianca}${n.fiado ? ` · fiado ${n.fiado}` : ''}</span>`,
             () => v({ t: 'noite', n: n.noite }),
             g,
           );

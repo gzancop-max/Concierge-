@@ -86,6 +86,8 @@ export function audiencia(e: Estado): Visita[] {
   // O que não aconteceu é perguntado com as mesmas palavras do que aconteceu: só a memória, ou o livro, separa.
   const unico = (t: string) => D.filter(d => d.tipo === t).length === 1, certos = D.filter(d => unico(d.tipo) && ['devolvido', 'legal'].includes(d.como) && !['mala', 'pasta', 'cachorro', 'casaco', 'santo'].includes(d.tipo));
   const boatos: [string, string, string][] = []; const nega: [string, string][] = certos.map(d => [d.como === 'legal' ? 'cedo' : ['cedo', 'golpe', 'recusou', 'mentiu'][Math.floor(sortear(e) * 4)], d.tipo] as [string, string]).filter(x => !pesa.some(p => p.acusa === x[0] && ['recusou', 'mentiu'].includes(x[0])));
+  // quem não prometeu guardar o broche disse um "não" de verdade: perguntar disso seria pegadinha
+  if (e.feitos.some(x => x.ato === 'guarda:nao')) for (let i = nega.length - 1; i >= 0; i--) if (nega[i][0] === 'recusou' && nega[i][1] === 'broche') nega.splice(i, 1);
   if (f.pasta === 'devolveu') nega.push([sortear(e) < .5 ? 'pastaVendida' : 'pastaGuardada', 'pasta']);
   if (pega('cachorro') && !pega('cachorro')!.cedo && pega('cachorro')!.como !== 'golpe') nega.push(['cao', 'cachorro']); if (pega('casaco') && !pega('casaco')!.cedo) nega.push(['casaco', 'casaco']);
   while (nega.length) { const [k, t] = nega.splice(Math.floor(sortear(e) * nega.length), 1)[0]; if (!boatos.some(b => b[0] === k && !['cedo', 'golpe'].includes(k))) boatos.push([k, t, { cedo: 'iris', pastaVendida: 'iris', cao: 'otacilio', casaco: 'celeste' }[k] ?? 'zulmira']); }
