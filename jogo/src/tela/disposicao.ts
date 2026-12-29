@@ -209,6 +209,7 @@ function deitado(w: number, h: number, t: number): Disp {
         { x: m.x + 4, y: embaixo - 62, w: m.w - 8, h: 60 },
         { x: 8, y: h - 64, w: livre * 0.62, h: 58 },
         { x: m.x + 4, y: m.y + 4, w: cel * 3.2, h: 78 },
+        { x: 152, y: h - 66, w: livre - 168, h: 60 }, // no balcão, à direita de Lanterna
       ],
     },
     conta: [
