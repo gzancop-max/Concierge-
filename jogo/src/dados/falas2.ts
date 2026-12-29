@@ -163,8 +163,16 @@ export const ROTEIROS2: Record<string, Roteiro> = {
     sim: 'Negócio limpo. Um dos meus primeiros.', primeira: 'Aceitou de cara? Está com a cabeça na audiência.', desiste: 'Fica para outra vida. A minha está cheia.', nao: 'Nada para vender? Então eu fico para assistir.',
     recusa: { mala: 'Essa mala, não. Hoje ela tem visita.', cachorro: 'Isso aí não se restaura. Isso aí restaura a gente.', pasta: 'Guarda isso. Eu nunca vi, e enxergo muito bem.' },
   },
+  celeste7: {
+    entra: 'Vim torcer por você. Já que vim, o abrigo precisa de uma coisa. O bazar é amanhã.',
+    pergunta: {}, abre: '{P}. Juntei com o pessoal da sopa.', pede: ['{P}. É o que tem no véu.', '{P}, e eu testemunho a seu favor de graça.'],
+    recua: ['Isso é preço de quem vai ser julgado.', 'Meu anjo, o bazar é para vender, não para falir.'],
+    notou: 'Este lado aqui você não me mostrou.', provaBoa: ['Vai ser a primeira a sair, no bazar.', 'Então leva o lugar da frente na mesa.'], provaRuim: 'Quem conta o defeito hoje não tem o que temer daqui a pouco.',
+    sim: 'Levo. Se der errado lá, tem sopa. Se der certo, também tem.', primeira: 'Nem discutiu? Guarda a voz para o fiscal, então.', desiste: 'Eu volto só para torcer.', nao: 'Então eu fico no banco, rezando baixo.',
+    recusa: { mala: 'Essa mala está esperando alguém. Eu não furo fila.', pasta: 'Isso queima a mão, e eu já tenho a da sopa.' },
+  },
   iris7: {
-    entra: '{P} pela mala. Paga a caução e ainda sobra para o trem.',
+    entra: '{P} pela mala. É dinheiro na mão antes de o fiscal abrir a boca.',
     errado: ['Não é hora de brincar. A mala.', 'Laranja. Com selos. Você dorme ao lado dela.'],
     pergunta: { etiqueta: '“Não vender.” Quem escreve isso já pensou em vender.', selos: 'Nenhuma dessas viagens aconteceu. Ele nunca foi.', sombra: 'Arrancaram o nome. Eu sei qual era. Não digo de graça.', bilhete: 'Eu não fico em lugar nenhum. Por isso eu compro.' },
     sobe: '{P}. Ninguém nunca pagou tanto por uma coisa que não está à venda.', sim: 'Pronto. Agora o balcão também é um pouco meu.', nao: 'Eu tinha que perguntar. Ele também me disse não, uma vez.', sem: 'Sem mala? Então acabou o nosso assunto. Quase um alívio.',

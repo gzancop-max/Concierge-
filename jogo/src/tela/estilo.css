@@ -714,6 +714,7 @@ input:focus-visible,
   font-family: 'Alfa Slab One', serif;
   font-size: 1.4em;
   min-width: 3.1em;
+  white-space: nowrap;
   text-align: center;
   color: #ffe6a8;
 }

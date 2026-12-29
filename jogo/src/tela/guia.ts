@@ -150,7 +150,11 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);
   if (vi.id === 'teodoro3' && m.item && !m.perguntou) return { ...travou('alianca', ZULMIRA.alianca3), depois: 3 };
   if (vi.id === 'caetano3' && !m.item) return travou('prazo', ZULMIRA.prazo3);
-  if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null && !m.pech.rodadas) return ja('pede', ZULMIRA.pede3, '.preco [data-f="preco+"]');
+  if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null && !m.pech.rodadas) {
+    // a mão fica acima do botão, com a ponta na borda de cima: não tapa o "+" nem o "Pedir"
+    const r = v.botao('.preco [data-f="preco+"]');
+    return { ...ja('pede', ZULMIRA.pede3), gesto: r ? { tipo: 'toca', x: r.x + r.w * 0.5, y: r.y + 4, cima: true } : undefined };
+  }
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null) return travou('pechincha', ZULMIRA.pechincha3);
   if (!m.item && vi.tipo !== 'cena' && vi.tipo !== 'oferta') return travou('trazer', ZULMIRA.trazer);
   return e.minutos > (ECO.limite[e.noite] ?? 999) * 0.8 ? travou('tarde', ZULMIRA.tarde) : null;
@@ -178,7 +182,8 @@ export function contaDaOferta(e: Estado): Conta | null {
     const [a, b] = rotulosDe(e), fiscal = m.visita.id === 'anselmo5', tio = m.visita.id === 'vicente7', C = ECO.donoCobra, d = e.destinos.findLast(x => x.tipo === m.visita.alvo), perdido = d?.como === 'perdido';
     const paga = Math.min(e.caixa, Math.round((OBJETOS[m.visita.alvo!]?.valor ?? 0) * C.indeniza * (perdido ? 0.5 : 1)));
     const cai = tio ? 0 : perdido || d?.como === 'dado' ? -C.perdeu : fiscal ? 4 : -C.vendi;
-    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : 'a gaveta está vazia: nada a pagar'])] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : ['e a mentira pode voltar na audiência'])] } };
+    const duvida = m.visita.id === 'ademar2' || m.visita.id === 'teodoro3' ? ['isso, se for mesmo o dono'] : [];
+    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : ['e a mentira pode voltar na audiência'])] } };
   }
   if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
   const [sim, nao] = rotulosDe(e),
@@ -197,7 +202,7 @@ export function contaDaOferta(e: Estado): Conta | null {
     cedo = !vencido(e, o),
     s = suspeitaDaVenda(e, o);
   const vende = [`+${m.oferta} na gaveta${f && m.oferta >= f ? ': paga hoje' : ''}`];
-  if (cedo) vende.push(`suspeita sobe ${s}`, e.suspeita + s >= ECO.interdicao ? (e.fatos.advertido ? 'o fiscal lacra o balcão' : 'o fiscal multa e avisa') : mala ? 'o tio vem buscar hoje' : e.noite < 2 || ['radio', 'guardachuva', 'broche', 'pasta'].includes(o.tipo) ? 'o dono pode vir cobrar' : 'o dono vem cobrar');
+  if (cedo) vende.push(`suspeita sobe ${s}`, e.suspeita + s >= ECO.interdicao ? (e.fatos.advertido ? 'o fiscal lacra o balcão' : 'o fiscal multa e avisa') : mala ? 'o tio vem buscar hoje' : o.tipo === 'pasta' ? 'o dono pode vir cobrar' : e.noite < 2 || ['radio', 'guardachuva', 'broche'].includes(o.tipo) ? `o dono pode cobrar até ${Math.round(OBJETOS[o.tipo].valor * ECO.donoCobra.indeniza)}` : e.noite === ECO.noiteDivida ? 'o dono vai reclamar' : `amanhã o dono cobra ${Math.round(OBJETOS[o.tipo].valor * ECO.vendaCedo.dono)}`);
   else vende.push('já venceu: é seu');
   if (e.noite >= ECO.noiteDivida + 1 && (cedo || mala)) {
     const cai = (ECO.noites - e.noite) * -ECO.suspeitaDepois, // a suspeita ainda desce um pouco por noite até a caução

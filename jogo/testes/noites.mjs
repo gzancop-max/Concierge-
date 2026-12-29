@@ -1,7 +1,7 @@
 // Fotos e conferência das noites 4 a 7, ponto a ponto. Uso: node testes/noites.mjs [formato] [pontos separados por vírgula]
 import { navegador, pagina, continua, ate, confere, livre, FOTOS } from './comum.mjs';
 const [, , f = 'mesa', so, gestos = ''] = process.argv; // terceiro argumento: também faz o gesto daquele ponto (lanterna, lista, livro, ouvir)
-const PONTOS = ['carrinho4', 'dalva4', 'disputa4', 'otacilio4', 'fechamento4', 'carta4', 'nico5', 'ademar5', 'iris5', 'anselmo5', 'caetano5', 'voz6', 'fiscal6', 'otacilio6', 'caetano7', 'iris7', 'aud1', 'vicente7', 'fechamento7', 'fim'];
+const PONTOS = ['carrinho4', 'dalva4', 'disputa4', 'otacilio4', 'fechamento4', 'carta4', 'nico5', 'ademar5', 'iris5', 'anselmo5', 'caetano5', 'voz6', 'fiscal6', 'otacilio6', 'caetano7', 'iris7', 'celeste7', 'aud1', 'vicente7', 'fechamento7', 'fim'];
 /** Uma semente em que o ponto existe. */
 export function acha(ponto) {
   const ids = { voz6: ['dalva6', 'teodoro6', 'ruth6', 'iris6'], fiscal6: ['anselmo6', 'ademar6'] }[ponto] ?? [ponto];

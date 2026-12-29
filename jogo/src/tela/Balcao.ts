@@ -444,6 +444,31 @@ export class Balcao extends Phaser.Scene {
     z.fill();
     z.fillRect(675, 183, 18, 42);
     m.refresh();
+    // o nome da estação ficaria sempre pela metade atrás do balão: um pedaço do mesmo morro cobre a tabuleta
+    const h = this.textures.get('salah_fundo').getSourceImage() as HTMLImageElement,
+      n = this.textures.createCanvas('salah_fundo_sem', h.width, h.height)!,
+      w = document.createElement('canvas'),
+      L = 380,
+      A = 272,
+      F = 26;
+    w.width = L;
+    w.height = A;
+    const r2 = w.getContext('2d')!;
+    r2.drawImage(h, 505 + 385, 440 + 23, L, A, 0, 0, L, A);
+    r2.globalCompositeOperation = 'destination-in';
+    for (const [x2, y2] of [[L, 0], [0, A]]) {
+      const gr = r2.createLinearGradient(0, 0, x2, y2),
+        q2 = F / (x2 || y2);
+      gr.addColorStop(0, '#0000');
+      gr.addColorStop(q2, '#000');
+      gr.addColorStop(1 - q2, '#000');
+      gr.addColorStop(1, '#0000');
+      r2.fillStyle = gr;
+      r2.fillRect(0, 0, L, A);
+    }
+    n.context.drawImage(h, 0, 0);
+    n.context.drawImage(w, 505, 440 - 10);
+    n.refresh();
   }
 
   // ================================================================ arrumação para o formato da tela
@@ -520,6 +545,7 @@ export class Balcao extends Phaser.Scene {
     if (d.relogio.solto || d.placa) this.soltarPlacaERelogio();
     g.rel.setVisible(d.relogio.solto);
     if (d.relogio.solto && this.textures.exists('salah_plat_sem')) g.plat.setTexture('salah_plat_sem');
+    if (d.modo === 'deitado' && this.textures.exists('salah_fundo_sem')) g.fundo.setTexture('salah_fundo_sem');
     if (d.relogio.solto)
       g.rel
         .setTexture('relogio_solto')
@@ -560,7 +586,8 @@ export class Balcao extends Phaser.Scene {
   private cabeRotulo(t: Txt) {
     const r = this.d.rotulo;
     t.setText(t.text.replace('\n', ' ')).setFontSize(r.tam).setLineSpacing(-6);
-    if (t.width > r.larg && t.text.includes(' ')) t.setText(t.text.replace(' ', '\n'));
+    // quebra antes do preço; uma letra só nunca fica sozinha na linha de cima
+    if (t.width > r.larg && /\S\S /.test(t.text)) t.setText(t.text.includes(' por ') ? t.text.replace(' por ', '\npor ') : t.text.replace(/(\S\S) /, '$1\n'));
     t.setScale(this.d.t > 1.2 ? Math.max(0.82, Math.min(1, r.larg / t.width)) : 1, 1); // texto maior: aperta um pouco a letra antes de diminuir
     if (t.displayWidth > r.larg + 1) t.setFontSize(Math.max(11, (r.tam * r.larg) / t.displayWidth));
   }
@@ -1731,7 +1758,8 @@ export class Balcao extends Phaser.Scene {
     g.lbg
       .setVisible(true)
       .setPosition(x, cy)
-      .setRadius(R * 0.96);
+      .setRadius(R * 0.96)
+      .setAlpha(Math.max(0.12, Math.min(1, 3.2 - 2 * Math.max(Math.abs(x - o.x), Math.abs(cy - o.y + this.d.objeto.tam / 2)) / (this.d.objeto.tam / 2)))); // longe do objeto o vidro é transparente
     g.limg
       .setVisible(true)
       .setTexture(a.v.vista.img)
@@ -2145,8 +2173,7 @@ export class Balcao extends Phaser.Scene {
           await this.anda({ targets: g.obj, y: `+=${d.objeto.tam * 0.7}`, duration: 230, ease: 'Sine.in' });
         }
         this.entregando = false;
-        if (!this.p.ops.calmo) this.gente.poeMaos(true);
-        g.obj.setDepth(12);
+        g.obj.setDepth(12); // as mãos não voltam: a pessoa já está de saída
         g.eti.setScale(1);
       }
       this.escondeObjeto();
@@ -2214,7 +2241,7 @@ export class Balcao extends Phaser.Scene {
       alt = C.peito - C.topo;
     // em pé, quem espera fica mais alto e mais perto, para o objeto não passar na frente do rosto
     if (this.d.modo === 'retrato') return { x: C.x + alt * 0.5, topo: C.topo + alt * 0.1, peito: C.peito - alt * 0.2 };
-    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * 0.44, peito: C.peito };
+    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * (this.e?.mesa?.visita.tipo === 'audiencia' ? 0.58 : 0.44), peito: C.peito };
     if (this.d.modo === 'deitado') return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
     return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
   }
@@ -2265,13 +2292,40 @@ export class Balcao extends Phaser.Scene {
     const casa = this.medida().relogio,
       disputa = this.e?.mesa?.visita.tipo === 'disputa',
       r = Math.min(casa.r, d.w * 0.06);
+    const velho = d.relogio;
     d.relogio = v ? { x: d.w - r * 1.3 - 4, y: disputa ? d.lista.y + r * 1.25 : d.lista.y + d.lista.h + r * 1.5, r, solto: false } : casa;
-    plat.setTexture(v ? 'salav_plat_sem' : 'salav_plat');
-    if (v) rel.setTexture('relogio_em_pe').setPosition(d.relogio.x, d.relogio.y).setDisplaySize(r * 2.45, r * 2.45).setDepth(5.3).setTint(this.g.parede.tintTopLeft);
-    rel.setVisible(v);
-    pont.setDepth(v ? 5.4 : 3.2);
-    this.poeRelogio();
+    const poe = () => {
+      plat.setTexture(this.relParede ? 'salav_plat_sem' : 'salav_plat');
+      rel.setVisible(this.relParede).setAlpha(1);
+      pont.setAlpha(1).setDepth(this.relParede ? 5.4 : 3.2);
+      if (this.relParede) rel.setTexture('relogio_em_pe').setPosition(d.relogio.x, d.relogio.y).setDisplaySize(r * 2.45, r * 2.45).setDepth(5.3).setTint(this.g.parede.tintTopLeft);
+      this.poeRelogio();
+    };
+    const muda = this.relParede !== v,
+      novo = d.relogio;
+    this.relParede = v;
+    this.tweens.killTweensOf([rel, pont]);
+    if (!muda || this.p.ops.calmo) return poe();
+    // apaga num lugar e acende no outro, em vez de pular
+    const solto = (o: Disp['relogio']) => {
+      plat.setTexture('salav_plat_sem');
+      rel.setTexture('relogio_em_pe').setVisible(true).setPosition(o.x, o.y).setDisplaySize(o.r * 2.45, o.r * 2.45).setDepth(5.3).setTint(this.g.parede.tintTopLeft);
+      pont.setDepth(5.4);
+      d.relogio = o;
+      this.poeRelogio();
+    };
+    solto(velho);
+    this.tweens.add({
+      targets: [rel, pont],
+      alpha: 0,
+      duration: 120,
+      onComplete: () => {
+        solto(novo);
+        this.tweens.add({ targets: [rel, pont], alpha: 1, duration: 140, onComplete: poe });
+      },
+    });
   }
+  private relParede = false;
   private moedas: Phaser.GameObjects.Image[] = [];
   /** Girar o aparelho acaba com as moedas no ar: o número da gaveta já conta. */
   private semMoedas() {
@@ -2509,7 +2563,10 @@ export class Balcao extends Phaser.Scene {
     else if (t === 'aperta') T({ targets: g.cab, angle: 9, y: '+=10', duration: 200, yoyo: true, hold: 520 });
     else if (t === 'recua' && !this.p.ops.calmo) T({ targets: g.gente, x: X - 24, duration: 210, yoyo: true, hold: 620, ease: 'Cubic.out' });
     else if (t === 'nega')
-      T({ targets: g.cab, angle: { from: -6, to: 6 }, duration: 110, yoyo: true, repeat: 2, onComplete: () => g.cab.setAngle(0) });
+      {
+      const de = g.cab.angle;
+      this.tweens.addCounter({ from: 0, to: 1, duration: 660, onUpdate: w => g.cab.setAngle(de * (1 - w.getValue()!) + 6 * Math.sin(w.getValue()! * Math.PI * 6) * Math.sin(w.getValue()! * Math.PI)), onComplete: () => g.cab.setAngle(0) });
+    }
   }
 
   // ================================================================ a tela reflete o estado
@@ -2593,6 +2650,7 @@ export class Balcao extends Phaser.Scene {
     this.ocupado = false;
     if (this.jogando && this.e.mesa === m) this.executar({ t: 'seguir' });
   }
+  private alturaCarimbo = { d: null as Disp | null, y: 0 };
   private rotulaCarimbos() {
     const e = this.e,
       m = e.mesa!,
@@ -2606,6 +2664,15 @@ export class Balcao extends Phaser.Scene {
     const [p, q] = car.map((c: any) => c.t as Txt),
       menor = Math.min(p.style.fontSize ? parseFloat(String(p.style.fontSize)) : 99, parseFloat(String(q.style.fontSize)));
     if (a) for (const t of [p, q]) if (parseFloat(String(t.style.fontSize)) > menor) t.setFontSize(menor);
+    // rótulo de duas linhas: o carimbo sobe a altura da segunda, para continuar à vista
+    const d = this.d,
+      sobe = Math.max(d.modo === 'deitado' ? 9 : 0, ...[p, q].map(t => (t.text.includes('\n') ? t.height / 2 : 0)));
+    if (this.alturaCarimbo.d !== d) this.alturaCarimbo = { d, y: d.carimbo[0].y };
+    if (!this.segura && !this.ocupado)
+      d.carimbo.forEach((c, i) => {
+        c.y = this.alturaCarimbo.y - sobe;
+        car[i].s.setY(c.y + d.tamCarimbo * 0.36);
+      });
     for (const x of ['c', 's']) car[0][x].setVisible(!!a);
     car[0].c.setTint(podeSim(e) ? 0xffffff : 0x77706a);
   }
@@ -2670,7 +2737,7 @@ export class Balcao extends Phaser.Scene {
   private balcaoDePreco(o: Objeto) {
     const q = this.e.mesa!.pech!,
       valor = OBJETOS[o.tipo].valor;
-    if (!this.preco) this.preco = Math.round(Math.max(q.oferta, valor * 0.95));
+    if (!this.preco) this.preco = Math.round(q.oferta * 1.12);
     this.preco = Math.max(this.preco, q.oferta);
     this.p.pechincha(
       { ...q, preco: this.preco, susp: vencido(this.e, o) ? 0 : suspeitaDaVenda(this.e, o), lista: { sim: 'está na lista do fiscal', talvez: 'confira a lista', nao: undefined }[sabeDaLista(this.e, o) ?? 'nao'] },
@@ -3014,6 +3081,7 @@ export class Balcao extends Phaser.Scene {
     if (this.apagada) g.lamp.setAlpha(0.06);
     else g.lamp.setAlpha(0.4 + (calmo ? 0 : 0.035 * Math.sin(s * 2.1)) + this.luz * 0.35);
     g.poca.setAlpha(0.13 + this.luz * 0.1);
+    if (g.placa.visible) g.placa.setAlpha(g.placa.alpha + ((this.p.falando ? 0 : 1) - g.placa.alpha) * Math.min(1, dt * 9)); // pedaço de placa atrás do balão confunde
     this.gente.update(s, dt, calmo);
     this.outro.update(s + 1.7, dt, calmo);
     if (this.apagada && this.jogando) this.tempestade(dt);

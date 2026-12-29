@@ -155,6 +155,7 @@ export interface Gesto {
   y: number;
   x2?: number;
   y2?: number;
+  /** a mão fica acima do ponto, sem tapar o botão */ cima?: boolean;
 }
 export interface Conta {
   frase: string;
@@ -493,7 +494,10 @@ export class Papel {
     // o botão de abrir e a frase dele ficam à mostra: a fala desce para baixo deles
     const a = this.abre?.getBoundingClientRect(),
       cobre = a && r.y < a.bottom && r.y + z.offsetHeight > a.top && r.x < a.right && r.x + z.offsetWidth > a.left;
-    const topo = Math.min(this.d.h - z.offsetHeight - 4, cobre ? a.bottom + 6 : r.y);
+    let topo = Math.min(this.d.h - z.offsetHeight - 4, cobre ? a.bottom + 6 : r.y);
+    // com letra grande, a frase sobe para não tapar os dois lados da oferta
+    const c = document.querySelector('.conta:not([hidden])')?.getBoundingClientRect();
+    if (c?.width && this.d.modo === 'mesa' && topo < c.bottom && topo + z.offsetHeight > c.top && r.x < c.right && r.x + z.offsetWidth > c.left) topo = Math.max(this.d.barra + 6, c.top - z.offsetHeight - 6);
     const l = cobre && !this.btLista.hidden && this.btLista.getBoundingClientRect(); // e não passa por cima de "Lista"
     if (l && topo < l.bottom && topo + z.offsetHeight > l.top && r.x < l.left && r.x + z.offsetWidth > l.left) z.style.maxWidth = l.left - r.x - 6 + 'px';
     z.style.top = topo + 'px';
@@ -550,8 +554,8 @@ export class Papel {
     }
     m.style.opacity = String(op);
     m.style.transformOrigin = '0 0';
-    const vira = y > innerHeight - (this.d.modo === 'mesa' ? 84 : 66); // perto da borda de baixo, a mão aponta de cima
-    m.style.transform = `translate(${x}px, ${y - (vira ? 16 : 0)}px) scale(${k}, ${vira ? -k : k})`;
+    const vira = g.cima || y > innerHeight - (this.d.modo === 'mesa' ? 84 : 66); // perto da borda de baixo, a mão aponta de cima
+    m.style.transform = `translate(${x}px, ${y - (g.cima ? 6 : vira ? 16 : 0)}px) scale(${k}, ${vira ? -k : k})`;
     a.hidden = !anel;
     a.className = 'anel ' + g.tipo;
     a.style.opacity = String(anel);

@@ -1,6 +1,6 @@
-# Estado do jogo (29/12/2026, décima etapa)
+# Estado do jogo (29/12/2026, décima primeira etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: nove rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: dez rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -29,13 +29,15 @@
 |---|---|---|
 | aleatório | 0% | até 3%: passa |
 | cuidadoso | 53% | 50 a 70%: passa |
-| misto | 72% | até 75%: passa |
-| ganancioso (vende tudo) | 13% | 10 a 35%: passa |
-| esperto (vende até a suspeita apertar) | 46% | até 75%: passa |
+| misto | 71% | até 75%: passa |
+| ganancioso (vende tudo) | 10,4% | 10 a 35%: passa raspando |
+| esperto (vende até a suspeita apertar) | 63% | até 75%: passa |
 | perfeito (nunca erra) | 74% | até 75%: passa, no limite |
 
+Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo tudo certo, 63%; ignorando as regras das noites 4 a 7, 22%; dizendo sim a tudo, 3%.
+
 - A margem do sorteio é de cerca de 0,25 ponto. O critério não foi mudado para caber.
-- **Derrotas:** o afobado tem 59% das derrotas na 3ª noite (limite: 60%, passa raspando); o misto, menos da metade.
+- **Derrotas:** o afobado tem 59% das derrotas na 3ª noite e o misto, 51% na 7ª (limite: 60%).
 - **Campanha inteira jogada na tela:** vitória nos três formatos, sem erro. Derrota conferida nas 7 noites e nos 3 formatos.
 - **Peso:** 3,0 a 4,0 MB até o menu; 3,3 a 3,5 MB até poder jogar, com o texto comprimido como em qualquer hospedagem (4,7 a 4,8 MB sem comprimir). O resto chega durante o jogo.
 - **Trabalho por quadro**, com processador 4x mais lento: 3,0 ms em pé e 3,4 ms no computador. **Celular real não medido.**
@@ -44,11 +46,11 @@
 - **Diversão:** só gente jogando prova (`TESTE-COM-PESSOA.md`).
 - **Som:** nenhuma nota até alguém ouvir.
 - **Safari, iPhone e Firefox:** não testados; só Chromium.
-- **A 3ª noite depende do trem que a pessoa escolhe na véspera.** Quem nunca vende antes do prazo perde ali 46% das vezes com o cargueiro e 3% com o expresso; quem vende uma coisa no aperto perde 18% com o cargueiro. A tela agora diz qual rende pouco. Se isso parece escolha difícil ou azar, só gente jogando diz.
-- **Robô mede conta, não gosto.** O perfeito e o afobado passam com pouca folga; gente jogando é que vai dizer se está difícil demais.
+- **A 3ª noite depende do trem que a pessoa escolhe na véspera.** Quem nunca vende antes do prazo perde ali 40% das vezes com o cargueiro e 2% com o expresso; quem vende uma coisa no aperto perde 13% com o cargueiro. A tela agora diz qual rende pouco. Se isso parece escolha difícil ou azar, só gente jogando diz.
+- **Robô mede conta, não gosto.** O perfeito, o ganancioso e o afobado passam com pouca folga; gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Décima avaliação de Animação, de Tensão e justiça e de "nada tapado", os três pontos ainda abaixo de 8, com avaliadores novos, na versão já corrigida.
+1. Décima primeira avaliação, com avaliadores novos: Tensão e justiça e "nada tapado", ainda abaixo de 8, e os grupos que passaram em rodadas antigas, porque o jogo mudou.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).

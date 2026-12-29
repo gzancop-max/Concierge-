@@ -31,7 +31,7 @@ export function carrinhoDaNoite(e: Estado): Objeto[] {
     t === 'carga' ? nova('filtro', 'filtro', 2, 'Cargueiro da Serra', { def: d.filtro }) : nova('santo', 'santo', 2, 'Expresso do Litoral', { def: d.santo }),
     nova('bule', 'bule', 2, t === 'carga' ? 'Cargueiro da Serra' : 'Expresso do Litoral', { def: d.bule }), nova('alianca', 'alianca', 5, 'Pia do banheiro', { def: f.aliancaNova })];
   if (e.noite === 4) return [
-    nova('violino', 'violino', 6, f.violinoDe === 'ruth' ? 'Camarim 2, Teatro de Salinas' : 'Vagão de carga, em jornal'), nova('boneca', 'boneca', 6, 'Vagão 1, embaixo do banco'),
+    nova('violino', 'violino', 6, f.violinoDe === 'ruth' ? 'Trem do Teatro, sem embrulho' : 'Trem do Teatro, em jornal'), nova('boneca', 'boneca', 6, 'Vagão 1, embaixo do banco'),
     nova('cachorro', 'cachorro', 5, 'Trem dos romeiros, embaixo do banco', {}, { bilhete: 'Come de tudo.' }),
     t === 'romaria' ? nova('casaco', 'casaco', 6, 'Trem da Romaria') : inedito(['camera', 'acordeao'], 6, 'Noturno do Teatro')];
   if (e.noite === 5) return [nova('pasta', 'pasta', 8, 'Banco da plataforma', {}, { bilhete: 'Particular.' }), t === 'feira' ? inedito(['filtro', 'bule', 'acordeao'], 4, 'Trem da Feira') : inedito(['santo', 'camera', 'acordeao'], 6, 'Trem do Leilão')];
@@ -64,7 +64,7 @@ export function filaDaNoite(e: Estado): Visita[] {
         { id: f.fiscalVerdade ? 'anselmo6' : 'ademar6', pessoa: f.fiscalVerdade ? 'anselmo' : 'ademar', finge: 'anselmo', tipo: 'taxa', verdade: f.fiscalVerdade, preco: ECO.taxa(6) - ECO.taxaAdiantada },
         tem('cachorro') ? { id: 'otacilio6', pessoa: 'otacilio', tipo: 'pedido', alvo: 'cachorro' } : { id: 'otacilio6', pessoa: 'otacilio', tipo: 'cena', variante: cao?.para === 'otacilio' ? 'comele' : cao?.para === 'nico' ? 'menino' : 'nada' }];
     }
-    case 7: return [{ id: 'caetano7', pessoa: 'caetano', tipo: 'compra' }, { id: 'iris7', pessoa: 'iris', tipo: 'oferta', alvo: 'mala' }, ...audiencia(e), { id: 'vicente7', pessoa: 'vicente', tipo: 'reclama', alvo: 'mala', verdade: true }];
+    case 7: return [{ id: 'caetano7', pessoa: 'caetano', tipo: 'compra' }, ...se(e.confianca >= 25, { id: 'celeste7', pessoa: 'celeste', tipo: 'compra' }), { id: 'iris7', pessoa: 'iris', tipo: 'oferta', alvo: 'mala' }, ...audiencia(e), { id: 'vicente7', pessoa: 'vicente', tipo: 'reclama', alvo: 'mala', verdade: true }];
   }
   return [];
 }

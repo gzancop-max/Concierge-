@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) |
-|---|---|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -196,3 +196,30 @@ Reavaliados: Animação, Tensão e justiça, e o item "nada importante tapado" (
 - "Onde mais pesou" às vezes aponta uma noite que já estava perdida antes.
 - Em pé, com oferta na mesa, a barra de preço ainda pode tapar parte da última fileira.
 - As rodas do carrinho não giram, e as pessoas saem deslizando, sem se virar.
+
+## O que a 10ª rodada achou e o que foi feito
+Reavaliados: **Animação passou (8,5)**; Tensão e justiça teve 6,5 e "nada importante tapado" (A2) teve 7,5. As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| As regras das noites 4 a 7 podiam ser ignoradas quase sem custo (79% contra 76%) | entrega errada, coisa da lista vendida e audiência mal respondida custam dinheiro, confiança e suspeita: 63% contra 22% |
+| Dizer sim a tudo, sem ler, vencia 59% das vezes | vence 3%; teste novo reprova se passar de 35% |
+| A etiqueta do violino entregava o dono | etiquetas neutras |
+| Negar o violino aos dois deixava a pessoa vendê-lo depois | o fiscal o recolhe |
+| Estourar a suspeita saía mais barato que a multa | a advertência inclui parte da multa |
+| Pechincha com fórmula fixa (1,5 vez a primeira oferta fechava sempre) | a primeira oferta varia; o preço começa perto dela, não do limite |
+| A derrota na caução culpava um ato já esquecido | conta só a suspeita que sobrou de cada ato, e soma as respostas da audiência; teste novo |
+| "O dono vem cobrar" sem valor | mostra quanto |
+| Com um mentiroso, o painel prometia uma cobrança que não vinha | "isso, se for mesmo o dono" |
+| Seis em cada dez derrotas do misto na 7ª noite | metade |
+| A mão da dica tapava o "+" e o "Pedir" | fica acima, só com a ponta na borda |
+| Balão cortava o lenço de Zulmira, testemunha, com letra grande | ela fica mais baixa |
+| Pedaços de placa apareciam atrás do balão, deitado | a do balcão apaga durante a fala; a da estação saiu desse formato |
+| Rótulo de duas linhas cobria o carimbo | o carimbo sobe; "É VERDADE" cabe em uma linha |
+| "R" e o número do preço em linhas separadas | juntos |
+| Relógio saltava de lugar; "não" com a cabeça começava seco; vidro da lupa virava disco verde; mãos voltavam só para sair | os quatro corrigidos |
+
+**Continua valendo:**
+- "Onde mais pesou" às vezes aponta uma noite que já estava perdida antes.
+- As rodas do carrinho não giram, e as pessoas saem deslizando, sem se virar.
+- Deitado, a frase de Zulmira cobre a fileira de baixo da estante por alguns segundos.
+- Efeitos de luz sugeridos em 28/12 não foram testados: Arte está em 8.
