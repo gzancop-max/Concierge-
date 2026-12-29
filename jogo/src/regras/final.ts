@@ -139,6 +139,11 @@ export function licao(e0: Estado): Licao {
   if (lucro) tira(i => i.chave === 'flagra' && i.peso > 0, i => { const M = n(-pagos.filter(x => x.ato === 'flagra').reduce((s, x) => s + x.caixa, 0)), v = cedo.filter(d => pagos.some(x => x.ato === 'flagra' && de(x).includes(d))); return `A multa da ${i.noite}ª noite levou ${M}, mas não foi isso que faltou: ${v.length > 1 ? 'as vendas que a causaram tinham' : 'a venda que a causou tinha'} rendido ${v.reduce((s, d) => s + d.preco, 0)}.`; });
   tira(i => !!i.bom, i => notas.length && Number(i.custo.match(/\d+/)![0]) < 30 ? '' : i.bom!); // uma frase basta; a segunda só entra se pesar de verdade
   tira(i => i.chave === 'fiado', i => notas.length ? '' : `A ${i.noite}ª noite já tinha fechado devendo, e ${n(i.peso)} saíram da gaveta por isso.`);
+  // a coisa que a pessoa comprou e não vendeu: não foi erro, mas o dinheiro está parado na estante
+  if (eixo === 'din' && !notas.some(Boolean)) {
+    const x = e.feitos.filter(x => x.ato === 'vende:sim' && x.caixa <= -10 && e.estante.some(o => o.tipo === x.alvo && o.comprado != null) && !itens.some(i => i.texto.includes(OBJETOS[x.alvo].nome))).sort((a, b) => a.caixa - b.caixa)[0];
+    if (x) notas.push(`Você pagou ${n(-x.caixa)} ${pelo(x.alvo)} na ${x.noite}ª noite e ainda não tinha vendido.`);
+  }
   for (const x of foram) if (!junta) { const o = OBJETOS[x.alvo].nome, i = itens.findIndex(y => y.ato === 'perdido'); if (i >= 0 && itens.some(y => y.texto.includes(o) && y.texto.includes('o dono voltou'))) itens.splice(i, 1); }
   itens.sort((a, b) => b.peso - a.peso);
   { const i = itens.findIndex(x => x.fica); if (i > 2) itens.splice(2, 0, itens.splice(i, 1)[0]); } // a maior suspeita na caução nunca fica de fora

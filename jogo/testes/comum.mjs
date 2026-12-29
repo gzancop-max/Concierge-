@@ -160,6 +160,13 @@ export const confere = p =>
         m = document.querySelector('.dedo:not([hidden]) svg'), l = document.querySelector('.legenda'), f = document.querySelector('.fala');
       if (m && s.e?.fase === 'balcao' && s.d.modo === 'deitado' && bate(rel, m.getBoundingClientRect())) r.push('a mão tapa o relógio');
       if (l && f && bate(l.getBoundingClientRect(), f.getBoundingClientRect())) r.push('a legenda tapa a fala');
+      const O = s.d.objeto, o = { left: O.x - O.tam * 0.36, right: O.x + O.tam * 0.36, top: O.base - O.tam * 0.8, bottom: O.base };
+      for (const x of document.querySelectorAll('.zul,.conta-oferta p,.conta-oferta .lados,.acoes button,.recorte,.fala')) {
+        const q = x.getBoundingClientRect();
+        if (!q.width || x.closest('[hidden]') || getComputedStyle(x).opacity === '0') continue;
+        if (s.g.obj.visible && s.e?.mesa && bate(o, q)) r.push('tapa o objeto no balcão: ' + nome(x));
+        if (bate(rel, q)) r.push('tapa o relógio: ' + nome(x));
+      }
     }
     if (!tela && s.e?.fase === 'carrinho')
       for (const o of s.e.carrinho) {

@@ -3046,6 +3046,10 @@ export class Balcao extends Phaser.Scene {
     if (it) importa.push(...Array<Ret>(12).fill(it));
     if (e.mesa?.item && this.d.modo === 'deitado') importa.push(...this.noBalcao(), ...this.noBalcao());
     if (e.fase === 'balcao') importa.push(...this.naEstante());
+    if (this.pessoa) {
+      const k = this.gente.cabeca; // mãos e ombros: só se não houver outro lugar
+      importa.push(...Array<Ret>(6).fill({ x: k.x - k.w * 0.25, y: k.y + k.h * 0.8, w: k.w * 1.5, h: Math.max(0, this.d.objeto.base - k.y - k.h * 0.8) }));
+    }
     // a frase nunca fica em cima de um botão: vale por dois
     if (mostra || p.explicando)
       for (const b of document.querySelectorAll('.acoes button,.canto,.preco,.recorte,.fala')) {
@@ -3053,14 +3057,31 @@ export class Balcao extends Phaser.Scene {
           r = { x: q.left, y: q.top, w: q.width, h: q.height };
         if (q.width) importa.push(...Array<Ret>(b.matches('.acoes button,.canto') ? 8 : 2).fill(r));
       }
-    p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(mostra ? passo!.frase : null, this.d.dica.balcao, importa));
+    p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(mostra ? passo!.frase : null, this.d.dica.balcao, importa, mostra || p.explicando ? this.naoTapar(rConta, it) : []));
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
+  }
+  /** O que a frase de Zulmira nunca deve tapar: rosto, relógio, a coisa e a etiqueta, carimbos, fichas, botões, recortes e fala. */
+  private naoTapar(conta: Ret | null, pedido: Ret | null): Ret[] {
+    const { objeto: o, etiqueta: q, relogio: R, carimbo, tamCarimbo: k, rotulo } = this.d,
+      larg = Math.max(k, rotulo.larg),
+      r: Ret[] = [{ x: R.x - R.r, y: R.y - R.r, w: R.r * 2, h: R.r * 2 }];
+    if (conta) r.push(conta);
+    if (pedido) r.push(pedido);
+    if (this.pessoa) r.push(this.gente.cabeca);
+    if (this.outro.c.visible) r.push(this.outro.cabeca);
+    if (this.g.obj.visible) r.push({ x: o.x - o.tam / 2, y: o.base - o.tam, w: o.tam, h: o.tam }, { x: q.x - q.w / 2, y: q.y, w: q.w, h: q.h });
+    if (this.e.mesa) for (const c of carimbo) r.push({ x: c.x - larg / 2, y: c.y - k * 0.5, w: larg, h: rotulo.y + 2 - c.y + k * 0.5 });
+    for (const b of document.querySelectorAll('.acoes button,.canto,.pular,.preco,.recorte,.caderno .rot,.fala')) {
+      const c = b.getBoundingClientRect();
+      if (c.width) r.push({ x: c.left, y: c.top, w: c.width, h: c.height });
+    }
+    return r;
   }
   /** O lugar, na estante, do que o cliente quer: nada pode tapar isso enquanto não vier ao balcão. */
   private pecaDoPedido(): Ret | null {
     const m = this.e.mesa!,
       o = this.e.estante.find(x => alvoCerto(m.visita, x));
-    if (!o || m.item === o.uid || !this.pecas.get(o.uid)?.c.visible) return null;
+    if (!o || m.trazido || m.item === o.uid || !this.pecas.get(o.uid)?.c.visible) return null;
     const p = this.pecas.get(o.uid)!,
       f = this.forma(p),
       k = this.d.estante.cel;

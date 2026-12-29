@@ -159,8 +159,8 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.id === 'ademar5') {
     const r = m.trazido?.marcas.length ? null : v.botao('.canto.lista'),
       p = ja('lista', ZULMIRA.lista5);
-    // deitado, o botão fica entre o relógio e as fichas: a mão taparia um dos dois, então o botão pisca
-    return { ...p, acende: !!r && v.d.modo === 'deitado', gesto: r && v.d.modo !== 'deitado' ? toca(canto(r)) : undefined };
+    // no celular a mão taparia o relógio, as fichas ou a etiqueta: o botão pisca
+    return { ...p, acende: !!r && v.d.modo !== 'mesa', gesto: r && v.d.modo === 'mesa' ? toca(canto(r)) : undefined };
   }
   if (['vende', 'taxa', 'repara'].includes(vi.tipo)) return null;
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);

@@ -9,7 +9,7 @@ import { PESSOAS } from '../dados/pessoas.ts';
 import { DERROTAS } from '../dados/falas.ts';
 import { ECO } from '../dados/economia.ts';
 import marcas from '../dados/marcas.json';
-import { menosTapa, type Disp, type Ret } from './disposicao.ts';
+import { lugarLivre, menosTapa, quantoTapa, type Disp, type Peso, type Ret } from './disposicao.ts';
 import { som } from './som.ts';
 import { salvar, type Opcoes } from './salvar.ts';
 
@@ -497,33 +497,54 @@ export class Papel {
     this.motivo.ate = 0;
   }
   private medidas = new Map<string, { w: number; h: number }>();
-  /** O lugar em que a frase tapa menos, com o tamanho que ela tem de verdade: com letra grande ela passa do espaço previsto. */
-  lugarDaFrase(txt: string | null, lugares: Ret[], importa: Ret[]): Ret {
+  /** Onde a frase está agora, para ela não pular enquanto o lugar servir. */
+  private frase = { t: '', k: '', r: null as (Ret & { livre?: boolean }) | null };
+  private medeFrase(t: string, larg: number) {
+    const z = this.zul,
+      k = [t, larg, this.d.t, this.d.modo].join('|');
+    let m = this.medidas.get(k);
+    if (!m) {
+      z.lastElementChild!.textContent = t;
+      z.hidden = false;
+      z.dataset.t = '';
+      z.style.left = '0px';
+      z.style.maxWidth = larg + 'px';
+      z.classList.toggle('estreita', larg < 190);
+      this.medidas.set(k, (m = { w: z.offsetWidth, h: z.offsetHeight }));
+    }
+    return m;
+  }
+  /** O lugar em que a frase tapa menos, com o tamanho que ela tem de verdade: com letra grande ela passa do espaço previsto.
+   *  `grave` é o que ela nunca deve tapar. Se nenhum lugar previsto o livra, procura na tela inteira. */
+  lugarDaFrase(txt: string | null, lugares: Ret[], importa: Ret[], grave: Ret[]): Ret & { livre?: boolean } {
     const t = this.explicando ? this.motivo.txt : txt,
-      z = this.zul;
+      F = this.frase;
     if (!t) return lugares[0];
+    const g: Peso[] = grave.map(r => [{ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 }, 1]),
+      k = g.flatMap(([r]) => [r.x, r.y, r.w, r.h].map(v => Math.round(v / 3))).join(),
+      folga = 12; // px² que não se veem
+    if (F.t === t && F.r?.livre && (F.k === k || quantoTapa({ ...F.r, ...this.medeFrase(t, F.r.w) }, g) < folga)) return F.r;
     const limite = new Map<Ret, number>();
     const cabem = lugares.flatMap(q => {
-      const k = [t, q.w, this.d.t, this.d.modo].join('|');
-      let m = this.medidas.get(k);
-      if (!m) {
-        z.lastElementChild!.textContent = t;
-        z.hidden = false;
-        z.dataset.t = '';
-        z.style.left = q.x + 'px';
-        z.style.maxWidth = q.w + 'px';
-        z.classList.toggle('estreita', q.w < 190);
-        this.medidas.set(k, (m = { w: z.offsetWidth, h: z.offsetHeight }));
-      }
-      const alto = { x: q.x, y: Math.min(q.y, this.d.h - m.h - 4), ...m };
-      const pares = m.h > q.h ? [alto, { ...alto, y: q.y + q.h - m.h }] : [alto];
+      const m = this.medeFrase(t, q.w),
+        alto = { x: q.x, y: Math.min(q.y, this.d.h - m.h - 4), ...m },
+        pares = m.h > q.h ? [alto, { ...alto, y: q.y + q.h - m.h }] : [alto];
       for (const c of pares) limite.set(c, q.w);
       return pares;
     });
     const r = menosTapa(cabem, importa);
-    return { ...r, w: limite.get(r) ?? r.w };
+    let onde: Ret & { livre?: boolean } = { ...r, w: limite.get(r) ?? r.w };
+    if (quantoTapa(r, g) >= folga) {
+      const topo = this.d.barra + 6,
+        larguras = [...new Set([...lugares.map(q => q.w), 130, 160, 185, 230, 290, 360, 460])].filter(w => w <= this.d.w - 12),
+        tams = larguras.map(w => ({ ...this.medeFrase(t, w), max: w })),
+        l = lugarLivre(tams, { x: 6, y: topo, w: this.d.w - 12, h: this.d.h - topo - 4 }, [...g.map(([q]): Peso => [q, 40]), ...importa.map((q): Peso => [q, 1])], r) as Ret & { max?: number };
+      onde = { x: l.x, y: l.y, w: l.max ?? l.w, h: l.h, livre: true };
+    }
+    this.frase = { t, k, r: onde };
+    return onde;
   }
-  zulmira(txt: string | null, r: Ret) {
+  zulmira(txt: string | null, r: Ret & { livre?: boolean }) {
     const t = this.explicando ? this.motivo.txt : txt,
       z = this.zul;
     if (!t) {
@@ -544,6 +565,10 @@ export class Papel {
     z.style.left = r.x + 'px';
     z.style.maxWidth = r.w + 'px';
     z.classList.toggle('estreita', r.w < 190);
+    if (r.livre) {
+      z.style.top = r.y + 'px'; // já foi posta onde não tapa nada
+      return;
+    }
     // o botão de abrir e a frase dele ficam à mostra: a fala desce para baixo deles
     const a = this.abre?.getBoundingClientRect(),
       cobre = a && r.y < a.bottom && r.y + z.offsetHeight > a.top && r.x < a.right && r.x + z.offsetWidth > a.left;

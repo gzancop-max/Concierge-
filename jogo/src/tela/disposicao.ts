@@ -302,3 +302,21 @@ export function menosTapa(lugares: Ret[], importa: Ret[]): Ret {
   }
   return melhor;
 }
+/** Um retângulo que não se quer tapar e quanto ele pesa. */
+export type Peso = [Ret, number];
+/** Quanto um papel em `l` tapa, pesado pelo que importa. */
+export const quantoTapa = (l: Ret, importa: Peso[]) => importa.reduce((a, [r, k]) => a + sobra(l, r) * k, 0);
+/** Procura na tela inteira o lugar em que um papel tapa menos; no empate, o mais perto de `perto`. */
+export function lugarLivre(tamanhos: { w: number; h: number }[], area: Ret, importa: Peso[], perto: Ret): Ret {
+  const passo = Math.max(6, area.w / 110);
+  let melhor: Ret = { ...perto, ...tamanhos[0] },
+    menor = Infinity;
+  for (const t of tamanhos)
+    for (let y = area.y; y + t.h <= area.y + area.h; y += passo)
+      for (let x = area.x; x + t.w <= area.x + area.w; x += passo) {
+        const l = { x, y, ...t },
+          s = quantoTapa(l, importa) + Math.hypot(x + t.w / 2 - perto.x - perto.w / 2, y + t.h / 2 - perto.y - perto.h / 2) * 2;
+        if (s < menor) [menor, melhor] = [s, l];
+      }
+  return melhor;
+}

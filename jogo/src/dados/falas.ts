@@ -142,7 +142,7 @@ export const ROTEIROS: Record<string, Roteiro> = {
 export const ZULMIRA: Record<string, string> = {
   carrinho1: 'Chegou coisa. Arrasta para a estante.', gira1: 'Mala, só de pé. Toca nela.', cheio: 'O que não couber, o trem leva.',
   inspecionar: 'Vira o cabo. Passa a lupa.', carimbar: 'É dela? Segura o carimbo.', perguntar1: 'Toca na etiqueta. Pergunta para ele.', trazer: 'Puxa da estante para o balcão.',
-  contas1: 'Taxa de hoje: vinte e quatro. E na terceira noite vem a dívida do seu tio.', radio1: 'Essa etiqueta diz isso faz três semanas. Seu tio renovava toda noite.',
+  contas1: 'Taxa de hoje: vinte e quatro. E na terceira noite vem a dívida do seu tio.', radio1: 'Faz três semanas que é “amanhã”. Seu tio renovava.',
   mentira2: 'Moço que decora a resposta, eu desconfio.', prazo3: 'Vencido não tem dono. O resto tem.', alianca3: 'Etiqueta qualquer um lê. Pergunta do que só a lupa mostra.', pede3: 'Sobe no + e pede. Se exagerar, ele cansa.', pechincha3: 'O preço está na cara dele. Repara.', tarde: 'O último trem não demora. Anda.',
   dois4: 'São dois. Ouve os dois. Pergunta do que só a lupa acha.', dois4b: 'Quem conserta também sabe do defeito.', lista5: 'Olha na lista do fiscal antes de pagar.', escuro6: 'Óleo para um rosto só. Quem dá para conferir, pergunta.', audiencia7: 'Responde o que aconteceu. O livro, ele só deixa abrir uma vez.', fama: 'A Irmã Celeste passou reto. Fama corre.',
 };
