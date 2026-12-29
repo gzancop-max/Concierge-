@@ -35,6 +35,13 @@ for (const f of process.argv[2] ? [process.argv[2]] : Object.keys(TAM)) {
     await ex(p, "(()=>{const o=s.e.carrinho.find(o=>s.solucao(o.uid)),l=s.solucao(o.uid)[o.uid];s.guardar(s.pecas.get(o.uid),l)})()"); await p.waitForTimeout(700); const volta = await rot();
     await p.click('.abrir .placa'); await p.waitForTimeout(200); await p.click('.abrir .placa'); await p.waitForTimeout(600); const fim = await fase();
     diz(f, 'abrir com carga', um[0] === 'carrinho' && um[1].startsWith('Deixar') && volta === 'Abrir o balcão' && fim === 'balcao' && !!exp, JSON.stringify([exp, um, volta, fim])); await p.context().close(); }
+  // 3c. solto no balcão, o objeto começa a pousar de onde o dedo largou, e o topo fica abaixo do queixo na entrega
+  { const p = await pagina(b, f, { partida: ate('ademar2'), opcoes: ops(1), semDicas: true }); await continua(p); await livre(p); await p.waitForTimeout(700);
+    const q = await ex(p, '(()=>{const o=s.e.estante.find(o=>o.tipo==="radio");return s.centro(o.tipo,o.lugar)})()'), v = await ex(p, '({x:s.d.cliente.x+40,y:s.d.cliente.peito-50})');
+    await ex(p, "(()=>{const g=s.g.obj;window.__v=[];const f=s.mostraObjeto.bind(s);s.mostraObjeto=(...a)=>{const t=[...s.pecas.values()].find(p=>p.tipo==='radio').c,de=[t.x,t.y];f(...a);if(!a[0]&&!window.__v.length)window.__v=[de[0],de[1],g.getCenter().x,g.getCenter().y]}})()");
+    await p.mouse.move(q.x, q.y); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(q.x + (v.x - q.x) * i / 8, q.y + (v.y - q.y) * i / 8); await p.waitForTimeout(40); } await p.mouse.up(); await p.waitForTimeout(900);
+    const [a, c, x, y] = await p.evaluate(() => window.__v), d = Math.hypot(x - a, y - c);
+    diz(f, 'pouso sem salto', d < 25 && Math.hypot(a - q.x, c - q.y) > 100, [a, c, x, y].map(Math.round).join(' ')); await p.context().close(); }
   // 4. tocar num recorte com a lupa parada: ela volta para o lugar, sem "Nada aqui"
   { const p = await pagina(b, f, { partida: traz(ate('ademar2'), true), opcoes: ops(1), semDicas: true }); await continua(p); await p.waitForTimeout(1200);
     const o = await ex(p, '({x:s.d.objeto.x,y:s.d.objeto.base-s.d.objeto.tam*.5})'); await toca(p, o.x, o.y); await p.waitForTimeout(300); const on = await ex(p, 's.lente.on'); const c = await p.locator('.recorte').first().boundingBox(); await toca(p, c.x + c.width / 2, c.y + c.height / 2); await p.waitForTimeout(350);

@@ -490,7 +490,7 @@ export class Papel {
     // o botão de abrir e a frase dele ficam à mostra: a fala desce para baixo deles
     const a = this.abre?.getBoundingClientRect(),
       cobre = a && r.y < a.bottom && r.y + z.offsetHeight > a.top && r.x < a.right && r.x + z.offsetWidth > a.left;
-    const topo = cobre ? Math.min(this.d.h - z.offsetHeight - 4, a.bottom + 6) : r.y;
+    const topo = Math.min(this.d.h - z.offsetHeight - 4, cobre ? a.bottom + 6 : r.y);
     const l = cobre && !this.btLista.hidden && this.btLista.getBoundingClientRect(); // e não passa por cima de "Lista"
     if (l && topo < l.bottom && topo + z.offsetHeight > l.top && r.x < l.left && r.x + z.offsetWidth > l.left) z.style.maxWidth = l.left - r.x - 6 + 'px';
     z.style.top = topo + 'px';

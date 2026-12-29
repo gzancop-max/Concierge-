@@ -1,5 +1,5 @@
 /* papéis das noites 4 a 7 e o epílogo */
-.solto .folha { width: min(520px, 94vw); margin: auto; } .solto ul { list-style: none; margin: .4em 0; padding: 0; display: grid; gap: .55em; }
+.solto .folha { width: min(max(520px, 30em), 94vw); margin: auto; } .solto ul { list-style: none; margin: .4em 0; padding: 0; display: grid; gap: .55em; }
 .solto li { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; line-height: 1.18; } .solto li i { height: 50px; border-radius: 5px; background: #143437 center / contain no-repeat; box-shadow: 0 0 16px #0007 inset; }
 .lista-fiscal { transform: rotate(-1.1deg); } .lista-fiscal h2 { text-transform: uppercase; letter-spacing: .06em; text-align: center; color: #9c1f14; font-size: 1.7em; } .lista-fiscal li { font-size: 1.08em; font-weight: 600; }
 .livro-aud h3 { font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 1em; margin: .9em 0 .3em; color: #6d1512; border-bottom: 1px solid #7a5b3c77; }

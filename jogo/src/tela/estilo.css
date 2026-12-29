@@ -1342,7 +1342,7 @@ input:focus-visible,
   text-shadow: 0 3px 8px #000;
 }
 .cartas .folha {
-  width: min(330px, 88vw);
+  width: min(max(330px, 18em), 88vw);
   transform: rotate(var(--g));
   padding: 1.5em 1.6em 1.3em;
   animation: cai 0.5s backwards cubic-bezier(0.2, 1.2, 0.4, 1);
@@ -1350,7 +1350,7 @@ input:focus-visible,
   background-image: url(/arte/bilhete.webp);
 }
 .cartas .folha.tio {
-  width: min(430px, 92vw);
+  width: min(max(430px, 25em), 92vw);
   background-image: url(/arte/carta.webp);
   padding: 1.9em 2em 1.7em;
 }

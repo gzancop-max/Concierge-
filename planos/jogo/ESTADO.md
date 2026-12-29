@@ -1,6 +1,6 @@
-# Estado do jogo (28/12/2026, oitava etapa)
+# Estado do jogo (28/12/2026, nona etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: seis rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: oito rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -10,7 +10,7 @@
 | `tela.mjs [em-pe\|deitado\|mesa] [cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse |
 | `noites.mjs [formato] [pontos] [-g]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
-| `cantos.mjs [formato]` | letra grande, toque apressado, lupa e recarga na audiência |
+| `cantos.mjs [formato]` | letra grande, toque apressado, abrir com carga, pouso sem salto, lupa e recarga na audiência |
 | `derrota.mjs [formato\|todos]` | fecha cada uma das 7 noites sem dinheiro e chega à derrota |
 | `velocidade.mjs`, `som.mjs` | MB baixados e trabalho por quadro; estalo, pico e silêncio |
 
@@ -48,7 +48,7 @@
 - **Quatro robôs passam no limite** (cuidadoso, misto, ganancioso e perfeito): robô mede conta, não gosto. Gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Oitava avaliação de Clareza, Animação, Tensão e justiça e Acessibilidade, com avaliadores novos, na versão já corrigida.
+1. Nona avaliação de Animação e de Tensão e justiça, os dois grupos ainda abaixo de 8, com avaliadores novos, na versão já corrigida.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).

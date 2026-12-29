@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) |
-|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) |
+|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -152,3 +152,24 @@ Só os quatro grupos abaixo de 8 foram reavaliados. As notas são de antes deste
 | O objeto entregue flutuava diante do queixo | as mãos o seguram |
 
 `cantos.mjs` cobre os seis casos de tela; ele reprova a versão antiga e aprova a nova.
+
+## O que a 8ª rodada achou e o que foi feito
+Só os quatro grupos abaixo de 8 foram reavaliados. **Clareza e Acessibilidade passaram.** As notas são de antes destes consertos.
+| Defeito | Situação |
+|---|---|
+| A derrota apontava a noite em que o dono voltou, e não a da venda, e dizia que a venda dava prejuízo sem conferir | uma conta só: rendeu tanto, a multa e o dono levaram tanto, na noite da venda |
+| Quem nunca vendeu antes da data podia receber o conselho de não vender antes da data | o conselho vem do ato; três testes novos nas regras |
+| "Onde começou a pesar" marcava a pior noite | diz "Onde mais pesou" |
+| Um toque em "Abrir o balcão" jogava fora o que estava no carrinho | pergunta "Deixar 4 coisas?" e espera o segundo toque |
+| No carrinho, o cenário não respondia e a beira do guarda-chuva não pegava | respondem |
+| Solto no balcão, o objeto saltava de volta para a estante e voava de novo | pousa a partir de onde o dedo largou, com o mesmo tamanho; testado nos três formatos |
+| O cabo do guarda-chuva passava pela boca de Dalva na entrega | coisa alta encolhe e fica abaixo do queixo |
+| Mãos apareciam, sumiam e voltavam em outra pose na chegada | só sobem quando a primeira fala já disse a pose |
+| Aviso tapava o painel de preço e o botão "Virar" | desvia dos botões e nunca passa do pé da tela |
+| O dedo da dica tapava a etiqueta que mandava ler | aponta para a borda dela |
+| Carta e lista do fiscal estreitas no computador, com texto a 150% | alargadas |
+
+**Continua valendo:**
+- A sorte da 3ª noite pesa também sobre quem joga honesto.
+- Deitado, a 150%, o rótulo cobre parte do desenho do carimbo; o texto continua legível.
+- No carrinho, a etiqueta cobre parte das coisas pequenas.

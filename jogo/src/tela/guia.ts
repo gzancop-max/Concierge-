@@ -125,7 +125,7 @@ function aoAtender(v: Vista): Passo | null {
     if (v.feitas.has('perguntou-selos')) return { id: 'negar', frase: GUIA.negarSelos, gesto: segura(1) };
     return v.feitas.has('comparou')
       ? { id: 'negar', frase: GUIA.negar, gesto: segura(1) }
-      : { id: 'comparar', frase: GUIA.comparar, gesto: toca({ x: d.etiqueta.x, y: d.etiqueta.y + d.etiqueta.h * 0.6 }) };
+      : { id: 'comparar', frase: GUIA.comparar, gesto: toca({ x: d.etiqueta.x + d.etiqueta.w * 0.36, y: d.etiqueta.y + d.etiqueta.h * 0.97 }) };
   }
   return null;
 }

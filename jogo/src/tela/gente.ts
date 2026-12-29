@@ -26,6 +26,7 @@ export class Gente {
   /** As mãos ficam presas ao balcão, não ao corpo que respira. */
   maos: Phaser.GameObjects.Image;
   private voltaMao = 0;
+  private subindo = false; // as mãos ainda não apareceram: a pose pode mudar sem ninguém ver
   /** a pose pedida, que pode ainda estar a caminho */ private quer: Pose = 'repouso';
   /** pousadas no balcão (ou pousando): girar o aparelho não pode fazê-las sumir */ private postas = false;
   private quina = 0;
@@ -86,6 +87,7 @@ export class Gente {
     this.c.setScale(k).setPosition(x, y);
     this.repousa(0);
     this.quina = quina;
+    this.subindo = false;
     this.cena.tweens.killTweensOf(this.maos);
     this.maos.setPosition(x, quina).setScale(k).setDepth(NAFRENTE);
     this.maos.setAlpha(this.postas ? 1 : 0);
@@ -93,6 +95,7 @@ export class Gente {
   }
   /** As mãos escorregam para trás até sair do tampo e descem escondidas pelo balcão. */
   private recua(ms: number, fim: () => void) {
+    this.subindo = false;
     const m = this.maos,
       T = this.cena.tweens,
       k = this.c.scaleX,
@@ -108,7 +111,8 @@ export class Gente {
     T.add({ targets: m, scaleY: k * CURTA, duration: ms, ease: 'Sine.in', onComplete: desce });
   }
   /** O contrário: sobem de trás do balcão e pousam no tampo. */
-  private avanca(ms: number) {
+  private avanca(ms: number, espera = 0) {
+    this.subindo = false;
     this.poeMao(this.quer);
     const m = this.maos,
       T = this.cena.tweens,
@@ -119,11 +123,14 @@ export class Gente {
       .setAlpha(1)
       .setScale(k, k * CURTA)
       .setPosition(this.c.x, this.quina + f[5] * k * CURTA + 4);
+    this.subindo = espera > 0;
     T.add({
       targets: m,
       y: this.quina,
+      delay: espera,
       duration: ms * 0.7,
       onComplete: () => {
+        this.subindo = false;
         m.setDepth(NAFRENTE);
         T.add({ targets: m, scaleY: k, duration: ms, ease: 'Sine.out' });
       },
@@ -136,6 +143,7 @@ export class Gente {
     this.quer = p;
     const m = this.maos;
     if (!this.postas || !m.visible) return this.poeMao(p);
+    if (this.subindo) return (this.cena.tweens.killTweensOf(m), this.avanca(120));
     if (this.calmo) return this.esmaece(() => this.poeMao(this.quer));
     this.recua(95, () => this.avanca(120));
   }
@@ -176,7 +184,7 @@ export class Gente {
       this.quer = 'repouso';
       this.poeMao('repouso');
       m.setVisible(!this.vulto.visible && this.cena.textures.exists('mao_' + this.q));
-      if (!this.calmo) return this.avanca(ms);
+      if (!this.calmo) return this.avanca(ms, 260); // espera a primeira fala dizer a pose
       m.setPosition(this.c.x, this.quina).setScale(this.c.scaleX).setDepth(NAFRENTE).setAlpha(0);
       T.add({ targets: m, alpha: 1, duration: 200 });
     } else if (this.calmo) {

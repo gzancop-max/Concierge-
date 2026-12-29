@@ -936,14 +936,27 @@ export class Balcao extends Phaser.Scene {
     return { x: p.x / dpr, y: p.y / dpr };
   }
   private pecaEm(x: number, y: number): Peca | null {
-    let r: Peca | null = null;
+    let r: Peca | null = null,
+      perto = 22;
     for (const p of this.pecas.values()) {
       if (!p.c.visible) continue;
       const f = this.forma(p),
         cel = this.d.estante.cel * p.c.scale,
         c = Math.floor((x - p.c.x) / cel + f[0].length / 2),
         l = Math.floor((y - p.c.y) / cel + f.length / 2);
-      if (f[l]?.[c] === '1') r = p;
+      if (f[l]?.[c] === '1') {
+        r = p;
+        perto = -1;
+      } else if (this.e.fase === 'carrinho' && !this.obj(p.uid)?.lugar) {
+        // no carrinho as peças são pequenas e nada divide o espaço com elas: a mais perto do dedo responde
+        const dx = Math.max(0, Math.abs(x - p.c.x) - (f[0].length * cel) / 2),
+          dy = Math.max(0, Math.abs(y - p.c.y) - (f.length * cel) / 2),
+          d = Math.hypot(dx, dy);
+        if (d < perto) {
+          r = p;
+          perto = d;
+        }
+      }
     }
     return r;
   }
@@ -1127,8 +1140,8 @@ export class Balcao extends Phaser.Scene {
     const naEst = q.x > m.x - d.estante.cel && q.y > m.y - d.estante.cel * 0.8 && this.pt(ptr).x < m.x + m.w + 40;
     if (e.fase === 'balcao' && !naEst) {
       a.p.giro = o.lugar?.giro ?? 0;
-      this.assentar(a.p, true);
-      this.trazer(o.uid);
+      void this.trazer(o.uid); // o voo começa de onde o dedo soltou
+      if (e.mesa?.item !== o.uid) this.reassentar(a.p);
       return;
     }
     const l = this.lugarSob(a.p, q.x, q.y);
@@ -1508,13 +1521,24 @@ export class Balcao extends Phaser.Scene {
       som.soltar(OBJETOS[a.o.tipo].material);
       return;
     }
-    const p = this.pecas.get(a.o.uid)?.c ?? { x: this.d.cliente.x, y: this.d.cliente.peito - 20 }, // o que o vendedor traz sai das mãos dele
+    const q = this.pecas.get(a.o.uid),
       sc = g.obj.scaleX;
-    g.obj.setPosition(p.x, p.y + O.tam * 0.2).setScale(sc * 0.45);
+    if (q) {
+      // começa exatamente em cima da peça: mesmo lugar, tamanho e giro
+      const lado = Math.max(q.img.displayWidth, q.img.displayHeight) * q.c.scaleX,
+        f = lado / (Math.max(cx[2] - cx[0], cx[3] - cx[1]) * O.tam),
+        ang = Phaser.Math.Angle.WrapDegrees(q.giro * 90 + q.c.angle),
+        r = Phaser.Math.DegToRad(ang),
+        vx = (0.5 - (cx[0] + cx[2]) / 2) * O.tam * f,
+        vy = (1 - (cx[1] + cx[3]) / 2) * O.tam * f;
+      g.obj.setPosition(q.c.x + vx * Math.cos(r) - vy * Math.sin(r), q.c.y + vx * Math.sin(r) + vy * Math.cos(r)).setScale(sc * f).setAngle(ang);
+      this.assentar(q, true);
+    } else g.obj.setPosition(this.d.cliente.x, this.d.cliente.peito - 20 + O.tam * 0.2).setScale(sc * 0.45); // o que o vendedor traz sai das mãos dele
     this.tweens.add({
       targets: g.obj,
       x: X,
       y: { value: Y, ease: 'Bounce.out' },
+      angle: 0,
       scale: sc,
       duration: 330,
       onComplete: () => {
@@ -2024,12 +2048,20 @@ export class Balcao extends Phaser.Scene {
         // a etiqueta sai, a coisa vai até as mãos e só então some atrás do balcão
         this.tweens.add({ targets: [g.eti, g.sobj], alpha: 0, duration: 140 });
         const [a, b] = d.maos,
-          s = g.obj.scaleX;
+          s = g.obj.scaleX,
+          cx = PONTOS[this.naTela!.v.vista.img].caixa,
+          cab = this.gente.cabeca,
+          meio = (a.y + b.y) / 2,
+          // coisa alta encolhe e desce um pouco: o topo fica abaixo do queixo
+          alto = (1 - cx[1]) * d.objeto.tam,
+          queixo = cab.y + cab.h * 0.96,
+          esc = Math.max(0.42, Math.min(0.6, (meio + d.objeto.tam * 0.12 - queixo) / alto)),
+          chega = Math.max(meio + d.objeto.tam * 0.06, queixo + alto * esc);
         this.entregando = true;
         if (this.p.ops.calmo) await this.anda({ targets: g.obj, alpha: 0, duration: 260 });
         else {
           g.obj.setDepth(7.55); // os dedos ficam por cima: são eles que levam
-          await this.anda({ targets: g.obj, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + d.objeto.tam * 0.06, scale: s * 0.6, duration: 330, ease: 'Sine.inOut' });
+          await this.anda({ targets: g.obj, x: (a.x + b.x) / 2, y: chega, scale: s * esc, duration: 330, ease: 'Sine.inOut' });
           await espera(90);
           g.obj.setDepth(6.9);
           await this.anda({ targets: g.obj, y: `+=${d.objeto.tam * 0.7}`, duration: 230, ease: 'Sine.in' });
@@ -2774,7 +2806,7 @@ export class Balcao extends Phaser.Scene {
     const it = e.mesa ? this.pecaDoPedido() : null;
     if (it) importa.push(it);
     // a frase nunca fica em cima de um botão: vale por dois
-    if (mostra)
+    if (mostra || p.explicando)
       for (const b of document.querySelectorAll('.acoes button,.canto,.preco,.recorte,.fala')) {
         const q = b.getBoundingClientRect(),
           r = { x: q.left, y: q.top, w: q.width, h: q.height };
