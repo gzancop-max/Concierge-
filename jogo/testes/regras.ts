@@ -59,7 +59,7 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
     const f0 = falta(x), f1 = falta(d); if (txt.includes('paga hoje') && f1 > 0) erradas++; if (f0 > 0 && f1 <= 0 && !txt.includes('paga hoje')) erradas++;
     const ainda = txt.match(/mesmo assim, faltam? (\d+)/); if (x.noite === 7 && f1 > 0 !== !!ainda || ainda && Math.abs(+ainda[1] - f1) > 1) erradas++;
     const mu = txt.match(/avisa e multa (\d+)/); if (mu && Math.abs(x.caixa + m.oferta - d.caixa - +mu[1]) > 1) erradas++; });
-    if (fim.derrota?.causa === 'caucao' && /mala rende|vendeu a mala/i.test(licao(fim).conselho + licao(fim).itens.map(x => x.texto).join())) culpada++; }
+    if (fim.derrota?.causa === 'caucao' && /quase tudo volta|vendeu a mala/i.test(licao(fim).conselho + licao(fim).itens.map(x => x.texto).join())) culpada++; }
   t(`cartão da oferta diz a verdade (${erradas} de ${vistas})`, !erradas && vistas > 1000); t(`derrota não culpa a venda da mala quando ela ajudou (${culpada})`, !culpada); }
 // 10. dizer sim a tudo sem ler, ou ignorar as regras das noites 4 a 7, não pode ganhar o jogo
 { const N = 1500, vence = (op: object) => { let v = 0; for (let i = 0; i < N; i++) if (leitor(700000 + i, op).fase === 'fim') v++; return Math.round(100 * v / N); };

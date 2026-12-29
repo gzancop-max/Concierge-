@@ -110,7 +110,8 @@ export function licao(e0: Estado): Licao {
     const pesa = (nome: string, valor: number, x: Feito | undefined, chave: string, desconta = 0) => {
       if (valor > 0) itens.push({ noite: x ? origem(x).noite : e.noite, texto: x ? `${nome}. ${origem(x).texto}` : nome, custo: `+${valor} na caução`, chave, ato: x && !(chave === 'susp' && ['oferta', 'compra', 'repara'].includes(x.ato.split(':')[0])) ? `@${chave}:${origem(x).ato}` : chave, peso: Math.max(1, valor - desconta) });
     };
-    pesa(`Suspeita em ${n(e.suspeita)}`, n(e.suspeita * ECO.caucaoSuspeita), pesou, 'susp', ajudou);
+    const boa: Feito | undefined = pesou ? undefined : vivos.filter(v => v.s > 0 && rende(v.x) > 0 && paga(v)).sort((a, b) => b.s - a.s)[0]?.x;
+    pesa(`Suspeita em ${n(e.suspeita)}${boa ? `. Vender ${OBJETOS[boa.alvo].artigo} ${OBJETOS[boa.alvo].nome} rendeu mais do que isso` : ''}`, n(e.suspeita * ECO.caucaoSuspeita), pesou, 'susp', ajudou);
     pesa(`Confiança em ${n(e.confianca)}`, ECO.caucao(e.confianca) - ECO.caucao(100), pior(x => -x.conf), 'conf');
   }
   for (const x of foram) if (!junta) { const o = OBJETOS[x.alvo].nome, i = itens.findIndex(y => y.ato === 'perdido'); if (i >= 0 && itens.some(y => y.texto.includes(o) && y.texto.includes('o dono voltou'))) itens.splice(i, 1); }
