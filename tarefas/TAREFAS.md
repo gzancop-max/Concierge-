@@ -10,7 +10,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivo final e termo assinado estão com você na conversa. Perguntei à Biblioteca em 29/12, com o seu ok, qual opção escolher no CONECTA. Quando ela responder, eu te passo o caminho e você envia com o seu login | Sem resposta até 30/12 às 16h20, enviar mesmo assim pela opção mais próxima
 - **Instagram: vídeo "Plantão da virada"** | Você achou as frases soltas. O Editor refaz com uma história só (versão 4) até 30/12 às 20h; eu confiro e te mostro. Só serve para 31/12, ao meio-dia | Ok até 31/12, às 11h
-- **Instagram: vídeo da vesícula** | Você pediu a vesícula verde; o Editor faz a versão 9 até 30/12 às 12h. Eu confiro e te mostro para o ok final | 30/12, às 19h, se você aprovar até as 18h
+- **Instagram: vídeo da vesícula** | Versão 9, com a vesícula verde, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | 30/12, às 19h, se você aprovar até as 18h
 - **Instagram: carrossel "Metas de 2027"** | Você achou legal e pediu revisão. O Editor faz quatro ajustes e põe mais humor no desenho (versão 4) até 31/12 às 12h; eu confiro e te mostro | Ok até 01/01, às 18h
 - **Gravar a sua voz para a virada** | Uns 25 segundos, em vídeo no celular, lendo o texto da virada. Substitui a voz clonada, que você achou robótica | 30/12, às 15h
 - **Instagram: ombro, tipos de R1 e férias** | Em ajuste, como você pediu na página. Ombro chega em 03/01, tipos em 04/01, férias passou para 17/01 e depende da voz | Eu te mostro quando chegar
