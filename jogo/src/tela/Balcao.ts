@@ -2,7 +2,7 @@
 import Phaser from 'phaser';
 import {
   sabeDaLista,
-  agir,
+  agir as regra,
   novaCampanha,
   objeto,
   vistas,
@@ -32,6 +32,11 @@ import { dispor, menosTapa, type Disp, type Ret } from './disposicao.ts';
 import { Papel, PONTOS, GUIA, PORQUE, cap, vencidoTxt, espera, pularEsperas, matarEsperas, temTela, type Recorte } from './papel.ts';
 import { proximoPasso, comTeclas, plano, suspeitaDaVenda, contaDaOferta, type Passo, type Vista } from './guia.ts';
 import { Teclado, type Alvo } from './teclado.ts';
+/** Toda jogada passa por aqui. O teste que joga pela tela anota cada uma, para repetir nas regras e comparar. */
+const agir: typeof regra = (e, a) => {
+  (window as unknown as { __jogadas?: Acao[] }).__jogadas?.push(structuredClone(a));
+  return regra(e, a);
+};
 import { som } from './som.ts';
 import { salvar } from './salvar.ts';
 import { consulta } from './noites.ts';
@@ -3079,14 +3084,15 @@ export class Balcao extends Phaser.Scene {
     }
     // não há lugar que livre o objeto pedido: as fichas esperam ele chegar ao balcão, e só uma linha fica
     const O = OBJETOS[obj!.tipo],
-      texto = `Põe ${O.artigo} ${O.nome} no balcão para ver a conta.`,
+      texto = `Põe ${O.artigo} ${O.nome} no balcão para ver o que muda.`,
       cantos = [...this.d.conta, ...(this.d.modo === 'retrato' ? this.d.dica.balcao : [])].flatMap(q => {
         const k = [texto, q.w, this.d.t].join(),
           h = this.altMini.get(k) ?? this.p.contaMini(texto, q);
         this.altMini.set(k, h);
         return [{ ...q, y: q.y + q.h - h, h }, { ...q, h }]; // empate: a de baixo, longe das mãos
       }),
-      m = menosTapa(cantos, [...pedido, ...acoes.flatMap(r => Array<Ret>(20).fill(r)), ...(document.querySelector('.pular')?.checkVisibility() ? Array<Ret>(20).fill(this.d.pular) : []), ...this.naEstante(), ...(consulta(this.e) ? Array<Ret>(20).fill(this.d.lista) : [])]);
+      cabos = this.d.carimbo.flatMap(c => Array<Ret>(20).fill({ x: c.x - this.d.tamCarimbo * 0.5, y: c.y - this.d.tamCarimbo * 0.55, w: this.d.tamCarimbo, h: this.d.tamCarimbo * 1.3 })),
+      m = menosTapa(cantos, [...pedido, ...cabos, ...acoes.flatMap(r => Array<Ret>(20).fill(r)), ...(document.querySelector('.pular')?.checkVisibility() ? Array<Ret>(20).fill(this.d.pular) : []), ...this.naEstante(), ...(consulta(this.e) ? Array<Ret>(20).fill(this.d.lista) : [])]);
     this.p.contaMini(texto, m);
     return m;
   }

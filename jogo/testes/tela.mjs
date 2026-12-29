@@ -10,6 +10,13 @@ mkdirSync(FOTOS, { recursive: true });
 const TAM = { 'em-pe': [390, 844, true], deitado: [844, 390, true], mesa: [1440, 900, false] };
 const [qual = 'todos', estilo = 'cuidadoso', semente = '5'] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const { novaCampanha, agir } = await import('../src/regras/jogo.ts');
+/** Repete nas regras puras as mesmas jogadas feitas na tela. */
+const repete = jogadas => {
+  const e = novaCampanha(+semente);
+  for (const a of jogadas) agir(e, a);
+  return e;
+};
 let falhou = 0;
 const plano = {}, trens = {};
 if (estilo === 'bem') {
@@ -18,7 +25,7 @@ if (estilo === 'bem') {
     if (a.t === 'trem') trens[e.noite] = a.id;
     const m = e.mesa;
     if (!m) return;
-    const q = (plano[m.visita.id] ??= { caixa: e.caixa });
+    const q = (plano[m.visita.id] ??= {});
     if (a.t === 'carimbar') q.qual = a.qual;
     if (m.item) q.item = m.item;
   });
@@ -28,6 +35,8 @@ async function joga(nome) {
   const [w, h, dedo] = TAM[nome];
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: dedo, isMobile: dedo, deviceScaleFactor: 1 });
   const p = await c.newPage();
+  await p.addInitScript(() => (window.__jogadas = JSON.parse(sessionStorage.getItem('jogadas') ?? '[]')));
+  let conferidas = 0;
   const erros = [];
   p.on('console', m => {
     if (m.type() === 'error' || (m.type() === 'warning' && !/GPU stall|GL Driver/.test(m.text()))) erros.push(m.text().slice(0, 300));
@@ -272,9 +281,15 @@ async function joga(nome) {
         await solta();
         await p.waitForTimeout(100);
       };
-    if (quer && !vis['diz' + v.id]) {
-      vis['diz' + v.id] = 1;
-      if (s.caixa !== quer.caixa) console.log(`  ${s.noite}ª ${v.id}: gaveta ${s.caixa} na tela, ${quer.caixa} nas regras`);
+    // a cada visita: a gaveta escrita na tela, o estado do jogo e as regras puras, com as mesmas jogadas, têm de dizer o mesmo
+    if (!vis['diz' + s.noite + v.id]) {
+      vis['diz' + s.noite + v.id] = 1;
+      await p.waitForTimeout(900);
+      const t = await p.evaluate(() => { const e = window.__jogo.scene.getScene('balcao').e; return { jogadas: window.__jogadas, e: structuredClone(e), escrita: document.querySelector('.item.caixa b')?.textContent ?? document.querySelector('[data-f="barra-caixa"]')?.textContent ?? '' }; });
+      const r = repete(t.jogadas), n = e => JSON.stringify([e.noite, e.vez, e.caixa, e.confianca, e.suspeita, e.fiado, e.estante.map(o => o.uid), e.mesa?.visita.id]);
+      conferidas++;
+      if (n(r) !== n(t.e)) erros.push(`${s.noite}ª ${v.id}: tela ${n(t.e)}, regras ${n(r)}`);
+      if (+(t.escrita.match(/\d+(?!.*\d)/)?.[0] ?? -1) !== t.e.caixa) erros.push(`${s.noite}ª ${v.id}: escrito "${t.escrita}", gaveta ${t.e.caixa}`);
     }
     if (v.tipo === 'cena') {
       await uma('cena_' + v.id);
@@ -323,6 +338,7 @@ async function joga(nome) {
     if (estilo === 'misto' && s.noite === 2 && s.item && !vis.recarregou) {
       vis.recarregou = 1;
       await foto('antes_recarregar');
+      await p.evaluate(() => sessionStorage.setItem('jogadas', JSON.stringify(window.__jogadas)));
       await p.reload();
       await p.waitForSelector('.menu .placa', { timeout: 90000 });
       await p.waitForTimeout(600);
@@ -411,7 +427,7 @@ async function joga(nome) {
       v.tipo === 'oferta' ? (estilo === 'misto' && !alvo.prometido && s.caixa < [0, 0, 60, 130, 60, 60, 60, 0][s.noite] ? 0 : 1) : v.verdade === false ? 1 : 0,
     );
   }
-  console.log(`${nome} ${estilo}: ${erros.length} erros, ${nf} fotos, ${((Date.now() - t0) / 1000) | 0}s`);
+  console.log(`${nome} ${estilo}: ${conferidas} visitas com a mesma gaveta na tela e nas regras; ${erros.length} erros, ${nf} fotos, ${((Date.now() - t0) / 1000) | 0}s`);
   for (const e of [...new Set(erros)].slice(0, 8)) console.log('  ', e);
   falhou += erros.length;
   await c.close();
