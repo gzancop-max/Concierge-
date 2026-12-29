@@ -2292,6 +2292,7 @@ export class Balcao extends Phaser.Scene {
     const casa = this.medida().relogio,
       disputa = this.e?.mesa?.visita.tipo === 'disputa',
       r = Math.min(casa.r, d.w * 0.06);
+    if (this.relParede === v && this.relEm === d && this.tweens.isTweening(rel)) return; // já está indo para lá
     const velho = d.relogio;
     d.relogio = v ? { x: d.w - r * 1.3 - 4, y: disputa ? d.lista.y + r * 1.25 : d.lista.y + d.lista.h + r * 1.5, r, solto: false } : casa;
     const poe = () => {
@@ -2301,9 +2302,10 @@ export class Balcao extends Phaser.Scene {
       if (this.relParede) rel.setTexture('relogio_em_pe').setPosition(d.relogio.x, d.relogio.y).setDisplaySize(r * 2.45, r * 2.45).setDepth(5.3).setTint(this.g.parede.tintTopLeft);
       this.poeRelogio();
     };
-    const muda = this.relParede !== v,
+    const muda = this.relParede !== v && this.relEm === d,
       novo = d.relogio;
     this.relParede = v;
+    this.relEm = d;
     this.tweens.killTweensOf([rel, pont]);
     if (!muda || this.p.ops.calmo) return poe();
     // apaga num lugar e acende no outro, em vez de pular
@@ -2326,6 +2328,7 @@ export class Balcao extends Phaser.Scene {
     });
   }
   private relParede = false;
+  private relEm: Disp | null = null;
   private moedas: Phaser.GameObjects.Image[] = [];
   /** Girar o aparelho acaba com as moedas no ar: o número da gaveta já conta. */
   private semMoedas() {
@@ -2562,10 +2565,11 @@ export class Balcao extends Phaser.Scene {
     } else if (t === 'pensa') T({ targets: g.cab, angle: -6, duration: 340, yoyo: true, hold: 500, ease: 'Sine.inOut' });
     else if (t === 'aperta') T({ targets: g.cab, angle: 9, y: '+=10', duration: 200, yoyo: true, hold: 520 });
     else if (t === 'recua' && !this.p.ops.calmo) T({ targets: g.gente, x: X - 24, duration: 210, yoyo: true, hold: 620, ease: 'Cubic.out' });
-    else if (t === 'nega')
-      {
-      const de = g.cab.angle;
-      this.tweens.addCounter({ from: 0, to: 1, duration: 660, onUpdate: w => g.cab.setAngle(de * (1 - w.getValue()!) + 6 * Math.sin(w.getValue()! * Math.PI * 6) * Math.sin(w.getValue()! * Math.PI)), onComplete: () => g.cab.setAngle(0) });
+    else if (t === 'nega') {
+      // na mesma cabeça (alvo da animação), para o balanço de respirar esperar a vez dela
+      const de = g.cab.angle,
+        anda = (v: number) => de * (1 - v) + 6 * Math.sin(v * Math.PI * 6) * Math.sin(v * Math.PI);
+      T({ targets: g.cab, angle: 0, duration: 660, onUpdate: (w: Phaser.Tweens.Tween) => g.cab.setAngle(anda(w.progress)) });
     }
   }
 

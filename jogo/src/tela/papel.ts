@@ -500,7 +500,15 @@ export class Papel {
     if (c?.width && this.d.modo === 'mesa' && topo < c.bottom && topo + z.offsetHeight > c.top && r.x < c.right && r.x + z.offsetWidth > c.left) topo = Math.max(this.d.barra + 6, c.top - z.offsetHeight - 6);
     const l = cobre && !this.btLista.hidden && this.btLista.getBoundingClientRect(); // e não passa por cima de "Lista"
     if (l && topo < l.bottom && topo + z.offsetHeight > l.top && r.x < l.left && r.x + z.offsetWidth > l.left) z.style.maxWidth = l.left - r.x - 6 + 'px';
-    z.style.top = topo + 'px';
+    z.style.top = this.sobreCarimbos(topo, z.offsetHeight, r.x, z.offsetWidth) + 'px';
+  }
+  /** O carimbo sobe quando o rótulo tem duas linhas: o papel sobe junto, para não tapar o cabo dele. */
+  private sobreCarimbos(topo: number, alt: number, x: number, larg: number) {
+    const c = this.d.carimbo,
+      k = this.d.tamCarimbo,
+      teto = c[0].y - k * 0.5 - 2;
+    if (this.d.modo === 'retrato' || x + larg < c[0].x - k * 0.5 || x > c[1].x + k * 0.5 || topo > c[0].y) return topo;
+    return Math.max(this.d.barra + 2, Math.min(topo, teto - alt));
   }
   pularDicas(v: boolean) {
     this.btPular.hidden = !v;
@@ -622,7 +630,8 @@ export class Papel {
     x.style.setProperty('--frase', junto ? P.x - r.x - 6 + 'px' : '100%');
     if (nova && this.d.modo === 'mesa') this.encolhe(x, () => x.offsetHeight > r.h);
     const sobe = r.y + r.h - x.offsetHeight;
-    x.style.top = ((this.d.modo === 'retrato' && r.y > this.d.h * 0.8) || (this.d.modo === 'deitado' && r.y > this.d.h * 0.4) ? sobe : r.y) + 'px';
+    const topo = ((this.d.modo === 'retrato' && r.y > this.d.h * 0.8) || (this.d.modo === 'deitado' && r.y > this.d.h * 0.4) ? sobe : r.y);
+    x.style.top = this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth) + 'px';
   }
 
   /** Diminui a letra só o bastante para caber (janela baixa ou texto maior no computador). */
