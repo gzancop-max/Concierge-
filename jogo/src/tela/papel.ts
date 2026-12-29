@@ -327,6 +327,15 @@ export class Papel {
     const x = el('div', 'legenda', `(${txt})`);
     x.setAttribute('role', 'status');
     x.style.top = this.d.barra + 6 + 'px';
+    // nunca em cima da fala: desce para logo abaixo dela
+    const f = document.querySelector('.fala')?.getBoundingClientRect(), n = document.querySelector('.fala .quem')?.getBoundingClientRect(), q = x.getBoundingClientRect();
+    if (f?.width && q.bottom > Math.min(f.top, n?.top || f.top) && q.top < f.bottom) {
+      const z = this.zul.hidden ? null : this.zul.getBoundingClientRect(), pe = this.d.h - q.height - 8;
+      if (this.d.modo === 'deitado') {
+        x.style.top = f.bottom + 6 + 'px';
+        x.style.left = f.left + q.width / 2 + 24 + 'px';
+      } else x.style.top = (z && z.bottom > pe ? z.top - q.height - 6 : pe) + 'px'; // em pé, embaixo da fala está o rosto: vai para o pé da tela
+    }
     setTimeout(() => x.remove(), 2600);
   }
   explica(k: string | null, perto?: HTMLElement) {
@@ -1189,7 +1198,7 @@ export class Papel {
         f = el(
           'div',
           'folha',
-          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x)).replace('{conta}', () => contaDaSentenca(e)).replace('Faltaram 1 ', 'Faltou 1 ')}</b></p>`,
+          `<div class="carimbao">ENCERRADO</div><h2>${k.titulo}</h2><p>${k.texto}</p><p><b>${k.porque.replace('{x}', String(e.derrota!.x)).replace('{conta}', () => contaDaSentenca(e)).replace('{s}', String(Math.round(e.suspeita))).replace('{lim}', String(ECO.interdicao)).replace('Faltaram 1 ', 'Faltou 1 ')}</b></p>`,
           t,
         ),
         nasceu = blocoDaLicao(e, f);
@@ -1202,7 +1211,7 @@ export class Papel {
         const g = el('div', 'noites', '', f);
         const boa = noites.some(n => n.noite === nasceu) ? nasceu : noites.at(-1)!.noite;
         // de uma noite que já começa sem dinheiro quase não há saída: aponta também a última com folga
-        const folga = noites.findLast(n => n.noite <= boa && !n.fiado && n.caixa >= [0, 0, 0, 40, 20, 30, 50, 70][n.noite])?.noite ?? noites[0].noite;
+        const folga = noites.findLast(n => n.noite <= boa && !n.fiado && n.caixa >= [0, 0, 8, 40, 20, 30, 50, 70][n.noite])?.noite ?? noites[0].noite;
         noites.forEach(n => {
           const b = botao(
             'bilh' + (n.noite === folga ? ' sel' : ''),

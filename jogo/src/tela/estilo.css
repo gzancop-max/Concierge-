@@ -1774,3 +1774,7 @@ button.apertado {
 .grande .deitado .conta-oferta p {
   font-size: 17px;
 }
+/* derrota: o que não foi a causa, dito em letra comum logo abaixo da conta */
+.licao .nota {
+  margin: 0.5em 0 0;
+}

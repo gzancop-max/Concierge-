@@ -14,6 +14,7 @@ export interface Passo {
   gesto?: Gesto;
   /** peça que precisa estar escolhida */ escolhe?: string;
   /** só depois de tantos segundos no passo */ depois?: number;
+  /** o botão da lista pisca, em vez de a mão apontar */ acende?: boolean;
 }
 /** O que o guia precisa saber da cena. */
 export interface Vista {
@@ -158,8 +159,8 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (vi.id === 'ademar5') {
     const r = m.trazido?.marcas.length ? null : v.botao('.canto.lista'),
       p = ja('lista', ZULMIRA.lista5);
-    // deitado, por baixo do botão ficam as fichas da oferta: a mão vem de cima
-    return { ...p, gesto: r ? (v.d.modo === 'deitado' ? { tipo: 'toca', x: r.x + r.w * 0.5, y: r.y + 6, cima: true } : toca(canto(r))) : undefined };
+    // deitado, o botão fica entre o relógio e as fichas: a mão taparia um dos dois, então o botão pisca
+    return { ...p, acende: !!r && v.d.modo === 'deitado', gesto: r && v.d.modo !== 'deitado' ? toca(canto(r)) : undefined };
   }
   if (['vende', 'taxa', 'repara'].includes(vi.tipo)) return null;
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);

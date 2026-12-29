@@ -155,6 +155,12 @@ export const confere = p =>
         for (const x of document.querySelectorAll(q))
           if (!x.hidden && q !== '.explica' && bate(cab, x.getBoundingClientRect())) r.push('tapa a cabeça: ' + q);
     }
+    if (!tela) {
+      const g = s.d.relogio, rel = { left: g.x - g.r * 0.8, right: g.x + g.r * 0.8, top: g.y - g.r * 0.8, bottom: g.y + g.r * 0.8 },
+        m = document.querySelector('.dedo:not([hidden]) svg'), l = document.querySelector('.legenda'), f = document.querySelector('.fala');
+      if (m && s.e?.fase === 'balcao' && s.d.modo === 'deitado' && bate(rel, m.getBoundingClientRect())) r.push('a mão tapa o relógio');
+      if (l && f && bate(l.getBoundingClientRect(), f.getBoundingClientRect())) r.push('a legenda tapa a fala');
+    }
     if (!tela && s.e?.fase === 'carrinho')
       for (const o of s.e.carrinho) {
         const c = s.pecas.get(o.uid);

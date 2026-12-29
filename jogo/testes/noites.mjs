@@ -19,9 +19,12 @@ if (process.argv[1].endsWith('noites.mjs')) {
     try {
       await p.click('.menu .placa >> nth=0'); await p.waitForTimeout(700); await livre(p).catch(() => {}); await p.waitForTimeout(x.startsWith('carrinho') ? 900 : 2600);
       const faz = { voz6: '[data-f="acao-Lanterna"]', ademar5: '.canto.lista', aud1: '.canto.lista', disputa4: '.acoes .latao' }[x];
+      let antes = [];
+      if (x === 'ademar5' && gestos) { await p.waitForTimeout(3500); antes = await confere(p); await p.screenshot({ path: `${FOTOS}n-${f}-${x}-dica${letra}.png` }); } // com a dica da lista na tela
+      if (x === 'voz6' && gestos) { await p.evaluate(() => window.__jogo.scene.getScene('balcao').p.legenda('Trovão')); await p.waitForTimeout(300); antes = await confere(p); await p.screenshot({ path: `${FOTOS}n-${f}-${x}-trovao${letra}.png` }); }
       if (faz && gestos) { await p.click(faz); await p.waitForTimeout(1500); await livre(p); await p.waitForTimeout(1500); }
       if (x === 'fim' && gestos) { await p.waitForTimeout(6000); await p.screenshot({ path: `${FOTOS}n-${f}-fim-1.png` }); for (const i of [2, 3]) { await p.click('[data-f="seguir-final"]'); await p.waitForTimeout(1800); await p.screenshot({ path: `${FOTOS}n-${f}-fim-${i}.png` }); } }
-      const r = await confere(p); await p.screenshot({ path: `${FOTOS}n-${f}-${x}${gestos}${letra}.png` });
+      const r = [...antes, ...(await confere(p))]; await p.screenshot({ path: `${FOTOS}n-${f}-${x}${gestos}${letra}.png` });
       if (r.length || p.erros.length) ruins++; console.log(r.length || p.erros.length ? 'RUIM' : 'ok  ', x, ...r.map(k => '\n     ' + k), ...p.erros.map(k => '\n     ERRO ' + k));
     } catch (k) { ruins++; console.log('FALHOU', x, k.message, p.erros); }
     await p.context().close();

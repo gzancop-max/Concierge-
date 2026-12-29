@@ -2283,7 +2283,7 @@ export class Balcao extends Phaser.Scene {
       ini = Math.max(0.01, ...caixas.map(c => 0.5 - c[0])),
       rosto = this.pessoa && this.outro.c.visible === false ? this.gente.cabeca : null,
       E = this.d.etiqueta,
-      cabe = E.x - E.w * 0.47,
+      cabe = E.x - E.w * 0.51,
       livre = rosto ? rosto.x + rosto.w : 0,
       tam = Math.max(o.tam * 0.72, Math.min(o.tam, (cabe - Math.max(livre, o.x - this.d.w * 0.075 - ini * o.tam)) / (fim + ini)));
     return { ...o, tam, x: Math.min(o.x, cabe - fim * tam) };
@@ -3021,7 +3021,8 @@ export class Balcao extends Phaser.Scene {
     if (conta && (this.caladas || mostra)) conta.frase = ''; // uma frase por vez
     this.mostraGirar(mudo);
     const rConta = this.poeConta(conta);
-    const importa: Ret[] = rConta ? [rConta] : [];
+    document.querySelector('.canto.lista')?.classList.toggle('pulsa', !!(mostra && passo!.acende));
+    const importa: Ret[] = rConta ? Array<Ret>(6).fill(rConta) : [];
     if (alvo) importa.push(alvo.y > this.d.h - (this.d.modo === 'mesa' ? 84 : 66) ? { x: alvo.x - 30, y: alvo.y - 84, w: 68, h: 114 } : { x: alvo.x - 30, y: alvo.y - 30, w: 78, h: 100 }); // o alvo e a mão inteira, que perto do pé da tela aponta de cima
     if (alvo?.x2 != null) importa.push({ x: alvo.x2 - 30, y: alvo.y2! - 30, w: 60, h: 60 });
     const it = e.mesa ? this.pecaDoPedido() : null;

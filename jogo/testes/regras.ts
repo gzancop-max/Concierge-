@@ -41,8 +41,8 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
 { let listaCalada = 0, atoVelho = 0, antes = 0, limpo = 0, semSusp = 0, fiscal = 0, falso = 0, dobrado = 0, noiteErrada = 0, multaCalada = 0, suspCalada = 0, trem = 0; for (const est of estilos) for (let i = 1; i <= 1500; i++) { const { e } = jogar(i, est); if (e.fase !== 'derrota') continue; const l = licao(e), txt = l.itens.map(x => x.texto).join('|'), adv = e.feitos.find(x => x.ato === 'advertencia');
   if (e.derrota!.causa === 'interdicao' && adv && l.itens.some(x => x.noite < adv.noite)) antes++;
   if (l.conselho.startsWith('Você não errou') && (e.feitos.some(x => x.susp > 0) || e.destinos.some(d => d.como === 'golpe' || d.como === 'cedo'))) limpo++;
-  if (e.derrota!.causa === 'caucao' && e.suspeita * ECO.caucaoSuspeita >= 45 && !l.itens.some(x => /suspeita/.test(x.texto) && /caução/.test(x.custo))) semSusp++;
-  if (e.derrota!.causa === 'caucao') { const na7 = e.feitos.filter(x => x.noite === 7 && x.ato.startsWith('audiencia') && x.susp > 0).reduce((s, x) => s + x.susp, 0), is = l.itens.filter(x => /suspeita/.test(x.texto) && /caução/.test(x.custo)); if (is.length && !is.some(i => i.noite === 7) && na7 > e.suspeita / 2 + 1) atoVelho++; }
+  if (e.derrota!.causa === 'caucao' && e.suspeita * ECO.caucaoSuspeita >= 45 && !l.itens.some(x => /suspeita/.test(x.texto) && /caução/.test(x.custo)) && !/suspeita e somou/.test(l.nota)) semSusp++;
+  if (e.derrota!.causa === 'caucao') { const na7 = e.feitos.filter(x => x.noite === 7 && x.ato.startsWith('audiencia') && x.susp > 0).reduce((s, x) => s + x.susp, 0), is = l.itens.filter(x => /suspeita/.test(x.texto) && /caução/.test(x.custo)); if (is.length && !/audiência/.test(l.nota) && !is.some(i => i.noite === 7) && na7 > e.suspeita / 2 + 1) atoVelho++; }
   if (['parcela', 'taxa', 'caucao'].includes(e.derrota!.causa)) { const cegos = e.feitos.filter(x => x.ato === 'lista:cego' && x.deixou > 0).reduce((s, x) => s + x.deixou, 0); if (cegos >= 44 && cegos >= e.derrota!.x && l.itens.length < 3 && !/da lista/.test(txt)) listaCalada++ /* com três causas maiores, ela pode ficar de fora */; }
   if (l.conselho.includes('do que rendeu') && !l.itens.some(x => x.custo.endsWith('no fim'))) falso++;
   if (est === 'cuidadoso' && !e.destinos.some(d => d.como === 'cedo') && l.conselho.includes('antes da data sai mais caro')) falso++;
@@ -54,8 +54,16 @@ for (const [n, fiou] of [[1, 2], [2, 2], [3, 0], [4, 1], [5, 1], [6, 1], [7, 0]]
   t(`recompensa da lista que decidiu aparece (${listaCalada})`, !listaCalada); t(`caução culpa a audiência quando foi ela (${atoVelho})`, !atoVelho); t(`interdição não cita o que a advertência já zerou (${antes})`, !antes); t(`"não errou" só para quem não errou (${limpo})`, !limpo); t(`caução cita a suspeita (${semSusp})`, !semSusp); t(`conselho corresponde ao ato (${falso})`, !falso); t(`perda citada uma vez (${dobrado})`, !dobrado); t(`cobrança cita a noite em que a coisa saiu (${noiteErrada})`, !noiteErrada); t(`multa que decidiu a derrota aparece (${multaCalada})`, !multaCalada); t(`audiência cita a suspeita que pesou (${suspCalada})`, !suspCalada); t(`coisas do carrinho somadas (${trem})`, !trem); t(`fiscal verdadeiro não é culpa (${fiscal})`, !fiscal); }
 // 9a. as parcelas da suspeita somam no máximo o que a caução subiu, e cada uma tem o seu número
 { let errada = 0, vistas = 0; for (const k of ['bem', 'preguica', 'ignora'].filter(x => x in JOGADAS).concat(Object.keys(JOGADAS)[0])) for (let s = 1; s <= 600; s++) { const e = leitor(s, (JOGADAS as any)[k]); if (e.derrota?.causa !== 'caucao') continue;
-    const partes = licao(e).itens.filter(i => /suspeita/i.test(i.texto) && /caução/.test(i.custo)), soma = partes.reduce((q, i) => q + Number(i.custo.match(/\d+/)![0]), 0); if (Math.round(e.suspeita * ECO.caucaoSuspeita) > 0) { vistas++; if (!partes.length || soma > Math.round(e.suspeita * ECO.caucaoSuspeita) + 1) errada++; } }
+const L9 = licao(e), partes = [...L9.itens.filter(i => /suspeita/i.test(i.texto) && /caução/.test(i.custo)).map(i => Number(i.custo.match(/\d+/)![0])), ...[...L9.nota.matchAll(/somou (\d+) à caução/g)].map(m => Number(m[1]))], soma = partes.reduce((q, i) => q + i, 0); if (Math.round(e.suspeita * ECO.caucaoSuspeita) > 0) { vistas++; if (!partes.length || soma > Math.round(e.suspeita * ECO.caucaoSuspeita) + 1) errada++; } }
   t(`parcelas da suspeita não batem: ${errada} de ${vistas}`, !errada && vistas > 50); }
+{ // 9b. o conselho e a noite apontada saem da maior perda da lista
+  const N = (c: string) => Number(c.match(/\d+/)?.[0] ?? 0); let vistas = 0, longe = 0;
+  for (const j of [{}, JOGADAS.bem, JOGADAS.simATudo, { iris: ['iris1', 'iris2', 'iris3', 'iris4', 'iris5', 'iris7'] }]) for (let s = 1; s <= 250; s++) {
+    const e = leitor(s, j as any); if (!['taxa', 'parcela', 'caucao'].includes(e.derrota?.causa ?? '')) continue;
+    const l = licao(e), a = l.itens.filter(i => i.noite === l.noite); vistas++; if (!a.length || Math.max(...a.map(i => N(i.custo))) < Math.max(...l.itens.map(i => N(i.custo))) * .5) longe++;
+  }
+  t(`conselho longe da maior perda: ${longe} de ${vistas}`, vistas > 200 && longe === 0);
+}
 // 9b. o cartão da oferta promete o que acontece: "paga hoje", quanto ainda falta, a multa do aviso e a alta da caução
 { let vistas = 0, erradas = 0, culpada = 0; for (const est of ['misto', 'esperto', 'ganancioso', 'umavez'] as Estilo[]) for (let i = 1; i <= 1200; i++) { let vi = ''; const { e: fim } = jogar(i, est, x => {
     const m = x.mesa; if (m?.visita.tipo !== 'oferta' || !m.item || m.carimbo || vi === x.noite + m.visita.id + m.oferta) return; vi = x.noite + m.visita.id + m.oferta; const c = contaDaOferta(x); if (!c) return; vistas++;
