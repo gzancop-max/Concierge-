@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | Arquivo final (100 páginas) e termo assinado enviados a você na conversa em 28/12. Falta: seu ok para eu mandar à Biblioteca as três dúvidas (qual opção do CONECTA, quem presidiu a banca, se o termo vai assinado); depois, abrir a solicitação com o seu login no Portal do Aluno | Esta semana; a Biblioteca leva 15 dias úteis e sem a aprovação dela até 28/02 não sai o certificado
+- **TCC: entregar à Biblioteca** | Arquivo final e termo assinado estão com você na conversa. Perguntei à Biblioteca em 29/12, com o seu ok, qual opção escolher no CONECTA. Quando ela responder, eu te passo o caminho e você envia com o seu login | Sem resposta até 30/12 às 16h20, enviar mesmo assim pela opção mais próxima
 - **Instagram: vídeo "Plantão da virada"** | Peça 3 da página de aprovação. Só serve para 31/12, ao meio-dia. Também dizer se a mensagem da mãe fica | Ok até a noite de 30/12
 - **Instagram: vídeo da cicatrização, versão 17** | Peça 1 da página de aprovação (https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D). Letras corrigidas de madrugada; imagem e som iguais aos da versão 15 (o som eu não ouvi) | Hoje, 29/12, às 19h, se você aprovar até as 18h; senão, remarco
 - **Instagram: as outras 11 peças prontas** | Todas na mesma página, em ordem de data e com uma pergunta cada. A próxima é a da vesícula, versão 8, para 30/12 às 19h | Uma por vez, até 18/01
@@ -58,6 +58,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
+- **Biblioteca da Mandic** | Três dúvidas enviadas em 29/12: opção do CONECTA, presidente da banca, assinatura da banca no termo. Confiro às 11:48, 16:20 e 20:48 | Sem resposta até 30/12 às 16h20, seguir sem ela
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
