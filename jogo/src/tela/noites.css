@@ -50,3 +50,8 @@
 /* no computador a placa do final fica por cima da placa da estação, e não pela metade dela */
 @media (min-width: 1000px) and (min-height: 600px) { body:not(.grande) .epilogo .cena-final .titulo { margin-top: 5.5vh; } }
 .retrato .acoes.aperta [data-f="acao-Lanterna"] { padding-left: .5em !important; } .retrato .acoes.aperta [data-f="acao-Lanterna"]::before { display: none; }
+/* "Livro ×1" é mais comprido que "Lista" */
+.deitado .canto.lista.livro { margin-left: -12px; min-width: 98px; }
+.retrato .canto.lista.livro { margin-top: 8px; }
+body .deitado .canto.lista.fora { font-size: 15px; padding: 0; }
+.grande .deitado .abrir p { font-size: 17px; }

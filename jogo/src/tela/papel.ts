@@ -334,7 +334,7 @@ export class Papel {
     this.expl?.remove();
     this.expl = null;
     const e = this.e;
-    if (!k || !e || aberta === k) return false;
+    if (!k || !e || aberta === k) return !!aberta; // diz se fechou alguma
     const v = this.visto,
       dev = taxa(e),
       f = Math.max(0, dev - v.caixa),
@@ -390,6 +390,7 @@ export class Papel {
     b.setAttribute('role', 'status');
     b.innerHTML = `<div class="quem">${nome}</div><div class="tx"><span></span><span class="resto"></span></div><i class="rabo"></i>`;
     const [ja, resto] = [...b.querySelectorAll('.tx span')] as HTMLElement[];
+    texto = texto.replace(/\b([A-Z]\.) (?=[A-Z]\.)/g, '$1\u00a0'); // iniciais ficam juntas
     resto.textContent = texto;
     this.poeBalao(b);
     som.papel();
@@ -534,6 +535,10 @@ export class Papel {
   lista(fn: (() => void) | null, rot = 'Lista') {
     this.btLista.hidden = !fn;
     if (this.btLista.textContent !== rot) this.btLista.textContent = rot;
+    this.btLista.classList.toggle('livro', rot.includes('×')); // rótulo mais comprido: placa mais larga
+    const fora = rot === 'Lista' && this.d.listaFora && this.e?.fase === 'balcao';
+    this.btLista.classList.toggle('fora', !!fora);
+    poe(this.btLista, fora ? this.d.listaFora! : this.d.lista);
     this.btLista.dataset.f = 'consulta';
     if (fn) this.btLista.onclick = fn;
   }
@@ -636,7 +641,7 @@ export class Papel {
     const nova = x.dataset.k !== k;
     if (nova) {
       x.dataset.k = k;
-      const lado = (l: Conta['sim'], cls: string) => `<div class="${cls}"><b>${l.rot}</b>${l.linhas.map(t => `<span>${t}</span>`).join('')}</div>`;
+      const lado = (l: Conta['sim'], cls: string) => `<div class="${cls}"><b>${l.rot}</b>${l.linhas.map(t => `<span>${t.replace(/ (\d+)/g, '\u00a0$1')}</span>`).join('')}</div>`;
       x.innerHTML = (c.frase ? `<p><i></i>${c.frase}</p>` : '') + `<div class="lados">${lado(c.sim, 'sim')}${lado(c.nao, 'nao')}</div>`;
     }
     x.hidden = false;
@@ -704,7 +709,19 @@ export class Papel {
   }
   private cadernoCabe() {
     if (this.d.modo === 'mesa') this.encolhe(this.cad, () => this.cad.scrollWidth > this.cad.clientWidth + 1);
-    else this.cad.style.fontSize = '';
+    else {
+      this.cad.style.fontSize = '';
+      // em pé, com letra grande: cada nome fica do maior tamanho que a fila aguenta
+      const fila = this.cad.querySelector<HTMLElement>('.fila'),
+        nomes = [...this.cad.querySelectorAll<HTMLElement>('.recorte span + span')];
+      nomes.forEach(n => (n.style.fontSize = ''));
+      if (!fila || this.d.modo !== 'retrato' || this.d.t <= 1.2) return;
+      const estoura = () => fila.scrollWidth > fila.clientWidth + 1 || nomes.some(n => n.scrollWidth > n.clientWidth + 1 || n.parentElement!.scrollHeight > n.parentElement!.clientHeight + 1 || n.parentElement!.scrollWidth > n.parentElement!.clientWidth + 1);
+      for (let f = 17; f >= 12.5; f -= 0.5) {
+        nomes.forEach(n => (n.style.fontSize = f + 'px'));
+        if (!estoura()) return;
+      }
+    }
   }
   acoes(bs: { txt: string; fn: () => void; pulsa?: boolean }[]) {
     this.ac.innerHTML = '';
@@ -713,7 +730,7 @@ export class Papel {
     this.ac.style.left = this.d.acoes.x + 'px';
     const ficha = this.cad.querySelector('.recorte')?.getBoundingClientRect(),
       a = this.ac.getBoundingClientRect();
-    const parede = this.d.modo === 'deitado' ? (ficha?.left ?? Infinity) : this.d.modo === 'retrato' ? Math.min(this.d.etiqueta.x - this.d.etiqueta.w / 2, this.d.carimbo[0].x - this.d.tamCarimbo * 0.24) : this.d.etiqueta.x - this.d.etiqueta.w / 2; // as fichas, deitado; a etiqueta, em pé
+    const parede = this.d.modo === 'deitado' ? (ficha?.left ?? Infinity) : this.d.modo === 'retrato' && this.d.t <= 1.2 ? Math.min(this.d.etiqueta.x - this.d.etiqueta.w / 2, this.d.carimbo[0].x - this.d.tamCarimbo * 0.24) : this.d.etiqueta.x - this.d.etiqueta.w / 2; // as fichas, deitado; a etiqueta, em pé
     if (a.right > parede - 2) this.ac.classList.add('aperta');
     if (this.d.modo === 'mesa') this.ac.style.left = this.d.acoes.x - Math.max(0, this.ac.getBoundingClientRect().right - parede + 6) + 'px';
   }
@@ -916,6 +933,14 @@ export class Papel {
           r();
         };
       botao('placa', emJogo ? 'Voltar ao balcão' : 'Pronto', fim, b).dataset.f = 'voltar';
+      const esc = (k: KeyboardEvent) => {
+        if (!t.isConnected || t.classList.contains('sai')) return removeEventListener('keydown', esc, true);
+        if (k.key !== 'Escape' || k.repeat || [...document.querySelectorAll('.tela:not(.sai)')].at(-1) !== t) return;
+        k.preventDefault();
+        k.stopImmediatePropagation();
+        fim();
+      };
+      addEventListener('keydown', esc, true);
       if (emJogo)
         botao(
           'placa',

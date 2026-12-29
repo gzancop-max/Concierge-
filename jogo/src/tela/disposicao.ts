@@ -49,6 +49,7 @@ export interface Disp {
   /** Cantos sempre livres da estante (a escada): botões de "Pular dicas" e, no futuro, "Lista". */
   pular: Ret;
   lista: Ret;
+  /** Deitado, com o balcão aberto, a lista do fiscal sai da estante: ali ficam os dois lados da oferta. */ listaFora?: Ret;
   barra: number;
 }
 
@@ -215,10 +216,11 @@ function deitado(w: number, h: number, t: number): Disp {
       { x: m.x, y: m.y, w: m.w, h: contaH },
       { x: 8, y: h - 6 - contaH, w: livre * 0.86, h: contaH }, // sobre o balcão, quando a estante mostra o que pediram
     ],
-    abrir: { x: livre / 2 + 4, y: barra + (grande ? 86 : 70), w: Math.min(livre * 0.9, 420) },
+    abrir: { x: livre / 2 + 4, y: barra + (grande ? 72 : 70), w: Math.min(livre * 0.9, 420) },
     ...escada(estante),
     // um pouco para cima: as fichas da oferta, com letra grande, chegam até aqui ("Pular dicas" só existe na 1ª noite, a lista da 5ª em diante)
     lista: { ...escada(estante).lista, y: estante.y + cel - 15 },
+    listaFora: { x: livre - 50, y: barra + 55, w: 50, h: 45 }, // embaixo do relógio, ao lado do balão
   };
 }
 

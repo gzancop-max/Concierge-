@@ -14,7 +14,7 @@ export interface Roteiro {
 export const ROTEIROS: Record<string, Roteiro> = {
   // ---------------------------------------------------------------- NOITE 1
   dalva1: {
-    entra: 'Tenho seis minutos. Cinco, na verdade. Um guarda-chuva preto, cabo torto. Tem as minhas letras: D. M.',
+    entra: 'Tenho seis minutos. Cinco. Um guarda-chuva preto, com as minhas letras: D. M.',
     errado: ['Esse não é o meu. O meu tem uma plaquinha com letras.', 'Também não. Olha atrás do cabo, por favor.'],
     pergunta: { etiqueta: 'Trem das sete, banco da janela. Eu dormi sentada.', letras: 'D. M., Dalva Moreira. Minha mãe gravava o nome em tudo, até em meia.' },
     sim: 'Obrigada. Hoje alguém chega seco em casa.', nao: 'É meu, e está chovendo. Tudo bem, eu corro.',

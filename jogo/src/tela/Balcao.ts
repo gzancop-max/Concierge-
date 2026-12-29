@@ -1419,11 +1419,12 @@ export class Balcao extends Phaser.Scene {
       });
     }
     rotulosDe(e).forEach((rot, i) => {
+      const L = Math.max(k * 1.16, (this.g.car[i]?.t.displayWidth ?? 0) + 12); // o anel do foco abraça o rótulo inteiro
       if (rot)
         r.push({
           f: 'carimbo-' + i,
           rotulo: `Carimbo ${rot.replace('\n', ' ')}: segure Espaço`,
-          r: { x: d.carimbo[i].x - k * 0.58, y: d.carimbo[i].y - k * 0.5, w: k * 1.16, h: d.rotulo.y - d.carimbo[i].y + k * 0.5 + 5 },
+          r: { x: d.carimbo[i].x - L / 2, y: d.carimbo[i].y - k * 0.5, w: L, h: d.rotulo.y - d.carimbo[i].y + k * 0.5 + 5 },
           desce: () => this.apertaCarimbo(i),
           sobe: () => this.soltaCarimbo(),
         });
@@ -3010,7 +3011,7 @@ export class Balcao extends Phaser.Scene {
       for (const b of document.querySelectorAll('.acoes button,.canto,.preco,.recorte,.fala')) {
         const q = b.getBoundingClientRect(),
           r = { x: q.left, y: q.top, w: q.width, h: q.height };
-        if (q.width) importa.push(r, r);
+        if (q.width) importa.push(...Array<Ret>(b.matches('.acoes button,.canto') ? 8 : 2).fill(r));
       }
     p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : menosTapa(this.d.dica.balcao, importa));
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
@@ -3058,7 +3059,11 @@ export class Balcao extends Phaser.Scene {
       // mede com a altura que o papel tem de verdade, encostado no lado em que vai ficar
       lugares = this.d.modo === 'deitado' && H ? this.d.conta.map(q => (q.y > this.d.h * 0.4 ? { ...q, y: q.y + q.h - H, h: H } : { ...q, h: H })) : this.d.conta,
       pedido = it ? Array<Ret>(40).fill(it) : [], // nunca em cima do que a pessoa tem de pegar
-      melhor = menosTapa(lugares, [...pedido, ...this.naEstante(), ...eti, ...(this.d.modo === 'deitado' ? this.noBalcao() : []), ...(consulta(this.e) ? Array<Ret>(20).fill(this.d.lista) : [])]);
+      A = this.d.acoes,
+      acoes = [...document.querySelectorAll('.acoes button')].map(b => b.getBoundingClientRect()).filter(c => c.width).map(c => ({ x: c.left, y: c.top, w: c.width, h: c.height })),
+      // nem de Virar, Abrir ou Lanterna: sem eles não dá para conferir a coisa. O lugar fica guardado mesmo antes de eles aparecerem
+      botoes = this.d.modo === 'deitado' ? [{ x: A.x, y: A.y, w: 120, h: 46 }, ...acoes].flatMap(r => Array<Ret>(40).fill(r)) : [],
+      melhor = menosTapa(lugares, [...pedido, ...botoes, ...this.naEstante(), ...eti, ...(this.d.modo === 'deitado' ? this.noBalcao() : []), ...(consulta(this.e) && !this.d.listaFora ? Array<Ret>(20).fill(this.d.lista) : [])]);
     const r = this.d.conta[lugares.indexOf(melhor)];
     this.p.conta(c, r);
     return r;

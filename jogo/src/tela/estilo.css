@@ -508,11 +508,16 @@ input:focus-visible,
 }
 .grande .retrato .recorte { padding-inline: 1px; }
 .grande .retrato .recorte span + span { font-size: 14px; }
+.grande .retrato .recorte { flex: 1 1 auto; max-width: 112px; }
+.grande .retrato .recorte .foto { align-self: center; width: 44px; }
+.acoes .pulsa { animation-name: pulsa-junto; }
+@keyframes pulsa-junto {
+  50% {
+    box-shadow: 0 0 0 3px #ffd97acc, 0 0 8px #ffc95c;
+  }
+}
 .grande .retrato .recorte .foto {
   min-height: 10px;
-}
-.grande .retrato .fila[data-n='4'] .recorte span + span {
-  font-size: 12.5px;
 }
 .deitado .caderno {
   left: auto !important;
