@@ -1,4 +1,4 @@
-# Estado do jogo (29/12/2026, décima quinta etapa)
+# Estado do jogo (29/12/2026, décima sexta etapa)
 
 **Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: catorze rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
@@ -7,9 +7,8 @@
 | Teste | Confere |
 |---|---|
 | `novato.mjs todos` | segue só o que a tela manda na 1ª noite |
-| `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse; `bem 94` vence, os outros costumam perder |
 | `ofertas.mjs [formato] [visitas]` | nas 7 noites, o que o cliente quer está à vista e se pega com um toque, de 100% a 150%, com e sem dicas |
-| `tela.mjs [formato] [estilo] [semente]` | joga a campanha na tela e repete cada jogada nas regras: a gaveta tem de bater |
+| `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | `bem 94` vence, os outros costumam perder; joga a campanha na tela e repete cada jogada nas regras: a gaveta tem de bater |
 | `teclas.mjs [visitas]` | noites 4 a 7 só com o teclado: tudo se alcança e se decide |
 | `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
@@ -21,7 +20,7 @@
 - **Entrada:** tutorial com gesto e uma frase por vez, motivo para todo toque que não vale, esperas puláveis, os dois lados de cada oferta antes de decidir.
 - **Noites 4 a 7** (desenho em `NOITES-4-A-7.md`): dois donos para um violino; você compra, com a lista do fiscal na mão; noite sem luz, em que todos são o mesmo vulto, a voz dá um nome e a lanterna mostra um rosto só; audiência em que nem tudo o que o fiscal pergunta aconteceu, com o livro aberto uma vez só, e o tio que volta pela mala.
 - **Finais:** fica, viaja, mercado. Citam atos da partida e o que foi feito de cada pessoa.
-- **Derrota:** o que pesou, quanto custou, um conselho e a noite sugerida para voltar.
+- **Derrota:** o que pesou, quanto custou, a noite em que nasceu, um conselho que segue a maior perda e a noite sugerida para voltar.
 - **Acabamento:** mãos com três gestos em 14 pessoas, segunda pessoa ao fundo na disputa e na audiência, luz, céu e chuva próprios de cada noite, relâmpago (desligado em "menos movimento").
 - **Som** refeito por script: efeitos, vozes, música por noite e finais. **Ninguém ouviu.**
 - **Salvar:** só no aparelho; volta na mesma noite e no mesmo cliente. Partidas da versão de três noites não abrem mais.

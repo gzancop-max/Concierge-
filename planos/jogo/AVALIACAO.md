@@ -306,3 +306,19 @@ Um avaliador novo, sem ver as notas antigas: só Arte, Acessibilidade e a tela d
 | "DEVOLVIDO." vazava da caixa da dica | a caixa alarga |
 | O nome na placa da câmera não se lia, e a lista do fiscal manda conferir | os riscos saíram de cima do nome |
 | Fichas e barra de preço cobrem parte da estante; o objeto da conversa fica sempre à vista | não mudou |
+
+## O que a 15ª rodada achou e o que foi feito
+Um avaliador novo, sem ver as notas antigas, só para os dois itens que ficaram em 7. **Nada tapado (A2): 7. Derrota que ensina (J4): 7.** Ainda não passaram. Por ser só dois itens, a rodada não entra na tabela de grupos.
+
+| Defeito | Situação |
+|---|---|
+| Em pé, na compra do relógio (5ª noite), a dica cobria o preço da ficha COMPRO | a dica escolhe outro lugar |
+| Deitado, a mão da dica tapava o relógio | o botão Lista pulsa, sem mão |
+| Deitado, "(Trovão)" cobria a fala | fica abaixo do balão |
+| Com letra a 150%, botões, recortes e fala invadiam a lente da lupa | somem enquanto a lupa está ali e voltam quando ela sai |
+| Em pé, a etiqueta do prazo cobre a borda direita do objeto no balcão | afastada um pouco; ainda encosta em alguns |
+| Em 16% das derrotas simuladas, o conselho não falava da maior perda | segue a maior perda (0 em 1.698) |
+| Vendas de noites diferentes somadas numa linha, com a noite errada | cada uma diz a sua noite |
+| Fiado aparecia como causa, quando era consequência | vira uma frase à parte |
+| Interdição sem dizer quanto era o limite de suspeita | diz os dois números |
+| Letra a 150%: balão no ilhós da etiqueta, "não vender" em parte atrás do santo, aviso encostando na ficha, bico do balão na pena de Íris | não mudou |
