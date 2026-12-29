@@ -60,6 +60,7 @@ export function licao(e0: Estado): Licao {
   const custo = (x: Feito) => eixo === 'juri' ? `−${n(peso(x))} na sentença` : eixo === 'susp' ? `+${n(x.susp)} de suspeita` : eixo === 'conf' ? `−${n(-x.conf)} de confiança` : x.deixou > -x.caixa ? `deixou de ganhar ${n(x.deixou)}` : `−${n(-x.caixa)} na gaveta`;
   // o dono só cobra depois: o ato foi a noite em que a coisa saiu, e cada saída tem o seu conselho
   const origem = (x: Feito) => {
+    if (eixo === 'din' && x.ato === 'compra:sim' && x.deixou > -x.caixa) { const o = OBJETOS[x.alvo]; return { noite: x.noite, ato: x.ato, texto: `${PESSOAS[x.pessoa]?.nome ?? 'Quem comprou'} pagaria mais por ${o.artigo} ${o.nome}` }; }
     const d = x.ato === 'cobra:sim' ? e.destinos.findLast(d => d.tipo === x.alvo) : undefined, o = OBJETOS[x.alvo]; if (!d) return { noite: x.noite, texto: descreve(x), ato: x.ato };
     return { noite: d.noite, ato: d.como === 'perdido' || d.como === 'dado' ? 'cobra:' + d.como : x.ato, texto: `${d.como === 'perdido' ? 'O trem levou' : d.como === 'dado' ? 'Você deu' : 'Você vendeu'} ${o.artigo} ${o.nome}, e o dono voltou ${d.noite === x.noite ? 'na mesma noite' : `na ${x.noite}ª noite`}` };
   };
@@ -87,7 +88,7 @@ export function licao(e0: Estado): Licao {
   // o que venceu e ficou na estante com comprador na fila é dinheiro que não entrou
   if (eixo === 'din') {
     const vendidos = e.destinos.filter(d => d.noite === e.noite && d.como === 'legal').length, compradores = e.fila.filter(v => v.tipo === 'compra').length;
-    const livres = e.estante.filter(o => o.prazo !== null && o.prazo < e.noite && !OBJETOS[o.tipo].naoVende && o.tipo !== 'pasta').sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor).slice(0, Math.max(0, compradores - vendidos));
+    const livres = e.estante.filter(o => o.prazo !== null && o.prazo < e.noite && !OBJETOS[o.tipo].naoVende && o.tipo !== 'pasta' && !e.feitos.some(x => x.noite === e.noite && x.ato === 'vende:sim' && x.pessoa === 'caetano' && x.alvo === o.tipo)).sort((a, b) => OBJETOS[b.tipo].valor - OBJETOS[a.tipo].valor).slice(0, Math.max(0, compradores - vendidos));
     const vale = Math.round(livres.reduce((s, o) => s + OBJETOS[o.tipo].valor * .8, 0));
     if (vale) itens.push({ noite: e.noite, texto: `Ficou na estante, já vencido: ${livres.map(o => `${OBJETOS[o.tipo].artigo} ${OBJETOS[o.tipo].nome}`).join(' e ')}`, custo: `rendia perto de ${vale}`, chave: 'sobra', ato: 'sobra', peso: vale });
   }
@@ -107,11 +108,28 @@ export function licao(e0: Estado): Licao {
     const paga = (v: { x: Feito; s: number }) => rende(v.x) >= v.s * ECO.caucaoSuspeita, ajudou = vivos.filter(v => v.s > 0 && rende(v.x) > 0 && paga(v)).reduce((s, v) => s + v.s * ECO.caucaoSuspeita, 0);
     const pesou = [...vivos.filter(v => !nas3.includes(v)), ...(maior3 ? [{ x: maior3.x, s: soma3 }] : [])].filter(v => v.s > 0 && !paga(v)).sort((a, b) => b.s - a.s)[0]?.x;
     const pior = (f: (x: Feito) => number) => e.feitos.slice(e.feitos.findIndex(x => x.ato === 'advertencia') + 1).filter(x => f(x) > 0).sort((a, b) => f(b) - f(a))[0];
-    const pesa = (nome: string, valor: number, x: Feito | undefined, chave: string, desconta = 0) => {
-      if (valor > 0) itens.push({ noite: x ? origem(x).noite : e.noite, texto: x ? `${nome}. ${origem(x).texto}` : nome, custo: `+${valor} na caução`, chave, ato: x && !(chave === 'susp' && ['oferta', 'compra', 'repara'].includes(x.ato.split(':')[0])) ? `@${chave}:${origem(x).ato}` : chave, peso: Math.max(1, valor - desconta) });
+    const pesa = (nome: string, valor: number, x: Feito | undefined, chave: string, desconta = 0, conta = true) => {
+      if (valor > 0) itens.push({ noite: x ? origem(x).noite : e.noite, texto: x && conta ? `${nome}. ${origem(x).texto}` : nome, custo: `+${valor} na caução`, chave, ato: x && !(chave === 'susp' && ['oferta', 'compra', 'repara'].includes(x.ato.split(':')[0])) ? `@${chave}:${origem(x).ato}` : chave, peso: Math.max(1, valor - desconta) });
     };
-    const boa: Feito | undefined = pesou ? undefined : vivos.filter(v => v.s > 0 && rende(v.x) > 0 && paga(v)).sort((a, b) => b.s - a.s)[0]?.x;
-    pesa(`Suspeita em ${n(e.suspeita)}${boa ? `. Vender ${OBJETOS[boa.alvo].artigo} ${OBJETOS[boa.alvo].nome} rendeu mais do que isso` : ''}`, n(e.suspeita * ECO.caucaoSuspeita), pesou, 'susp', ajudou);
+    // de onde veio a suspeita que sobrou, em dinheiro: as duas maiores partes, cada uma com o seu número
+    const parte = (x: Feito): string => {
+      const o = OBJETOS[x.alvo], O = o ? `${o.artigo} ${o.nome}` : '';
+      if (x.ato.startsWith('audiencia')) return 'a audiência';
+      if (x.ato === 'advertencia') return 'o aviso do fiscal';
+      if (x.alvo === 'mala' && x.ato === 'oferta:sim') return 'a venda da mala';
+      if (['oferta:sim', 'compra:sim', 'carta:lista'].includes(x.ato)) return `a venda d${O}`;
+      if (x.ato === 'pedido:sim') return `dar ${O} antes da data`;
+      if (x.ato === 'cobra:nao') return `a mentira sobre ${O}`;
+      if (x.ato === 'carta:golpe') return `entregar ${O} à pessoa errada`;
+      if (x.ato === 'lista:cego') return `${O} da lista na estante`;
+      if (x.ato === 'reclama:nao' && x.alvo === 'pasta') return 'ficar com a pasta';
+      return x.ato === 'carta:injusto' ? 'a queixa de Ademar' : `o caso d${O || 'o balcão'}`;
+    };
+    const soma = new Map<string, { s: number; bom: boolean }>();
+    for (const v of vivos) if (v.s > 0) { const k = parte(v.x), q = soma.get(k) ?? { s: 0, bom: false }; soma.set(k, { s: q.s + v.s, bom: rende(v.x) > 0 && paga(v) }); }
+    const duas = [...soma].map(([k, q]) => ({ k, v: n(q.s * ECO.caucaoSuspeita), bom: q.bom })).filter(q => q.v > 0).sort((a, b) => b.v - a.v).slice(0, 2);
+    const frase = duas.map(q => `${q.k}, ${q.v}${q.bom ? ' (rendeu mais do que isso)' : ''}`).join('; ');
+    pesa(`Suspeita em ${n(e.suspeita)}${frase ? `: ${frase}` : ''}`, n(e.suspeita * ECO.caucaoSuspeita), pesou, 'susp', ajudou, false);
     pesa(`Confiança em ${n(e.confianca)}`, ECO.caucao(e.confianca) - ECO.caucao(100), pior(x => -x.conf), 'conf');
   }
   for (const x of foram) if (!junta) { const o = OBJETOS[x.alvo].nome, i = itens.findIndex(y => y.ato === 'perdido'); if (i >= 0 && itens.some(y => y.texto.includes(o) && y.texto.includes('o dono voltou'))) itens.splice(i, 1); }
@@ -120,7 +138,7 @@ export function licao(e0: Estado): Licao {
   itens.splice(3); while (itens.length > 1 && itens.at(-1)!.peso < itens[0].peso * .12 && !itens.at(-1)!.texto.startsWith('Suspeita em')) itens.pop(); // miudeza não explica derrota
   // dever na véspera é sintoma: o conselho sai do que fez faltar, se isso pesou de verdade
   if (lucro && itens.length > 1 && itens[0].chave === 'flagra') itens.push(itens.shift()!);
-  const maior = itens[0]?.chave === 'fiado' && itens[1] && itens[1].peso >= itens[0].peso * .25 ? itens[1] : itens[0], lado = eixo === 'juri' ? (maior && e.feitos.some(x => origem(x).texto === maior.texto && juri(x).susp > juri(x).conf) ? 'susp' : 'conf') : eixo, ato = maior?.ato.startsWith('@') ? maior.ato.slice(1) : '', dica = maior && (CONSELHO[ato] ?? CONSELHO[ato.split(':').slice(0, 2).join(':')] ?? CONSELHO[`${lado}:${maior.ato}`] ?? CONSELHO[`${lado}:${maior.chave}`]) || CONSELHO[lado]; itens.sort((a, b) => a.noite - b.noite);
+  const maior = itens[0]?.chave === 'fiado' && itens[1] && itens[1].peso >= itens[0].peso * .1 ? itens[1] : itens[0], lado = eixo === 'juri' ? (maior && e.feitos.some(x => origem(x).texto === maior.texto && juri(x).susp > juri(x).conf) ? 'susp' : 'conf') : eixo, ato = maior?.ato.startsWith('@') ? maior.ato.slice(1) : '', dica = maior && (CONSELHO[ato] ?? CONSELHO[ato.split(':').slice(0, 2).join(':')] ?? CONSELHO[`${lado}:${maior.ato}`] ?? CONSELHO[`${lado}:${maior.chave}`]) || CONSELHO[lado]; itens.sort((a, b) => a.noite - b.noite);
   // quem só perdeu o que não coube não precisa ouvir "deixe de fora o que vale menos": já deixou
   const semTroca = maior?.chave === 'perdido' && !e.destinos.some(d => d.como === 'perdido' && d.caro);
   const soTrem = maior?.chave === 'perdido' && !e.destinos.some(d => d.como === 'cedo' || d.como === 'golpe') && !e.feitos.some(x => x.susp > 0 || ['carta:golpe', 'reclama:nao', 'cobra:sim', 'cobra:nao'].includes(x.ato));
