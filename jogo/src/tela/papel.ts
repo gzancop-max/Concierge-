@@ -658,8 +658,10 @@ export class Papel {
     // com a letra grande o papel cresce para cima e pode alcançar "Pular dicas": a frase passa a dividir a linha com ele
     const f = x.querySelector('p');
     if (!junto && f && !this.btPular.hidden && cima < P.y + P.h && cima + f.offsetHeight > P.y && r.x + f.offsetWidth > P.x - 4) {
+      const antes = x.offsetHeight;
       x.style.setProperty('--frase', P.x - r.x - 6 + 'px');
-      x.style.top = Math.min(cima, this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth)) + 'px';
+      const cresceu = topo === sobe ? x.offsetHeight - antes : 0; // encostado embaixo, cresce para cima
+      x.style.top = Math.min(cima, this.sobreCarimbos(topo - cresceu, x.offsetHeight, r.x, x.offsetWidth)) + 'px';
     }
   }
 

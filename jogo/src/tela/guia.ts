@@ -208,7 +208,7 @@ export function contaDaOferta(e: Estado): Conta | null {
     f = falta(e),
     faz = (a: string[], b: string[], frase = ''): Conta => ({ frase, sim: { rot: sim, linhas: a }, nao: { rot: nao, linhas: b } });
   if (m.visita.tipo === 'vende') return faz([`−${m.oferta} na gaveta`, 'é seu na hora, se não estiver na lista do fiscal'], [f ? `ainda ${faltam(f)} hoje` : 'a gaveta fica como está']);
-  if (m.visita.tipo === 'taxa') return faz([`−${m.oferta} agora`, 'e hoje não há taxa, se for o fiscal'], [`a taxa de ${taxaBase(e)} fica para o fim da noite`]);
+  if (m.visita.tipo === 'taxa') return faz([`−${m.oferta} agora`, 'sem taxa hoje, se for o fiscal'], [`a taxa de ${taxaBase(e)} fica para o fim da noite`]);
   if (m.visita.tipo === 'repara')
     return faz(
       [`−${m.oferta} na gaveta`, 'confiança sobe', ...(m.visita.id === 'zulmira6' ? ['suspeita cai'] : [])],

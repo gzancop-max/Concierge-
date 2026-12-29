@@ -3058,7 +3058,7 @@ export class Balcao extends Phaser.Scene {
       // mede com a altura que o papel tem de verdade, encostado no lado em que vai ficar
       lugares = this.d.modo === 'deitado' && H ? this.d.conta.map(q => (q.y > this.d.h * 0.4 ? { ...q, y: q.y + q.h - H, h: H } : { ...q, h: H })) : this.d.conta,
       pedido = it ? Array<Ret>(40).fill(it) : [], // nunca em cima do que a pessoa tem de pegar
-      melhor = menosTapa(lugares, [...pedido, ...this.naEstante(), ...eti, ...(this.d.modo === 'deitado' ? this.noBalcao() : []), ...(consulta(this.e) ? [this.d.lista as Ret, this.d.lista as Ret, this.d.lista as Ret] : [])]);
+      melhor = menosTapa(lugares, [...pedido, ...this.naEstante(), ...eti, ...(this.d.modo === 'deitado' ? this.noBalcao() : []), ...(consulta(this.e) ? Array<Ret>(20).fill(this.d.lista) : [])]);
     const r = this.d.conta[lugares.indexOf(melhor)];
     this.p.conta(c, r);
     return r;

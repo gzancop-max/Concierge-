@@ -217,6 +217,8 @@ function deitado(w: number, h: number, t: number): Disp {
     ],
     abrir: { x: livre / 2 + 4, y: barra + (grande ? 86 : 70), w: Math.min(livre * 0.9, 420) },
     ...escada(estante),
+    // um pouco para cima: as fichas da oferta, com letra grande, chegam até aqui ("Pular dicas" só existe na 1ª noite, a lista da 5ª em diante)
+    lista: { ...escada(estante).lista, y: estante.y + cel - 15 },
   };
 }
 
