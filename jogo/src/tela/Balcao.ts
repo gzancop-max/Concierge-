@@ -3018,7 +3018,7 @@ export class Balcao extends Phaser.Scene {
           r = { x: q.left, y: q.top, w: q.width, h: q.height };
         if (q.width) importa.push(...Array<Ret>(b.matches('.acoes button,.canto') ? 8 : 2).fill(r));
       }
-    p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : menosTapa(this.d.dica.balcao, importa));
+    p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(mostra ? passo!.frase : null, this.d.dica.balcao, importa));
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
   }
   /** O lugar, na estante, do que o cliente quer: nada pode tapar isso enquanto não vier ao balcão. */

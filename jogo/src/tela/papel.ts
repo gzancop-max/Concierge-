@@ -487,6 +487,33 @@ export class Papel {
   semMotivo() {
     this.motivo.ate = 0;
   }
+  private medidas = new Map<string, { w: number; h: number }>();
+  /** O lugar em que a frase tapa menos, com o tamanho que ela tem de verdade: com letra grande ela passa do espaço previsto. */
+  lugarDaFrase(txt: string | null, lugares: Ret[], importa: Ret[]): Ret {
+    const t = this.explicando ? this.motivo.txt : txt,
+      z = this.zul;
+    if (!t) return lugares[0];
+    const limite = new Map<Ret, number>();
+    const cabem = lugares.flatMap(q => {
+      const k = [t, q.w, this.d.t, this.d.modo].join('|');
+      let m = this.medidas.get(k);
+      if (!m) {
+        z.lastElementChild!.textContent = t;
+        z.hidden = false;
+        z.dataset.t = '';
+        z.style.left = q.x + 'px';
+        z.style.maxWidth = q.w + 'px';
+        z.classList.toggle('estreita', q.w < 190);
+        this.medidas.set(k, (m = { w: z.offsetWidth, h: z.offsetHeight }));
+      }
+      const alto = { x: q.x, y: Math.min(q.y, this.d.h - m.h - 4), ...m };
+      const pares = m.h > q.h ? [alto, { ...alto, y: q.y + q.h - m.h }] : [alto];
+      for (const c of pares) limite.set(c, q.w);
+      return pares;
+    });
+    const r = menosTapa(cabem, importa);
+    return { ...r, w: limite.get(r) ?? r.w };
+  }
   zulmira(txt: string | null, r: Ret) {
     const t = this.explicando ? this.motivo.txt : txt,
       z = this.zul;
