@@ -18,6 +18,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 |---|---|---|---|---|---|---|---|
 | 28/12 11h48 | 2.496,24 (+322) | 1.328,70 (+19) | 1.147,76 (+25) | 365,72 (+13) | 76,83 (+39) | 154,91 (+155) | +573 em 10 h |
 | 28/12 20h48 | 2.563,98 (+389) | 1.343,73 (+34) | 1.150,58 (+28) | 375,78 (+23) | 101,76 (+64) | 252,08 (+252) | +791 em 19 h |
+| 29/12 11h48 | 2.771,12 (+597) | 1.358,16 (+48) | 1.154,19 (+31) | 385,94 (+33) | 112,25 (+75) | 399,77 (+400) | +1.184 em 34 h |
 
 ## Encomendas da semana
 | Agente | O quê | Até |
@@ -29,6 +30,8 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | Editor | Página única para ele aprovar as 9 peças prontas | 28/12, 20h30 |
 | Projeto Online | ~~Local do paciente; revisão independente das travas~~ entregue 28/12 | 30/12, 18h |
 | Projeto Online | Plano de incidente; limite de pedidos e arquivo suspeito; ensaio com 3 pacientes inventados | 30/12, 18h |
+| Projeto Online | ~~Plano de incidente e ensaio~~ entregue e conferido. Agora: facilitar o lado do paciente (acessibilidade, menos telas, pedido interrompido) | 30/12, 18h |
+| Jogo | Cartão que tapa o objeto resolvido na causa; gaveta que diverge; versão para eu jogar | 30/12, 18h |
 | Editor | Vaga aberta, Férias, Viver sem estômago, Sala fria | 1ª peça até 31/12, 18h |
 
 Conferência: 11h48 e 20h48 (trig_01LE9Z32cQMvRsFqtTz4g563), além de 7h40 e 16h20.
