@@ -101,6 +101,7 @@ export class Balcao extends Phaser.Scene {
   private pessoa: string | null = null;
   private arr: Arrasto | null = null;
   private sel: string | null = null;
+  private limpaEm = 0;
   private lente = { on: false, fixa: false, teclas: false, x: 0, y: 0, t: 0, alvo: '', ini: 0, x0: 0, y0: 0, ate: 0 };
   private segura: { i: number; ini: number } | null = null;
   private pousa: { p: Peca; l: Lugar; giro0: number } | null = null;
@@ -680,6 +681,20 @@ export class Balcao extends Phaser.Scene {
     this.g.limg.setVisible(false);
     L.on = L.fixa = L.teclas = false;
     L.alvo = '';
+    this.limpaLente(true);
+  }
+  /** Enquanto a lupa está sobre um botão, um recorte ou a fala, eles somem: o vidro fica inteiro. Voltam quando ela sai. */
+  private limpaLente(solta = false) {
+    const L = this.lente,
+      agora = performance.now();
+    if (!solta && agora < this.limpaEm) return;
+    this.limpaEm = agora + 90;
+    for (const b of document.querySelectorAll<HTMLElement>(solta ? '.sobLente' : '.fala, .acoes button, .recorte')) {
+      const q = b.getBoundingClientRect(),
+        dx = L.x - Math.max(q.left, Math.min(L.x, q.right)),
+        dy = L.y - Math.max(q.top, Math.min(L.y, q.bottom));
+      b.classList.toggle('sobLente', !solta && q.width > 0 && Math.hypot(dx, dy) < this.d.lupa.r);
+    }
   }
   /** Solta o que estiver na mão (girar o aparelho, abrir a pausa). */
   private largarTudo() {
@@ -1848,7 +1863,9 @@ export class Balcao extends Phaser.Scene {
   /** A cada quadro: achou alguma coisa? A lupa parada já olhou o bastante? */
   private olhaLupa() {
     const L = this.lente;
-    if (!L.on || this.ocupado) return;
+    if (!L.on) return;
+    this.limpaLente();
+    if (this.ocupado) return;
     const agora = performance.now(),
       o = objeto(this.e, this.e.mesa?.item ?? null);
     if (!o) return;

@@ -371,6 +371,16 @@ input:focus-visible,
   padding: 0.7em 0.95em 0.4em;
 }
 
+/* debaixo da lupa: o vidro manda, e o papel volta quando ela sai */
+.fala,
+.acoes button,
+.recorte {
+  transition: opacity 0.12s;
+}
+.sobLente {
+  opacity: 0 !important;
+}
+
 /* ---------- recortes do que a lupa achou */
 .caderno {
   position: absolute;
