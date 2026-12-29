@@ -949,7 +949,7 @@ export class Balcao extends Phaser.Scene {
     g.fillStyle(o.prometido ? 0x9c1f14 : 0x7a5b3c).fillCircle(-w / 2 + 3, -h / 2 + 3, 1.6);
     const lx = Math.max(0, f[f.length - 1].indexOf('1'));
     p.eti.setPosition((-f[0].length / 2 + lx + 0.5) * cel, (f.length / 2) * cel - h * (f.flat().join('').replace(/0/g, '').length === 1 ? 0.3 : 0.62)).setAngle(-3); // canto de baixo de uma casa realmente ocupada
-    p.eti.setData('larg', w).setData('alto', h);
+    p.eti.setData('larg', w).setData('alto', h).setData('y0', p.eti.y);
   }
   /** Duas etiquetas vizinhas não se tapam: a da peça mais larga anda para dentro dela. */
   private separaEtis() {
@@ -966,6 +966,21 @@ export class Balcao extends Phaser.Scene {
         const meia = (this.forma(a)[0].length * cel) / 2;
         a.eti.x = Phaser.Math.Clamp(a.eti.x + (A.x >= B.x ? entra : -entra), -meia + A.w / 2 - 4, Math.max(-meia + A.w / 2, meia - A.w / 2 + 6));
       }
+  }
+  /** Deitado, o cabo do carimbo entra na estante: a etiqueta que ficaria atrás dele sobe. */
+  private livraEtis() {
+    if (this.d.modo !== 'deitado' || this.e.fase !== 'balcao' || !this.e.mesa) return;
+    const k = this.d.tamCarimbo;
+    for (const p of this.pecas.values()) {
+      const y0 = p.eti.getData('y0') as number | undefined;
+      if (!p.c.visible || !p.eti.visible || y0 === undefined) continue;
+      const w = p.eti.getData('larg'),
+        h = p.eti.getData('alto'),
+        x = p.c.x + p.eti.x * p.c.scaleX,
+        y = p.c.y + y0 * p.c.scaleY,
+        atras = this.d.carimbo.filter((c, i) => this.g.car[i].c.visible && Math.abs(c.x - x) < w / 2 + k * 0.2).map(c => c.y - k * 0.5);
+      p.eti.y = atras.length ? y0 - Math.max(0, y + h / 2 + 2 - Math.min(...atras)) / p.c.scaleY : y0;
+    }
   }
   private vagaCarrinho(p: Peca) {
     const lista = this.e.carrinho.map(o => this.pecas.get(o.uid)).filter(Boolean) as Peca[],
@@ -2290,7 +2305,7 @@ export class Balcao extends Phaser.Scene {
       alt = C.peito - C.topo;
     // em pé, quem espera fica mais alto e mais perto, para o objeto não passar na frente do rosto
     if (this.d.modo === 'retrato') return { x: C.x + alt * 0.5, topo: C.topo + alt * 0.1, peito: C.peito - alt * 0.2 };
-    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * (this.e?.mesa?.visita.tipo === 'audiencia' ? 0.58 : 0.44), peito: C.peito };
+    if (this.d.modo === 'deitado' && this.d.t > 1.2) return { x: C.x + alt * 0.55, topo: C.topo + alt * (this.e?.mesa?.visita.tipo === 'audiencia' ? 0.62 : 0.56), peito: C.peito };
     if (this.d.modo === 'deitado') return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
     return { x: C.x + alt * 0.62, topo: C.topo + alt * 0.3, peito: C.peito - alt * 0.02 };
   }
@@ -2999,6 +3014,7 @@ export class Balcao extends Phaser.Scene {
     if (passo?.escolhe && this.sel !== passo.escolhe) this.sel = passo.escolhe;
     if (passo?.id === 'comparar' && this.passo.t > 5) this.feitas.add('comparou');
     this.separaEtis();
+    this.livraEtis();
     const mostra = passo && this.parado > (passo.depois ?? 0.7),
       alvo = passo?.gesto,
       conta = mudo || e.fase !== 'balcao' ? null : contaDaOferta(e);

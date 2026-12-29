@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) | 11ª rodada (29/12) | 12ª rodada (29/12) | 13ª rodada (29/12) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 7,5 | 7 | 7 |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 | não avaliado | 8 | não avaliado |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 8,9 | não avaliado | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 | 7,5 | 7 | 8,0 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado | 8,0 | 7 | 6 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) | 11ª rodada (29/12) | 12ª rodada (29/12) | 13ª rodada (29/12) | 14ª rodada (29/12) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado | não avaliado |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 7,5 | 7 | 7 | 8,7 |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 | não avaliado | 8 | não avaliado | não avaliado |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 8,9 | não avaliado | não avaliado | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 | 7,5 | 7 | 8,0 | não avaliado |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado | 8,0 | 7 | 6 | 8,8 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -272,7 +272,7 @@ Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 7 (a derro
 **Por que o Virar tapado escapou:** `noites.mjs` já acusava isso, mas não rodava na bateria. Agora roda, nos três formatos e nas duas letras, com as visitas raras da 6ª noite.
 
 ## O que a 13ª rodada achou e o que foi feito
-Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 8,0 (a derrota que ensina levou 7). Arte: 7 (coisas tapadas, 5; os outros quatro itens, 9). Acessibilidade: 6 (letra maior, 5; jogar sem arrastar ou só no teclado, 6). As duas notas baixas têm quase uma causa só, a primeira da lista. **Os consertos abaixo ainda não foram reavaliados.**
+Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 8,0 (a derrota que ensina levou 7). Arte: 7 (coisas tapadas, 5; os outros quatro itens, 9). Acessibilidade: 6 (letra maior, 5; jogar sem arrastar ou só no teclado, 6). As duas notas baixas têm quase uma causa só, a primeira da lista. Reavaliado na 14ª rodada, abaixo.
 
 | Defeito | Situação |
 |---|---|
@@ -288,3 +288,21 @@ Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 8,0 (a der
 | Deitado com letra a 150%: a fala de quatro linhas encosta na etiqueta, e o cabo do carimbo cobre parte de um prazo | não mudou |
 
 **Testes novos na bateria:** `ofertas.mjs` toca no meio do objeto pedido em toda oferta, de 100% a 150%, nos três formatos. `teclas.mjs` percorre as 17 visitas das noites 4 a 7 só com o teclado.
+
+**Objeto pedido tapado, resolvido pela raiz:** as fichas e os avisos de Zulmira medem o próprio tamanho antes de escolher o lugar. `ofertas.mjs` cobre as 27 visitas das 7 noites em que alguém quer uma coisa da estante: 164 casos por formato, todos certos. Na versão anterior, a mesma conferência falha em 10 de 24 casos em cada formato de celular, só com as ofertas da 1ª e da 3ª noite.
+
+**Gaveta de 154 na tela e 218 no cálculo:** era o roteiro do teste, não o jogo. Ele comparava duas partidas diferentes: o jogador do cálculo pechincha com preço exato, e o da tela só com os botões + e −. Agora cada jogada feita na tela é repetida nas regras. Em três campanhas, 76 visitas, a gaveta bateu em todas.
+
+## O que a 14ª rodada achou e o que foi feito
+Um avaliador novo, sem ver as notas antigas: só Arte, Acessibilidade e a tela da derrota. **Arte: 8,7. Acessibilidade: 8,8.** Abaixo de 8 ficaram dois itens: nada tapado (7) e a derrota que ensina (7). Ele jogou as sete noites só tocando, em pé e deitado, sem erro. **Os consertos abaixo ainda não foram reavaliados.**
+
+| Defeito | Situação |
+|---|---|
+| "pagaria mais por o filtro", em 43% das derrotas simuladas | "pelo filtro" |
+| "Você assumiu" aparecia como culpa, sem dizer que a pessoa assumiu o que não fez, e com conselho que parecia dizer o contrário | "você assumiu o que não fez", com conselho próprio |
+| A suspeita na caução juntava duas causas numa linha e numa noite só | uma causa por linha, cada uma na sua noite |
+| Deitado com letra grande, o cabo do carimbo tapava o prazo da fileira de baixo | a etiqueta sobe |
+| Deitado com letra grande, o balão tapava a boina de Caetano e encostava no laço de Zulmira | quem espera atrás fica mais baixo |
+| "DEVOLVIDO." vazava da caixa da dica | a caixa alarga |
+| O nome na placa da câmera não se lia, e a lista do fiscal manda conferir | os riscos saíram de cima do nome |
+| Fichas e barra de preço cobrem parte da estante; o objeto da conversa fica sempre à vista | não mudou |

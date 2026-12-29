@@ -157,7 +157,7 @@ def camera(P, v):
         y = .315; cil((-.55, y, .5), .10, .03, mat('verm', (.3, .01, .01), (.5, .02, .02), 5, .15), r90); toro((-.55, y + .01, .5), .10, .02, P.cromo, r90); cubo((0, y - .05, 1.28), (.30, .10, .13), P.escuro, .02)
         cubo((.18, y + .005, .52), (.86, .03, .34), P.latao_velho, .015); txt('PROP. DE', (.18, y + .024, .61), .085, P.tinta, 'texto', True); txt('R. MOURA', (.18, y + .024, .48), .155, P.tinta, 'placa', True)
         cl = mat('riscado', (.8, .6, .3), (1, .8, .45), 6, .3, 1, 0)
-        for k in range(5): risco([(-.18 + random.uniform(-.03, .03), y + .026, .40 + k * .035), (.2, y + .028, .45 + k * .03), (.55 + random.uniform(-.05, .03), y + .026, .42 + k * .036)], .006, cl)
+        for k in range(5): z = (.372, .384, .396, .562, .664)[k]; risco([(-.18 + random.uniform(-.03, .03), y + .026, z), (.2, y + .028, z + .006), (.55 + random.uniform(-.05, .03), y + .026, z - .004)], .004, cl)  # gasta, mas o nome se lê: a lista do fiscal manda conferir
         return {'placa': (.18, y, .5)}
     y = -.31; cil((0, y - .10, .55), .50, .22, P.cromo, r90, .02); cil((0, y - .27, .55), .43, .16, P.preto, r90, .02, v=72); toro((0, y - .35, .55), .37, .045, P.cromo, r90)
     for k in range(36): a = k * PI / 18; cubo((.44 * math.cos(a), y - .27, .55 + .44 * math.sin(a)), (.022, .13, .022), P.preto, .004, (0, -a, 0))

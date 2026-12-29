@@ -1757,6 +1757,7 @@ button.apertado {
 }
 /* no canto da estante só cabe a frase: sem o retrato, nenhuma palavra é cortada */
 .zul.estreita {
+  min-width: min-content; /* palavra comprida alarga a caixa, não vaza dela */
   padding: 5px 9px;
   border-radius: 12px;
 }
