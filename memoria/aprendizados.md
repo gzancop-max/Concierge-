@@ -92,3 +92,6 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 - 27/12/2026 — **Disco do PC-PEPE se confere todo dia na rodada das 7:40** até sobrarem mais de 50 GB. Evidência: caiu de 19 para 5 GB em quatro dias sem eu ver.
 - 27/12/2026 — **Antes de pedir ok para apagar, olhar o que há dentro da pasta.** Evidência: a lista de "cache" incluía vídeos originais do celular dele.
 - 28/12/2026 — **Mensagem de agente não vira aviso ao Giuseppe.** Marco interno, roteiro e número de vídeo ficam no diário; só vai a ele o que pede resposta ou ficou pronto para ele usar. Evidência: quatro avisos seguidos em 28/12 depois de uma pergunta aberta. Resultado: (conferir em 04/01).
+
+- 29/12 — Aprovei três vídeos só por quadros; o Giuseppe achou voz robótica e desenho pouco didático — férias v03, ombro v05, tipos v03 — antes de mostrar: ler o roteiro corrido, perguntar "um leigo entende sem ajuda?" e dizer sempre que não escuto a voz — resultado: (preencher)
+- 29/12 — E-mail esperado ficou 3h20 sem ver em noite de conversa — Biblioteca, 17h28 — com resposta importante pendente, olhar o e-mail também durante a conversa, não só nas rodadas — resultado: (preencher)

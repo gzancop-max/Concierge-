@@ -8,7 +8,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | Arquivo final e termo assinado estão com você na conversa. Perguntei à Biblioteca em 29/12, com o seu ok, qual opção escolher no CONECTA. Quando ela responder, eu te passo o caminho e você envia com o seu login | Sem resposta até 30/12 às 16h20, enviar mesmo assim pela opção mais próxima
+- **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
 - **Instagram: vídeo "Plantão da virada"** | Você achou as frases soltas. O Editor refaz com uma história só (versão 4) até 30/12 às 20h; eu confiro e te mostro. Só serve para 31/12, ao meio-dia | Ok até 31/12, às 11h
 - **Instagram: vídeo da vesícula** | Versão 9, com a vesícula verde, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | 30/12, às 19h, se você aprovar até as 18h
 - **Instagram: carrossel "Metas de 2027"** | Você achou legal e pediu revisão. O Editor faz quatro ajustes e põe mais humor no desenho (versão 4) até 31/12 às 12h; eu confiro e te mostro | Ok até 01/01, às 18h
@@ -64,7 +64,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
-- **Biblioteca da Mandic** | Três dúvidas enviadas em 29/12: opção do CONECTA, presidente da banca, assinatura da banca no termo. Confiro às 11:48, 16:20 e 20:48 | Sem resposta até 30/12 às 16h20, seguir sem ela
+- **Agente do TCC: página de aprovação com o presidente** | Pedida em 29/12 à noite, com o Prof. Edson como presidente, a confirmar com o Giuseppe | Conferir em 30/12, às 7h40
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
