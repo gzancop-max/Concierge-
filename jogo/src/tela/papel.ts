@@ -631,12 +631,27 @@ export class Papel {
   }
   private aoGirar = () => {};
   /** Os dois lados de uma oferta antes do prazo, perto dos carimbos. */
-  conta(c: Conta | null, r?: Ret) {
+  /** As fichas recolhidas numa linha. Devolve a altura. */
+  contaMini(texto: string, r: Ret): number {
+    const x = this.conta_;
+    if (x.dataset.k !== 'mini' + texto) {
+      x.dataset.k = 'mini' + texto;
+      x.style.fontSize = '';
+      x.style.setProperty('--frase', '100%');
+      x.style.setProperty('--linha', '0px');
+      x.innerHTML = `<p><i></i><span>${texto}</span></p>`;
+    }
+    x.hidden = false;
+    poe(x, { x: r.x, w: r.w });
+    x.style.top = r.y + 'px';
+    return x.offsetHeight;
+  }
+  conta(c: Conta | null, r?: Ret): Ret {
     const x = this.conta_,
       k = c && r ? JSON.stringify([c, r, this.ops.texto]) : ''; // muda também quando a tela muda
     if (!c || !r) {
       x.hidden = true;
-      return;
+      return { x: 0, y: 0, w: 0, h: 0 };
     }
     const nova = x.dataset.k !== k;
     if (nova) {
@@ -664,6 +679,7 @@ export class Papel {
       const cresceu = topo === sobe ? x.offsetHeight - antes : 0; // encostado embaixo, cresce para cima
       x.style.top = Math.min(cima, this.sobreCarimbos(topo - cresceu, x.offsetHeight, r.x, x.offsetWidth)) + 'px';
     }
+    return { x: r.x, y: parseFloat(x.style.top), w: x.offsetWidth, h: x.offsetHeight };
   }
 
   /** Diminui a letra só o bastante para caber (janela baixa ou texto maior no computador). */

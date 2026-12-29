@@ -55,3 +55,5 @@
 .retrato .canto.lista.livro { margin-top: 8px; }
 body .deitado .canto.lista.fora { font-size: 15px; padding: 0; }
 .grande .deitado .abrir p { font-size: 17px; }
+.conta-oferta p span { font-size: 1em; color: inherit; }
+.retrato .legenda { left: auto; right: 6px; transform: none; font-size: .85em; }

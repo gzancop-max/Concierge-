@@ -911,6 +911,7 @@ button.apertado {
 }
 /* os dois lados da oferta */
 .conta-oferta {
+  pointer-events: none;
   position: absolute;
   z-index: 4;
   color: var(--tinta);
@@ -1612,6 +1613,7 @@ button.apertado {
   padding: 1.4em 1.6em 1.2em;
 }
 
+.retrato .derrota .carimbao,
 .grande .derrota .carimbao {
   float: none;
   display: table;

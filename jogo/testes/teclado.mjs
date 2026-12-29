@@ -133,6 +133,8 @@ diz(s.visita !== 'dalva1', 'carimbou segurando Espaço, seguiu para ' + s.visita
 await vaiAte(s => s.f === 'carimbo-1' || !!s.tela, 10);
 await tecla('Escape', 500);
 diz(/opc|penumbra/.test((await st()).tela), 'Esc abre a pausa');
+await tecla('Escape', 900);
+diz(!(await st()).tela, 'Esc fecha a pausa');
 diz(!p.erros.length, 'sem erros ' + p.erros.slice(0, 2).join(' | '));
 await b.close();
 process.exit(ruins ? 1 : 0);

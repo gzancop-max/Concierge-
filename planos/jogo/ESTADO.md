@@ -1,6 +1,6 @@
-# Estado do jogo (29/12/2026, décima terceira etapa)
+# Estado do jogo (29/12/2026, décima quarta etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: doze rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: treze rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
@@ -8,6 +8,8 @@
 |---|---|
 | `novato.mjs todos` | segue só o que a tela manda na 1ª noite |
 | `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | campanha inteira com dedo ou mouse; `bem 94` vence, os outros costumam perder |
+| `ofertas.mjs [formato] [visita]` | o objeto pedido está à vista e se pega com um toque, de 100% a 150% |
+| `teclas.mjs [visitas]` | noites 4 a 7 só com o teclado: tudo se alcança e se decide |
 | `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
 | `cantos.mjs [formato]` | letra grande, toque apressado, abrir com carga, pouso sem salto, lupa e recarga na audiência |
@@ -50,7 +52,7 @@ Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo t
 - **Robô mede conta, não gosto.** O perfeito, o ganancioso e o afobado passam com pouca folga; gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Décima terceira avaliação, com avaliadores novos: Tensão e justiça, Arte e Acessibilidade (7 cada), já corrigidos mas não reavaliados.
+1. Décima quarta avaliação, com avaliador novo: Arte (7) e Acessibilidade (6), já corrigidos mas não reavaliados. Conferir junto a tela da derrota.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).

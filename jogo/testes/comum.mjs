@@ -79,7 +79,7 @@ const arruma = e => {
   const sol = encaixar(naGrade(e), novos) ?? novos.reduce((s, o) => ({ ...s, ...(encaixar(naGrade(e), [o]) ?? {}) }), {});
   for (const u in sol) agir(e, { t: 'guardar', uid: u, lugar: sol[u] });
 };
-const alvoDe = e => e.estante.find(o => alvoCerto(e.mesa.visita, o));
+export const alvoDe = e => e.estante.find(o => alvoCerto(e.mesa.visita, o));
 export function traz(e, marcas = false, pergunta = false) {
   const o = alvoDe(e) ?? e.estante.find(o => o.prazo !== null);
   if (!o) return e;

@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) | 11ª rodada (29/12) | 12ª rodada (29/12) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado | 8,8 | não avaliado |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 7,5 | 7 |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 | não avaliado | 8 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 8,9 | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 | 7,5 | 7 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,8 | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado | 8,0 | 7 |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) | 11ª rodada (29/12) | 12ª rodada (29/12) | 13ª rodada (29/12) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 7,5 | 7 | 7 |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 | não avaliado | 8 | não avaliado |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 8,9 | não avaliado | não avaliado |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 | 7,5 | 7 | 8,0 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,8 | não avaliado | não avaliado |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 | não avaliado | não avaliado |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado | 8,0 | 7 | 6 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -251,7 +251,7 @@ Três avaliadores novos, na versão enviada na madrugada de 29/12. Abaixo de 8: 
 **Efeitos de luz com nome próprio** (sugestão de 28/12, para testar se a arte ficasse abaixo de 8): não testados. A queda para 7,5 veio de coisas tapadas e de noites de cor parecida, que tinham conserto direto.
 
 ## O que a 12ª rodada achou e o que foi feito
-Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 7 (a derrota que ensina levou 5). Arte: 7 (coisas tapadas, 6). Animação: 8. Acessibilidade: 7 (só teclado, 6). **Os consertos abaixo ainda não foram reavaliados.**
+Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 7 (a derrota que ensina levou 5). Arte: 7 (coisas tapadas, 6). Animação: 8. Acessibilidade: 7 (só teclado, 6). Reavaliado na 13ª rodada, abaixo.
 
 | Defeito | Situação |
 |---|---|
@@ -270,3 +270,21 @@ Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 7 (a derro
 | Deitado, Virar e Guardar sobre a mão do cliente; balão sobre a placa "PEDRA FUNDA" no computador | não mudou |
 
 **Por que o Virar tapado escapou:** `noites.mjs` já acusava isso, mas não rodava na bateria. Agora roda, nos três formatos e nas duas letras, com as visitas raras da 6ª noite.
+
+## O que a 13ª rodada achou e o que foi feito
+Dois avaliadores novos, sem ver as notas antigas. Tensão e justiça: 8,0 (a derrota que ensina levou 7). Arte: 7 (coisas tapadas, 5; os outros quatro itens, 9). Acessibilidade: 6 (letra maior, 5; jogar sem arrastar ou só no teclado, 6). As duas notas baixas têm quase uma causa só, a primeira da lista. **Os consertos abaixo ainda não foram reavaliados.**
+
+| Defeito | Situação |
+|---|---|
+| **Grave:** no celular, com letra maior, as fichas do sim e do não tapavam o broche (3ª noite) e o rádio (1ª, com dicas). Não dava para pegar o objeto nem vender | se nenhum lugar livra o objeto pedido, as fichas viram uma linha ("Põe o broche no balcão para ver a conta") e abrem quando ele chega ao balcão. O papel também não segura mais o toque |
+| Na derrota pela caução, a suspeita inteira aparecia ao lado de um ato só, às vezes o menor | mostra as duas maiores partes, cada uma com seu valor. Teste compara a soma com o total |
+| Quando o fiscal ia multar, o cartão escondia que o dono também cobraria | mostra os dois |
+| Conselho de vender coisa vencida quando já não havia comprador | não conta o que chegou depois do último |
+| "Você vendeu o rádio: deixou de ganhar 5" parecia bronca por um acerto | "Caetano Brum pagaria mais pelo rádio" |
+| O cartão do Nico prometia perda de confiança mesmo quando ele mentia | "isso, se for mesmo o dono" |
+| O carimbo ENCERRADO quebrava o título da derrota em três, em pé | fica acima do título |
+| "(Trovão)" sobre a primeira linha da fala, em pé | menor e no canto |
+| Levar a primeira advertência compensa, porque ela baixa a suspeita para 20 | **não mudou:** nove ajustes testados, e em todos o robô ganancioso ficou abaixo dos 10% exigidos em `PRONTO.md` |
+| Deitado com letra a 150%: a fala de quatro linhas encosta na etiqueta, e o cabo do carimbo cobre parte de um prazo | não mudou |
+
+**Testes novos na bateria:** `ofertas.mjs` toca no meio do objeto pedido em toda oferta, de 100% a 150%, nos três formatos. `teclas.mjs` percorre as 17 visitas das noites 4 a 7 só com o teclado.

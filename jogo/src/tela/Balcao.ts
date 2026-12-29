@@ -3047,6 +3047,9 @@ export class Balcao extends Phaser.Scene {
     }
     return r.flatMap(x => [x, x]);
   }
+  /** De que pedido as fichas estão recolhidas. */
+  private recolhida = '';
+  private altMini = new Map<string, number>();
   private poeConta(c: ReturnType<typeof contaDaOferta>): Ret | null {
     if (!c) {
       this.p.conta(null);
@@ -3064,9 +3067,28 @@ export class Balcao extends Phaser.Scene {
       // nem de Virar, Abrir ou Lanterna: sem eles não dá para conferir a coisa. O lugar fica guardado mesmo antes de eles aparecerem
       botoes = this.d.modo === 'deitado' ? [{ x: A.x, y: A.y, w: 120, h: 46 }, ...acoes].flatMap(r => Array<Ret>(40).fill(r)) : [],
       melhor = menosTapa(lugares, [...pedido, ...botoes, ...this.naEstante(), ...eti, ...(this.d.modo === 'deitado' ? this.noBalcao() : []), ...(consulta(this.e) && !this.d.listaFora ? Array<Ret>(20).fill(this.d.lista) : [])]);
-    const r = this.d.conta[lugares.indexOf(melhor)];
-    this.p.conta(c, r);
-    return r;
+    const r = this.d.conta[lugares.indexOf(melhor)],
+      obj = it && this.e.estante.find(x => alvoCerto(this.e.mesa!.visita, x)),
+      quem = obj && it ? [this.e.noite, this.e.vez, obj.uid, Math.round(it.x), Math.round(it.y), this.d.w, this.d.t].join() : '';
+    if (!it || this.recolhida !== quem) {
+      this.recolhida = '';
+      const papel = this.p.conta(c, r),
+        tapa = (q: Ret) => Math.max(0, Math.min(q.x + q.w, papel.x + papel.w) - Math.max(q.x, papel.x)) * Math.max(0, Math.min(q.y + q.h, papel.y + papel.h) - Math.max(q.y, papel.y));
+      if (!it || tapa(it) <= it.w * it.h * 0.25) return papel;
+      this.recolhida = quem;
+    }
+    // não há lugar que livre o objeto pedido: as fichas esperam ele chegar ao balcão, e só uma linha fica
+    const O = OBJETOS[obj!.tipo],
+      texto = `Põe ${O.artigo} ${O.nome} no balcão para ver a conta.`,
+      cantos = [...this.d.conta, ...(this.d.modo === 'retrato' ? this.d.dica.balcao : [])].flatMap(q => {
+        const k = [texto, q.w, this.d.t].join(),
+          h = this.altMini.get(k) ?? this.p.contaMini(texto, q);
+        this.altMini.set(k, h);
+        return [{ ...q, y: q.y + q.h - h, h }, { ...q, h }]; // empate: a de baixo, longe das mãos
+      }),
+      m = menosTapa(cantos, [...pedido, ...acoes.flatMap(r => Array<Ret>(20).fill(r)), ...(document.querySelector('.pular')?.checkVisibility() ? Array<Ret>(20).fill(this.d.pular) : []), ...this.naEstante(), ...(consulta(this.e) ? Array<Ret>(20).fill(this.d.lista) : [])]);
+    this.p.contaMini(texto, m);
+    return m;
   }
   private mostraGirar(mudo: boolean) {
     const p = this.sel && !mudo && this.e.fase === 'carrinho' ? this.pecas.get(this.sel) : null,
