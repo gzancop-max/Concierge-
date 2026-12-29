@@ -10,8 +10,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | Arquivo final e termo assinado estão com você na conversa. Perguntei à Biblioteca em 29/12, com o seu ok, qual opção escolher no CONECTA. Quando ela responder, eu te passo o caminho e você envia com o seu login | Sem resposta até 30/12 às 16h20, enviar mesmo assim pela opção mais próxima
 - **Instagram: vídeo "Plantão da virada"** | Peça 3 da página de aprovação. Só serve para 31/12, ao meio-dia. Também dizer se a mensagem da mãe fica | Ok até a noite de 30/12
-- **Instagram: vídeo da cicatrização, versão 17** | Você aprovou em 29/12. O gestor publica às 19h e eu confiro às 19h12. Nada a fazer | Hoje, 29/12, às 19h
-- **Instagram: as outras 11 peças prontas** | Todas na mesma página, em ordem de data e com uma pergunta cada. A próxima é a da vesícula, versão 8, para 30/12 às 19h | Uma por vez, até 18/01
+- **Instagram: vídeo da vesícula** | Você pediu a vesícula verde; o Editor faz a versão 9 até 30/12 às 12h. Eu confiro e te mostro para o ok final | 30/12, às 19h, se você aprovar até as 18h
+- **Instagram: as outras 11 peças prontas** | Todas na mesma página, em ordem de data e com uma pergunta cada. Depois da vesícula vem a "Plantão da virada" | Uma por vez, até 18/01
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
@@ -67,6 +67,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
+- 29/12 | Instagram: vídeo da cicatrização no ar às 18h51, com o seu ok. Cicatrização no ar e conferida: https://www.instagram.com/reel/DhjFYEuMXAS/
 - 28/12 | Unimed Campinas, processo de 2026: a Tekyou respondeu que não aceita declaração da residência. Exige residência concluída, RQE e um ano de experiência. Encerrado para este ano
 - 28/12 | COREME respondeu sobre banca, prazo e envio do TCC
 - 28/12 | Projeto Online: rodei os testes em banco novo, 92 de 92 passam. Nova tarefa até 30/12
