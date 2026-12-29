@@ -9,18 +9,18 @@ Quem avalia é um ajudante que não construiu nada: joga no navegador e dá nota
 
 ## Notas por rodada
 
-| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado |
-| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado |
-| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 |
-| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
-| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado |
-| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 |
-| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado |
-| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado |
+| Grupo | 1ª rodada (28/12) | 2ª rodada (28/12) | 3ª rodada (28/12) | 4ª rodada (28/12) | 5ª rodada (28/12) | 6ª rodada (28/12) | 7ª rodada (28/12) | 8ª rodada (28/12) | 9ª rodada (28/12) | 10ª rodada (29/12) | 11ª rodada (29/12) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clareza | 7,5 | 7 | 7 | 7 | 7,5 | 7 | 7 | 8 | não avaliado | não avaliado | 8,8 |
+| Arte | 7,2 | 7 | 7 | 7 | 7 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 7,5 |
+| Animação | 6,3 | 7 | 6 | 6,5 | 7 | 6 | 6,5 | 6,5 | 6,8 | 8,5 | não avaliado |
+| Som | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota | sem nota |
+| Sensação ao tocar | 8,5 | 8,5 | 7,5 | 7 | 6 | 8 | não avaliado | não avaliado | não avaliado | não avaliado | 8,9 |
+| Tensão e justiça | 6 | 6 | 6 | 7 | 6,5 | 7 | 6,5 | 7 | 6,5 | 6,5 | 7,5 |
+| Final | 7,5 | 8,5 | 8,7 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,8 |
+| Telas e aparelhos | 7,8 | 3 | 6 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 |
+| Velocidade | 7,2 | 7 | 8 | 8,5 | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | não avaliado | 8,5 |
+| Acessibilidade | 7 | 6 | 7 | 7,5 | 7 | 7 | 6,5 | 8,5 | não avaliado | não avaliado | 8,0 |
 
 Cada rodada teve avaliadores novos, por isso a nota pode cair sem o jogo ter piorado: eles procuram em outros lugares.
 
@@ -223,3 +223,29 @@ Reavaliados: **Animação passou (8,5)**; Tensão e justiça teve 6,5 e "nada im
 - As rodas do carrinho não giram, e as pessoas saem deslizando, sem se virar.
 - Deitado, a frase de Zulmira cobre a fileira de baixo da estante por alguns segundos.
 - Efeitos de luz sugeridos em 28/12 não foram testados: Arte está em 8.
+
+## O que a 11ª rodada achou e o que foi feito
+Três avaliadores novos, na versão enviada na madrugada de 29/12. Abaixo de 8: Tensão e justiça (7,5) e Arte (7,5). Em Acessibilidade, o item "só teclado" teve 6,5. **Os consertos abaixo ainda não foram reavaliados.**
+
+| Defeito | Situação |
+|---|---|
+| A derrota podia culpar uma venda que tinha dado lucro, ou juntar mal o que o fiscal achou | causas refeitas; coisas da lista que ninguém viu viram uma linha só, com o que se deixou de ganhar |
+| A noite sugerida para voltar podia já estar perdida | a lista também marca a última noite em que há "mais folga" |
+| Deixar entrar a voz errada na 6ª noite custava pouco | custa mais confiança, suspeita e dinheiro |
+| A instrução das teclas aparecia atrás da carta e sumia | aparece quando a noite começa, e está em Pausa; as dicas falam em teclas para quem usa teclado |
+| "Desfazer" não era alcançado pelo teclado | Tab leva até ele, o botão mostra a tecla Z, e o prazo é de 5 s no teclado |
+| 2 s para desfazer era pouco | 3 s para todos |
+| "Pular dicas" apagava tudo, sem volta | só pula a 1ª noite; Pausa liga e desliga as dicas |
+| Com letra grande, o cartão da oferta quase não crescia | cresce, e o papel ganha altura |
+| Tocar no balão já lido não fazia nada; a etiqueta respondia em cor de erro | os dois respondem, em cor neutra |
+| O papel da oferta cobria objetos da estante | escolhe o lugar que tapa menos e nunca cobre a peça pedida |
+| "Pedir" cortado e painel sobre os recortes, na 5ª noite | aviso encurtado; essa visita entrou no teste de telas |
+| Carimbos quase sumiam com o celular deitado | subiram, com luz atrás |
+| 4ª e 7ª noites quase da mesma cor; relógio branco deitado | cada noite tem cor própria, também no relógio e na pessoa; a 7ª tem um clarão de amanhecer |
+| "A gaveta está vazia" com dinheiro na gaveta | corrigido |
+
+**Continua assim:** com o celular deitado, "Virar" e "Guardar" cobrem parte das mãos de quem compra. No computador, com letra a 150%, os recortes ficam sem imagem durante a pechincha. A derrota é só papel, sem ilustração. O peso só passa se a hospedagem comprimir os arquivos de texto.
+
+**O robô que jogava na tela** tinha ficado para trás das regras e quase sempre perdia. Agora há um que segue as decisões de quem joga bem pelas regras, e ele chega à vitória.
+
+**Efeitos de luz com nome próprio** (sugestão de 28/12, para testar se a arte ficasse abaixo de 8): não testados. A queda para 7,5 veio de coisas tapadas e de noites de cor parecida, que tinham conserto direto.

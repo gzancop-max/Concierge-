@@ -149,7 +149,7 @@ function retrato(w: number, h: number, t: number): Disp {
 function deitado(w: number, h: number, t: number): Disp {
   const grande = t > 1.2,
     barra = grande ? 52 : 46;
-  const cel = Math.min((h - barra - 6 - 82) / (LINS + 2 * MOLDURA), w * 0.068),
+  const cel = Math.min((h - barra - 6 - 82 - Math.max(0, Math.min(7, (h - 375) * 0.5))) / (LINS + 2 * MOLDURA), w * 0.068),
     lw = cel * (COLS + 2 * MOLDURA);
   const estante = fazEstante(w - lw - 6 + cel * MOLDURA, barra + 4 + cel * MOLDURA, cel),
     m = estante.moldura,

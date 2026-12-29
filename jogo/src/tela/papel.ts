@@ -523,6 +523,7 @@ export class Papel {
     z.style.top = this.sobreCarimbos(topo, z.offsetHeight, r.x, z.offsetWidth) + 'px';
   }
   /** O carimbo sobe quando o rótulo tem duas linhas: o papel sobe junto, para não tapar o cabo dele. */
+  alturaConta = 0;
   private sobreCarimbos(topo: number, alt: number, x: number, larg: number) {
     const c = this.d.carimbo,
       k = this.d.tamCarimbo,
@@ -649,6 +650,7 @@ export class Papel {
     x.style.setProperty('--linha', junto ? P.y + P.h - r.y + 'px' : '0px');
     x.style.setProperty('--frase', junto ? P.x - r.x - 6 + 'px' : '100%');
     if (nova && this.d.modo === 'mesa') this.encolhe(x, () => x.offsetHeight > r.h);
+    this.alturaConta = x.offsetHeight;
     const sobe = r.y + r.h - x.offsetHeight;
     const topo = ((this.d.modo === 'retrato' && r.y > this.d.h * 0.8) || (this.d.modo === 'deitado' && r.y > this.d.h * 0.4) ? sobe : r.y);
     const cima = this.sobreCarimbos(topo, x.offsetHeight, r.x, x.offsetWidth);

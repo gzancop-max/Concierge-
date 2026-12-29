@@ -201,7 +201,7 @@ export function contaDaOferta(e: Estado): Conta | null {
     const paga = Math.min(e.caixa, Math.round((OBJETOS[m.visita.alvo!]?.valor ?? 0) * C.indeniza * (perdido ? 0.5 : 1)));
     const cai = tio ? 0 : perdido || d?.como === 'dado' ? -C.perdeu : fiscal ? 4 : -C.vendi;
     const duvida = m.visita.id === 'ademar2' || m.visita.id === 'teodoro3' ? ['isso, se for mesmo o dono'] : [];
-    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : [duvida.length ? 'e, se for o dono, a mentira pode voltar na audiência' : 'e a mentira pode voltar na audiência'])] } };
+    return { frase: '', sim: { rot: a, linhas: [...(cai ? [`confiança −${cai}`] : []), ...(tio ? ['o tio fica sabendo por você'] : fiscal ? [`suspeita +${sobe(e, perdido ? 6 : 18)}`] : m.visita.id === 'teodoro3' ? [] : [paga ? `até ${paga} de indenização` : e.caixa > 0 ? 'nada sai da gaveta' : 'a gaveta está vazia: nada a pagar']), ...duvida] }, nao: { rot: b, linhas: [`confiança −${-C.mentira}, suspeita +${sobe(e, C.suspeitaMentira)}`, ...(tio ? ['tudo entra na sentença de hoje'] : [duvida.length ? 'e, se for o dono, a mentira pode voltar na audiência' : 'e a mentira pode voltar na audiência'])] } };
   }
   if (!m || !['oferta', 'vende', 'taxa', 'repara'].includes(m.visita.tipo) || m.modo !== 'normal' || m.carimbo) return null;
   const [sim, nao] = rotulosDe(e),

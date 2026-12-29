@@ -116,6 +116,7 @@ const TELAS = {
   lista: [() => acha('ademar5'), async p => { await continua(p); await p.click('.canto.lista'); await p.waitForSelector('.lista-fiscal'); }],
   vende: [() => acha('ademar5'), continua],
   iris_pasta: [() => acha('iris5'), continua],
+  irma_preco: [() => traz(acha('celeste5'), true), continua],
   voz: [() => acha('voz6'), continua],
   taxa: [() => acha('fiscal6'), continua],
   audiencia: [() => acha('aud1'), continua],

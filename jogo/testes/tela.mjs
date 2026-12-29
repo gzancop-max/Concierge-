@@ -1,4 +1,5 @@
-// Joga pela tela, com dedo ou mouse de verdade. Uso: node testes/tela.mjs [em-pe|deitado|mesa|todos] [cuidadoso|misto|ruim] [semente]
+// Joga pela tela, com dedo ou mouse de verdade. Uso: node --experimental-strip-types testes/tela.mjs [em-pe|deitado|mesa|todos] [cuidadoso|misto|ruim|bem] [semente]
+// bem: segue na tela as decisões de quem joga bem pelas regras (leitor.ts), para chegar à vitória. Os outros são teimosos e costumam perder.
 import { createRequire } from 'module';
 import { mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -10,6 +11,19 @@ const TAM = { 'em-pe': [390, 844, true], deitado: [844, 390, true], mesa: [1440,
 const [qual = 'todos', estilo = 'cuidadoso', semente = '5'] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let falhou = 0;
+const plano = {}, trens = {};
+if (estilo === 'bem') {
+  const { leitor, JOGADAS } = await import('./leitor.ts');
+  const fim = leitor(+semente, JOGADAS.bem, (e, _ev, a) => {
+    if (a.t === 'trem') trens[e.noite] = a.id;
+    const m = e.mesa;
+    if (!m) return;
+    const q = (plano[m.visita.id] ??= { caixa: e.caixa });
+    if (a.t === 'carimbar') q.qual = a.qual;
+    if (m.item) q.item = m.item;
+  });
+  console.log('pelas regras:', fim.fase, 'caixa', fim.caixa, fim.fatos.final ?? '');
+}
 async function joga(nome) {
   const [w, h, dedo] = TAM[nome];
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: dedo, isMobile: dedo, deviceScaleFactor: 1 });
@@ -184,7 +198,11 @@ async function joga(nome) {
       const fecha = await p.locator('.fecha').count(),
         cartas = await p.locator('.cartas').count();
       if (fecha) {
-        if (await p.locator('.bilh').count()) await clica('.bilh');
+        if (await p.locator('.bilh').count()) {
+          const { TRENS } = estilo === 'bem' ? await import('../src/dados/falas.ts') : {};
+          const n = await p.evaluate(() => window.__jogo.scene.getScene('balcao').e.noite);
+          await clica(`.bilh >> nth=${TRENS ? Math.max(0, TRENS[n + 1].findIndex(t => t.id === trens[n])) : 0}`);
+        }
         await p.waitForTimeout(250);
         await foto('fechamento');
         await clica('.fecha .placa');
@@ -242,7 +260,9 @@ async function joga(nome) {
       continue;
     }
     const v = s.v,
+      quer = plano[v.id],
       carimba = async q => {
+        if (quer?.qual && s.modo === 'normal' && !['reclama', 'disputa', 'audiencia'].includes(v.tipo)) q = quer.qual === 'sim' ? 0 : 1;
         const c = s.d.carimbo[q];
         await uma('antes_' + v.id);
         await baixa(c.x, c.y);
@@ -252,6 +272,10 @@ async function joga(nome) {
         await solta();
         await p.waitForTimeout(100);
       };
+    if (quer && !vis['diz' + v.id]) {
+      vis['diz' + v.id] = 1;
+      if (s.caixa !== quer.caixa) console.log(`  ${s.noite}ª ${v.id}: gaveta ${s.caixa} na tela, ${quer.caixa} nas regras`);
+    }
     if (v.tipo === 'cena') {
       await uma('cena_' + v.id);
       await p.waitForTimeout(200);
@@ -316,6 +340,7 @@ async function joga(nome) {
       alvo = s.estante
         .filter(o => o.prazo != null && !o.prometido && (o.prazo < s.noite || estilo === 'ruim'))
         .sort((x, y) => y.uid.length - x.uid.length)[0];
+    if (v.tipo === 'compra' && quer) alvo = quer.qual === 'sim' ? (s.estante.find(o => o.uid === quer.item) ?? alvo) : null;
     if (v.tipo === 'vende') alvo = null;
     if (!alvo) {
       await carimba(1);
