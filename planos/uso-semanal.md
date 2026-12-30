@@ -27,6 +27,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | 29/12 11h48 | 2.771,12 (+597) | 1.358,16 (+48) | 1.154,19 (+31) | 385,94 (+33) | 112,25 (+75) | 399,77 (+400) | +1.184 em 34 h |
 | 29/12 20h48 | 2.777,32 (+603) | 1.375,16 (+65) | 1.154,19 (+31) | 398,14 (+45) | 142,68 (+105) | 444,18 (+444) | +1.294 em 43 h |
 | 30/12 07h40 | 2.852,23 (+678) | não medido | não medido | não medido | não medido | 448,41 (+448) | semana em 39% |
+| 30/12 11h48 | 2.879,91 (+706) | não medido | sem mudança | 424,96 (+72) | parado | não medido | semana em 50% às 11h21 |
 
 ## Encomendas da semana
 | Agente | O quê | Até |
@@ -34,12 +35,14 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | Editor + Instagram | 12 ideias; 6 vídeos prontos para ele ver | 3 em 30/12, 3 em 02/01, 18h |
 | Jogo | Entrada do jogador e 1ª avaliação; noites 4 a 7 | 30/12 e 03/01, 18h |
 | Projeto Online | Lacunas do sistema, rascunhos de LGPD, dossiê Cremesp/CFM | 30/12 e 03/01 |
-| TCC | Primeira versão do artigo (não enviar a ninguém) | 31/12, 18h |
+| TCC | ~~Primeira versão do artigo (não enviar a ninguém)~~ entregue 28/12, em português e inglês; espera as 4 decisões dele | 31/12, 18h |
 | Editor | Página única para ele aprovar as 9 peças prontas | 28/12, 20h30 |
 | Projeto Online | ~~Local do paciente; revisão independente das travas~~ entregue 28/12 | 30/12, 18h |
 | Projeto Online | Plano de incidente; limite de pedidos e arquivo suspeito; ensaio com 3 pacientes inventados | 30/12, 18h |
 | Projeto Online | ~~Plano de incidente e ensaio~~ entregue e conferido. Agora: facilitar o lado do paciente (acessibilidade, menos telas, pedido interrompido) | 30/12, 18h |
 | Jogo | Cartão que tapa o objeto resolvido na causa; gaveta que diverge; versão para eu jogar | 30/12, 18h |
 | Editor | Vaga aberta, Férias, Viver sem estômago, Sala fria | 1ª peça até 31/12, 18h |
+
+**30/12, 11h48:** a semana foi de 39% para 50% entre 7h20 e 11h21 (sete peças do Editor, pacote do Jogo e as minhas rodadas). A cota do dia, 10 pontos, já foi. Editor, Jogo, TCC e Projeto Online estão parados porque o próximo passo depende dele, não por falta de limite. Nenhuma encomenda nova hoje: seria gasto sem utilidade. Sobram 50 pontos até 05/01, 7h.
 
 Conferência: 11h48 e 20h48 (trig_01LE9Z32cQMvRsFqtTz4g563), além de 7h40 e 16h20.
