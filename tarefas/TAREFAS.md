@@ -9,17 +9,17 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
-- **Instagram: vídeo "Plantão da virada"** | Você achou as frases soltas. O Editor refaz com uma história só (versão 4) até 30/12 às 20h; eu confiro e te mostro. Só serve para 31/12, ao meio-dia | Ok até 31/12, às 11h
+- **Instagram: vídeo "Plantão da virada"** | Versão 4, com uma história só, pronta e conferida por imagem (a voz eu não escuto). Como você reprovou a voz clonada, o Editor prepara até as 15h uma versão sem narração, só com texto na tela. Página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 31/12, às 11h
 - **Instagram: vídeo da vesícula** | Versão 9, com a vesícula verde, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | 30/12, às 19h, se você aprovar até as 18h
-- **Instagram: carrossel "Metas de 2027"** | Você achou legal e pediu revisão. O Editor faz quatro ajustes e põe mais humor no desenho (versão 4) até 31/12 às 12h; eu confiro e te mostro | Ok até 01/01, às 18h
-- **Gravar a sua voz para a virada** | Uns 25 segundos, em vídeo no celular, lendo o texto da virada. Substitui a voz clonada, que você achou robótica | 30/12, às 15h
-- **Instagram: ombro, tipos de R1 e férias** | Em ajuste, como você pediu na página. Ombro chega em 03/01, tipos em 04/01, férias passou para 17/01 e depende da voz | Eu te mostro quando chegar
-- **Instagram: as outras 6 peças prontas** | Jejum, família, mito, vaga, sala fria e estômago. Responder na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Até 18/01
+- **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
+- **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
+- **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 4) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
+- **Instagram: as outras 6 peças** | Jejum, família, mito, vaga, sala fria e estômago. Estamos revendo desenho e texto; não precisa olhar ainda | Versões novas em 02/01, às 12h
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
-- **Fatura do cartão C6** | O e-mail de 24/12 avisa que ela vence em 01/01, que é feriado. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Vence 01/01; lembrado em 28/12
+- **Fatura do cartão C6** | Vence em 01/01, que é feriado; novo aviso do banco em 30/12. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Vence 01/01; lembrar em 31/12
 - **Sua empresa: aviso de débito da Prefeitura de São Paulo** | E-mail de 12/09: comunicado do Cadin sobre débito do Simples. Pode ser o ISS de agosto de 2023, de R$ 5,23, que a Contabilizei reemitiu com vencimento em 30/10 (?). Não achei comprovante. Conferir na plataforma da Contabilizei se foi pago e se o nome da empresa saiu do Cadin | Janeiro
 
 ## Suas: decisões que podem esperar
@@ -48,7 +48,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Instagram: interação com conhecidos** | Subiu: 47, 46 e 47 curtidas por dia (era 9 a 18) e 3 comentários por dia, sem aviso. O número de 26/12 fecha à noite | Rever em 02/01
 - **Instagram: comentário com idade errada** | Em um post do ge, o gestor deu 19 anos ao jogador errado. Perguntei se pode apagar; o gestor espera | Resposta dele
 - **Ler as respostas na página de aprovação** | Em toda rodada (7h40, 11h48, 16h20, 20h48) e às 18h em dia de publicação: `db_list`, slug `aa1db841-df7c-4734-95da-70676c2c79e4`, coleção `respostas`. Aprovado: conferir se a versão é a que está pronta, passar o GO ao gestor do Instagram com data e arquivo, e contar a ele. Mudar: mandar ao Editor nas palavras dele. Não perguntar de novo o que já foi respondido lá | Todo dia
-- **Editor: acompanhar** | 13 peças prontas esperam o ok dele. Decidi em 29/12 não começar peça nova até ele ver as primeiras; o Editor só escreve roteiros | Todo dia
+- **Editor: acompanhar** | Refaz o story do mar e da gaivota (ele reprovou a narração em 30/12 e viu queda de quadros), faz a virada sem narração até 15h e revê as peças 8 a 13 até 02/01 | Todo dia
 - **Instagram: tendências do nicho** | Primeira leitura feita em 28/12: funcionou opinião clara, coisa de dentro da residência, meme de fim de ano e macete. Regra nova: toda peça precisa de alguém óbvio para quem mandar | Toda segunda; conferir em 04/01
 - **Ferramentas: respostas dos agentes** | Três ainda sem resposta (Editor, Arquiteto e T&E), parados desde 23/12 por causa do feriado. Não são urgentes; leio quando voltarem a trabalhar | Rever em 04/01
 - **Regra de reporte dos agentes** | Gravada: Radar, Instagram, TCC, Projeto Online e T&E (os dois últimos em PR de rascunho). Editor já reporta; falta gravar. Preceptor, Papelada e Memed: quando voltarem | Editor: pedir o ok dele
@@ -64,13 +64,13 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
 
 ## Esperando outras pessoas
-- **Agente do TCC: página de aprovação com o presidente** | Pedida em 29/12 à noite, com o Prof. Edson como presidente, a confirmar com o Giuseppe | Conferir em 30/12, às 7h40
 - **Prof. Edson: dados de antes do sistema** | Vai mandar um contato ou uma planilha da prestação de contas do pronto-socorro. Quando chegar, não encaminhar a ninguém: conferir primeiro se tem dado de paciente | Sem data; lembrar em 04/01
 - **Dr. Edson, plantão e meio de 14/11** | Respondeu no domingo, 20/12: quando a Santa Casa acertar novembro, ele repassa | Voltar ao assunto em 10/01
 - **Professor Marcelo Amade** | Gostou da volta a Campinas e abriu espaço para projetos na SMCC. Respondido em 24/12: você o chama em janeiro para conversar. Levar 2 ou 3 ideias prontas | Lembrar em 11/01
 
 ## Feito
 
+- 30/12 | TCC: arquivo com o Prof. Edson como presidente pronto, provisório; falta só você confirmar
 - 29/12 | Instagram: vídeo da cicatrização no ar às 18h51, com o seu ok. Cicatrização no ar e conferida: https://www.instagram.com/reel/DhjFYEuMXAS/
 - 28/12 | Unimed Campinas, processo de 2026: a Tekyou respondeu que não aceita declaração da residência. Exige residência concluída, RQE e um ano de experiência. Encerrado para este ano
 - 28/12 | COREME respondeu sobre banca, prazo e envio do TCC

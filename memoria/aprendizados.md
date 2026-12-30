@@ -95,3 +95,4 @@ Formato: `AAAA-MM-DD — observação — evidência — ajuste feito — result
 
 - 29/12 — Aprovei três vídeos só por quadros; o Giuseppe achou voz robótica e desenho pouco didático — férias v03, ombro v05, tipos v03 — antes de mostrar: ler o roteiro corrido, perguntar "um leigo entende sem ajuda?" e dizer sempre que não escuto a voz — resultado: (preencher)
 - 29/12 — E-mail esperado ficou 3h20 sem ver em noite de conversa — Biblioteca, 17h28 — com resposta importante pendente, olhar o e-mail também durante a conversa, não só nas rodadas — resultado: (preencher)
+- 30/12: a frota travou no limite de 5 horas e ele escreveu ao Editor e só recebeu erro. **Regra:** olhar `rate_limit_event` em toda rodada, com teto por agente, e ler as mensagens dele que ficaram sem resposta nas conversas dos agentes. Resultado: (conferir em 05/01)

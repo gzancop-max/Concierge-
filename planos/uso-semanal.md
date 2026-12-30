@@ -1,7 +1,13 @@
 # Uso do limite semanal
 
 Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na semana anterior foram 25% (número dele).
-**O que eu não vejo:** a porcentagem do limite. Vejo só a estimativa de custo acumulado de cada conversa. A porcentagem vem dele.
+**Como ver a porcentagem (descoberto em 30/12):** `list_events` da conversa de um agente com `kinds: ["rate_limit_event"]`; `seven_day` é a semana e `five_hour` é a janela de 5 horas.
+
+## Ritmo (30/12/2026)
+- 30/12, 7h20: **39%** da semana. Ela vira em 05/01, às 7h (Brasília).
+- Uma janela de 5 horas cheia gasta uns 14% da semana. Restam umas 4 janelas cheias para 6 dias.
+- Teto: cerca de 10 pontos por dia na frota toda. Nenhum agente passa de 60% da janela, para ele nunca encontrar a frota travada.
+- Reserva de 10% para as mensagens de Ano Novo e as rodadas até 04/01. O que sobrar em 04/01 se gasta em trabalho útil.
 
 ## Base em 28/12, 01h36 (custo acumulado estimado de cada conversa, em US$)
 | Agente | Acumulado |
@@ -20,6 +26,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | 28/12 20h48 | 2.563,98 (+389) | 1.343,73 (+34) | 1.150,58 (+28) | 375,78 (+23) | 101,76 (+64) | 252,08 (+252) | +791 em 19 h |
 | 29/12 11h48 | 2.771,12 (+597) | 1.358,16 (+48) | 1.154,19 (+31) | 385,94 (+33) | 112,25 (+75) | 399,77 (+400) | +1.184 em 34 h |
 | 29/12 20h48 | 2.777,32 (+603) | 1.375,16 (+65) | 1.154,19 (+31) | 398,14 (+45) | 142,68 (+105) | 444,18 (+444) | +1.294 em 43 h |
+| 30/12 07h40 | 2.852,23 (+678) | não medido | não medido | não medido | não medido | 448,41 (+448) | semana em 39% |
 
 ## Encomendas da semana
 | Agente | O quê | Até |
