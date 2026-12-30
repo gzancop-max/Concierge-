@@ -9,12 +9,12 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
-- **Instagram: vídeo "Plantão da virada"** | Versão 4, com uma história só, pronta e conferida por imagem (a voz eu não escuto). Como você reprovou a voz clonada, o Editor prepara até as 15h uma versão sem narração, só com texto na tela. Página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 31/12, às 11h
+- **Instagram: vídeo "Plantão da virada"** | Versão 5, sem narração: a história vai escrita na tela, com música. Pronta e conferida por imagem. Aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 31/12, às 11h
 - **Instagram: vídeo da vesícula** | Versão 9, com a vesícula verde, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | 30/12, às 19h, se você aprovar até as 18h
 - **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
 - **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
 - **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 4) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
-- **Instagram: as outras 6 peças** | Jejum, família, mito, vaga, sala fria e estômago. Estamos revendo desenho e texto; não precisa olhar ainda | Versões novas em 02/01, às 12h
+- **Instagram: as outras 6 peças** | Jejum, família, mito, vaga, sala fria e estômago. Versões novas prontas e conferidas por imagem; em quatro a voz ainda é provisória. Página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Sem pressa; a primeira sai em 07/01
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
@@ -30,7 +30,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
-- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Agora tem agente próprio. Você só vê quando parecer pronto para lançar. Primeiro marco: 30/12; noites 4 a 7: 03/01 | 03/01
+- **Jogo "O Dono Vem Amanhã" (nome provisório)** | As 7 noites já se jogam do começo ao fim. Joguei a primeira e está muito bom. Falta gente de verdade jogar e alguém ouvir o som. Estou preparando uma versão para o seu celular | A partir de 31/12, quando você quiser
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
