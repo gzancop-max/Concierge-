@@ -3057,7 +3057,10 @@ export class Balcao extends Phaser.Scene {
           r = { x: q.left, y: q.top, w: q.width, h: q.height };
         if (q.width) importa.push(...Array<Ret>(b.matches('.acoes button,.canto') ? 8 : 2).fill(r));
       }
-    p.zulmira(mostra ? passo!.frase : null, e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(mostra ? passo!.frase : null, this.d.dica.balcao, importa, mostra || p.explicando ? this.naoTapar(rConta, it) : []));
+    const frase = mostra ? passo!.frase : null,
+      onde = e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(frase, this.d.dica.balcao, importa, mostra || p.explicando ? this.naoTapar(rConta, it) : []),
+      sobrando = passo?.id === 'historia' && 'aperta' in onde && onde.aperta; // comentário que não ensina gesto: sem lugar livre, fica calado
+    p.zulmira(sobrando ? null : frase, onde);
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
   }
   /** O que a frase de Zulmira nunca deve tapar: rosto, relógio, a coisa e a etiqueta, carimbos, fichas, botões, recortes e fala. */

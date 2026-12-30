@@ -498,7 +498,7 @@ export class Papel {
   }
   private medidas = new Map<string, { w: number; h: number }>();
   /** Onde a frase está agora, para ela não pular enquanto o lugar servir. */
-  private frase = { t: '', k: '', r: null as (Ret & { livre?: boolean }) | null };
+  private frase = { t: '', k: '', r: null as (Ret & { livre?: boolean; aperta?: boolean }) | null };
   private medeFrase(t: string, larg: number) {
     const z = this.zul,
       k = [t, larg, this.d.t, this.d.modo].join('|');
@@ -515,15 +515,15 @@ export class Papel {
     return m;
   }
   /** O lugar em que a frase tapa menos, com o tamanho que ela tem de verdade: com letra grande ela passa do espaço previsto.
-   *  `grave` é o que ela nunca deve tapar. Se nenhum lugar previsto o livra, procura na tela inteira. */
-  lugarDaFrase(txt: string | null, lugares: Ret[], importa: Ret[], grave: Ret[]): Ret & { livre?: boolean } {
+   *  `grave` é o que ela nunca deve tapar. Se nenhum lugar previsto o livra, procura na tela inteira; `aperta` diz que nem assim coube. */
+  lugarDaFrase(txt: string | null, lugares: Ret[], importa: Ret[], grave: Ret[]): Ret & { livre?: boolean; aperta?: boolean } {
     const t = this.explicando ? this.motivo.txt : txt,
       F = this.frase;
     if (!t) return lugares[0];
     const g: Peso[] = grave.map(r => [{ x: r.x - 3, y: r.y - 3, w: r.w + 6, h: r.h + 6 }, 1]),
       k = g.flatMap(([r]) => [r.x, r.y, r.w, r.h].map(v => Math.round(v / 3))).join(),
       folga = 12; // px² que não se veem
-    if (F.t === t && F.r?.livre && (F.k === k || quantoTapa({ ...F.r, ...this.medeFrase(t, F.r.w) }, g) < folga)) return F.r;
+    if (F.t === t && F.r?.livre && (F.k === k || !F.r.aperta && quantoTapa({ ...F.r, ...this.medeFrase(t, F.r.w) }, g) < folga)) return F.r;
     const limite = new Map<Ret, number>();
     const cabem = lugares.flatMap(q => {
       const m = this.medeFrase(t, q.w),
@@ -533,13 +533,13 @@ export class Papel {
       return pares;
     });
     const r = menosTapa(cabem, importa);
-    let onde: Ret & { livre?: boolean } = { ...r, w: limite.get(r) ?? r.w };
+    let onde: Ret & { livre?: boolean; aperta?: boolean } = { ...r, w: limite.get(r) ?? r.w };
     if (quantoTapa(r, g) >= folga) {
       const topo = this.d.barra + 6,
         larguras = [...new Set([...lugares.map(q => q.w), 130, 160, 185, 230, 290, 360, 460])].filter(w => w <= this.d.w - 12),
         tams = larguras.map(w => ({ ...this.medeFrase(t, w), max: w })),
         l = lugarLivre(tams, { x: 6, y: topo, w: this.d.w - 12, h: this.d.h - topo - 4 }, [...g.map(([q]): Peso => [q, 40]), ...importa.map((q): Peso => [q, 1])], r) as Ret & { max?: number };
-      onde = { x: l.x, y: l.y, w: l.max ?? l.w, h: l.h, livre: true };
+      onde = { x: l.x, y: l.y, w: l.max ?? l.w, h: l.h, livre: true, aperta: quantoTapa(l, g) >= folga };
     }
     this.frase = { t, k, r: onde };
     return onde;
@@ -1232,7 +1232,7 @@ export class Papel {
         r(x);
       };
       if (noites.length) {
-        el('p', 'sub', '<b>Voltar a qual noite?</b>', f);
+        el('p', 'sub', '<b>Voltar a qual noite?</b> ' + (noites.length > 1 ? 'As que vêm depois dela serão jogadas de novo.' : ''), f);
         const g = el('div', 'noites', '', f);
         const boa = noites.some(n => n.noite === nasceu) ? nasceu : noites.at(-1)!.noite;
         // de uma noite que já começa sem dinheiro quase não há saída: aponta também a última com folga

@@ -322,3 +322,20 @@ Um avaliador novo, sem ver as notas antigas, só para os dois itens que ficaram 
 | Fiado aparecia como causa, quando era consequência | vira uma frase à parte |
 | Interdição sem dizer quanto era o limite de suspeita | diz os dois números |
 | Letra a 150%: balão no ilhós da etiqueta, "não vender" em parte atrás do santo, aviso encostando na ficha, bico do balão na pena de Íris | não mudou |
+
+## O que a 16ª rodada achou e o que foi feito
+Um avaliador novo, sem ver as notas antigas, para os mesmos dois itens. **Nada tapado (A2): 7, ainda não passou. Derrota que ensina (J4): 8, passou.** As notas são de antes destes consertos.
+
+| Defeito | Situação |
+|---|---|
+| Deitado, letra a 125% e 150%: um aviso falso ("Põe o relógio no balcão") por cima do próprio relógio (grave) | corrigido: só aparece se o objeto ainda está na estante |
+| Com o jogador parado, a dica cobria fichas, recorte ou botão, no computador, deitado e em pé | a dica mede a tela inteira e procura lugar livre |
+| Comentário de Zulmira que não ensina gesto, com letra grande e tela cheia | se não há lugar livre, não aparece (achado pelo teste novo) |
+| Compra da 5ª noite que ficou parada na estante não era citada na derrota | citada, com preço e noite |
+| "Uma pergunta por pessoa" encosta no canto do objeto (deitado); "Lista" encosta no "n" de "não vender" | não mudou |
+| Letra miúda da etiqueta do cachorro, perto de 10 px | não mudou |
+| Voltar a uma noite apaga as seguintes sem avisar | a tela avisa |
+| Com 7 noites, os botões ficam a três telas de rolagem no computador a 150% | não mudou |
+| Em parte das derrotas, as linhas explicam menos de 40% do que faltou | não mudou |
+
+**Teste novo:** `parado.mjs` deixa o jogador parado em 54 situações das 7 noites, a 100%, 125% e 150%, nos três formatos, e confere que a dica não tapa nada.
