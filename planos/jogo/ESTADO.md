@@ -11,6 +11,8 @@
 | `ofertas.mjs [formato] [visitas]` | nas 7 noites, o que o cliente quer está à vista e se pega com um toque, de 100% a 150%, com e sem dicas |
 | `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | `bem 94` vence, os outros costumam perder; joga a campanha na tela e repete cada jogada nas regras: a gaveta tem de bater |
 | `parado.mjs [formato] [visita]` | jogador parado: nenhuma dica que aparece sozinha tapa algo, em 54 visitas e 6 carrinhos das 7 noites, de 100% a 150% |
+| `dicas.mjs [formato\|todos]` | seguir a mão com mouse ou dedo faz a lupa ler a marca; lupa solta depressa avisa; dois objetos iguais têm nome diferente na dica; a mão não tapa nome de botão nem rótulo de carimbo |
+| `moldura.mjs dist 4330` e `sem-guardar.mjs` | serve o pacote como uma página isolada, sem armazenamento; perder e voltar a uma noite funciona assim. Com `MOLDURA=1 PORTA=4330`, `tela.mjs` e `novato.mjs` jogam lá dentro |
 | `teclas.mjs [visitas]` | noites 4 a 7 só com o teclado: tudo se alcança e se decide |
 | `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |

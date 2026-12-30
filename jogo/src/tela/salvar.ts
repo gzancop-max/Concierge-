@@ -11,20 +11,33 @@ export interface Opcoes {
   calmo: boolean;
 }
 
+/** Onde o navegador não deixa guardar (página dentro de outra, aba anônima), a partida vive só enquanto a página está aberta. */
+const memoria = new Map<string, string>();
+const deixa = () => {
+  try {
+    localStorage.setItem(K + 'teste', '1');
+    localStorage.removeItem(K + 'teste');
+    return true;
+  } catch {
+    return false;
+  }
+};
 const ler = <T>(k: string): T | null => {
   try {
-    const s = localStorage.getItem(K + k);
+    const s = memoria.get(k) ?? localStorage.getItem(K + k);
     return s ? (JSON.parse(s) as T) : null;
   } catch {
     return null;
   }
 };
 const por = (k: string, v: unknown) => {
+  memoria.delete(k);
   try {
     if (v == null) localStorage.removeItem(K + k);
     else localStorage.setItem(K + k, JSON.stringify(v));
     return true;
   } catch {
+    if (v != null) memoria.set(k, JSON.stringify(v));
     return false;
   }
 };
@@ -34,11 +47,11 @@ const estado = (k: string) => {
 };
 /** Números das noites guardadas, em ordem. */
 const quais = (): number[] => {
-  const r: number[] = [];
+  const r: number[] = [...memoria.keys()].flatMap(k => k.match(/^noite(\d+)$/)?.[1] ?? []).map(Number);
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const m = localStorage.key(i)?.match(/^odva\.v1\.noite(\d+)$/);
-      if (m) r.push(+m[1]);
+      if (m && !r.includes(+m[1])) r.push(+m[1]);
     }
   } catch {
     /* sem armazenamento */
@@ -48,6 +61,8 @@ const quais = (): number[] => {
 const calmoDoAparelho = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const salvar = {
+  /** Falso quando a partida some ao fechar a página. */
+  deixa: deixa(),
   partida: () => estado('partida'),
   guardar: (e: Estado | null) => por('partida', e),
 

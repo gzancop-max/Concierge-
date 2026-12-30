@@ -55,6 +55,7 @@ export const PORQUE = {
   etiquetaTalvez: 'Venceu, mas parece com um da lista do fiscal. Confere a marca antes de vender.',
   etiquetaSua: 'Você comprou: é seu, pode vender.',
   etiquetaSem: 'Esta não tem prazo. Aqui se lê de onde a coisa veio.',
+  lupaSegura: 'Tem algo aí. Segura a lupa em cima um instante.',
   neutra: 'Isso não muda o preço. Mostra defeito, ou o que prova que é bom.',
   semPergunta: 'Agora não adianta perguntar. Escolhe um carimbo.',
   jaMostrou: 'Isso você já mostrou.',
@@ -160,10 +161,16 @@ export interface Gesto {
   y: number;
   x2?: number;
   y2?: number;
-  /** a mão fica acima do ponto, sem tapar o botão */ cima?: boolean;
+  /** o botão ou carimbo: a mão encosta nele pelo lado em que tapa menos */ r?: Ret;
+  /** para onde fica o corpo da mão, decidido por poeMao */ lado?: Lado;
+  /** a mão espelhada, com o polegar do outro lado */ espelho?: boolean;
 }
+const SEM_GUARDAR = 'Aqui não dá para guardar a partida. Jogue à vontade, mas se fechar a página ela se perde.';
 export type Destino = { t: 'noite'; n: number } | { t: 'nova' };
 
+type Lado = 'baixo' | 'direita' | 'esquerda' | 'cima';
+/** Direção do corpo da mão a partir da ponta do dedo. */
+const PARA: Record<Lado, [number, number]> = { baixo: [0, 1], direita: [1, 0], esquerda: [-1, 0], cima: [0, -1] };
 const MAO = `<svg viewBox="-6 -4 76 96"><defs><linearGradient id="mao" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset="1" stop-color="#e3b98a"/></linearGradient></defs>
 <path d="M22 72h28l3 17H20z" fill="#7a1717" stroke="#2a120a" stroke-width="3.4" stroke-linejoin="round"/><path d="M19 76h34" stroke="#e0b45c" stroke-width="3.4"/>
 <path d="M22 2c-4 0-7 3-7 7v32l-5-5c-3-3-7-3-9-1s-2 5 0 8l14 21c3 5 7 8 13 8h11c9 0 14-6 14-15V37c0-4-3-6-6-6-2 0-4 1-5 3 0-4-3-6-6-6-3 0-5 2-6 4 0-4-2-6-5-6h-1V9c0-4-3-7-7-7z" fill="url(#mao)" stroke="#2a120a" stroke-width="3.4" stroke-linejoin="round"/>
@@ -604,6 +611,35 @@ export class Papel {
     if (fn) this.btLista.onclick = fn;
   }
   /** O dedo que mostra o gesto. `s` = segundos desde que ele apareceu. */
+  private mao_ = '';
+  /** Escolhe de que lado a mão encosta no alvo (e com o polegar para onde) para tapar menos, e diz que espaço ela ocupa.
+   *  `letras` são os nomes de botões e carimbos: pesam mais. Fica como está enquanto a troca não valer a pena. */
+  poeMao(g: Gesto, evita: Ret[], letras: Ret[]): { gesto: Gesto; caixa: Ret; aperto: boolean } {
+    const r = g.r!,
+      [a, b, c] = this.d.modo === 'mesa' ? [29, 49, 90] : [23, 39, 71],
+      peso = [...evita.map((k): Peso => [k, 1]), [r, 1] as Peso, ...letras.map((k): Peso => [k, 5])];
+    let melhor = null as { gesto: Gesto; caixa: Ret } | null,
+      menor = Infinity,
+      qual = '';
+    for (const lado of Object.keys(PARA) as Lado[])
+      for (const [espelho, ao] of [false, true].flatMap(v => (PARA[lado][0] || r.w < 60 ? [0] : [0, -0.42, 0.42]).map(q => [v, q] as const))) {
+        const [dx, dy] = PARA[lado],
+          x = r.x + r.w * (0.5 + ao) + dx * (r.w / 2 - 3),
+          y = r.y + r.h / 2 + dy * (r.h / 2 - 3),
+          // o lado do polegar (a) e o dos outros dedos (b): girar a mão os leva junto
+          vira = (lado === 'direita') !== espelho,
+          [antes, depois] = vira ? [b, a] : [a, b],
+          caixa = dx ? { x: dx > 0 ? x : x - c, y: y - antes, w: c, h: a + b } : { x: x - antes, y: dy > 0 ? y : y - c, w: a + b, h: c },
+          dentro = Math.max(0, Math.min(this.d.w, caixa.x + caixa.w) - Math.max(0, caixa.x)) * Math.max(0, Math.min(this.d.h, caixa.y + caixa.h) - Math.max(this.d.barra, caixa.y)),
+          nome = lado + espelho + ao,
+          s = quantoTapa(caixa, peso) + (caixa.w * caixa.h - dentro) * 6 + (ao ? 60 : 0) - (nome === this.mao_ ? 150 : 0);
+        if (s < menor) [melhor, menor, qual] = [{ gesto: { ...g, x, y, lado, espelho }, caixa }, s, nome];
+      }
+    this.mao_ = qual;
+    // não há lado bom: em qualquer um a mão esconderia o nome de um vizinho
+    const aperto = letras.some(q => q.x >= r.x + r.w - 1 || q.x + q.w <= r.x + 1 || q.y >= r.y + r.h - 1 || q.y + q.h <= r.y + 1 ? quantoTapa(melhor!.caixa, [[q, 1]]) > q.w * q.h * 0.3 : false);
+    return { ...melhor!, aperto };
+  }
   dedo(g: Gesto | null, s = 0) {
     const m = this.mao,
       a = this.anel;
@@ -635,7 +671,7 @@ export class Papel {
       const p = (s % 1.1) / 1.1,
         d = p > 0.35 && p < 0.6;
       k = d ? 0.86 : 1;
-      if (!d) y += this.ops.calmo ? 0 : 9;
+      if (!d && !this.ops.calmo) [x, y] = [x + 9 * PARA[g.lado ?? 'baixo'][0], y + 9 * PARA[g.lado ?? 'baixo'][1]];
       anel = p > 0.35 ? 1 - (p - 0.35) / 0.65 : 0;
     } else {
       const p = (s % 2) / 2;
@@ -645,8 +681,8 @@ export class Papel {
     }
     m.style.opacity = String(op);
     m.style.transformOrigin = '0 0';
-    const vira = g.cima || y > innerHeight - (this.d.modo === 'mesa' ? 84 : 66); // perto da borda de baixo, a mão aponta de cima
-    m.style.transform = `translate(${x}px, ${y - (g.cima ? 6 : vira ? 16 : 0)}px) scale(${k}, ${vira ? -k : k})`;
+    const vira = g.lado ? g.lado === 'cima' : y > innerHeight - (this.d.modo === 'mesa' ? 84 : 66); // perto da borda de baixo, a mão aponta de cima
+    m.style.transform = `translate(${x}px, ${y - (vira && !g.lado ? 16 : 0)}px) rotate(${g.lado === 'direita' ? -90 : g.lado === 'esquerda' ? 90 : 0}deg) scale(${g.espelho ? -k : k}, ${vira ? -k : k})`;
     a.hidden = !anel;
     a.className = 'anel ' + g.tipo;
     a.style.opacity = String(anel);
@@ -940,6 +976,7 @@ export class Papel {
     return new Promise(r => {
       const t = this.tela('menu', 'O Dono Vem Amanhã');
       el('h1', 'titulo', 'O Dono<br>Vem Amanhã<small>Achados e perdidos de Pedra Funda</small>', t);
+      if (!salvar.deixa) el('p', 'sem-guardar', SEM_GUARDAR, t);
       const vai = (x: 'continuar' | 'nova') => {
         som.ligar();
         this.fechaTela(t);
@@ -971,7 +1008,7 @@ export class Papel {
   opcoes(emJogo: boolean, sair = () => {}): Promise<void> {
     return new Promise(r => {
       const t = this.tela('penumbra opc', emJogo ? 'Pausa' : 'Opções'),
-        f = el('div', 'folha', `<h2>${emJogo ? 'Pausa' : 'Opções'}</h2>`, t),
+        f = el('div', 'folha', `<h2>${emJogo ? 'Pausa' : 'Opções'}</h2>${emJogo && !salvar.deixa ? `<p>${SEM_GUARDAR}</p>` : ''}`, t),
         o = this.ops;
       const lin = (n: string, tipo: string, v: any, fn: (x: any) => void, ex = '') => {
         const l = el('label', '', `<span>${n}</span>`, f),

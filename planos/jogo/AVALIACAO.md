@@ -346,9 +346,19 @@ Um avaliador novo, sem ver as notas antigas, só para "nada tapado" (A2), com ce
 | Defeito | Situação |
 |---|---|
 | Carrinho da 2ª noite, em pé, letra a 125% e 150%: a dica cobria o relógio | corrigido: a dica do carrinho também procura lugar livre. `parado.mjs` agora confere os carrinhos das noites 1 a 6 |
-| A mão da dica cobre o nome do botão que manda tocar, ou o do vizinho | não mudou |
+| A mão da dica cobre o nome do botão que manda tocar, ou o do vizinho | corrigido em 30/12: ela encosta pelo lado que tapa menos |
 | Deitado a 150%: balão de quatro linhas cobre o topo da etiqueta | não mudou |
 | Letra a 150%: dicas e fichas cobrem peças da estante (nunca a pedida) | não mudou |
 | Carrinho da 2ª noite: as plaquinhas de prazo cobrem parte do relógio de bolso e do broche | não mudou |
 | "Lista" encosta no cordão da etiqueta; "multa." quase toca o botão no fechamento da 3ª noite | não mudou |
 | Fala com "{p}" no lugar do valor | não é do jogo: só no atalho de teste. Em 69.598 situações de partidas simuladas, nenhuma |
+
+## A coordenação jogou (30/12)
+Fez a 1ª noite à mão até a oferta da Íris e viu as noites 2 a 7 por fotos. Aceitou o marco e achou quatro pontos, todos corrigidos e com teste em `dicas.mjs`:
+
+| Ponto | Situação |
+|---|---|
+| Em tela de toque usada com mouse, a mão apontava a lupa abaixo da marca | vale o último ponteiro usado, não o tipo do aparelho |
+| Lupa passada depressa sobre a marca não dizia nada | "Tem algo aí. Segura a lupa em cima um instante." |
+| "Muda o guarda-chuva" com dois iguais na estante | diz qual: "o guarda-chuva de amanhã" |
+| A mão tapava "Pergunte sobre um:" e Virar | encosta pelo lado que tapa menos; sem lado bom, o "+" da pechincha pisca |

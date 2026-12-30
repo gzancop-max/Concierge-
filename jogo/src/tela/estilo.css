@@ -1095,6 +1095,16 @@ button.apertado {
     transform: rotate(0.7deg);
   }
 }
+.sem-guardar {
+  margin: 0;
+  max-width: 24em;
+  padding: 0.4em 0.9em;
+  text-align: center;
+  color: #f7ead0;
+  background: #0b0705c4;
+  border-radius: 8px;
+  flex: none;
+}
 .menu .placa {
   min-width: min(15em, 92vw);
   max-width: 94vw;

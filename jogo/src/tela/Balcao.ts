@@ -331,6 +331,14 @@ export class Balcao extends Phaser.Scene {
   }
   private ligaEntrada() {
     const inp = this.input;
+    for (const t of ['pointerdown', 'pointermove'] as const)
+      addEventListener(
+        t,
+        ev => {
+          if (ev.pointerType === 'touch' || ev.pointerType === 'mouse') this.comDedo = ev.pointerType === 'touch';
+        },
+        { capture: true, passive: true },
+      );
     inp.on('pointerdown', this.desce, this);
     inp.on('pointermove', this.move, this);
     inp.on('pointerup', this.sobe, this);
@@ -1776,6 +1784,7 @@ export class Balcao extends Phaser.Scene {
       this.puxaLupa(x, y, false);
     } else {
       if (!L.alvo && this.e.mesa?.item) this.p.porque(Math.hypot(x - L.x0, y - L.y0) > 20 ? PORQUE.nadaAqui : PORQUE.lupaComo);
+      else if (L.alvo && !objeto(this.e, this.e.mesa?.item ?? null)?.marcas.includes(L.alvo)) this.p.porque(PORQUE.lupaSegura); // passou por cima da marca e soltou antes de ler
       this.repousaLupa();
     }
   }
@@ -2983,6 +2992,8 @@ export class Balcao extends Phaser.Scene {
     );
     return { x: p.c.x + (m[1] + 0.5 - f[0].length / 2) * cel, y: p.c.y + (m[0] + 0.5 - f.length / 2) * cel, cx: p.c.x, cy: p.c.y, giro: p.giro };
   }
+  /** Joga com o dedo ou com o mouse? Vale o último que tocou ou andou na tela: há notebook que tem os dois. */
+  private comDedo = matchMedia('(pointer: coarse)').matches;
   private olhar(): Vista {
     const a = this.vistaAtual(),
       ob = this.g.obj,
@@ -2990,7 +3001,7 @@ export class Balcao extends Phaser.Scene {
     return {
       e: this.e,
       d: this.d,
-      dedo: matchMedia('(pointer: coarse)').matches,
+      dedo: this.comDedo,
       feitas: this.feitas,
       sel: this.sel,
       teclas: this.teclado.ligado,
@@ -3033,16 +3044,24 @@ export class Balcao extends Phaser.Scene {
     this.separaEtis();
     this.livraEtis();
     const mostra = passo && this.parado > (passo.depois ?? 0.7),
-      alvo = passo?.gesto,
+      apontado = passo?.gesto,
       conta = mudo || e.fase !== 'balcao' ? null : contaDaOferta(e);
     if (conta && (this.caladas || mostra)) conta.frase = ''; // uma frase por vez
     this.mostraGirar(mudo);
     const rConta = this.poeConta(conta);
     document.querySelector('.canto.lista')?.classList.toggle('pulsa', !!(mostra && passo!.acende));
     const importa: Ret[] = rConta ? Array<Ret>(6).fill(rConta) : [];
-    if (alvo) importa.push(alvo.y > this.d.h - (this.d.modo === 'mesa' ? 84 : 66) ? { x: alvo.x - 30, y: alvo.y - 84, w: 68, h: 114 } : { x: alvo.x - 30, y: alvo.y - 30, w: 78, h: 100 }); // o alvo e a mão inteira, que perto do pé da tela aponta de cima
+    const it = e.mesa ? this.pecaDoPedido() : null,
+      mao = mostra && apontado?.r ? p.poeMao(apontado, this.naoTapar(rConta, it), this.letras()) : null,
+      semMao = !!mao?.aperto && passo!.id === 'pede', // sem lugar para a mão, é o "+" que pisca
+      alvo = semMao ? undefined : (mao?.gesto ?? apontado);
+    for (const b of document.querySelectorAll('.preco button')) {
+      const q = b.getBoundingClientRect();
+      b.classList.toggle('pulsa', semMao && Math.abs(q.left - apontado!.r!.x) < 2 && Math.abs(q.top - apontado!.r!.y) < 2);
+    }
+    if (mao && !semMao) importa.push(...Array<Ret>(4).fill(mao.caixa));
+    else if (alvo) importa.push(alvo.y > this.d.h - (this.d.modo === 'mesa' ? 84 : 66) ? { x: alvo.x - 30, y: alvo.y - 84, w: 68, h: 114 } : { x: alvo.x - 30, y: alvo.y - 30, w: 78, h: 100 }); // o alvo e a mão inteira, que perto do pé da tela aponta de cima
     if (alvo?.x2 != null) importa.push({ x: alvo.x2 - 30, y: alvo.y2! - 30, w: 60, h: 60 });
-    const it = e.mesa ? this.pecaDoPedido() : null;
     if (it) importa.push(...Array<Ret>(12).fill(it));
     if (e.mesa?.item && this.d.modo === 'deitado') importa.push(...this.noBalcao(), ...this.noBalcao());
     if (e.fase === 'balcao') importa.push(...this.naEstante());
@@ -3093,6 +3112,24 @@ export class Balcao extends Phaser.Scene {
     for (const b of document.querySelectorAll('.acoes button,.canto,.pular,.preco,.recorte,.caderno .rot,.fala,.abrir .placa,.abrir p,.girar button')) {
       const c = b.getBoundingClientRect();
       if (c.width) r.push({ x: c.left, y: c.top, w: c.width, h: c.height });
+    }
+    return r;
+  }
+  /** Onde estão escritos os nomes dos botões, dos recortes e dos carimbos, e os próprios botões: a mão em cima do vizinho aponta errado. */
+  private letras(): Ret[] {
+    const { carimbo: c, tamCarimbo: k, rotulo } = this.d,
+      larg = Math.min(rotulo.larg, Math.abs(c[1].x - c[0].x)),
+      r: Ret[] = this.e.mesa ? c.map(q => ({ x: q.x - larg / 2, y: q.y + k * 0.42, w: larg, h: rotulo.y - q.y - k * 0.42 })) : [],
+      g = document.createRange();
+    for (const b of document.querySelectorAll('.acoes button,.recorte,.caderno .rot,.preco')) {
+      const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT),
+        t = b.getBoundingClientRect();
+      if (t.width && b.matches('button')) r.push({ x: t.left, y: t.top, w: t.width, h: t.height });
+      while (w.nextNode()) {
+        g.selectNodeContents(w.currentNode);
+        const q = g.getBoundingClientRect();
+        if (q.width) r.push({ x: q.left, y: q.top, w: q.width, h: q.height });
+      }
     }
     return r;
   }

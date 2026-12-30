@@ -34,13 +34,13 @@ export async function pagina(b, nome, { partida = null, noites = [], opcoes = nu
   const p = await c.newPage();
   p.erros = [];
   p.on('console', m => {
+    if (/focus-without-user-activation/.test(m.text())) return; // a moldura não deixa pedir o foco sozinho: não atrapalha
     if (m.type() === 'error' || (m.type() === 'warning' && !/GPU stall|GL Driver/.test(m.text()))) p.erros.push(m.text().slice(0, 300));
   });
   p.on('pageerror', e => p.erros.push('PAGE ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]));
   await p.addInitScript(
     ([partida, noites, opcoes, semDicas]) => {
-      if (sessionStorage.getItem('posto')) return;
-      sessionStorage.setItem('posto', '1');
+      try { if (sessionStorage.getItem('posto')) return; sessionStorage.setItem('posto', '1'); } catch { return; } // na moldura não há armazenamento
       const por = (k, v) => localStorage.setItem('odva.v1.' + k, JSON.stringify(v));
       if (partida) por('partida', partida);
       noites.forEach(n => por('noite' + n.noite, n));
@@ -50,9 +50,18 @@ export async function pagina(b, nome, { partida = null, noites = [], opcoes = nu
     [partida, noites, opcoes, semDicas],
   );
   await p.goto(`${URL_JOGO}?semente=${semente}`);
+  if (process.env.MOLDURA) return naMoldura(p);
   await p.waitForSelector('.menu .placa', { timeout: 90000 });
   await p.waitForFunction(() => !document.querySelector('.carrega'), null, { timeout: 30000 });
   return p;
+}
+/** O jogo dentro de uma moldura (testes/moldura.mjs): o que mexe na página vai para dentro dela; mouse, toque e foto ficam fora. */
+async function naMoldura(p) {
+  const f = await (await p.waitForSelector('#j')).contentFrame();
+  await f.waitForSelector('.menu .placa', { timeout: 90000 });
+  await f.waitForFunction(() => !document.querySelector('.carrega'), null, { timeout: 30000 });
+  const dentro = ['evaluate', 'evaluateHandle', 'click', 'locator', 'waitForSelector', 'waitForFunction', '$', '$$', '$eval', '$$eval', 'tap', 'textContent', 'innerText', 'isVisible'];
+  return new Proxy(p, { get: (a, k) => { const de = dentro.includes(k) ? f : a, v = de[k]; return typeof v === 'function' ? v.bind(de) : v; } });
 }
 /** Espera o jogo devolver o controle, tocando como quem tem pressa. */
 export async function livre(p, tocando = true) {

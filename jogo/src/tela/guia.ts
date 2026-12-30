@@ -5,7 +5,7 @@ import { ECO } from '../dados/economia.ts';
 import { girar, lugares, type Lugar } from '../regras/estante.ts';
 import type { Disp, Ponto, Ret } from './disposicao.ts';
 import { contaDaOferta as conta, type Conta } from '../regras/conta.ts';
-import { GUIA, hora, type Gesto } from './papel.ts';
+import { GUIA, hora, vencidoTxt, type Gesto } from './papel.ts';
 
 export { faltam, suspeitaDaVenda } from '../regras/conta.ts';
 export interface Passo {
@@ -33,11 +33,25 @@ export interface Vista {
 }
 
 const meio = (r: Ret | null): Ponto | null => r && { x: r.x + r.w / 2, y: r.y + r.h / 2 };
-/** Um toque num botão mira o canto dele, para a mão não tapar o que está escrito. */
-const canto = (r: Ret | null): Ponto | null => r && { x: r.x + r.w * 0.82, y: r.y + r.h * 0.8 };
+/** Um toque num botão: a mão encosta pelo lado em que tapa menos (Papel.poeMao). */
+const noBotao = (r: Ret | null): Gesto | undefined => (r ? { tipo: 'toca', ...meio(r)!, r } : undefined);
 const toca = (p: Ponto | null): Gesto | undefined => (p ? { tipo: 'toca', ...p } : undefined);
 const arrasta = (a: Ponto, b: Ponto): Gesto => ({ tipo: 'arrasta', x: a.x, y: a.y, x2: b.x, y2: b.y });
-const comO = (frase: string, tipo: string) => frase.replace('{o}', oObj(tipo));
+const comO = (frase: string, nome: string) => frase.replace('{o}', nome);
+/** O nome do objeto; se há outro igual por perto, diz qual pelo prazo da etiqueta, ou pela altura na estante. */
+export function qual(e: Estado, o: Objeto): string {
+  const nome = oObj(o.tipo),
+    outros = [...e.estante, ...e.carrinho].filter(x => x.tipo === o.tipo && x.uid !== o.uid);
+  if (!outros.length) return nome;
+  const t = vencidoTxt(e, o);
+  if (outros.every(x => vencidoTxt(e, x) !== t))
+    return `${nome} ${/hoje|amanhã|noites/.test(t) ? 'de ' + t : t === 'livre' ? 'que já venceu' : t === 'comprado' ? 'que você comprou' : `com “${t}”`}`;
+  const x = outros[0];
+  if (!o.lugar || outros.length > 1) return nome;
+  if (!x.lugar) return nome + ' da estante';
+  const dl = o.lugar.l - x.lugar.l;
+  return `${nome} ${dl ? (dl < 0 ? 'de cima' : 'de baixo') : o.lugar.c < x.lugar.c ? 'da esquerda' : 'da direita'}`;
+}
 const mesmaForma = (tipo: string, a: number, b: number) => girar(OBJETOS[tipo].forma, a).join('/') === girar(OBJETOS[tipo].forma, b).join('/');
 
 const novos = (os: Objeto[]) => os.map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma }));
@@ -76,7 +90,7 @@ function primeiroSemGirar(e: Estado): Record<string, Lugar> | null {
 
 function noCarrinho(v: Vista, p: ReturnType<typeof plano>): Passo | null {
   const { e, d } = v;
-  if (!e.carrinho.length) return { id: 'abrir', frase: GUIA.abrir, gesto: toca(canto(v.botao('.abrir .placa'))) };
+  if (!e.carrinho.length) return { id: 'abrir', frase: GUIA.abrir, gesto: noBotao(v.botao('.abrir .placa')) };
   if (!p) return null;
   const uid = p.muda ?? e.carrinho[0].uid,
     o = [...e.carrinho, ...e.estante].find(x => x.uid === uid)!,
@@ -84,12 +98,12 @@ function noCarrinho(v: Vista, p: ReturnType<typeof plano>): Passo | null {
     q = v.pega(uid);
   if (!q || !l) return null;
   if (!mesmaForma(o.tipo, l.giro, q.giro))
-    return { id: 'girar-' + uid, frase: o.tipo === 'mala' ? (q.giro % 2 ? GUIA.girarMala : GUIA.girar) : GUIA.girarOutro, escolhe: uid, gesto: toca(canto(v.botao('.girar .latao'))) };
+    return { id: 'girar-' + uid, frase: o.tipo === 'mala' ? (q.giro % 2 ? GUIA.girarMala : GUIA.girar) : GUIA.girarOutro, escolhe: uid, gesto: noBotao(v.botao('.girar .latao')) };
   // a peça anda junto do dedo: o deslocamento é o que falta do centro dela até a casa
   const c = v.centro(o.tipo, l),
     z = { x: c.x + q.x - q.cx, y: c.y + q.y - q.cy + (v.dedo ? d.estante.cel * 0.55 : 0) };
   if (v.sel === uid && !v.teclas) return { id: 'pousar-' + uid, frase: GUIA.pousar, gesto: toca(c) };
-  return { id: 'arrastar-' + uid, frase: comO(p.muda ? GUIA.mudar : GUIA.arrastar, o.tipo), gesto: arrasta(q, z) };
+  return { id: 'arrastar-' + uid, frase: p.muda ? comO(GUIA.mudar, qual(e, o)) : comO(GUIA.arrastar, oObj(o.tipo)), gesto: arrasta(q, z) };
 }
 
 function aoAtender(v: Vista): Passo | null {
@@ -99,14 +113,15 @@ function aoAtender(v: Vista): Passo | null {
     it = objeto(e, m.item),
     o = e.estante.find(x => x.tipo === vi.alvo && (!vi.letra || x.v.letra === vi.letra));
   if (vi.tipo === 'cena') return null;
-  const segura = (i: 0 | 1): Gesto => ({ tipo: 'segura', x: d.carimbo[i].x, y: d.carimbo[i].y });
+  const k = d.tamCarimbo,
+    segura = (i: 0 | 1): Gesto => ({ tipo: 'segura', ...d.carimbo[i], r: { x: d.carimbo[i].x - k * 0.34, y: d.carimbo[i].y - k * 0.5, w: k * 0.68, h: k * 0.8 } });
   if (m.modo !== 'normal') return { id: 'boanoite', frase: `Segura o carimbo ${rotulosDe(e)[1]}.`, gesto: segura(1) };
   const trazer = (): Passo | null => {
     const q = o && v.pega(o.uid);
     return o && q
       ? {
           id: 'trazer-' + o.uid,
-          frase: it ? GUIA.trocar : comO(GUIA.trazer, o.tipo),
+          frase: it ? GUIA.trocar : comO(GUIA.trazer, qual(e, o)),
           gesto: arrasta(q, { x: d.objeto.x, y: d.objeto.base - d.objeto.tam * 0.4 }),
         }
       : null;
@@ -118,14 +133,14 @@ function aoAtender(v: Vista): Passo | null {
   if (vi.id === 'dalva1') {
     if (!o.marcas.includes('letras')) {
       const p = v.nomeDaVista === 'verso' ? v.marca('letras') : null;
-      if (!p) return { id: 'virar', frase: GUIA.virar, gesto: toca(canto(v.botao('.acoes [data-f="acao-Virar"]'))) };
+      if (!p) return { id: 'virar', frase: GUIA.virar, gesto: noBotao(v.botao('.acoes [data-f="acao-Virar"]')) };
       return { id: 'lupa', frase: GUIA.lupa, gesto: arrasta({ x: d.lupa.x, y: d.lupa.y }, { x: p.x, y: p.y + (v.dedo ? v.emCima : 0) }) };
     }
-    if (!m.perguntou) return { id: 'perguntar', frase: GUIA.perguntar, gesto: toca(canto(v.botao('.recorte[data-id="letras"]'))) };
+    if (!m.perguntou) return { id: 'perguntar', frase: GUIA.perguntar, gesto: noBotao(v.botao('.recorte[data-id="letras"]')) };
     return { id: 'devolver', frase: GUIA.devolver, gesto: segura(0) };
   }
   if (vi.id === 'teodoro1') {
-    if (!m.perguntou) return { id: 'etiqueta', frase: GUIA.etiqueta, gesto: toca(canto(v.botao('.recorte[data-id="etiqueta"]'))) };
+    if (!m.perguntou) return { id: 'etiqueta', frase: GUIA.etiqueta, gesto: noBotao(v.botao('.recorte[data-id="etiqueta"]')) };
     if (v.feitas.has('perguntou-selos')) return { id: 'negar', frase: GUIA.negarSelos, gesto: segura(1) };
     return v.feitas.has('comparou')
       ? { id: 'negar', frase: GUIA.negar, gesto: segura(1) }
@@ -150,7 +165,7 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
   if (e.fase === 'carrinho') return e.carrinho.length ? e.noite <= 2 ? travou('cheio', ZULMIRA.cheio) : null : null;
   if (!m) return null;
   const vi = m.visita,
-    ja = (id: string, frase: string, sel = ''): Passo => ({ id, frase, depois: 1.6, gesto: sel ? toca(canto(v.botao(sel))) : undefined });
+    ja = (id: string, frase: string, sel = ''): Passo => ({ id, frase, depois: 1.6, gesto: sel ? noBotao(v.botao(sel)) : undefined });
   if (vi.tipo === 'audiencia' && vi.id === 'aud1' && m.modo === 'normal') return ja('audiencia', ZULMIRA.audiencia7);
   if (m.modo !== 'normal') return null;
   if (podeLuz(e) && vi.tipo !== 'cena' && !e.vez) return ja('lanterna', ZULMIRA.escuro6);
@@ -160,19 +175,14 @@ export function proximoPasso(v: Vista, p: ReturnType<typeof plano>): Passo | nul
     const r = m.trazido?.marcas.length ? null : v.botao('.canto.lista'),
       p = ja('lista', ZULMIRA.lista5);
     // no celular a mão taparia o relógio, as fichas ou a etiqueta: o botão pisca
-    return { ...p, acende: !!r && v.d.modo !== 'mesa', gesto: r && v.d.modo === 'mesa' ? toca(canto(r)) : undefined };
+    return { ...p, acende: !!r && v.d.modo !== 'mesa', gesto: r && v.d.modo === 'mesa' ? noBotao(r) : undefined };
   }
   if (['vende', 'taxa', 'repara'].includes(vi.tipo)) return null;
   if (vi.id === 'ademar2' && m.item) return travou('mentira', ZULMIRA.mentira2);
   if (vi.id === 'teodoro3' && m.item && !m.perguntou) return { ...travou('alianca', ZULMIRA.alianca3), depois: 3 };
   if (vi.id === 'caetano3' && !m.item) return travou('prazo', ZULMIRA.prazo3);
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null && !m.pech.rodadas) {
-    // a mão fica acima do botão, com a ponta na borda de cima: não tapa o "+" nem o "Pedir"
-    const r = v.botao('.preco [data-f="preco+"]');
-    if (!r) return ja('pede', ZULMIRA.pede3);
-    // em pé, a barra pode ficar logo abaixo dos carimbos: aí a mão vem de baixo, para não tapar o rótulo deles
-    const cima = v.d.modo !== 'retrato' || r.y - 70 > v.d.rotulo.y;
-    return { ...ja('pede', ZULMIRA.pede3), gesto: { tipo: 'toca', x: r.x + r.w * 0.5, y: cima ? r.y + 4 : r.y + r.h - 4, cima } };
+    return ja('pede', ZULMIRA.pede3, '.preco [data-f="preco+"]');
   }
   if (vi.id === 'caetano3' && m.pech && m.pech.fechou == null) return travou('pechincha', ZULMIRA.pechincha3);
   if (!m.item && vi.tipo !== 'cena' && vi.tipo !== 'oferta') return travou('trazer', ZULMIRA.trazer);
