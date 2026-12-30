@@ -2,6 +2,7 @@
 
 **Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: dezesseis rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
+**Jogar e o que falta para lançar:** `JOGAR.md`.
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
 **Testar na tela** (com o preview aberto, `node --experimental-strip-types testes/X.mjs`):
 | Teste | Confere |
