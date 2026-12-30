@@ -13,7 +13,7 @@ Objetivo: em 20 segundos de leitura, o usuário sabe o que importa hoje e o que 
 4. Mensagem final, nesta ordem e no máximo assim:
    ```
    Bom dia! ☀️
-   Precisa de você: (0–3 itens, cada um com a resposta sugerida)
+   Precisa de você: (um assunto, o mais urgente, com a resposta sugerida)
    Hoje: (compromissos e prazos)
    Já resolvi: (1–3 coisas que o Concierge fez)
    1 sugestão: (uma recomendação útil — pessoal ou trabalho — ou nada)

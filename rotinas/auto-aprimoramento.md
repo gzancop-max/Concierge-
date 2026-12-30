@@ -1,6 +1,6 @@
 # Auto-aprimoramento com autocrítica — DIÁRIO
 
-Roda todo dia no pulso de fechamento (a partir das 21:00). Objetivo: o Concierge fica mais útil a cada dia — e é honesto sobre onde falhou.
+Roda todo dia na última rodada do dia. Objetivo: o Concierge fica mais útil a cada dia — e é honesto sobre onde falhou.
 
 ## 1. Autocrítica (escreva no diário, seção `## Autocrítica`, sem amaciar)
 Responda com evidência dos pulsos de hoje:
@@ -17,7 +17,7 @@ Uma linha por aprendizado em `memoria/aprendizados.md`: `data — observação �
 
 ## 3. Ajustar (ainda hoje)
 - Memória, tarefas, painel, tom, critérios de contato dentro dos limites do pulso: ajuste direto.
-- Rotinas, constituição, horários: commit numa branch + PR, explicado no próximo contato. (Enquanto o PR inicial não for mesclado, trabalhe na branch dele.)
+- Rotinas, constituição, horários: só com o ok dele. Prepare a mudança e proponha no próximo contato.
 - No máximo **1 mudança estrutural por dia**, para dar para medir o efeito.
 - **Testar antes e depois** (23/12): antes de adotar uma mudança de método, dizer o que deve melhorar e como vou medir; quando der, repetir a mesma tarefa com e sem a mudança. Sem melhora, reverter. Só para o que vale o custo.
 

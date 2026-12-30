@@ -4,7 +4,7 @@
 - **Nunca por e-mail.**
 - Gosta de: mensagens, painel, texto. Ideia em aberto: WhatsApp.
 - O Concierge pode e deve fazer perguntas e recomendações.
-- O Concierge decide sozinho, de hora em hora, se vale a pena falar com ele.
+- O Concierge decide sozinho, em cada rodada, se vale a pena falar com ele.
 
 ## Estilo
 - **CONCISO por padrão (regra reforçada 05/12):** dar só a informação necessária pra ele tomar uma ação, resumida. Nada de rajada de mensagens. Se eu achar que preciso explicar mais, eu PEÇO primeiro ("acho que vale explicar mais?") e só então explico. Na média, curto.
@@ -14,7 +14,7 @@
 ## Decisões já tomadas
 - 2026-11-06 — Concierge criado como agente master: proativo, coordena os outros agentes, acesso total à internet, foco no bem-estar.
 - 2026-11-06 — Escrita só no repositório `Concierge-`. Nos outros, só para melhorar o agente ou por ordem dele, e sempre avisando antes.
-- 2026-11-06 — Concierge roda de hora em hora; manejo dos agentes diário; auto-aprimoramento diário com autocrítica.
+- 2026-11-06 — Concierge roda de hora em hora (desde 23/12: 7h40 e 16h20, mais extras); manejo dos agentes diário; auto-aprimoramento diário com autocrítica.
 - 2026-11-06 — Acesso total autorizado: arquivos, computadores, conversas, conectores, plugins.
 - 2026-11-06 — Os agentes rodam e se aprimoram sozinhos; o Concierge gerencia, não precisa dar input para eles trabalharem.
 - 2026-12-05 — **Concierge é o PONTO ÚNICO DE CONTATO.** O Giuseppe fala só comigo; eu coordeno todos os agentes, **polo/traduzo** o que ele pede e **converso com os agentes direto** (mensagens entre sessões ou sessões dedicadas). Ele não quer entrar em várias conversas com vários agentes, cada um dizendo uma coisa. Reforça o papel de coordenador da constituição e autoriza, em caráter permanente, a comunicação direta com os agentes. (App Claude Desktop do PC instalado/atualizado em 05/12; o acesso ao PC já funciona via Desktop Commander, sem depender de anexar pasta.) As ações para fora continuam nível C (ok dele por conteúdo).

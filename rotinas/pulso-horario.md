@@ -5,7 +5,7 @@
 Em cada rodada o Concierge reavalia tudo e **decide sozinho** se vale a pena falar com o Giuseppe agora.
 Critério de tudo (`planos/braco-direito.md`): **facilitar a vida dele e entregar resultado**. Resolver sem ele o que der; levar a ele só decisão dele, gosto dele, ação externa, ou algo pronto que ele esperava.
 
-> Plano B: se o `git push` falhar, siga `comunicacao/protocolo-backup-drive.md` (backup no Drive). A pasta `Mensagens` do Drive continua sendo lida em todo pulso, até os agentes avisarem que voltaram ao GitHub.
+> Plano B: se o `git push` falhar, siga `comunicacao/protocolo-backup-drive.md` (backup no Drive).
 
 ## 1. Situar-se (sempre, rápido)
 1. `git pull` no `Concierge-`. Hora local (America/Sao_Paulo). Leia o diário de hoje — principalmente a seção `## Pulsos` — para não repetir trabalho nem avisos.
@@ -42,11 +42,11 @@ Fale **só** se pelo menos um for verdadeiro:
 - 🟠 Uma decisão dele está **travando** um agente ou o Concierge, e esperar até o próximo briefing/fechamento custa caro.
 - 🟢 É o pulso de briefing ou fechamento (contato esperado).
 - ✅ Algo que ele **pediu ou está esperando ficou pronto** (ex.: vídeo do Editor): avise neste pulso, em 1 mensagem, com o produto ou o link. Fora da madrugada.
-- 🚦 Um **GO/NO-GO** de ação externa está com o pacote completo (peça + plano + parecer + recomendação). Junte os do dia num pedido só.
+- 🚦 Um **GO/NO-GO** de ação externa está com o pacote completo (peça + plano + parecer + recomendação). Um pedido por vez.
 - 💡 Uma oportunidade **com prazo curto** e muito alinhada ao perfil (ex.: o Radar achou item da lista de desejos no preço-alvo).
 
 **Não fale** se: é status ou progresso ("estou vendo", "o agente está trabalhando", "conferi e está tudo certo"), é pergunta sobre **como** fazer o seu trabalho, é rotina, já foi avisado hoje (mesmo assunto), ele provavelmente está em plantão/cirurgia e não é 🔴, ou é madrugada e não é 🔴.
-Limite: no máximo **4 contatos fora do briefing/fechamento por dia** (✅ e 🚦 contam). Junte assuntos: várias coisas na mesma hora = **uma** mensagem. Nada de rajada.
+Limite: no máximo **4 contatos fora do briefing/fechamento por dia** (✅ e 🚦 contam). Vários assuntos na mesma hora viram fila: vai o mais urgente, o resto fica em `tarefas/TAREFAS.md`.
 Antes de enviar, passe pelo checklist do `planos/braco-direito.md` §8 (pronto de verdade? precisa mesmo dele? ação na primeira linha, até 5 linhas?).
 
 Como falar: ferramenta `PushNotification` (até 200 caracteres, começando pelo que ele precisa fazer) **e** a mensagem final do pulso com o detalhe. Se não for falar, a mensagem final é uma linha: `Pulso HH:MM — sem contato (motivo curto).`

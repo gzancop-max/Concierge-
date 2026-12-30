@@ -32,7 +32,10 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
 - **Jogo "O Dono Vem Amanhã" (nome provisório)** | Versão para jogar no celular, em página só sua: https://claude.ai/artifact/YcFtsY7zZwWpFDnxqKprGX. Falta gente de verdade jogar e alguém ouvir o som. Quero saber onde você travou e se deu vontade de seguir para a segunda noite | Quando você quiser, sem prazo
 
+- **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
+
 ## Minhas: o que eu estou devendo
+- **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
 - **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
 - **Ferramentas dos vídeos** | Decido sozinho o que é grátis e reversível; só levo o que custa ou pede conta | Em andamento
@@ -70,6 +73,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
+- 30/12 | Instruções minhas e de cinco agentes revisadas, sem afrouxar nenhuma proteção
+- 30/12 | Quatro Reels avaliados: um aproveitado e três sem uso agora
 - 30/12 | TCC: arquivo com o Prof. Edson como presidente pronto, provisório; falta só você confirmar
 - 29/12 | Instagram: vídeo da cicatrização no ar às 18h51, com o seu ok. Cicatrização no ar e conferida: https://www.instagram.com/reel/DhjFYEuMXAS/
 - 28/12 | Unimed Campinas, processo de 2026: a Tekyou respondeu que não aceita declaração da residência. Exige residência concluída, RQE e um ano de experiência. Encerrado para este ano
