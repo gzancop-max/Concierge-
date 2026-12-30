@@ -3058,10 +3058,19 @@ export class Balcao extends Phaser.Scene {
         if (q.width) importa.push(...Array<Ret>(b.matches('.acoes button,.canto') ? 8 : 2).fill(r));
       }
     const frase = mostra ? passo!.frase : null,
-      onde = e.fase === 'carrinho' ? this.d.dica.carrinho : p.lugarDaFrase(frase, this.d.dica.balcao, importa, mostra || p.explicando ? this.naoTapar(rConta, it) : []),
+      onde =
+        e.fase === 'carrinho'
+          ? p.lugarDaFrase(frase, this.dicaDoCarrinho(), [...importa, ...this.naEstante()], mostra || p.explicando ? this.naoTapar(null, null) : [])
+          : p.lugarDaFrase(frase, this.d.dica.balcao, importa, mostra || p.explicando ? this.naoTapar(rConta, it) : []),
       sobrando = passo?.id === 'historia' && 'aperta' in onde && onde.aperta; // comentário que não ensina gesto: sem lugar livre, fica calado
     p.zulmira(sobrando ? null : frase, onde);
     p.dedo(mostra && alvo && !p.explicando ? alvo : null, this.parado - (passo?.depois ?? 0.7));
+  }
+  /** No carrinho, a frase fica no alto ou logo abaixo do botão de abrir e do aviso dele. */
+  private dicaDoCarrinho(): Ret[] {
+    const r = this.d.dica.carrinho,
+      a = document.querySelector('.abrir')?.getBoundingClientRect();
+    return a?.width ? [r, { ...r, y: a.bottom + 6 }] : [r];
   }
   /** O que a frase de Zulmira nunca deve tapar: rosto, relógio, a coisa e a etiqueta, carimbos, fichas, botões, recortes e fala. */
   private naoTapar(conta: Ret | null, pedido: Ret | null): Ret[] {
@@ -3074,7 +3083,14 @@ export class Balcao extends Phaser.Scene {
     if (this.outro.c.visible) r.push(this.outro.cabeca);
     if (this.g.obj.visible) r.push({ x: o.x - o.tam / 2, y: o.base - o.tam, w: o.tam, h: o.tam }, { x: q.x - q.w / 2, y: q.y, w: q.w, h: q.h });
     if (this.e.mesa) for (const c of carimbo) r.push({ x: c.x - larg / 2, y: c.y - k * 0.5, w: larg, h: rotulo.y + 2 - c.y + k * 0.5 });
-    for (const b of document.querySelectorAll('.acoes button,.canto,.pular,.preco,.recorte,.caderno .rot,.fala')) {
+    if (this.e.fase === 'carrinho')
+      for (const p of this.pecas.values()) {
+        if (!p.c.visible || this.obj(p.uid)?.lugar) continue;
+        const f = this.forma(p),
+          k = this.d.estante.cel * p.c.scaleX;
+        r.push({ x: p.c.x - (f[0].length * k) / 2, y: p.c.y - (f.length * k) / 2, w: f[0].length * k, h: f.length * k });
+      }
+    for (const b of document.querySelectorAll('.acoes button,.canto,.pular,.preco,.recorte,.caderno .rot,.fala,.abrir .placa,.abrir p,.girar button')) {
       const c = b.getBoundingClientRect();
       if (c.width) r.push({ x: c.left, y: c.top, w: c.width, h: c.height });
     }

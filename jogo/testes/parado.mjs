@@ -1,10 +1,11 @@
-// Jogador parado, com as dicas ligadas: toda frase que aparece sozinha, em cada visita das 7 noites, antes e depois de pôr a coisa no balcão. Nada pode ficar embaixo dela.
+// Jogador parado, com as dicas ligadas: toda frase que aparece sozinha, em cada visita e em cada carrinho das 7 noites, antes e depois de pôr a coisa no balcão. Nada pode ficar embaixo dela.
 // Uso: node testes/parado.mjs [formato] [visita]
 import { navegador, pagina, livre, confere, FOTOS } from './comum.mjs';
 import { leitor, JOGADAS } from './leitor.ts';
 import { alvoCerto } from '../src/regras/jogo.ts';
 const [, , f = 'em-pe', so] = process.argv, casos = new Map();
 for (const j of [JOGADAS.bem, {}, JOGADAS.simATudo]) for (let s = 1; s <= 200; s++) leitor(s, j, k => {
+  if (k.fase === 'carrinho' && k.carrinho.length && !casos.has('carrinho' + k.noite)) casos.set('carrinho' + k.noite, structuredClone(k));
   const m = k.mesa; if (!m || k.fase !== 'balcao' || m.item && !m.trazido || m.carimbo || m.perguntou) return;
   const gemeo = m.trazido && k.estante.some(o => alvoCerto(m.visita, o)), id = m.visita.id + (m.modo !== 'normal' ? '-' + m.modo : '') + (gemeo ? ' (com outro igual)' : '');
   if (!casos.has(id)) casos.set(id, structuredClone(k));
@@ -23,7 +24,7 @@ for (const [v, e] of lista) for (const texto of [1, 1.25, 1.5]) {
   };
   try {
     await p.click('.menu .placa >> nth=0'); await livre(p); await p.waitForTimeout(2300); await ve('chega');
-    const q = await p.evaluate(() => { const s = window.__jogo.scene.getScene('balcao'), m = s.e.mesa; if (!m || m.trazido || m.item) return null; const o = s.pecaDoPedido(); return o && { x: o.x + o.w / 2, y: o.y + o.h / 2 }; });
+    const q = await p.evaluate(() => { const s = window.__jogo.scene.getScene('balcao'), m = s.e.mesa; if (s.e.fase === 'carrinho') { const c = s.pecas.get(s.e.carrinho[0].uid).c; return { x: c.x, y: c.y }; } if (!m || m.trazido || m.item) return null; const o = s.pecaDoPedido(); return o && { x: o.x + o.w / 2, y: o.y + o.h / 2 }; });
     if (q) { await p.mouse.click(q.x, q.y); await p.waitForTimeout(1700); await livre(p); await p.waitForTimeout(700); await ve('objeto'); }
   } catch (k) { r.push('FALHOU ' + k.message.split('\n')[0]); }
   r.push(...p.erros); if (r.length) ruins++;

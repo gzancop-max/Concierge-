@@ -339,3 +339,16 @@ Um avaliador novo, sem ver as notas antigas, para os mesmos dois itens. **Nada t
 | Em parte das derrotas, as linhas explicam menos de 40% do que faltou | não mudou |
 
 **Teste novo:** `parado.mjs` deixa o jogador parado em 54 situações das 7 noites, a 100%, 125% e 150%, nos três formatos, e confere que a dica não tapa nada.
+
+## O que a 17ª rodada achou e o que foi feito
+Um avaliador novo, sem ver as notas antigas, só para "nada tapado" (A2), com cerca de 600 fotos. **Nota: 7,5.** Um defeito só impedia de passar; sem ele, daria de 8,5 a 9. Esse defeito foi corrigido, mas **ninguém de fora deu nota depois do conserto**.
+
+| Defeito | Situação |
+|---|---|
+| Carrinho da 2ª noite, em pé, letra a 125% e 150%: a dica cobria o relógio | corrigido: a dica do carrinho também procura lugar livre. `parado.mjs` agora confere os carrinhos das noites 1 a 6 |
+| A mão da dica cobre o nome do botão que manda tocar, ou o do vizinho | não mudou |
+| Deitado a 150%: balão de quatro linhas cobre o topo da etiqueta | não mudou |
+| Letra a 150%: dicas e fichas cobrem peças da estante (nunca a pedida) | não mudou |
+| Carrinho da 2ª noite: as plaquinhas de prazo cobrem parte do relógio de bolso e do broche | não mudou |
+| "Lista" encosta no cordão da etiqueta; "multa." quase toca o botão no fechamento da 3ª noite | não mudou |
+| Fala com "{p}" no lugar do valor | não é do jogo: só no atalho de teste. Em 69.598 situações de partidas simuladas, nenhuma |

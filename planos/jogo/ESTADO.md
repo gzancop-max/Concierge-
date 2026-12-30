@@ -1,6 +1,6 @@
-# Estado do jogo (30/12/2026, décima sétima etapa)
+# Estado do jogo (30/12/2026, décima oitava etapa)
 
-**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: dezesseis rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
+**Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: dezessete rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
 **Jogar e o que falta para lançar:** `JOGAR.md`.
 **Rodar** (em `jogo/`): `npm ci`, `npm run build`, `npm run preview`. **Testar regras:** `npm run testar-regras`, `npm run robos`.
@@ -10,7 +10,7 @@
 | `novato.mjs todos` | segue só o que a tela manda na 1ª noite |
 | `ofertas.mjs [formato] [visitas]` | nas 7 noites, o que o cliente quer está à vista e se pega com um toque, de 100% a 150%, com e sem dicas |
 | `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | `bem 94` vence, os outros costumam perder; joga a campanha na tela e repete cada jogada nas regras: a gaveta tem de bater |
-| `parado.mjs [formato] [visita]` | jogador parado: nenhuma dica que aparece sozinha tapa algo, em 54 situações das 7 noites, de 100% a 150% |
+| `parado.mjs [formato] [visita]` | jogador parado: nenhuma dica que aparece sozinha tapa algo, em 54 visitas e 6 carrinhos das 7 noites, de 100% a 150% |
 | `teclas.mjs [visitas]` | noites 4 a 7 só com o teclado: tudo se alcança e se decide |
 | `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
 | `telas`, `rotacao`, `recarregar`, `teclado`, `toque`, `rostos` | corte e sobreposição, girar, fechar e voltar, só teclado, sem arrastar, rosto livre |
@@ -54,7 +54,7 @@ Três jeitos de jogar, na conferência das regras (1.500 partidas cada): lendo t
 - **Robô mede conta, não gosto.** O perfeito, o ganancioso e o afobado passam com pouca folga; gente jogando é que vai dizer se está difícil demais.
 
 ## Próximo passo
-1. Reavaliar só "nada tapado" (A2), que ficou em 7 na 16ª rodada e foi corrigido. A derrota que ensina (J4) passou, com 8.
+1. Uma nota de fora para "nada tapado" (A2) depois do último conserto: levou 7,5 na 17ª rodada, e o defeito que segurava a nota foi corrigido. A derrota que ensina (J4) passou, com 8.
 2. Uma pessoa que nunca viu o jogo joga a 1ª noite num celular.
 
 Refazer uma arte: `cd arte`, depois `python3 personagens.py iris`, `maos.py`, `objetos.py` ou `finais.py`, e `python3 preparar.py` (precisa de bpy, numpy, scikit-image e Pillow).
