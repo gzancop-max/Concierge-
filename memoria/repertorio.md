@@ -67,3 +67,12 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 - **"What I Learned Launching My Demo", Andrzej Gieralt** (`IkcnHNAGQA8`; transcrição e comentários; patrocinado por curso)
   - A demo precisa ter cara de produto final; lançar cedo e fraca queima a chance. Antes dela, teste fechado com poucos jogadores. Melhorar sem fim um jogo que ninguém testou é custo afundado.
   - **Mudou:** no Jogo, depois do marco de 30/12 e de eu jogar, o próximo passo é gente de verdade jogando, não mais avaliação interna.
+
+## 2026-12-30 (16h20) — tema: voz clonada que soa robótica
+- **"ElevenLabs Voice Clone Sounds Robotic?", One Downside** (`gucFQtSx_NM`; fala inteira; sem comentários; tem link de afiliado)
+  - Três clones da mesma pessoa: o feito de leitura animada soou melhor que o de leitura calma, e trocar para o modelo mais novo ajudou mais ainda. É um teste só, em inglês, julgado pelo próprio autor.
+- **"Direct AI Voices with Audio Tags and Voice Changer", ElevenLabs** (`eKSVnRvBTXc`; fala e comentários; é o fabricante)
+  - Marcas entre colchetes dirigem a emoção. No Voice Changer, a pessoa grava a frase e o ritmo passa para outra voz; se ele já vai gravar, a voz real dele resolve melhor.
+- **"How my AI avatar sounds EXACTLY like me", Simon Høiberg** (`aKfSMPirZhA`; quase toda a fala, comentários; patrocinado)
+  - O clone copia também microfone, eco, pausas e "éé" da amostra. Mesmo com muito material, o público achou a voz sem ênfase. Há troca entre parecer com a pessoa e ter expressão.
+- **Para o Editor (recomendar, ele decide):** a voz atual nasceu de gravações antigas, uma delas no carro. Antes de refazer as quatro peças, testar uma amostra nova e animada, de uns 3 minutos, sem pausas longas. Não garante resultado em português. Contratar outro serviço é com o Giuseppe.

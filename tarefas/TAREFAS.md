@@ -35,6 +35,8 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
 
 ## Minhas: o que eu estou devendo
+- **Netflix: aparelho novo em 30/12, às 13h04** | TV LG, em São Paulo, segundo o aviso. Perguntar se foi ele ou alguém da casa; se não, trocar a senha pelo aplicativo, não pelo link | No briefing de 31/12
+- **Editor: ideia para a voz clonada** | O clone copia o jeito da gravação usada. Recomendar uma amostra nova, animada, de uns 3 minutos, antes de refazer peças. Mandar junto com a próxima mensagem a ele | 31/12
 - **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
 - **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
