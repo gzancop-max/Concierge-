@@ -618,14 +618,18 @@ export class Papel {
     const r = g.r!,
       [a, b, c] = this.d.modo === 'mesa' ? [29, 49, 90] : [23, 39, 71],
       peso = [...evita.map((k): Peso => [k, 1]), [r, 1] as Peso, ...letras.map((k): Peso => [k, 5])];
+    const borda = (v: number) => Math.max(8, Math.min(12, v * 0.06)), // a ponta fica dentro do botão mesmo quando ele pulsa ou afunda
+      dentroX = borda(r.w),
+      dentroY = borda(r.h),
+      canto = Math.max(0, 0.5 - (r.h * 0.45) / r.w); // sem cair fora do canto redondo
     let melhor = null as { gesto: Gesto; caixa: Ret } | null,
       menor = Infinity,
       qual = '';
     for (const lado of Object.keys(PARA) as Lado[])
-      for (const [espelho, ao] of [false, true].flatMap(v => (PARA[lado][0] || r.w < 60 ? [0] : [0, -0.42, 0.42]).map(q => [v, q] as const))) {
+      for (const [espelho, ao] of [false, true].flatMap(v => (PARA[lado][0] || r.w < 60 ? [0] : [0, -canto, canto]).map(q => [v, q] as const))) {
         const [dx, dy] = PARA[lado],
-          x = r.x + r.w * (0.5 + ao) + dx * (r.w / 2 - 3),
-          y = r.y + r.h / 2 + dy * (r.h / 2 - 3),
+          x = r.x + r.w * (0.5 + ao) + dx * (r.w / 2 - dentroX),
+          y = r.y + r.h / 2 + dy * (r.h / 2 - dentroY),
           // o lado do polegar (a) e o dos outros dedos (b): girar a mão os leva junto
           vira = (lado === 'direita') !== espelho,
           [antes, depois] = vira ? [b, a] : [a, b],

@@ -56,7 +56,7 @@ export async function pagina(b, nome, { partida = null, noites = [], opcoes = nu
   return p;
 }
 /** O jogo dentro de uma moldura (testes/moldura.mjs): o que mexe na página vai para dentro dela; mouse, toque e foto ficam fora. */
-async function naMoldura(p) {
+export async function naMoldura(p) {
   const f = await (await p.waitForSelector('#j')).contentFrame();
   await f.waitForSelector('.menu .placa', { timeout: 90000 });
   await f.waitForFunction(() => !document.querySelector('.carrega'), null, { timeout: 30000 });

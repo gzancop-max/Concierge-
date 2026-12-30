@@ -10,6 +10,7 @@ mkdirSync(FOTOS, { recursive: true });
 const TAM = { 'em-pe': [390, 844, true], deitado: [844, 390, true], mesa: [1440, 900, false] };
 const [qual = 'todos', estilo = 'cuidadoso', semente = '5'] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const { naMoldura } = await import('./comum.mjs');
 const { novaCampanha, agir } = await import('../src/regras/jogo.ts');
 /** Repete nas regras puras as mesmas jogadas feitas na tela. */
 const repete = jogadas => {
@@ -34,11 +35,12 @@ if (estilo === 'bem') {
 async function joga(nome) {
   const [w, h, dedo] = TAM[nome];
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: dedo, isMobile: dedo, deviceScaleFactor: 1 });
-  const p = await c.newPage();
-  await p.addInitScript(() => (window.__jogadas = JSON.parse(sessionStorage.getItem('jogadas') ?? '[]')));
+  let p = await c.newPage();
+  await p.addInitScript(() => { window.__jogadas = []; try { window.__jogadas = JSON.parse(sessionStorage.getItem('jogadas') ?? '[]'); } catch {} }); // na moldura não há armazenamento
   let conferidas = 0;
   const erros = [];
   p.on('console', m => {
+    if (/focus-without-user-activation/.test(m.text())) return;
     if (m.type() === 'error' || (m.type() === 'warning' && !/GPU stall|GL Driver/.test(m.text()))) erros.push(m.text().slice(0, 300));
   });
   p.on('pageerror', e => erros.push('PAGE ' + e.message + ' ' + (e.stack ?? '').split('\n')[1]));
@@ -130,6 +132,7 @@ async function joga(nome) {
     });
   const FORMA = await (async () => {
     await p.goto(`http://127.0.0.1:${process.env.PORTA ?? 4173}/?semente=${semente}`);
+    if (process.env.MOLDURA) p = await naMoldura(p);
     await p.waitForSelector('.menu .placa', { timeout: 90000 });
     return p.evaluate(() => window.__jogo.scene.getScene('balcao').formas());
   })();
