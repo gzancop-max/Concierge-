@@ -13,7 +13,10 @@ export const PESSOAS: Record<string, Pessoa> = {
   celina: { nome: 'Celina', oficio: 'filha de alguém', voz: 260, humor: 'neutro', altura: .92 },
   anselmo: { nome: 'Anselmo Prata', oficio: 'fiscal', voz: 112, humor: 'desconfiado', altura: 1.05 },
   caetano: { nome: 'Caetano Brum', oficio: 'restaurador', voz: 125, humor: 'neutro', altura: 1.02,
-    interesse: { santo: 3, broche: 3, relogio: 2, radio: 2, camera: 2, livro: 2, alianca: 2, acordeao: 1, bule: 1, filtro: 1, guardachuva: 0 } },
+    interesse: { santo: 3, broche: 3, relogio: 2, radio: 2, camera: 2, livro: 2, alianca: 2, acordeao: 1, bule: 1, filtro: 1, guardachuva: 0, violino: 3, colar: 2, boneca: 1, casaco: 0, oculos: 1, pasta: 0 } },
   celeste: { nome: 'Irmã Celeste', oficio: 'do abrigo', voz: 205, humor: 'simpatico', altura: .98,
-    interesse: { filtro: 3, bule: 3, guardachuva: 3, radio: 2, santo: 2, livro: 1, acordeao: 1, camera: 0, relogio: 0, alianca: 0, broche: 0 } },
+    interesse: { filtro: 3, bule: 3, guardachuva: 3, radio: 2, santo: 2, livro: 1, acordeao: 1, camera: 0, relogio: 0, alianca: 0, broche: 0, violino: 0, colar: 0, boneca: 3, casaco: 3, oculos: 2, pasta: 0 } },
+  ruth: { nome: 'Ruth Maldonado', oficio: 'cantora', voz: 175, humor: 'simpatico', altura: 1 },
+  nico: { nome: 'Nico', oficio: 'vende café', voz: 285, humor: 'simpatico', altura: .86 },
+  vicente: { nome: 'Tio Vicente', oficio: 'dono anterior do balcão', voz: 110, humor: 'neutro', altura: 1.02 },
 };

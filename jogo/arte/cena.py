@@ -103,8 +103,17 @@ def _sala(camada, retrato):
     else: camera((2.05, -7.6, 2.55), (.42, .4, 1.22), 35); w, h = 1920, 1200
     q(w, h, 72 if camada != 'fundo' else 96, alfa=camada != 'fundo', exp=.4); render(('salav_' if retrato else 'salah_') + camada)
 
-def trem():
-    limpar(); P = M(); cor = mat('cor', (.16, .015, .018), (.30, .035, .035), 2, .22, 0, .05, edge=(.5, .2, .14), coat=.5); cre = mat('cre', (.5, .38, .22), (.68, .55, .36), 3, .3, 0, .05, edge=(.8, .65, .45)); tet = mat('tet', (.02, .03, .03), (.05, .06, .06), 4, .5, .2, .2)
+# quem vai em cada janela: (vagão, janela) -> (silhueta de passageiros.json, lado para onde olha)
+LUGARES = {(0, 0): ('chapeu', 1), (0, 2): ('turbante', 1), (0, 4): ('lendo', 1), (0, 5): ('crianca', 1), (0, 6): ('perfil', -1), (1, 0): ('crianca', -1), (1, 1): ('perfil', 1), (1, 4): ('chapeu', -1), (1, 6): ('lendo', -1)}
+def passageiro(nome, lado, loc):
+    """Silhueta recortada, atrás do caixilho e na frente da luz da janela."""
+    c = bpy.data.curves.new('pas', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'; c.extrude = .0012
+    for pts in json.load(open(os.path.join(AQUI, 'passageiros.json')))[nome]:
+        s = c.splines.new('POLY'); s.points.add(len(pts) - 1); s.use_cyclic_u = True
+        for p, (x, z) in zip(s.points, pts): p.co = (x * .72 * lado, z * .68, 0, 1)
+    o = bpy.data.objects.new('pas', c); o.location = loc; o.rotation_euler = (PI / 2, 0, 0); bpy.context.scene.collection.objects.link(o); c.materials.append(mat('pas', (.010, .005, .004), (.022, .011, .008), 8, .9, 0, 0)); return o
+def trem_corpo(P):
+    cor = mat('cor', (.16, .015, .018), (.30, .035, .035), 2, .22, 0, .05, edge=(.5, .2, .14), coat=.5); cre = mat('cre', (.5, .38, .22), (.68, .55, .36), 3, .3, 0, .05, edge=(.8, .65, .45)); tet = mat('tet', (.02, .03, .03), (.05, .06, .06), 4, .5, .2, .2)
     for c in range(2):
         x0 = -10 + c * 10.0
         cubo((x0 + 5, 0, 1.45), (9.7, 1.4, 1.15), cor, .06); cubo((x0 + 5, 0, 2.55), (9.7, 1.4, 1.15), cre, .06); cubo((x0 + 5, .0, 3.25), (9.75, 1.5, .34), tet, .15); cubo((x0 + 5, -.71, 2.02), (9.7, .04, .07), P.latao, .01); cubo((x0 + 5, 0, .72), (9.4, 1.2, .34), P.preto, .04)
@@ -112,10 +121,12 @@ def trem():
             x = x0 + 1.55 + k * 1.15
             if k == 3: cubo((x, -.71, 2.0), (.72, .05, 2.15), cor, .05); cubo((x, -.74, 2.62), (.44, .03, .62), luzm((1, .60, .24), 5), .02); cubo((x + .26, -.76, 1.95), (.05, .06, .28), P.latao, .01); continue
             cubo((x, -.70, 2.56), (.84, .05, .80), P.madeira, .03); cubo((x, -.72, 2.56), (.72, .04, .68), luzm((1, .62, .27), 4.5), .02); cubo((x, -.745, 2.56), (.72, .02, .03), P.madeira, 0)
-            if (k + c * 3) % 3 != 1: esf((x + .08, -.75, 2.50), .13, P.escuro, (1, .1, 1.15)); esf((x + .08, -.75, 2.24), .24, P.escuro, (1, .08, .55))
+            if (c, k) in LUGARES: passageiro(*LUGARES[c, k], (x, -.7425, 2.56))
         txt('NOTURNO', (x0 + 3.0, -.74, 1.45), .36, P.latao, 'placa'); txt('PEDRA FUNDA', (x0 + 7.15, -.74, 1.45), .30, P.latao, 'placa')
         for w in (1.3, 2.5, 7.5, 8.7): cil((x0 + w, -.55, .42), .42, .12, P.preto, (PI / 2, 0, 0), .02); toro((x0 + w, -.62, .42), .36, .03, P.cromo, (PI / 2, 0, 0)); cil((x0 + w, -.63, .42), .10, .08, P.cromo, (PI / 2, 0, 0))
         cubo((x0 + 10, 0, 1.6), (.4, .8, 1.6), P.preto, .05)
+def trem():
+    limpar(); P = M(); trem_corpo(P)
     luz('AREA', (-4, -9, 8), 1500, (1, .66, .38), 4, (0, 0, 1)); luz('AREA', (8, -9, 3), 500, (.3, .7, .8), 4, (4, 0, 1)); mundo((.03, .05, .06), 1); camera((0, -30, 1.75), (0, 0, 1.75), orto=20); q(2048, 366, 48); render('trem')
 
 # célula = 1 unidade; o desenho encaixa na grade do código
@@ -172,11 +183,25 @@ def placa():
     luz('AREA', (-5, -4, 6), 1300, (1, .8, .58), 2); luz('AREA', (5, -3, -4), 260, (.4, .75, .85), 2); mundo((.12, .13, .14), 1); frente(4, 1024, 300); render('placa')
 def moeda():
     limpar(); P = M(); r = (PI / 2, .0, 0); cil((0, 0, 0), .95, .16, P.latao, r, .04); toro((0, -.07, 0), .86, .035, P.latao, r); txt('R', (0, -.10, -.02), 1.1, P.latao_velho, 'placa'); luzes_ui(.4, .7); frente(2, 128, 128); render('moeda')
+def lampiao(P):
+    """Lampião de mão aceso, de latão, com 2 de altura e a base em z = 0."""
+    lt = mat('ltl', (.55, .30, .07), (.95, .62, .20), 6, .26, 1, .10, edge=(1, .85, .45), brilho=.05); chama = lambda c, f: luzm(c, f)
+    torno([(.001, 0), (.50, 0), (.54, .04), (.54, .10), (.47, .16), (.45, .34), (.36, .44), (.20, .48), (.20, .56), (.30, .60), (.30, .65), (.001, .65)], lt); toro((0, 0, .25), .462, .022, lt); cil((.30, -.36, .36), .05, .12, lt, (.6, .5, 0)); 
+    v = bpy.data.materials.new('vl'); v.use_nodes = True; n, l = v.node_tree.nodes, v.node_tree.links; n.clear(); o = n.new('ShaderNodeOutputMaterial'); t = n.new('ShaderNodeBsdfTransparent'); e = n.new('ShaderNodeEmission'); g = n.new('ShaderNodeBsdfGlossy'); f = n.new('ShaderNodeFresnel'); a, b = n.new('ShaderNodeAddShader'), n.new('ShaderNodeMixShader'); w = n.new('ShaderNodeLayerWeight'); r = n.new('ShaderNodeValToRGB'); q_ = r.color_ramp.elements
+    q_[0].color = (1, .50, .12, 1); q_[1].color = (.30, .10, .02, 1); e.inputs[1].default_value = .30; g.inputs['Roughness'].default_value = .05; l.new(w.outputs['Facing'], r.inputs[0]); l.new(r.outputs[0], e.inputs[0]); l.new(t.outputs[0], a.inputs[0]); l.new(e.outputs[0], a.inputs[1]); l.new(f.outputs[0], b.inputs[0]); l.new(a.outputs[0], b.inputs[1]); l.new(g.outputs[0], b.inputs[2]); l.new(b.outputs[0], o.inputs[0])
+    torno([(.27, .64), (.40, .82), (.42, 1.00), (.35, 1.20), (.25, 1.34)], v, n=64); torno([(.001, .70), (.075, .78), (.105, .90), (.075, 1.04), (.03, 1.16), (.001, 1.24)], chama((1, .52, .05), 3.2), n=32); torno([(.001, .73), (.04, .79), (.05, .87), (.03, .96), (.001, 1.02)], chama((1, .85, .45), 9), (0, -.09, 0), n=24); esf((0, .10, .98), .345, chama((1, .26, .006), .55), (1, .35, 1.02)); esf((0, .02, .95), .20, chama((1, .34, .012), .85), (1, .3, 1.35))
+    torno([(.001, 1.33), (.32, 1.33), (.36, 1.37), (.34, 1.42), (.22, 1.50), (.20, 1.60), (.25, 1.63), (.20, 1.70), (.08, 1.74), (.001, 1.75)], lt); toro((0, 0, 1.79), .06, .018, lt, (PI / 2, 0, 0))
+    for s in (-1, 1): tubo([(s * .50, 0, .10), (s * .56, 0, .5), (s * .55, 0, 1.0), (s * .47, 0, 1.36), (s * .33, 0, 1.40)], .032, lt)
+    for z in (.92, 1.10): tubo([(.47 * math.cos(a), .47 * math.sin(a), z) for a in np_ang(24)], .016, lt, True)
+    tubo([(-.55, 0, 1.12), (-.60, 0, 1.55), (-.36, 0, 1.96), (0, 0, 2.08), (.36, 0, 1.96), (.60, 0, 1.55), (.55, 0, 1.12)], .030, lt); tubo([(-.17, 0, 2.06), (0, 0, 2.085), (.17, 0, 2.06)], .058, P.madeira_v); [esf((s * .55, 0, 1.12), .05, lt) for s in (-1, 1)]
+np_ang = lambda n: [2 * PI * k / n for k in range(n)]
+def lanterna():
+    limpar(); P = M(); lampiao(P); luz('POINT', (0, -.75, .95), 14, (1, .6, .25), .3); luzes_ui(.45, .7); camera((-1.6, -9, 3.0), (0, 0, 1.04), orto=2.36); q(512, 512, 96); bpy.context.scene.render.threads_mode = 'FIXED'; bpy.context.scene.render.threads = 2; render('lanterna')
 def interruptor():
     limpar(); P = M(); lou = mat('lou', (.62, .56, .45), (.82, .76, .62), 4, .2, 0, .04, coat=.6); cil((0, 0, 0), .9, .16, lou, (PI / 2, 0, 0), .05); toro((0, -.07, 0), .78, .02, P.latao, (PI / 2, 0, 0)); cil((0, -.14, 0), .42, .2, P.latao, (PI / 2, 0, 0), .04); cubo((0, -.36, .16), (.12, .34, .12), P.latao, .05, (.6, 0, 0)); esf((0, -.52, .28), .11, P.latao)
     for s in (-1, 1): cil((s * .6, -.09, 0), .06, .03, P.latao, (PI / 2, 0, 0))
     luzes_ui(.4, .7); frente(2, 384, 384); render('interruptor')
-TUDO = {'salah_fundo': lambda: _sala('fundo', 0), 'salah_plat': lambda: _sala('plat', 0), 'salah_parede': lambda: _sala('parede', 0), 'salah_balcao': lambda: _sala('balcao', 0), 'salav_fundo': lambda: _sala('fundo', 1), 'salav_plat': lambda: _sala('plat', 1), 'salav_parede': lambda: _sala('parede', 1), 'salav_balcao': lambda: _sala('balcao', 1), 'trem': trem, 'estante': estante, 'carrinho': carrinho, 'carimbo': carimbo, 'lupa': lupa, 'etiqueta': etiqueta, 'bilhete': bilhete, 'carta': carta, 'placa': placa, 'moeda': moeda, 'interruptor': interruptor}
+TUDO = {'salah_fundo': lambda: _sala('fundo', 0), 'salah_plat': lambda: _sala('plat', 0), 'salah_parede': lambda: _sala('parede', 0), 'salah_balcao': lambda: _sala('balcao', 0), 'salav_fundo': lambda: _sala('fundo', 1), 'salav_plat': lambda: _sala('plat', 1), 'salav_parede': lambda: _sala('parede', 1), 'salav_balcao': lambda: _sala('balcao', 1), 'trem': trem, 'estante': estante, 'carrinho': carrinho, 'carimbo': carimbo, 'lupa': lupa, 'etiqueta': etiqueta, 'bilhete': bilhete, 'carta': carta, 'placa': placa, 'moeda': moeda, 'interruptor': interruptor, 'lanterna': lanterna}
 if __name__ == '__main__':
     for n in [a for a in sys.argv[1:] if not a.startswith('--')] or TUDO:
         try: TUDO[n]()

@@ -1,9 +1,76 @@
+// Tudo fica neste aparelho (localStorage). Nada é enviado a lugar nenhum.
 import type { Estado } from '../regras/jogo.ts';
-const K = 'odva.v1.'; export interface Opcoes { som: number; musica: number; texto: number; calmo: boolean }
-const ler = <T>(k: string): T | null => { try { const s = localStorage.getItem(K + k); return s ? JSON.parse(s) as T : null; } catch { return null; } };
-const por = (k: string, v: unknown) => { try { v == null ? localStorage.removeItem(K + k) : localStorage.setItem(K + k, JSON.stringify(v)); return true; } catch { return false; } };
+
+const K = 'odva.v1.';
+/** Cena que ainda não foi vista quando a partida foi guardada: a carta de abertura ou a mala no escuro. */
+export type Pendente = 'inicio' | 'mala' | null;
+export interface Opcoes {
+  som: number;
+  musica: number;
+  texto: number;
+  calmo: boolean;
+}
+
+const ler = <T>(k: string): T | null => {
+  try {
+    const s = localStorage.getItem(K + k);
+    return s ? (JSON.parse(s) as T) : null;
+  } catch {
+    return null;
+  }
+};
+const por = (k: string, v: unknown) => {
+  try {
+    if (v == null) localStorage.removeItem(K + k);
+    else localStorage.setItem(K + k, JSON.stringify(v));
+    return true;
+  } catch {
+    return false;
+  }
+};
+const estado = (k: string) => {
+  const e = ler<Estado>(k);
+  return e?.versao === 2 ? e : null;
+};
+/** Números das noites guardadas, em ordem. */
+const quais = (): number[] => {
+  const r: number[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const m = localStorage.key(i)?.match(/^odva\.v1\.noite(\d+)$/);
+      if (m) r.push(+m[1]);
+    }
+  } catch {
+    /* sem armazenamento */
+  }
+  return r.sort((a, b) => a - b);
+};
+const calmoDoAparelho = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const salvar = {
-  partida: () => { const e = ler<Estado>('partida'); return e?.versao === 1 ? e : null; }, guardar: (e: Estado | null) => por('partida', e),
-  noite: () => { const e = ler<Estado>('noite'); return e?.versao === 1 ? e : null; }, guardarNoite: (e: Estado | null) => por('noite', e),
-  opcoes: (): Opcoes => ({ som: .8, musica: .5, texto: 1, calmo: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, ...ler<Partial<Opcoes>>('opcoes') }), guardarOpcoes: (o: Opcoes) => por('opcoes', o),
+  partida: () => estado('partida'),
+  guardar: (e: Estado | null) => por('partida', e),
+
+  /** O começo de cada noite já jogada, da 1ª à última. */
+  noites: (): Estado[] =>
+    quais()
+      .map(n => estado('noite' + n))
+      .filter((e): e is Estado => !!e),
+  guardarNoite: (e: Estado) => por('noite' + e.noite, e),
+  /** Ao voltar a uma noite, as seguintes deixam de valer. */
+  esquecerDepoisDe: (n: number) => {
+    for (const k of quais()) if (k > n) por('noite' + k, null);
+    por('noite', null);
+  },
+
+  pendente: (): Pendente => ler<Pendente>('pendente'),
+  guardarPendente: (p: Pendente) => por('pendente', p),
+  semDicas: () => !!ler<boolean>('semdicas'),
+  guardarSemDicas: (v: boolean) => por('semdicas', v || null),
+  /** Pulou só o passo a passo da 1ª noite: as frases das outras continuam. */
+  pulouAPrimeira: () => !!ler<boolean>('pulou1'),
+  guardarPulou: (v: boolean) => por('pulou1', v || null),
+
+  opcoes: (): Opcoes => ({ som: 0.8, musica: 0.5, texto: 1, calmo: calmoDoAparelho(), ...ler<Partial<Opcoes>>('opcoes') }),
+  guardarOpcoes: (o: Opcoes) => por('opcoes', o),
 };
