@@ -30,7 +30,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Agente do TCC: rodar menos** | Recomendo uma vez por dia já, e uma por semana depois da entrega | Sim ou não
 - **Código dos agentes na versão principal do GitHub** | Eu monto a tabela com o que recomendo juntar | Depois da tabela
 - **Curso de laparoscopia: módulo online** | Exigido para o certificado | Janeiro
-- **Jogo "O Dono Vem Amanhã" (nome provisório)** | As 7 noites já se jogam do começo ao fim. Joguei a primeira e está muito bom. Falta gente de verdade jogar e alguém ouvir o som. Estou preparando uma versão para o seu celular | A partir de 31/12, quando você quiser
+- **Jogo "O Dono Vem Amanhã" (nome provisório)** | Versão para jogar no celular, em página só sua: https://claude.ai/artifact/YcFtsY7zZwWpFDnxqKprGX. Falta gente de verdade jogar e alguém ouvir o som. Quero saber onde você travou e se deu vontade de seguir para a segunda noite | Quando você quiser, sem prazo
 
 ## Minhas: o que eu estou devendo
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
