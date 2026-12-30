@@ -264,7 +264,7 @@ O Concierge avisa que a ferramenta existe; o agente avalia e decide (ordem do Gi
 
 | Data | Agente | Ferramenta | Resposta |
 |---|---|---|---|
-| 30/12 | Editor de vídeo | amostra de voz nova e animada antes de refazer peças (`memoria/repertorio.md`, 30/12) | a enviar em 31/12 |
+| 30/12 | Editor de vídeo | amostra de voz nova e animada antes de refazer peças (`memoria/repertorio.md`, 30/12) | enviada em 30/12, 20h50; resposta até 31/12, 18h |
 | 23/12 | Secretário T&E | métodos do Superpowers: verificar antes de "pronto"; causa antes de corrigir | **adotou os dois** (23/12), como regra em texto, sem instalar nada |
 | 23/12 | Editor de vídeo | métodos do Superpowers: verificar antes de "pronto"; revisão independente | **não adotou** (23/12): juiz e QC já revisam; o que faltava era medir. Criou 2 itens no checklist dele: transcrição Whisper do mix final e "todo rótulo de medida diz de quê" |
 | 23/12 | Arquiteto do Projeto Online | Sellbird, Magnitude, OpenCode | 23/12: Magnitude e OpenCode em "talvez depois"; Sellbird **reprovado** para o projeto |
