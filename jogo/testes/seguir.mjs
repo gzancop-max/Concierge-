@@ -18,7 +18,7 @@ for (const f of process.argv[2] ? [process.argv[2]] : Object.keys(TAM)) {
   for (const [nome, e, alvo, modo] of casos) {
     const p = await pagina(b, f, { partida: e }), cdp = await p.context().newCDPSession(p); await (dedo ? p.locator('.menu .placa').first().tap() : p.click('.menu .placa >> nth=0')); await livre(p); // com o dedo do começo ao fim: a mão segue o último ponteiro
     const toque = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), baixa = async (x, y) => (dedo ? toque('touchStart', [{ x, y }]) : (await p.mouse.move(x, y), p.mouse.down())), vai = (x, y) => (dedo ? toque('touchMove', [{ x, y }]) : p.mouse.move(x, y)), solta = () => (dedo ? toque('touchEnd', []) : p.mouse.up());
-    const ve = () => p.evaluate(() => { const s = window.__jogo.scene.getScene('balcao'), d = document.querySelector('.dedo'), z = document.querySelector('.zul'); return { g: d && !d.hidden ? { ...d.dataset } : null, frase: z && !z.hidden ? z.textContent : '', tela: !!document.querySelector('.tela:not(.sai)'), livre: !s.ocupado, fase: s.e.fase, visita: s.e.mesa?.visita.id, est: JSON.stringify([s.e.fase, s.e.estante.map(o => [o.uid, o.lugar, o.marcas]), s.e.carrinho.length, s.e.mesa && [s.e.mesa.item, s.e.mesa.perguntou, s.e.mesa.carimbo, s.e.mesa.pech?.rodadas], s.preco, s.sel, [...s.pecas.values()].map(q => q.giro), [...s.feitas], document.querySelector('.acoes')?.textContent]) }; });
+    const ve = () => p.evaluate(() => { const s = window.__jogo.scene.getScene('balcao'), d = document.querySelector('.dedo'), z = document.querySelector('.zul'); return { g: d && !d.hidden ? { ...d.dataset } : null, frase: z && !z.hidden ? z.textContent : '', tela: !!document.querySelector('.tela:not(.sai)'), livre: !s.ocupado, fase: s.e.fase, visita: s.e.mesa?.visita.id, est: JSON.stringify([!!document.querySelector('.tela:not(.sai)'), s.e.fase, s.e.estante.map(o => [o.uid, o.lugar, o.marcas]), s.e.carrinho.length, s.e.mesa && [s.e.mesa.item, s.e.mesa.perguntou, s.e.mesa.carimbo, s.e.mesa.pech?.rodadas], s.preco, s.sel, [...s.pecas.values()].map(q => q.giro), [...s.feitas], document.querySelector('.acoes')?.textContent]) }; });
     const ini = await ve(), passos = []; let fim = false, por = '', parado = Date.now();
     while (Date.now() - parado < 14000 && passos.length < 24) {
       const v = await ve();
@@ -36,4 +36,10 @@ for (const f of process.argv[2] ? [process.argv[2]] : Object.keys(TAM)) {
     diz(`${f} ${nome}`, fim && !p.erros.length, fim ? passos.length + ' passos' : por + ' | ' + passos.join(' > ') + p.erros.join('|')); await p.context().close();
   }
 }
+for (const f of process.argv[2] ? [process.argv[2]] : Object.keys(TAM)) { // quatro toques seguidos em Girar, sem mirar de novo: a peça dá a volta inteira
+  const dedo = TAM[f][2], p = await pagina(b, f, { partida: ate('carrinho1'), semDicas: true }); await (dedo ? p.locator('.menu .placa').first().tap() : p.click('.menu .placa >> nth=0')); await livre(p); await p.waitForTimeout(900);
+  for (const u of ['mala', 'gca']) { await p.evaluate(u => { const s = window.__jogo.scene.getScene('balcao'); s.sel = null; s.escolhe(u); }, u); await p.waitForTimeout(1000); const q = await p.locator('.girar .latao').boundingBox(), x = q.x + q.width / 2, y = q.y + q.height / 2, giros = [];
+    for (let i = 0; i < 4; i++) { if (dedo) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); await p.waitForTimeout(250); giros.push(await p.evaluate(u => window.__jogo.scene.getScene('balcao').pecas.get(u).giro, u)); }
+    diz(`${f} girar ${u} quatro vezes no mesmo lugar`, giros.join() === '1,2,3,0', giros.join()); await p.waitForTimeout(900); }
+  await p.context().close(); }
 await b.close(); console.log(ruins ? ruins + ' com problema' : 'tudo certo'); process.exit(ruins ? 1 : 0);

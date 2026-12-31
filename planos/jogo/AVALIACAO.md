@@ -362,3 +362,13 @@ Fez a 1ª noite à mão até a oferta da Íris e viu as noites 2 a 7 por fotos. 
 | Lupa passada depressa sobre a marca não dizia nada | "Tem algo aí. Segura a lupa em cima um instante." |
 | "Muda o guarda-chuva" com dois iguais na estante | diz qual: "o guarda-chuva de amanhã" |
 | A mão tapava "Pergunte sobre um:" e Virar | encosta pelo lado que tapa menos; sem lado bom, o "+" da pechincha pisca |
+
+## Três testes de jogador apressado (31/12)
+Ideia da coordenação, tirada de um guia livre de teste de jogos (nada foi instalado).
+
+| Teste | Achado | Situação |
+|---|---|---|
+| Repetir ou segurar o toque que encerra a noite | **grave:** bater sem parar na derrota caía em "Começar de novo" e apagava a partida e as noites guardadas | pede um segundo toque, separado do primeiro |
+| idem | livro-caixa, cartas e final sumiam em menos de 0,6 s | a tela nova só aceita toque depois de 0,45 s de pausa |
+| Fazer a dica na hora em que aparece | as dicas funcionam; mas o botão Girar mudava de lugar entre dois toques seguidos | fica parado enquanto a pessoa toca |
+| Partida antiga na versão nova | nada: 67 partidas de 8 versões seguem até o fim nas regras, 26 abertas na tela | voltar a uma noite apaga as seguintes, de propósito e com aviso |

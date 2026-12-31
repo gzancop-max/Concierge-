@@ -729,11 +729,17 @@ export class Papel {
       return;
     }
     if (!c.firstChild) {
-      const b = botao('latao', '<span aria-hidden="true">↻</span> Girar', () => this.aoGirar(), c);
+      const b = botao('latao', '<span aria-hidden="true">↻</span> Girar', () => {
+        this.girou = performance.now();
+        this.aoGirar();
+      }, c);
       b.dataset.f = 'girar';
     }
+    const estava = !c.hidden;
     this.aoGirar = fn;
     c.hidden = false;
+    // quem gira duas vezes seguidas acha o botão no mesmo lugar: ele só acompanha a peça depois de uma pausa
+    if (estava && performance.now() - this.girou < 800) return;
     const w = c.offsetWidth,
       h = c.offsetHeight,
       X = (x: number) => Math.max(4, Math.min(this.d.w - w - 4, x)),
@@ -759,6 +765,7 @@ export class Papel {
       .filter(q => q.width)
       .map(q => ({ x: q.left - 4, y: q.top - 4, w: q.width + 8, h: q.height + 8 }));
   }
+  private girou = -1e9;
   private aoGirar = () => {};
   /** Os dois lados de uma oferta antes do prazo, perto dos carimbos. */
   /** As fichas recolhidas numa linha. Devolve a altura. */

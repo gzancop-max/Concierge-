@@ -1,4 +1,4 @@
-# Estado do jogo (30/12/2026, décima oitava etapa)
+# Estado do jogo (31/12/2026, décima nona etapa)
 
 **Sete noites jogáveis do começo ao fim, com três finais ilustrados.** Entrega interna: dezessete rodadas de avaliação separada feitas e corrigidas (`AVALIACAO.md`); os últimos consertos ainda não foram reavaliados; falta gente de verdade jogando.
 
@@ -12,6 +12,8 @@
 | `tela.mjs [em-pe\|deitado\|mesa] [bem\|cuidadoso\|misto\|ruim] [semente]` | `bem 94` vence, os outros costumam perder; joga a campanha na tela e repete cada jogada nas regras: a gaveta tem de bater |
 | `parado.mjs [formato] [visita]` | jogador parado: nenhuma dica que aparece sozinha tapa algo, em 54 visitas e 6 carrinhos das 7 noites, de 100% a 150% |
 | `dicas.mjs [formato\|todos]` | seguir a mão com mouse ou dedo faz a lupa ler a marca; lupa solta depressa avisa; dois objetos iguais têm nome diferente na dica; a mão não tapa nome de botão nem rótulo de carimbo |
+| `pressa.mjs [formato]` | bater sem parar, ou segurar o toque ou o Enter, não pula fechamento, cartas, derrota nem final, e não apaga a partida |
+| `seguir.mjs [formato]` | faz a dica na hora em que ela aparece, em 18 situações incomuns; girar quatro vezes no mesmo lugar |
 | `moldura.mjs dist 4330` e `sem-guardar.mjs` | serve o pacote como uma página isolada, sem armazenamento; perder e voltar a uma noite funciona assim. Com `MOLDURA=1 PORTA=4330`, `tela.mjs` e `novato.mjs` jogam lá dentro |
 | `teclas.mjs [visitas]` | noites 4 a 7 só com o teclado: tudo se alcança e se decide |
 | `noites.mjs [formato] [pontos\|tudo] [-g] [grande]` | cada cliente das noites 4 a 7, com foto; `-g` faz o gesto daquele ponto; `grande` usa letra a 150% |
@@ -27,7 +29,7 @@
 - **Derrota:** o que pesou, quanto custou, a noite em que nasceu, um conselho que segue a maior perda e a noite sugerida para voltar.
 - **Acabamento:** mãos com três gestos em 14 pessoas, segunda pessoa ao fundo na disputa e na audiência, luz, céu e chuva próprios de cada noite, relâmpago (desligado em "menos movimento").
 - **Som** refeito por script: efeitos, vozes, música por noite e finais. **Ninguém ouviu.**
-- **Salvar:** só no aparelho; volta na mesma noite e no mesmo cliente. Partidas da versão de três noites não abrem mais.
+- **Salvar:** só no aparelho; volta na mesma noite e no mesmo cliente. Partidas da versão de três noites não abrem mais; as de 8 versões seguintes abrem e seguem (conferido em 31/12, 67 partidas).
 - Licenças em `LICENCAS.md` e no jogo, em Opções.
 
 ## Medido
