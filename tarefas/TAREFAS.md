@@ -9,7 +9,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
-- **Instagram: vídeo "Plantão da virada"** | Você reprovou a voz clonada. O Editor e eu estamos reescrevendo: a mãe passa a mandar um áudio, com outra voz. Eu te mostro por volta das 17h | Hoje, 31/12, às 19h; ok até as 18h
+- **Instagram: vídeo "Plantão da virada"** | Versão 7, reescrita, sem nenhuma voz: a mensagem da mãe chega por escrito. Está na nossa conversa; falta o seu ok. Se a sua mãe gravar o áudio, há outra versão pronta para recebê-lo | Hoje, 31/12, às 19h; ok até as 18h
 - **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
 - **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
 - **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 4) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
