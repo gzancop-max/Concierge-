@@ -57,3 +57,4 @@
 - 28/12/2026: sem resposta dele, o Concierge decide no lugar dele, salva o ponto de volta e segue em branch separada. Exceção dita por ele: ação externa, como postar vídeo.
 - 31/12/2026: cancelou o envio automático de Ano Novo no WhatsApp ("Pode cancelar as mensagens para amanhã").
 - 31/12/2026: voz clonada dele nos vídeos: reprovada de novo ("Ficou horrível a voz"). Não usar mais; pode ser voz de outra pessoa "se for fazer um trabalho melhor".
+- 31/12/2026: vídeos: a cena tem de ser crível para cirurgião (reprovou "cirurgia no PS") e ele sente falta de narração; sem voz clonada, usar outra voz boa. A história da mãe na virada não agradou em nenhuma versão.

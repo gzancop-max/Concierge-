@@ -9,7 +9,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
-- **Instagram: vídeo "Plantão da virada"** | Versão 7, sem nenhuma voz, pronta. Sem o seu ok, não saiu às 19h; se você aprovar até umas 20h, ainda sai hoje. Depois disso, fica guardada para o ano que vem | Hoje, 31/12, até umas 20h
 - **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
 - **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
 - **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 4) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
@@ -34,7 +33,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
 
 ## Minhas: o que eu estou devendo
-- **Trocar a voz clonada nos vídeos de janeiro** | Tipos de R1 e Vaga: refeitos, conferidos por imagem e na página de aprovação. Férias: parada; perguntar se você quer gravar 40 segundos no celular ou se vira texto na tela | Férias: decidir até 10/01
+- **Trocar a voz clonada nos vídeos de janeiro** | Tipos de R1: comparar a versão sem voz com uma narrada por voz pronta. Vaga: refeita, na página. Férias: parada; perguntar se você quer gravar 40 segundos no celular. Conferir se o cenário de cada peça convence um cirurgião | Tipos 02/01, às 18h
 - **Instagram: vídeo da vesícula** | Você aprovou a versão 9 em 31/12. O gestor publica e eu confiro e mando o link | Sábado, 02/01, às 19h
 - **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu
 - **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
