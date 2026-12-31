@@ -34,7 +34,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
 
 ## Minhas: o que eu estou devendo
-- **Trocar a voz clonada nos vídeos de janeiro** | Você liberou usar outra voz. Definir com o Editor quais peças levam voz pronta e quais ficam sem narração | Até 04/01
+- **Trocar a voz clonada nos vídeos de janeiro** | Tipos de R1 e Vaga: o Editor troca por texto na tela, sem custo. Férias: parada; perguntar se você quer gravar 40 segundos no celular ou se vira texto na tela | Tipos 02/01, Vaga 04/01, às 18h
 - **Instagram: vídeo da vesícula** | Você aprovou a versão 9 em 31/12. O gestor publica e eu confiro e mando o link | Sábado, 02/01, às 19h
 - **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu
 - **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
