@@ -36,7 +36,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Escolher a voz clonada: A ou B** | Duas amostras curtas da mesma frase, na conversa do Editor. Diga qual parece mais você, ou se nenhuma serve | Sem prazo; trava quatro vídeos de janeiro, o primeiro em 07/01
 
 ## Minhas: o que eu estou devendo
-- **Netflix: aparelho novo em 30/12, às 13h04** | TV LG, em São Paulo, segundo o aviso. Perguntar se foi ele ou alguém da casa; se não, trocar a senha pelo aplicativo, não pelo link | No briefing de 31/12
+- **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu
 - **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
 - **Três vídeos de referência para o seu estilo** | Já escolhidos: um em pixel (@8bit_sciences), um de humor de residência (@dr.adolphobaamonde) e um de bastidores com a própria voz (@thebrazilianmd). Você só aponta um | Janeiro
