@@ -10,7 +10,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
 - **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
 - **Instagram: vídeo "Plantão da virada"** | Versão 5, sem narração: a história vai escrita na tela, com música. Pronta e conferida por imagem. Aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Hoje, 31/12, às 19h; ok até as 18h
-- **Instagram: vídeo da vesícula** | Versão 9, com a vesícula verde, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Não saiu em 30/12, sem ok. Proposta: 02/01, às 19h; ok até 02/01, às 18h
 - **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
 - **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
 - **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 4) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
@@ -36,6 +35,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Escolher a voz clonada: A ou B** | Duas amostras curtas da mesma frase, na conversa do Editor. Diga qual parece mais você, ou se nenhuma serve | Sem prazo; trava quatro vídeos de janeiro, o primeiro em 07/01
 
 ## Minhas: o que eu estou devendo
+- **Instagram: vídeo da vesícula** | Você aprovou a versão 9 em 31/12. O gestor publica e eu confiro e mando o link | Sábado, 02/01, às 19h
 - **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu
 - **Instruções dos agentes: ver se a limpeza ajudou** | Corrigi contradições nas minhas regras e nas do Editor, Instagram, TCC, Jogo e Papelada (`planos/auditoria-instrucoes.md`). Conferir no manejo e desfazer o que piorar | 06/01
 - **Robótica: agendar a aula** | O laboratório pediu contato em 05/01. Deixo a mensagem pronta e pergunto só os seus dias | 05/01/2027
