@@ -76,3 +76,10 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
 - **"How my AI avatar sounds EXACTLY like me", Simon Høiberg** (`aKfSMPirZhA`; quase toda a fala, comentários; patrocinado)
   - O clone copia também microfone, eco, pausas e "éé" da amostra. Mesmo com muito material, o público achou a voz sem ênfase. Há troca entre parecer com a pessoa e ter expressão.
 - **Para o Editor (recomendar, ele decide):** a voz atual nasceu de gravações antigas, uma delas no carro. Antes de refazer as quatro peças, testar uma amostra nova e animada, de uns 3 minutos, sem pausas longas. Não garante resultado em português. Contratar outro serviço é com o Giuseppe.
+
+## 2026-12-31 (16h20) — tema: contar história sem voz
+- **"Direção sem palavras", StudioBinder** (`WMcWLFtGnAs`; fala inteira e comentários; vende software)
+  - Sem diálogo, a câmera muda quando muda o sentimento ou a atenção do personagem; plano aberto depois do fechado mostra o tamanho dele; olhar + corte contam a decisão.
+  - **Para o Editor (recomendei, ele decide):** nas peças sem voz, primeiro corte até os 3 s, puxado pela história.
+- **"Best Instagram Reel Hooks 2026", Outfame** (`kKi--DdVVrY`; vende crescimento de perfil; 164 Reels)
+  - Frase forte na tela no primeiro segundo: 1,12 vez a mediana do criador, em só 32 Reels. Diferença pequena e fonte interessada. **Sem mudança.**
