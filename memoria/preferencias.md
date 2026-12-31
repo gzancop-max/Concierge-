@@ -55,3 +55,4 @@
 - **Instagram, seguir (23/12/2026, vale de 24/12):** seguir 60 pessoas todo dia; deixar de seguir em conta separada, até 60 (teto, não meta). Mais um aviso do Instagram: parar tudo e reavaliar com ele. Ele decidiu sabendo que os 3 avisos vieram com mais de 60 em 24 h.
 - 28/12/2026: quer o limite semanal do Claude perto de 100%, com trabalho produtivo e ideias novas para ele ver (usou 25% na semana). Exemplos dele: Editor e Instagram criarem vários vídeos juntos; o jogo avançar.
 - 28/12/2026: sem resposta dele, o Concierge decide no lugar dele, salva o ponto de volta e segue em branch separada. Exceção dita por ele: ação externa, como postar vídeo.
+- 31/12/2026: cancelou o envio automático de Ano Novo no WhatsApp ("Pode cancelar as mensagens para amanhã").

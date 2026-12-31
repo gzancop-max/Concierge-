@@ -63,7 +63,6 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Conversas limpas para os agentes** | Depois do Radar: TCC, Editor, Instagram e por último eu | Um por vez
 - **Travas de verdade para as regras críticas** | Hoje a regra dos dados de pacientes só está escrita. Trazer uma proposta | Sem data marcada ainda
 - **Triagem dos seus e-mails** | Nas rodadas das 7:40 e 16:20: só te levo o que precisa de resposta, com o texto pronto; você aprova aqui e eu envio | Todo dia (ordem de 23/12)
-- **Mensagens de Natal e Ano Novo no WhatsApp** | Natal enviado em 25/12, sem falha. Ano Novo vai só para 23 pessoas; rever com ele os textos dos amigos próximos, que soaram artificiais | Revisar até 30/12; envio 01/01 às 9h30
 - **Regra do CFM sobre publicidade** | Conferir o texto oficial antes de o Projeto Online divulgar algo. O que eu disse foi de memória | Antes da divulgação
 - **Painel e resumo do Drive atrasados** | O painel parou em 08/12. Atualizar os dois ou aposentar | Esta semana
 - **Arquiteto: três itens de revisão de tela** | Contraste, tamanho mínimo de letra e consistência entre telas | Rodada das 16:20
@@ -75,6 +74,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Feito
 
+- 31/12 | Mensagens automáticas de Ano Novo no WhatsApp: canceladas a pedido dele; as de Natal saíram em 25/12
 - 30/12 | Instruções minhas e de cinco agentes revisadas, sem afrouxar nenhuma proteção
 - 30/12 | Quatro Reels avaliados: um aproveitado e três sem uso agora
 - 30/12 | TCC: arquivo com o Prof. Edson como presidente pronto, provisório; falta só você confirmar
