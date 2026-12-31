@@ -30,6 +30,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | 30/12 11h48 | 2.879,91 (+706) | não medido | sem mudança | 424,96 (+72) | parado | não medido | semana em 50% às 11h21 |
 | 30/12 16h20 | 2.887,41 (+713) | não medido | sem mudança | não medido | parado | 462 (+462) | semana em 54% |
 | 30/12 20h48 | parado | não medido | parado | não medido | parado | parado | semana em 56% às 20h27 |
+| 31/12 11h48 | parado | não medido | só a rotina | só a rotina | parado | parado | semana em 63% às 11h20 |
 
 ## Encomendas da semana
 | Agente | O quê | Até |
