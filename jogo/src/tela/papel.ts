@@ -103,6 +103,35 @@ export function botao(cls: string, txt: string, fn: () => void, pai: HTMLElement
   };
   return b;
 }
+/** O último toque ou tecla, em qualquer lugar da página. */
+let ultimoToque = -1e9;
+for (const t of ['pointerdown', 'keydown']) window.addEventListener(t, () => (ultimoToque = performance.now()), true);
+/** Quem vinha batendo no mesmo lugar não responde sem querer à tela que acabou de aparecer: ela só aceita o toque depois de uma pausa. */
+export function calma(t: HTMLElement, pausa = 450) {
+  let desde = performance.now();
+  const ve = (e: Event) => {
+    const agora = performance.now();
+    if (e.type === 'keydown' && !['Enter', ' '].includes((e as KeyboardEvent).key)) return;
+    if (agora - desde >= pausa) return solta();
+    desde = agora;
+    if (e.type === 'pointerdown') return; // rolar a folha pode; quem não vale é o clique que vem dele
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  const tipos = ['pointerdown', 'click', 'keydown'],
+    solta = () => tipos.forEach(x => t.removeEventListener(x, ve, true));
+  tipos.forEach(x => t.addEventListener(x, ve, true));
+}
+/** Um botão que apaga a partida pede um segundo toque, e um toque duplo não vale como os dois. */
+export function confirma(b: HTMLButtonElement, fn: () => void) {
+  let pediu = 0;
+  b.onclick = e => {
+    e.stopPropagation();
+    if (pediu && performance.now() - pediu > 500) return fn();
+    pediu = performance.now();
+    b.innerHTML = 'Apagar e recomeçar?<small>Toque outra vez para confirmar</small>';
+  };
+}
 const poe = (x: HTMLElement, r: Partial<Ret>) => {
   if (r.x != null) x.style.left = r.x + 'px';
   if (r.y != null) x.style.top = r.y + 'px';
@@ -987,17 +1016,9 @@ export class Papel {
         r(x);
       };
       if (tem) botao('placa', 'Continuar<small>' + ondeParou(tem) + '</small>', () => vai('continuar'), t);
-      let certeza = false;
-      const nova = botao(
-        'placa',
-        tem ? 'Começar de novo' : 'Assumir o balcão',
-        () => {
-          if (!tem || certeza) return vai('nova');
-          certeza = true;
-          nova.innerHTML = 'Apagar e recomeçar?<small>Toque outra vez para confirmar</small>';
-        },
-        t,
-      );
+      const nova = botao('placa', tem ? 'Começar de novo' : 'Assumir o balcão', () => vai('nova'), t);
+      if (tem) confirma(nova, () => vai('nova'));
+      if (performance.now() - ultimoToque < 700) calma(t); // chegou aqui no embalo do final
       botao(
         'placa',
         'Opções',
@@ -1116,6 +1137,7 @@ export class Papel {
             d,
           );
         };
+      calma(t);
       let sel = perdida || !k.trens.length || !!e.trem[e.noite + 1];
       let ts: HTMLElement | null = null;
       if (e.noite === ECO.noiteDivida && !e.fatos.fiscal)
@@ -1238,6 +1260,7 @@ export class Papel {
       som.papel();
       const t = this.tela('penumbra', titulo),
         c = el('div', 'cartas', `<h2>${titulo}</h2>`, t);
+      calma(t);
       c.dataset.n = String(Math.min(4, e.cartas.length));
       e.cartas.forEach(([de, tx], i) => {
         const f = el('div', 'folha ' + (de === 'Tio Vicente' ? 'tio' : ''), `${tx.split('|').map((x, j) => `<p${j ? ' class="regra"' : ''}>${x}</p>`).join('')}<p class="ass">${de}</p>`, c);
@@ -1288,7 +1311,11 @@ export class Papel {
           b.dataset.noite = String(n.noite);
         });
       }
-      botao('placa', 'Começar de novo', () => v({ t: 'nova' }), el('div', 'botoes', '', f));
+      confirma(
+        botao('placa', 'Começar de novo', () => {}, el('div', 'botoes', '', f)),
+        () => v({ t: 'nova' }),
+      );
+      calma(t);
     });
   }
   fim(e: Estado, aoMudar?: (parte: number) => void): Promise<void> {

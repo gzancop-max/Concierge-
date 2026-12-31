@@ -5,7 +5,7 @@ import { descreve, final, licao } from '../regras/final.ts';
 import { OObj } from '../dados/objetos.ts';
 import { PESSOAS } from '../dados/pessoas.ts';
 import { LISTA } from '../dados/falas2.ts';
-import { el, botao, type Papel } from './papel.ts';
+import { el, botao, calma, type Papel } from './papel.ts';
 import { som } from './som.ts';
 
 const arte = (n: string) => `./arte/${n}.webp`;
@@ -63,7 +63,7 @@ export function epilogo(p: Papel, e: Estado, aoMudar: (parte: number) => void = 
       f => { f.className = 'folha fecho'; f.innerHTML = `<h2>Sete noites</h2><p class="tom">${F.tom}</p>${F.atos.map(a => `<div class="conta"><span>${a}</span></div>`).join('')}<div class="conta tot"><span>Na gaveta</span><b>R ${e.caixa}</b></div>${F.provas.length ? `<p class="sub"><b>O que lembram de você</b></p>${F.provas.map(x => `<div class="conta"><span><small>${x.noite}ª noite</small>${x.texto}</span></div>`).join('')}` : ''}<p class="creditos">O Dono Vem Amanhã</p>`; },
     ];
     const mostra = () => {
-      t.querySelector('.parte')?.remove(); const w = el('div', 'parte', '', t), f = el('div', '', '', w); partes[i](f); aoMudar(i); t.scrollTop = 0; const ult = i === partes.length - 1;
+      t.querySelector('.parte')?.remove(); const w = el('div', 'parte', '', t), f = el('div', '', '', w); partes[i](f); aoMudar(i); t.scrollTop = 0; calma(t); const ult = i === partes.length - 1;
       botao('placa', ult ? 'Voltar à plataforma' : 'Seguir', () => { som.papel(); if (ult) { p.fechaTela(t); r(); } else { i++; mostra(); } }, el('div', 'botoes', '', w)).dataset.f = 'seguir-final';
     };
     mostra();
