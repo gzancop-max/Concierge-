@@ -56,3 +56,4 @@
 - 28/12/2026: quer o limite semanal do Claude perto de 100%, com trabalho produtivo e ideias novas para ele ver (usou 25% na semana). Exemplos dele: Editor e Instagram criarem vários vídeos juntos; o jogo avançar.
 - 28/12/2026: sem resposta dele, o Concierge decide no lugar dele, salva o ponto de volta e segue em branch separada. Exceção dita por ele: ação externa, como postar vídeo.
 - 31/12/2026: cancelou o envio automático de Ano Novo no WhatsApp ("Pode cancelar as mensagens para amanhã").
+- 31/12/2026: voz clonada dele nos vídeos: reprovada de novo ("Ficou horrível a voz"). Não usar mais; pode ser voz de outra pessoa "se for fazer um trabalho melhor".
