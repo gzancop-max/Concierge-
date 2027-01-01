@@ -83,3 +83,10 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
   - **Para o Editor (recomendei, ele decide):** nas peças sem voz, primeiro corte até os 3 s, puxado pela história.
 - **"Best Instagram Reel Hooks 2026", Outfame** (`kKi--DdVVrY`; vende crescimento de perfil; 164 Reels)
   - Frase forte na tela no primeiro segundo: 1,12 vez a mediana do criador, em só 32 Reels. Diferença pequena e fonte interessada. **Sem mudança.**
+
+## 2027-01-01 (16h20) — tema: instruções e ferramentas dos agentes
+- **"5 Best Practices for Building AI Agent Skills", IBM Technology** (`qYNs80FKIVc`; fala inteira, descrição e comentários)
+  - Passo frágil vira código, não instrução. Cada correção feita à mão entra numa lista curta de armadilhas. Ler qualquer habilidade de terceiros antes de usar.
+  - **Apliquei:** `wa-fechar.mjs` tenta até 3 vezes; antes, um menu instável derrubava o script e deixava a conversa aberta.
+- **"Como os engenheiros da Ramp trabalham com agentes", canal Claude** (`i4odXOmgMLw`; fala inteira; é o fabricante conversando com um cliente)
+  - Estudar o caminho de uma tarefa que deu errado ensina mais que média. Andaime antigo deve sair quando o modelo melhora. Sem mudança: já é a nossa auditoria de 30/12.
