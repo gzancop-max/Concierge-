@@ -126,3 +126,5 @@ A maioria é script Python/Node que roda **no PC-PEPE** (onde estão os logins/P
 - **Radar:** `scripts/telegram_ofertas.py` lê canais públicos do Telegram sem login (config em `config/canais.json`; branch `claude/sweet-clarke-c0047y`).
 
 - **Prévia de sistema em página única (Projeto Online, 23/12):** `npm run previa` em `sistema/previa/` põe Node + Postgres dentro de uma página, sem hospedagem. Relato do Arquiteto; não testei.
+
+> **Direct do Instagram pela API (01/01/2027):** `send_dm` falhou com erro 10 ("fora do período permitido") mesmo em conversas com mensagem recebida havia cerca de 2 horas. Causa não conhecida. Não contornar pelo navegador; entregar o texto ao Giuseppe.
