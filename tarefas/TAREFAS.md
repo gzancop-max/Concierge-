@@ -8,16 +8,15 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 
 ## Suas: têm prazo ou travam algo
 - **EA: desbloquear a conta** | A EA bloqueou a conta em 18/12 por tentativas suspeitas. Trocar a senha do Hotmail ligado a ela e falar com o suporte da EA | Sem prazo
-- **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 31/12
-- **Instagram: carrossel "Metas de 2027"** | Versão 4, com mais humor no desenho, pronta e conferida. É só aprovar na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 01/01, às 18h
-- **Gravar a sua voz para a virada** | Opcional. Uns 25 segundos, em vídeo no celular, lendo o texto da virada | 30/12, às 15h; sem gravação, vai a versão escrita ou a da voz clonada, você escolhe
+- **TCC: entregar à Biblioteca** | A Biblioteca respondeu: no CONECTA, "Trabalho acadêmico" e depois "envio do trabalho acadêmico para protocolo". Só falta você dizer quem presidiu a banca, porque a página de aprovação precisa indicar. Eu te passo o arquivo pronto e você envia com o seu login | Quanto antes; ideal até 10/01; a faculdade volta em 04/01
+- **Instagram: carrossel "Metas de 2027"** | Não saiu em 01/01, sem o seu ok. Versão 4 pronta; o tema ainda vale na primeira semana do ano. Recomendo domingo, 03/01, às 11h. Peça 4 da página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Ok até 03/01, às 10h; depois disso, arquivar
 - **Instagram: ombro, tipos de R1 e férias** | Ombro (versão 6) e tipos (versão 6, agora com narrador) refeitos, prontos para você ver na página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D. Férias espera a sua opinião sobre a voz | Ombro 04/01, tipos 05/01, férias 17/01
-- **Instagram: as outras 6 peças** | Jejum, família, mito, vaga, sala fria e estômago. Versões novas prontas e conferidas por imagem; em quatro a voz ainda é provisória. Página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Sem pressa; a primeira sai em 07/01
+- **Instagram: as outras 6 peças** | Jejum, família, mito, vaga, sala fria e estômago. Versões novas prontas (sala fria na versão 6 desde 01/01) e conferidas por imagem; em quatro a voz ainda é provisória. Página: https://claude.ai/artifact/N1PQXBnjsdfJ3iH5heG35D | Sem pressa; a primeira sai em 07/01
 - **Instagram: três respostas curtas** | (1) Voltar as bandeiras da Itália e do Brasil na bio? (2) Pôr o vídeo B do R2 como teste, pelo app. (3) Arquivar dois Reels repetidos, pelo app. O 2 e o 3 só você consegue fazer | Depois do da cicatrização
 - **TCC, resposta ao CEP do Mário Gatti** | Um dos pedidos é confirmar que a análise só começaria depois da aprovação. Isso não pode ser confirmado, porque ela começou antes. Conversar com o Prof. Edson antes de responder qualquer coisa | Era 23/12
 - **Projeto Online: olhar a primeira versão e fechar a triagem** | Base já decidida por você (4 remédios, adultos, mesma dose há 3 meses ou mais, devolução inteira, começar pelo CNPJ). Faltam: ver a versão de teste (https://claude.ai/artifact/NAbUf4wEruKLgnYXFQfu4V) e os itens 5 e 12 a 14 de DECISOES-CLINICAS.md | Levar em 26 ou 27/12
 - **Inter Empresas: atualizar o cadastro** | O aviso diz que o acesso pode ser afetado nos próximos dias. Entrar pelo aplicativo ou site, não pelo link do e-mail | Esta semana
-- **Fatura do cartão C6** | Vence em 01/01, que é feriado; novo aviso do banco em 30/12. Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Vence 01/01; lembrar em 31/12
+- **Fatura do cartão C6** | Venceu em 01/01, feriado; em geral dá para pagar sem multa até segunda, 04/01 (confirmar no aplicativo). Se não estiver em débito automático, pagar pelo aplicativo, não pelo link do e-mail | Até 04/01
 - **Sua empresa: aviso de débito da Prefeitura de São Paulo** | E-mail de 12/09: comunicado do Cadin sobre débito do Simples. Pode ser o ISS de agosto de 2023, de R$ 5,23, que a Contabilizei reemitiu com vencimento em 30/10 (?). Não achei comprovante. Conferir na plataforma da Contabilizei se foi pago e se o nome da empresa saiu do Cadin | Janeiro
 
 ## Suas: decisões que podem esperar
@@ -33,7 +32,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
 
 ## Minhas: o que eu estou devendo
-- **Responder as mensagens de Ano Novo no WhatsApp** | Pedido dele em 01/01. Três respondidas à 0h31. Conferir de novo às 7h40, 11h48, 16h20 e 20h48 (`wa-ano-chegou.mjs` e `wa-arquivadas-hoje.mjs`). Família próxima e grupos ficam com ele | 01/01 e 02/01
+- **Responder as mensagens de Ano Novo no WhatsApp** | Pedido dele em 01/01. Quatro respondidas (três à 0h31 e o Raul às 11h52). Às 20h48 a lista não carregou, porque ele usava o mesmo Chrome. Conferir em 02/01 às 7h40 com `wa-ano-chegou.mjs todas` e `wa-arquivadas-hoje.mjs`. Família próxima e grupos ficam com ele | 02/01, às 7h40
 - **Trocar a voz clonada nos vídeos de janeiro** | Tipos de R1: versão narrada pronta, conferida e na página; falta você ouvir a voz. Vaga: refeita, na página. Férias: parada; perguntar se você quer gravar 40 segundos no celular. Conferir se o cenário de cada peça convence um cirurgião | Tipos 02/01, às 18h
 - **Instagram: vídeo da vesícula** | Você aprovou a versão 9 em 31/12. O gestor publica e eu confiro e mando o link | Sábado, 02/01, às 19h
 - **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu

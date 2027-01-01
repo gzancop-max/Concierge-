@@ -33,6 +33,7 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 | 31/12 11h48 | parado | não medido | só a rotina | só a rotina | parado | parado | semana em 63% às 11h20 |
 | 31/12 20h48 | Tipos v06, Mito v08 e v09 | não medido | só a rotina | só a rotina | parado | parado | semana em 77% às 20h36; janela em 44% |
 | 01/01 7h40 | Vídeo do ano novo na praia, a pedido dele | não medido | só a rotina | só a rotina | parado | parado | semana em 80%; janela em 18% |
+| 01/01 20h48 | Sala v06 | não medido | só a rotina | só a rotina | parado | parado | semana em 86%; janela em 5% às 20h20 |
 
 ## Encomendas da semana
 | Agente | O quê | Até |
