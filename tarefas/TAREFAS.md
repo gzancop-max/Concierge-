@@ -33,6 +33,7 @@ Fonte única da verdade. **Antes de responder "o que mais temos para falar?", le
 - **Papelada: seu CRM sai errado** | O aplicativo escreve 238449 nos documentos; o certo é 238339. Você confirmou em 03/12 e eu deixei passar. Até corrigir, confira o CRM em tudo o que sair dele | Preciso do seu sim
 
 ## Minhas: o que eu estou devendo
+- **Responder as mensagens de Ano Novo no WhatsApp** | Pedido dele em 01/01. Três respondidas à 0h31. Conferir de novo às 7h40, 11h48, 16h20 e 20h48 (`wa-ano-chegou.mjs` e `wa-arquivadas-hoje.mjs`). Família próxima e grupos ficam com ele | 01/01 e 02/01
 - **Trocar a voz clonada nos vídeos de janeiro** | Tipos de R1: versão narrada pronta, conferida e na página; falta você ouvir a voz. Vaga: refeita, na página. Férias: parada; perguntar se você quer gravar 40 segundos no celular. Conferir se o cenário de cada peça convence um cirurgião | Tipos 02/01, às 18h
 - **Instagram: vídeo da vesícula** | Você aprovou a versão 9 em 31/12. O gestor publica e eu confiro e mando o link | Sábado, 02/01, às 19h
 - **Netflix: dois avisos de aparelho novo em 30/12, às 13h04 e às 20h27** | TV LG, em São Paulo, segundo os avisos. Avisado no briefing; se não foi ele nem alguém da casa, trocar a senha pelo aplicativo | Ver se ele respondeu
