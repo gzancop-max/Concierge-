@@ -10,3 +10,4 @@
 | Prof. Dr. Edson Bezerra Soares | orientador do TCC | | contato via agente TCC |
 
 > Apenas o que for útil para ajudar (aniversários, eventos, pendências). Nada sensível sem necessidade.
+- **Dra. Thaís (Instagram):** ele a chama de "chefinha" (01/01/2027).
