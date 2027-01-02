@@ -52,3 +52,9 @@ Meta do Giuseppe (28/12/2026): perto de 100% por semana, em trabalho útil. Na s
 **30/12, 11h48:** a semana foi de 39% para 50% entre 7h20 e 11h21 (sete peças do Editor, pacote do Jogo e as minhas rodadas). A cota do dia, 10 pontos, já foi. Editor, Jogo, TCC e Projeto Online estão parados porque o próximo passo depende dele, não por falta de limite. Nenhuma encomenda nova hoje: seria gasto sem utilidade. Sobram 50 pontos até 05/01, 7h.
 
 Conferência: 11h48 e 20h48 (trig_01LE9Z32cQMvRsFqtTz4g563), além de 7h40 e 16h20.
+
+## Economia até 05/01, 7h (ordem dele, 02/01/2027, 1h17)
+Semana em 91%. Vale por cima da ordem de chegar perto de 100%: só o necessário até a cota zerar.
+- **Pausadas em 02/01, para religar em 05/01 às 7h12 (trig_01VwrpFhyULcCo97L8Ah7TyZ):** Instagram vigia trig_01AtgHGijmtL3Ae1kiKZhZE7, interação trig_01AMb45C2ZjCaHURe7v2PhLV, estudo trig_01RAx9GmWBnHgCGKxtH38aQN e relatório trig_01RF3qxwq5pCbMw971hDkowg; Editor catalogação trig_01JtTGGwUbfdSBDiVpLZDLJc e autocrítica trig_01USggm8bTUD4YAVS5Q4S94b; TCC trig_01B6Ue3YEvrENJrrcz2DksVP; Concierge produção trig_01LE9Z32cQMvRsFqtTz4g563 e tarde trig_01K6m4MNPV5hAbxpeMZ1KMnY.
+- **Continuam:** pulso das 7h40, em versão curta (e-mail com prazo, WhatsApp de Ano Novo, página de aprovação; sem Radar, sem estudo, sem encomenda nova); vesícula em 02/01 às 19h e a conferência das 19h20; Metas em 03/01 só com o ok dele; lembrete da robótica em 05/01.
+- Sem mensagem a agente que não seja indispensável: cada uma acorda a conversa e gasta cota.
