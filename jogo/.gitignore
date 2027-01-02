@@ -1,0 +1,5 @@
+node_modules/
+dist/
+arte/render/
+testes/fotos/
+__pycache__/

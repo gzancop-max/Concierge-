@@ -1,0 +1,26 @@
+// Conferências das regras, sem tela. npm run testar-regras
+import { jogar, type Estilo } from './robos.ts';
+import { novaCampanha, agir, naGrade, objeto } from '../src/regras/jogo.ts';
+import { OBJETOS } from '../src/dados/objetos.ts';
+import { ROTEIROS, CARTAS, TIO, FISCAL } from '../src/dados/falas.ts';
+import { encaixar, cabe, COLS, LINS } from '../src/regras/estante.ts';
+let ok = 0; const erros: string[] = []; const t = (nome: string, v: boolean) => { if (v) ok++; else { erros.push(nome); console.log('FALHOU', nome); } };
+// 1. nenhuma frase escrita duas vezes
+const frases: string[] = []; const varre = (x: unknown) => { if (typeof x === 'string') { if (x.length > 3) frases.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(varre); };
+varre(ROTEIROS); varre(Object.values(CARTAS).map(c => c[1])); varre(TIO); varre(FISCAL); const dup = frases.filter((f, i) => frases.indexOf(f) !== i); t('frases duplicadas: ' + dup.join(' / '), !dup.length); t('marcador esquecido', !frases.some(f => /\{(?!P\}|pelo\}|o\}|x\})/.test(f)));
+// 2. campanhas: nada repetido, nada quebrado, estado sempre salvável
+const estilos: Estilo[] = ['aleatorio', 'afobado', 'cuidadoso', 'misto', 'ganancioso'];
+for (const est of estilos) for (let i = 1; i <= 400; i++) {
+  let bom = true; const { e, falas } = jogar(i, est, x => { if (x.caixa < 0 || !Number.isInteger(x.caixa) || x.confianca < 0 || x.confianca > 100) bom = false; const u = [...x.estante, ...x.carrinho].map(o => o.uid); if (new Set(u).size !== u.length) bom = false; });
+  if (!bom) t(`estado inválido ${est} ${i}`, false); if (new Set(falas).size !== falas.length) t(`fala repetida ${est} ${i}`, false); if (falas.some(f => f.includes('{') || f.includes('?.') || f.includes('undefined'))) t(`fala com buraco ${est} ${i}`, false); if (e.fase !== 'fim' && e.fase !== 'derrota') t(`não terminou ${est} ${i}`, false);
+}
+t('campanhas', true);
+// 3. mesma semente, mesma história; salvar e recarregar não muda nada
+for (let i = 1; i < 60; i++) { const a = jogar(i, 'misto'), b = jogar(i, 'misto'); if (JSON.stringify(a.e) !== JSON.stringify(b.e)) t('determinismo ' + i, false); }
+{ const a = novaCampanha(9), b = novaCampanha(9); const passos = (e: any, rec: boolean) => { const sol = encaixar(naGrade(e), e.carrinho.map((o: any) => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma })))!; for (const u of Object.keys(sol)) agir(e, { t: 'guardar', uid: u, lugar: sol[u] }); for (const ac of [{ t: 'abrir' }, { t: 'trazer', uid: 'gca' }, { t: 'achar', marca: 'letras' }, { t: 'perguntar', marca: 'letras' }, { t: 'carimbar', qual: 'sim' }, { t: 'confirmar' }] as any[]) { if (rec) e = JSON.parse(JSON.stringify(e)); agir(e, ac); } return JSON.stringify(e); }; t('salvar e recarregar', passos(a, false) === passos(b, true)); }
+// 4. noite 1: a mala e o guarda-chuva cabem juntos
+{ const e = novaCampanha(1); t('noite 1 cabe', !!encaixar(naGrade(e), e.carrinho.map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma })))); agir(e, { t: 'abrir' }); t('noite 1 não abre com coisa no carrinho', e.fase === 'carrinho');
+  let presa = false; const g = naGrade(e); for (let l = 0; l < LINS; l++) for (let c = 0; c < COLS; c++) if (cabe(g, 'mala', OBJETOS.mala.forma, { l, c, giro: 0 })) { const e2 = structuredClone(e); agir(e2, { t: 'guardar', uid: 'mala', lugar: { l, c, giro: 0 } }); if (!encaixar(naGrade(e2), [{ uid: 'gca', forma: OBJETOS.guardachuva.forma }])) presa = true; } console.log('  mala mal posta pode travar o guarda-chuva (dá para mover):', presa); }
+// 5. não dá para vender duas vezes nem carimbar sem objeto
+{ const e = novaCampanha(3); const sol = encaixar(naGrade(e), e.carrinho.map(o => ({ uid: o.uid, forma: OBJETOS[o.tipo].forma })))!; for (const u in sol) agir(e, { t: 'guardar', uid: u, lugar: sol[u] }); agir(e, { t: 'abrir' }); agir(e, { t: 'carimbar', qual: 'sim' }); t('carimbo exige objeto', e.mesa!.carimbo === null); agir(e, { t: 'trazer', uid: 'gcb' }); agir(e, { t: 'carimbar', qual: 'sim' }); t('objeto errado não é devolvido', e.mesa!.carimbo === null); t('objeto continua na estante', !!objeto(e, 'gcb')); }
+console.log(`${ok} conferências certas, ${erros.length} erros`); process.exit(erros.length ? 1 : 0);

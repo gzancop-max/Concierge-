@@ -1,0 +1,22 @@
+{
+  "name": "mcp-whatsapp",
+  "version": "0.1.0",
+  "description": "Servidor MCP para o WhatsApp pessoal do Giuseppe via Baileys (aparelho vinculado, sob demanda). Ler e enviar com governanca.",
+  "type": "module",
+  "bin": { "mcp-whatsapp": "src/index.js" },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "status": "node src/index.js --status",
+    "parear": "node src/index.js --parear",
+    "smoke": "node test/smoke.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@whiskeysockets/baileys": "^6.7.0",
+    "pino": "^9.0.0",
+    "qrcode": "^1.5.3",
+    "zod": "^3.25.0"
+  }
+}
