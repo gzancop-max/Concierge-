@@ -90,3 +90,6 @@ Rotina: `rotinas/estudo-youtube.md`. Mais novo em cima. Afirmações são do ví
   - **Apliquei:** `wa-fechar.mjs` tenta até 3 vezes; antes, um menu instável derrubava o script e deixava a conversa aberta.
 - **"Como os engenheiros da Ramp trabalham com agentes", canal Claude** (`i4odXOmgMLw`; fala inteira; é o fabricante conversando com um cliente)
   - Estudar o caminho de uma tarefa que deu errado ensina mais que média. Andaime antigo deve sair quando o modelo melhora. Sem mudança: já é a nossa auditoria de 30/12.
+- **"Site pra transformar imagem ou texto em 3D", Glautin** (`8nurnDqg-Sw`, enviado por ele em 02/01; fala e descrição, com link de divulgação do Meshy)
+  - Meshy 6: imagem ou texto vira modelo 3D, com pose e animação. Grátis: 100 créditos por mês (poucos modelos), uso comercial com crédito ao Meshy; baixar o modelo no plano grátis é muito restrito (fontes divergem).
+  - **Não adotar agora:** o jogo é 2D e as animações médicas pedem anatomia conferida. Lembrar dele se um dia quisermos mascote 3D ou peça para impressão 3D.
