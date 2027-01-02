@@ -128,3 +128,5 @@ A maioria é script Python/Node que roda **no PC-PEPE** (onde estão os logins/P
 - **Prévia de sistema em página única (Projeto Online, 23/12):** `npm run previa` em `sistema/previa/` põe Node + Postgres dentro de uma página, sem hospedagem. Relato do Arquiteto; não testei.
 
 > **Direct do Instagram pela API (01/01/2027):** `send_dm` falhou com erro 10 ("fora do período permitido") mesmo em conversas com mensagem recebida havia cerca de 2 horas. Causa não conhecida. Entregar o texto ao Giuseppe; pelo navegador do PC (`rodar_ig.py` com `flerte\enviar_dm.py`, antes com `DRY=1`) só quando ele pedir, como em 01/01.
+
+- **WhatsApp do PC lendo poucas conversas ("vistas" abaixo de ~200) ou `wa-arquivadas-hoje.mjs` sem achar "Arquivadas":** a aba travou, não é falta de mensagem. `node wa-recarregar.mjs` recarrega a aba e volta ao normal (02/01/2027: de 3 para 218 conversas).
